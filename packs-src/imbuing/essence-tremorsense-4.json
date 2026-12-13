@@ -1,0 +1,49 @@
+{
+  "_id": "bim5d5fad3f735ac",
+  "_key": "!items!bim5d5fad3f735ac",
+  "folder": "bimd420dd34a1be5",
+  "sort": 8304,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Tremorsense Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/tremorsense-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have tremorsense out to 15 feet.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "tremorsense-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "tremorsense",
+        "level": 4
+      }
+    }
+  }
+}

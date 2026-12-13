@@ -1,0 +1,49 @@
+{
+  "_id": "bimbb77e289fbdce",
+  "_key": "!items!bimbb77e289fbdce",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7103,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Religion Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-rel-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Religion checks +7.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "religion-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-rel",
+        "level": 3
+      }
+    }
+  }
+}

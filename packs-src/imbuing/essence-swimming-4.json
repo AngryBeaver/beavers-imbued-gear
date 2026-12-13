@@ -1,0 +1,49 @@
+{
+  "_id": "bim8cbcc10d79a9a",
+  "_key": "!items!bim8cbcc10d79a9a",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5404,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Swimming Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/swimming-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have a swimming speed of 40 feet.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "swimming-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "swimming",
+        "level": 4
+      }
+    }
+  }
+}

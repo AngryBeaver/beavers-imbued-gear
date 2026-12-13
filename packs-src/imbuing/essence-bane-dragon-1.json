@@ -1,0 +1,49 @@
+{
+  "_id": "bim234258135f563",
+  "_key": "!items!bim234258135f563",
+  "folder": "bim76c2826618041",
+  "sort": 2001,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Dragon Bane Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bane-dragon-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon against a dragon deals 1d6 extra damage of the weapon's type.</p><p><em>Fits weapons; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "dragon-bane-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bane-dragon",
+        "level": 1
+      }
+    }
+  }
+}

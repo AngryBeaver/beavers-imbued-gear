@@ -1,0 +1,49 @@
+{
+  "_id": "bimc30a02d2aff4c",
+  "_key": "!items!bimc30a02d2aff4c",
+  "folder": "bim879ca0ff7e143",
+  "sort": 4303,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Thunder Ward Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ward-thunder-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Thunder damage you take is reduced by 9.</p><p><em>Fits armor and shields; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "thunder-ward-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ward-thunder",
+        "level": 3
+      }
+    }
+  }
+}

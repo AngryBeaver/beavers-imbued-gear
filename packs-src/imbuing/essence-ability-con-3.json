@@ -1,0 +1,49 @@
+{
+  "_id": "bim5256baae25e6c",
+  "_key": "!items!bim5256baae25e6c",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7703,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Constitution Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ability-con-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Constitution checks, and so every skill of Constitution, +5.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "constitution-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ability-con",
+        "level": 3
+      }
+    }
+  }
+}

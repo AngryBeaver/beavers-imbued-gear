@@ -1,0 +1,49 @@
+{
+  "_id": "bim5c1f1901a9f03",
+  "_key": "!items!bim5c1f1901a9f03",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5302,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Swiftness Essence II",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/swiftness-2.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your walking speed increases by 10 feet.</p><p><em>Fits worn gear; level II, worth 3.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "swiftness-essence-ii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "swiftness",
+        "level": 2
+      }
+    }
+  }
+}

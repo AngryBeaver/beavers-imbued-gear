@@ -1,0 +1,49 @@
+{
+  "_id": "bim631bfed661e9a",
+  "_key": "!items!bim631bfed661e9a",
+  "folder": "bimd420dd34a1be5",
+  "sort": 8001,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Charisma Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ability-cha-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>Charisma checks, and so every skill of Charisma, +1.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "charisma-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ability-cha",
+        "level": 1
+      }
+    }
+  }
+}

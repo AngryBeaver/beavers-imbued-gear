@@ -1,0 +1,181 @@
+#!/usr/bin/env node
+// Generates the compendium source (packs-src/imbuing) from src/catalogue.ts:
+//   Recipes                 the recipes of the crafting window (imbue, unsocket, upgrade / add a socket, meld, …)
+//   Essences / Weapon …     one item per essence kind and level
+// Usage: node tools/generate.ts
+
+import { createHash } from "crypto";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import { KINDS, essenceName, levelOf, worthOf } from "../src/catalogue.ts";
+import type { Slot } from "../src/catalogue.ts";
+import { essenceItemData } from "../src/dnd5e.ts";
+import { iconFile } from "./icons.ts";
+
+type Doc = { _id: string; _key: string; name: string; img?: string; [key: string]: any };
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const NS = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).name;
+const SOURCE = { custom: "Beaver's Imbued Gear", rules: "2024", book: "", license: "" };
+const PACK = "imbuing";
+
+const id = (base: string): string => "bim" + createHash("sha1").update(base).digest("hex").slice(0, 13);
+const slug = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// every melding / empowering step must end in a higher level (decided 2026-12-13): no recipe without a visible step up
+for (const kind of KINDS) {
+  kind.levels.slice(1).forEach((next, i) => {
+    const from = levelOf(worthOf(kind, kind.levels[i]));
+    const to = levelOf(worthOf(kind, next));
+    if (to <= from) throw new Error(`${essenceName(kind, kind.levels[i])} → ${essenceName(kind, next)} stays at level ${from}`);
+  });
+}
+
+const dir = path.join(ROOT, "packs-src", PACK);
+fs.rmSync(dir, { recursive: true, force: true });
+fs.mkdirSync(dir, { recursive: true });
+const write = (file: string, doc: Doc): void => fs.writeFileSync(path.join(dir, file), JSON.stringify(doc, null, 2) + "\n");
+
+function folder(name: string, sort: number, parent: string | null = null): string {
+  const _id = id(`folder-${parent ?? ""}-${name}`);
+  write(`folder-${slug(parent ? `${parent}-${name}` : name)}.json`, {
+    _id, _key: `!folders!${_id}`, name, type: "Item", folder: parent, sorting: "m", sort, color: null, description: "", flags: {},
+  });
+  return _id;
+}
+
+/* ---------------------------------------------------------------- */
+/*  Essences                                                          */
+/* ---------------------------------------------------------------- */
+
+const ESSENCES = folder("Essences", 200);
+const SLOT_FOLDER: Record<Slot, string> = {
+  weapon: folder("Weapon", 100, ESSENCES),
+  armor: folder("Armor and Shields", 200, ESSENCES),
+  gear: folder("Worn Gear", 300, ESSENCES),
+};
+
+let essences = 0;
+KINDS.forEach((kind, k) => {
+  for (const level of kind.levels) {
+    const data = essenceItemData(kind, level);
+    const _id = id(`essence-${kind.id}-${level}`);
+    data.system.identifier = slug(essenceName(kind, level));
+    // the painted icon (node tools/icons.ts), otherwise the Foundry icon of the kind
+    if (!fs.existsSync(path.join(ROOT, iconFile(kind.id, level)))) data.img = kind.img;
+    data.system.source = SOURCE;
+    write(`essence-${kind.id}-${level}.json`, {
+      _id, _key: `!items!${_id}`, folder: SLOT_FOLDER[kind.slot], sort: k * 100 + level,
+      effects: [], ownership: { default: 0 }, ...data,
+    } as unknown as Doc);
+    essences++;
+  }
+});
+
+/* ---------------------------------------------------------------- */
+/*  Recipes                                                           */
+/* ---------------------------------------------------------------- */
+
+const RECIPES = folder("Recipes", 100);
+
+interface RecipeDef {
+  name: string;
+  img: string;
+  /** the result: one of this module's kinds */
+  kind: string;
+  label: string;
+  data?: Record<string, unknown>;
+  costs?: object[];
+  instruction: string;
+}
+
+function recipe(def: RecipeDef, sort: number): Doc {
+  const _id = id(`recipe-${def.name}`);
+  const data = {
+    version: 5,
+    kind: "recipe",
+    folder: "Imbuing",
+    instruction: def.instruction,
+    activation: ["craftingWindow"],
+    modules: [NS],
+    // one step: the check (with the setting noChecks one increment step), done at once
+    time: "instantly",
+    requires: [],
+    costs: (def.costs ?? []).map((c, i) => ({ id: String(i + 1), options: [c] })),
+    results: [{ id: "1", options: [{ kind: `${NS}.${def.kind}`, ref: `${NS}.${def.kind}`, qty: 1, name: def.label, img: def.img, data: def.data ?? {} }] }],
+    // the module's hook "beavers-crafting.chosen" sets the real check when the result is chosen; this one is a placeholder
+    checks: { steps: [{ hits: 1, options: [{ type: "SkillTest", data: { dc: 10, skill: "arc" } }] }], fails: 1, failsInARow: false },
+    // a fail loses nothing; the hook marks what is lost anyway (half the price of a socket)
+    consumeOnFail: false,
+  };
+  return {
+    _id, _key: `!items!${_id}`, name: def.name, type: "loot", img: def.img, folder: RECIPES, sort,
+    system: {
+      description: { value: def.instruction, chat: "" }, identifier: slug(def.name), source: SOURCE, quantity: 1,
+      weight: { value: 0, units: "lb" }, price: { value: 0, denomination: "gp" }, rarities: [], identified: true,
+      unidentified: { description: "" }, container: null, type: { value: "", subtype: "" }, properties: [],
+    },
+    effects: [], ownership: { default: 0 },
+    flags: { "beavers-crafting": { subtype: "Recipe", recipe: data } },
+  };
+}
+
+const arcana = "Arcana check, DC 10 + 2 per melding step of the essence's worth.";
+const meldCheck = "Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost.";
+const work = "A check with the tool that fits the item: Smith's Tools (metal weapons and armor), Leatherworker's Tools (leather, hide, clothing, whips, "
+  + "slings), Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear). "
+  + "Without the tool a check of its ability, DC +3. On a fail half the price is lost.";
+const noChecks = " With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.";
+const RECIPE_DEFS: RecipeDef[] = [
+  {
+    name: "Imbue Weapon", img: "icons/weapons/daggers/dagger-magical-glowing-blue.webp", kind: "imbue", data: { itemKind: "weapon" },
+    label: "A weapon with a free socket and a weapon essence",
+    instruction: `<p>Put a weapon essence into a free socket of a weapon that it fits. ${arcana} On a fail nothing is lost.${noChecks}</p>`,
+  },
+  {
+    name: "Imbue Armor", img: "icons/magic/defensive/shield-barrier-glowing-blue.webp", kind: "imbue", data: { itemKind: "armor" },
+    label: "Armor or a shield with a free socket and an armor essence",
+    instruction: `<p>Put an armor essence into a free socket of armor or a shield. ${arcana}${noChecks}</p>`,
+  },
+  {
+    name: "Imbue Gear", img: "icons/equipment/neck/pendant-bronze-gem-blue.webp", kind: "imbue", data: { itemKind: "gear" },
+    label: "Worn gear with a free socket and a gear essence",
+    instruction: `<p>Put a gear essence into a free socket of a ring, an amulet, a cloak, boots or other worn gear. ${arcana}${noChecks}</p>`,
+  },
+  {
+    name: "Unsocket", img: "icons/tools/hand/chisel-steel-brown.webp", kind: "unsocket",
+    label: "An imbued socket: its essence comes out",
+    instruction: "<p>Choose an essence in a socket and take it out; the socket stays, empty, and the item loses the effect. "
+      + "No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
+  },
+  {
+    name: "Upgrade Socket", img: "icons/tools/smithing/anvil.webp", kind: "upgrade",
+    label: "An empty socket one tier up",
+    instruction: `<p>An empty socket becomes stronger: faint → strong (DC 15, 200 gp) or strong → mythic (DC 20, 2000 gp). ${work}${noChecks}</p>`,
+  },
+  {
+    name: "Add Socket", img: "icons/tools/smithing/hammer-sledge-steel-grey.webp", kind: "addSocket",
+    label: "A new faint socket",
+    instruction: `<p>An item gets a new faint socket (at most 6) for 1000 gp. DC 12 + 3 for each socket the item already has. ${work}${noChecks}</p>`,
+  },
+  {
+    name: "Meld Essences", img: "icons/magic/fire/orb-vortex.webp", kind: "meld", data: { ladder: "scaling" },
+    label: "3 essences of one kind and level → one of the next level",
+    instruction: `<p>Three essences of the same kind and level become one of the next level (each level is worth three of the one before). ${meldCheck}${noChecks}</p>`,
+  },
+  {
+    name: "Empower Essence", img: "icons/magic/unholy/orb-glowing-yellow-purple.webp", kind: "meld", data: { ladder: "capped" },
+    label: "10 essences +N of one kind → one +N+1",
+    instruction: `<p>Ten bonus essences of the same kind and step (Might, Edge, Honed, Warding, Resolve, Spellstrike, Spellbind, Focus) become one of the next step, up to +3: like a +N magic item, each step is worth ten of the one before. ${meldCheck}${noChecks}</p>`,
+  },
+  {
+    name: "Fuse Essences", img: "icons/magic/holy/yin-yang-balance-symbol.webp", kind: "fuse",
+    label: "Might +N and Edge +N → Honed +N; Spellstrike +N and Spellbind +N → Focus +N",
+    instruction: `<p>Two bonus essences of the same step become one that does both, in one socket: Might and Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). ${meldCheck}${noChecks}</p>`,
+  },
+];
+
+RECIPE_DEFS.forEach((def, i) => write(`recipe-${slug(def.name)}.json`, recipe(def, (i + 1) * 100)));
+
+console.log(`${PACK}: ${RECIPE_DEFS.length} recipes, ${essences} essences`);

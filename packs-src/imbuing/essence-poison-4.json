@@ -1,0 +1,49 @@
+{
+  "_id": "bim796deb5c934dc",
+  "_key": "!items!bim796deb5c934dc",
+  "folder": "bim76c2826618041",
+  "sort": 1104,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Poison Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/poison-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 2d4 extra poison damage.</p><p><em>Fits weapons; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "poison-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "poison",
+        "level": 4
+      }
+    }
+  }
+}

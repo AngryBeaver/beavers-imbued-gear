@@ -1,0 +1,49 @@
+{
+  "_id": "bimb09921e783fbe",
+  "_key": "!items!bimb09921e783fbe",
+  "folder": "bim76c2826618041",
+  "sort": 803,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Lightning Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/lightning-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1d6 extra lightning damage.</p><p><em>Fits weapons; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "lightning-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "lightning",
+        "level": 3
+      }
+    }
+  }
+}

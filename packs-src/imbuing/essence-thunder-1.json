@@ -1,0 +1,49 @@
+{
+  "_id": "bim67f9e1c5887f4",
+  "_key": "!items!bim67f9e1c5887f4",
+  "folder": "bim76c2826618041",
+  "sort": 1501,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Thunder Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/thunder-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1 extra thunder damage.</p><p><em>Fits weapons; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "thunder-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "thunder",
+        "level": 1
+      }
+    }
+  }
+}

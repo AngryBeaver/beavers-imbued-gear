@@ -1,0 +1,49 @@
+{
+  "_id": "bim5d567547d8123",
+  "_key": "!items!bim5d567547d8123",
+  "folder": "bim76c2826618041",
+  "sort": 403,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Bludgeoning Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bludgeoning-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1d6 extra bludgeoning damage.</p><p><em>Fits weapons; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "bludgeoning-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bludgeoning",
+        "level": 3
+      }
+    }
+  }
+}

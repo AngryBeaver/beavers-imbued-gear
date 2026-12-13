@@ -1,0 +1,49 @@
+{
+  "_id": "bim786a0a45894c7",
+  "_key": "!items!bim786a0a45894c7",
+  "folder": "bim76c2826618041",
+  "sort": 3,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Might Essence +3",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/might-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Attack rolls with this weapon +3.</p><p><em>Fits weapons; level VII, worth 300.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 30000,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "might-essence-3",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "might",
+        "level": 3
+      }
+    }
+  }
+}

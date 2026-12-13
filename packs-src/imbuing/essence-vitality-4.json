@@ -1,0 +1,49 @@
+{
+  "_id": "bim79a8c6c8e13ac",
+  "_key": "!items!bim79a8c6c8e13ac",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5104,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Vitality Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/vitality-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your hit point maximum increases by 2 for each of your levels (rounded down).</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "vitality-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "vitality",
+        "level": 4
+      }
+    }
+  }
+}

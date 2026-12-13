@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beaver's Imbued Gear — sockets on the dnd5e item sheet (mockups)</title>
+<style>
+  :root {
+    --bg: #1b1b1f; --sheet: #26252b; --panel: #2f2e35; --line: #44424c; --text: #e9e6df; --muted: #a29fa8;
+    --gold: #d9a441; --faint: #9a9a9a; --strong: #3c7fd1; --mythic: #e0952a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: var(--bg); color: var(--text); font: 14px/1.4 "Signika", "Segoe UI", system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .intro { color: var(--muted); margin: 0 0 28px; max-width: 980px; }
+  .row { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .option { width: 560px; }
+  .option > h2 { margin: 0 0 4px; font-size: 18px; color: var(--gold); }
+  .option > p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+
+  /* a dnd5e-like item sheet */
+  .sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px #0008; }
+  .titlebar { display: flex; justify-content: space-between; padding: 6px 12px; background: #141417; color: var(--muted); font-size: 12px; }
+  .head { display: flex; gap: 14px; padding: 14px; border-bottom: 1px solid var(--line); background: linear-gradient(#302e36, #26252b); }
+  .item-img { width: 84px; height: 84px; border-radius: 6px; border: 2px solid #5a5560; background: #3a3740 center/cover; display: grid; place-items: center; font-size: 11px; color: var(--muted); flex: none; }
+  .head .name { font-size: 22px; font-weight: 700; margin: 2px 0 4px; }
+  .meta { display: flex; gap: 8px; color: var(--muted); font-size: 12px; flex-wrap: wrap; }
+  .pill { padding: 1px 8px; border-radius: 10px; background: #3a3842; }
+  .pill.uncommon { color: #6fdc6f; } .pill.rare { color: #6aa6ff; } .pill.veryrare { color: #c48bff; }
+  .tabs { display: flex; gap: 2px; padding: 0 10px; border-bottom: 1px solid var(--line); background: #222126; }
+  .tabs span { padding: 8px 12px; color: var(--muted); font-size: 13px; }
+  .tabs span.on { color: var(--text); border-bottom: 2px solid var(--gold); }
+  .body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .fake { height: 10px; border-radius: 4px; background: #3a3842; }
+  .fake.w60 { width: 60%; } .fake.w80 { width: 80%; } .fake.w40 { width: 40%; }
+
+  /* sockets: the three tiers */
+  .socket { --size: 34px; width: var(--size); height: var(--size); border-radius: 50%; position: relative; flex: none; display: grid; place-items: center;
+    background: radial-gradient(circle, #000c 35%, #0004 80%); }
+  .socket img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .socket.faint { border: 2px solid var(--faint); }
+  .socket.strong { border: 3px double var(--strong); box-shadow: 0 0 6px #3c7fd166; }
+  .socket.mythic { border: 3px solid var(--mythic); box-shadow: 0 0 10px #e0952aaa, inset 0 0 6px #e0952a88; }
+  .socket.mythic::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px dashed #e0952a99; }
+  .socket.empty::before { content: ""; width: 30%; height: 30%; border-radius: 50%; background: #ffffff10; }
+
+  /* A: row under the name */
+  .socket-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .socket-row .socket { --size: 26px; }
+  .tooltip { position: relative; margin-top: 10px; margin-left: 40px; width: 280px; padding: 8px 10px; background: #111114; border: 1px solid #555; border-radius: 6px; font-size: 12px; }
+  .tooltip::before { content: ""; position: absolute; top: -6px; left: 14px; width: 10px; height: 10px; background: #111114; border-left: 1px solid #555; border-top: 1px solid #555; transform: rotate(45deg); }
+  .tooltip b { color: var(--gold); }
+
+  /* B: Sockets tab */
+  .slot { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 8px 10px; background: var(--panel); border-radius: 6px; border-left: 3px solid var(--tc); }
+  .slot.faint { --tc: var(--faint); } .slot.strong { --tc: var(--strong); } .slot.mythic { --tc: var(--mythic); }
+  .slot .socket { --size: 44px; }
+  .slot .t { font-weight: 700; }
+  .slot .d { color: var(--muted); font-size: 12px; }
+  .tier { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--tc); font-weight: 700; }
+  .btn { font: inherit; font-size: 12px; color: var(--text); background: #3a3842; border: 1px solid #555; border-radius: 4px; padding: 4px 8px; }
+  .btn.gold { border-color: var(--gold); color: var(--gold); }
+  .sum { display: flex; justify-content: space-between; padding: 8px 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+
+  /* C: gem board */
+  .board { position: relative; height: 280px; display: grid; place-items: center; background: radial-gradient(circle at 50% 50%, #3a3440, #26252b 70%); border-radius: 8px; }
+  .board .big { width: 120px; height: 120px; border-radius: 10px; border: 2px solid #6b6270; background: #3a3740; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+  .board .socket { --size: 52px; position: absolute; }
+  .board .label { position: absolute; font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  /* D: details fieldset */
+  fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px 12px; margin: 0; }
+  legend { padding: 0 6px; color: var(--gold); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 20px; background: var(--panel); border: 1px solid var(--tc); font-size: 12px; }
+  .chip.faint { --tc: var(--faint); } .chip.strong { --tc: var(--strong); } .chip.mythic { --tc: var(--mythic); }
+  .chip .socket { --size: 24px; }
+
+  /* E: inventory */
+  .inv { display: grid; grid-template-columns: 36px 1fr 110px 50px; gap: 10px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  .inv .ii { width: 36px; height: 36px; border-radius: 4px; background: #3a3740; }
+  .dots { display: flex; gap: 4px; }
+  .dots .socket { --size: 14px; border-width: 2px; }
+  .dots .socket.mythic::after { inset: -3px; }
+
+  /* tier legend */
+  .legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 1152px; }
+  .tcard { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; }
+  .tcard .socket { --size: 72px; }
+  .tcard h3 { margin: 0 0 4px; }
+  .tcard p { margin: 0; color: var(--muted); font-size: 13px; }
+  .section { margin: 40px 0 14px; font-size: 20px; }
+</style>
+</head>
+<body>
+<h1>Sockets on the dnd5e item sheet — options</h1>
+<p class="intro">Five ways to show an item's sockets in dnd5e 6. They can be combined (e.g. A on the sheet + E in the inventory). The essence icons are the real ones from <code>icons/essences</code>. Example: a Longsword with a faint, a strong and a mythic socket (Might +2, Fire V, one empty).</p>
+
+<h2 class="section">The three socket strengths</h2>
+<div class="legend">
+  <div class="tcard"><div class="socket faint empty"></div><div><h3 style="color: var(--faint)">Faint</h3><p>Thin grey ring. Takes an essence worth up to 3: levels I–II or a +1.</p></div></div>
+  <div class="tcard"><div class="socket strong empty"></div><div><h3 style="color: var(--strong)">Strong</h3><p>Double blue ring, soft glow. Worth up to 81: levels I–V, +1 and +2.</p></div></div>
+  <div class="tcard"><div class="socket mythic empty"></div><div><h3 style="color: var(--mythic)">Mythic</h3><p>Gold ring with an outer rune circle and a warm glow. Takes any essence, up to VIII and +3.</p></div></div>
+</div>
+
+<h2 class="section">Layout options</h2>
+<div class="row">
+
+  <section class="option">
+    <h2>A — Socket row under the name (today, refined)</h2>
+    <p>Always visible, takes no space. A hover tooltip shows the essence and its effect. Good default, small.</p>
+    <div class="sheet">
+      <div class="titlebar"><span>Longsword</span><span>✕</span></div>
+      <div class="head">
+        <div class="item-img">item</div>
+        <div>
+          <div class="name">Longsword</div>
+          <div class="meta"><span class="pill">Weapon</span><span class="pill">Martial</span><span class="pill rare">Rare</span><span class="pill">4,515 gp</span></div>
+          <div class="socket-row">
+            <div class="socket strong"><img src="../icons/essences/might-2.webp" alt="Might +2"></div>
+            <div class="socket mythic"><img src="../icons/essences/fire-5.webp" alt="Fire V"></div>
+            <div class="socket faint empty"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tooltip"><b>Fire Essence V</b> · mythic socket<br>A hit deals 2d6 extra fire damage. Worth 81.</div>
+      <div class="tabs"><span class="on">Description</span><span>Details</span><span>Activities</span><span>Effects</span></div>
+      <div class="body"><div class="fake w80"></div><div class="fake w60"></div><div class="fake w40"></div></div>
+    </div>
+  </section>
+
+  <section class="option">
+    <h2>B — Its own "Sockets" tab</h2>
+    <p>Each socket as a row: strength, essence, what it does, worth; actions right there (they start the recipes). Most information, one click away.</p>
+    <div class="sheet">
+      <div class="titlebar"><span>Longsword</span><span>✕</span></div>
+      <div class="head">
+        <div class="item-img">item</div>
+        <div><div class="name">Longsword</div><div class="meta"><span class="pill">Weapon</span><span class="pill rare">Rare</span><span class="pill">4,515 gp</span></div></div>
+      </div>
+      <div class="tabs"><span>Description</span><span>Details</span><span>Activities</span><span>Effects</span><span class="on">Sockets 2/3</span></div>
+      <div class="body">
+        <div class="slot strong"><div class="socket strong"><img src="../icons/essences/might-2.webp" alt=""></div>
+          <div><div class="tier">Strong</div><div class="t">Might Essence +2</div><div class="d">+2 to attack rolls · worth 20</div></div>
+          <button class="btn">Unsocket</button></div>
+        <div class="slot mythic"><div class="socket mythic"><img src="../icons/essences/fire-5.webp" alt=""></div>
+          <div><div class="tier">Mythic</div><div class="t">Fire Essence V</div><div class="d">+2d6 fire damage · worth 81</div></div>
+          <button class="btn">Unsocket</button></div>
+        <div class="slot faint"><div class="socket faint empty"></div>
+          <div><div class="tier">Faint</div><div class="t" style="color: var(--muted)">Empty</div><div class="d">fits I–II or +1</div></div>
+          <div style="display: flex; gap: 6px"><button class="btn gold">Imbue</button><button class="btn">Upgrade</button></div></div>
+      </div>
+      <div class="sum"><span>Worth 101 · rare</span><span><button class="btn">Add socket (1000 gp)</button></span></div>
+    </div>
+  </section>
+
+  <section class="option">
+    <h2>C — Gem board (in a tab or a popout)</h2>
+    <p>The item in the middle, its sockets around it, the strongest on top. Most "loot game" feeling; good for screenshots and the reveal of a new drop.</p>
+    <div class="sheet">
+      <div class="titlebar"><span>Longsword — Sockets</span><span>✕</span></div>
+      <div class="body">
+        <div class="board">
+          <div class="big">Longsword</div>
+          <div class="socket mythic" style="top: 22px; left: 254px"><img src="../icons/essences/fire-5.webp" alt=""></div>
+          <div class="label" style="top: 40px; left: 316px">Fire V · 2d6</div>
+          <div class="socket strong" style="top: 150px; left: 120px"><img src="../icons/essences/might-2.webp" alt=""></div>
+          <div class="label" style="top: 208px; left: 112px">Might +2</div>
+          <div class="socket faint empty" style="top: 150px; left: 386px"></div>
+          <div class="label" style="top: 208px; left: 384px">empty</div>
+        </div>
+      </div>
+      <div class="sum"><span>Rare · worth 101</span><span>2 of 3 filled</span></div>
+    </div>
+  </section>
+
+  <section class="option">
+    <h2>D — A "Sockets" box in the Details tab</h2>
+    <p>Fits dnd5e's own layout (a fieldset like "Weapon Details"); compact chips. Less visible: only where the rules live.</p>
+    <div class="sheet">
+      <div class="titlebar"><span>Longsword</span><span>✕</span></div>
+      <div class="head">
+        <div class="item-img">item</div>
+        <div><div class="name">Longsword</div><div class="meta"><span class="pill">Weapon</span><span class="pill rare">Rare</span></div></div>
+      </div>
+      <div class="tabs"><span>Description</span><span class="on">Details</span><span>Activities</span><span>Effects</span></div>
+      <div class="body">
+        <fieldset><legend>Weapon details</legend><div class="fake w80"></div><div class="fake w60" style="margin-top: 8px"></div></fieldset>
+        <fieldset><legend>Sockets</legend>
+          <div class="chips">
+            <span class="chip strong"><span class="socket strong"><img src="../icons/essences/might-2.webp" alt=""></span>Might +2</span>
+            <span class="chip mythic"><span class="socket mythic"><img src="../icons/essences/fire-5.webp" alt=""></span>Fire V</span>
+            <span class="chip faint"><span class="socket faint empty"></span>empty</span>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="option">
+    <h2>E — In the inventory list (with any of A–D)</h2>
+    <p>Small rings next to each item in the character's inventory: you see at a glance which loot has free sockets.</p>
+    <div class="sheet">
+      <div class="titlebar"><span>Aria — Inventory</span><span>✕</span></div>
+      <div class="inv" style="color: var(--muted); font-size: 11px; text-transform: uppercase"><span></span><span>Item</span><span>Sockets</span><span>Qty</span></div>
+      <div class="inv"><div class="ii"></div><span>Longsword</span><span class="dots"><span class="socket strong"><img src="../icons/essences/might-2.webp" alt=""></span><span class="socket mythic"><img src="../icons/essences/fire-5.webp" alt=""></span><span class="socket faint empty"></span></span><span>1</span></div>
+      <div class="inv"><div class="ii"></div><span>Chain Mail</span><span class="dots"><span class="socket strong"><img src="../icons/essences/ward-fire-4.webp" alt=""></span><span class="socket faint empty"></span></span><span>1</span></div>
+      <div class="inv"><div class="ii"></div><span>Shield</span><span class="dots"><span class="socket mythic"><img src="../icons/essences/blur-8.webp" alt=""></span></span><span>1</span></div>
+      <div class="inv"><div class="ii"></div><span>Ring</span><span class="dots"><span class="socket faint"><img src="../icons/essences/alertness-1.webp" alt=""></span></span><span>1</span></div>
+      <div class="inv"><div class="ii"></div><span>Rope</span><span class="dots"></span><span>1</span></div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "_id": "bim4638ccfbc23f6",
+  "_key": "!items!bim4638ccfbc23f6",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5604,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Alertness Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/alertness-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>Initiative +4.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "alertness-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "alertness",
+        "level": 4
+      }
+    }
+  }
+}

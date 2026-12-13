@@ -1,0 +1,100 @@
+{
+  "_id": "bim0ee721f0e7733",
+  "_key": "!items!bim0ee721f0e7733",
+  "name": "Fuse Essences",
+  "type": "loot",
+  "img": "icons/magic/holy/yin-yang-balance-symbol.webp",
+  "folder": "bim0953f17c2b9fc",
+  "sort": 900,
+  "system": {
+    "description": {
+      "value": "<p>Two bonus essences of the same step become one that does both, in one socket: Might and Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+      "chat": ""
+    },
+    "identifier": "fuse-essences",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarities": [],
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "Recipe",
+      "recipe": {
+        "version": 5,
+        "kind": "recipe",
+        "folder": "Imbuing",
+        "instruction": "<p>Two bonus essences of the same step become one that does both, in one socket: Might and Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+        "activation": [
+          "craftingWindow"
+        ],
+        "modules": [
+          "beavers-imbued-gear"
+        ],
+        "time": "instantly",
+        "requires": [],
+        "costs": [],
+        "results": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.fuse",
+                "ref": "beavers-imbued-gear.fuse",
+                "qty": 1,
+                "name": "Might +N and Edge +N → Honed +N; Spellstrike +N and Spellbind +N → Focus +N",
+                "img": "icons/magic/holy/yin-yang-balance-symbol.webp",
+                "data": {}
+              }
+            ]
+          }
+        ],
+        "checks": {
+          "steps": [
+            {
+              "hits": 1,
+              "options": [
+                {
+                  "type": "SkillTest",
+                  "data": {
+                    "dc": 10,
+                    "skill": "arc"
+                  }
+                }
+              ]
+            }
+          ],
+          "fails": 1,
+          "failsInARow": false
+        },
+        "consumeOnFail": false
+      }
+    }
+  }
+}

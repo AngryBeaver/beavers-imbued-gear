@@ -1,0 +1,49 @@
+{
+  "_id": "bim73bc2c631ac80",
+  "_key": "!items!bim73bc2c631ac80",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5002,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Focus Essence +2",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/focus-2.webp",
+  "system": {
+    "description": {
+      "value": "<p>Spell attack rolls and spell save DC +2.</p><p><em>Fits worn gear; level V, worth 40.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "focus-essence-2",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "focus",
+        "level": 2
+      }
+    }
+  }
+}

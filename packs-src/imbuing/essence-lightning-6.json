@@ -1,0 +1,49 @@
+{
+  "_id": "bim48d57074b792c",
+  "_key": "!items!bim48d57074b792c",
+  "folder": "bim76c2826618041",
+  "sort": 806,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Lightning Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/lightning-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 3d6 extra lightning damage.</p><p><em>Fits weapons; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 24300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "lightning-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "lightning",
+        "level": 6
+      }
+    }
+  }
+}

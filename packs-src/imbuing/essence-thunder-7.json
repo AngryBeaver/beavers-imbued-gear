@@ -1,0 +1,49 @@
+{
+  "_id": "bimec7297557789c",
+  "_key": "!items!bimec7297557789c",
+  "folder": "bim76c2826618041",
+  "sort": 1507,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Thunder Essence VII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/thunder-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 4d6 extra thunder damage.</p><p><em>Fits weapons; level VII, worth 729.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 72900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "thunder-essence-vii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "thunder",
+        "level": 7
+      }
+    }
+  }
+}

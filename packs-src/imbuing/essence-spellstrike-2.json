@@ -1,0 +1,49 @@
+{
+  "_id": "bimc813183aea20e",
+  "_key": "!items!bimc813183aea20e",
+  "folder": "bimd420dd34a1be5",
+  "sort": 4802,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Spellstrike Essence +2",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/spellstrike-2.webp",
+  "system": {
+    "description": {
+      "value": "<p>Spell attack rolls +2.</p><p><em>Fits worn gear; level IV, worth 20.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "spellstrike-essence-2",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "spellstrike",
+        "level": 2
+      }
+    }
+  }
+}

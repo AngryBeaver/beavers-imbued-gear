@@ -1,0 +1,85 @@
+.beavers-imbued-gear-sockets {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.beavers-imbued-gear-socket {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--beavers-imbued-gear-tier, #888);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: inline-flex;
+}
+
+.beavers-imbued-gear-socket.empty {
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.55) 30%, rgba(0, 0, 0, 0.15) 75%);
+}
+
+.beavers-imbued-gear-socket img {
+  width: 100%;
+  height: 100%;
+  border: none;
+  object-fit: cover;
+}
+
+.beavers-imbued-gear-socket.faint { --beavers-imbued-gear-tier: #9a9a9a; }
+.beavers-imbued-gear-socket.strong { --beavers-imbued-gear-tier: #3c7fd1; }
+
+.beavers-imbued-gear-none {
+  font-size: var(--font-size-12, 12px);
+  opacity: 0.7;
+}
+
+.beavers-imbued-gear-roll {
+  flex: 0 0 auto;
+  width: auto;
+  font-size: var(--font-size-12, 12px);
+  line-height: 1.4;
+  padding: 1px 6px;
+}
+
+/* Blur: the popup when an attack hits a blurred creature (like crafting's Lucky) */
+.beavers-imbued-gear-blur { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
+.beavers-imbued-gear-blur h2 { margin: 0; border: none; font-size: 1.4rem; }
+.beavers-imbued-gear-blur img { width: 96px; height: 96px; border: none; border-radius: 8px; filter: drop-shadow(0 0 10px rgba(138, 150, 168, 0.8)); }
+.beavers-imbued-gear-blur p { margin: 0; }
+.beavers-imbued-gear-blur .blur-seconds { font-size: 1.4rem; font-weight: bold; line-height: 1; }
+.beavers-imbued-gear-blur .blur-timer { width: 100%; height: 6px; border-radius: 3px; background: rgba(127, 127, 127, 0.25); overflow: hidden; }
+.beavers-imbued-gear-blur .blur-bar { width: 100%; height: 100%; background: #8a96a8; transition-property: width, opacity; transition-timing-function: linear; }
+.beavers-imbued-gear-blur .blur-bar.running { width: 0; opacity: 0.2; }
+
+/* the three socket strengths (A, B, E): faint a thin grey ring, strong a blue double ring, mythic gold with a rune circle */
+.beavers-imbued-gear-socket { position: relative; }
+.beavers-imbued-gear-socket.strong { border-style: double; border-width: 3px; box-shadow: 0 0 5px rgba(60, 127, 209, 0.45); }
+.beavers-imbued-gear-socket.mythic { box-shadow: 0 0 8px rgba(224, 149, 42, 0.75), inset 0 0 4px rgba(224, 149, 42, 0.5); overflow: visible; }
+.beavers-imbued-gear-socket.mythic::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed rgba(224, 149, 42, 0.6); pointer-events: none; }
+.beavers-imbued-gear-socket.mythic img { border-radius: 50%; }
+.beavers-imbued-gear-socket.mythic { --beavers-imbued-gear-tier: #e0952a; }
+
+/* B: the Sockets tab */
+.beavers-imbued-gear-tab { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+.beavers-imbued-gear-slots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.beavers-imbued-gear-slot { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 6px;
+  background: rgba(127, 127, 127, 0.12); border-left: 3px solid var(--beavers-imbued-gear-tier, #888); }
+.beavers-imbued-gear-slot.faint { --beavers-imbued-gear-tier: #9a9a9a; }
+.beavers-imbued-gear-slot.strong { --beavers-imbued-gear-tier: #3c7fd1; }
+.beavers-imbued-gear-slot.mythic { --beavers-imbued-gear-tier: #e0952a; }
+.beavers-imbued-gear-slot .beavers-imbued-gear-socket { width: 44px; height: 44px; }
+.beavers-imbued-gear-tier { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: bold; color: var(--beavers-imbued-gear-tier); }
+.beavers-imbued-gear-slot-name { font-weight: bold; }
+.beavers-imbued-gear-slot-name.empty { opacity: 0.65; }
+.beavers-imbued-gear-slot-detail { font-size: var(--font-size-12, 12px); opacity: 0.75; }
+.beavers-imbued-gear-slot-actions { display: flex; gap: 6px; }
+.beavers-imbued-gear-slot-actions button, .beavers-imbued-gear-add { width: auto; white-space: nowrap; font-size: var(--font-size-12, 12px); padding: 2px 8px; }
+.beavers-imbued-gear-act.gold { border-color: #d9a441; color: #d9a441; }
+.beavers-imbued-gear-tab-footer { display: flex; justify-content: space-between; align-items: center; font-size: var(--font-size-12, 12px); opacity: 0.85; }
+
+/* E: rings in the inventory */
+.beavers-imbued-gear-dots { display: inline-flex; gap: 3px; align-items: center; margin-left: 4px; }
+.beavers-imbued-gear-socket.dot { width: 14px; height: 14px; border-width: 2px; }
+.beavers-imbued-gear-socket.dot.strong { border-width: 3px; }
+.beavers-imbued-gear-socket.dot.mythic::after { inset: -3px; }

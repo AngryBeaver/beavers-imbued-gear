@@ -1,0 +1,49 @@
+{
+  "_id": "bimd32fca058da95",
+  "_key": "!items!bimd32fca058da95",
+  "folder": "bim76c2826618041",
+  "sort": 506,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Cold Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/cold-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 3d6 extra cold damage.</p><p><em>Fits weapons; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 24300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "cold-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "cold",
+        "level": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bim624bda4370b24",
+  "_key": "!items!bim624bda4370b24",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5101,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Vitality Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/vitality-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your hit point maximum increases by 0.5 for each of your levels (rounded down).</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "vitality-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "vitality",
+        "level": 1
+      }
+    }
+  }
+}

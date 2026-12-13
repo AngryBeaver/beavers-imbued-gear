@@ -1,0 +1,49 @@
+{
+  "_id": "bim63b17b18fd993",
+  "_key": "!items!bim63b17b18fd993",
+  "folder": "bim879ca0ff7e143",
+  "sort": 4003,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Psychic Ward Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ward-psychic-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Psychic damage you take is reduced by 9.</p><p><em>Fits armor and shields; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "psychic-ward-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ward-psychic",
+        "level": 3
+      }
+    }
+  }
+}

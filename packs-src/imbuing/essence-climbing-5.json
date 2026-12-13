@@ -1,0 +1,49 @@
+{
+  "_id": "bim51c5f8eef4802",
+  "_key": "!items!bim51c5f8eef4802",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5505,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Climbing Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/climbing-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have a climbing speed of 60 feet.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 8100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "climbing-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "climbing",
+        "level": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "_id": "bimf27d0d71ef7cf",
+  "_key": "!items!bimf27d0d71ef7cf",
+  "name": "Unsocket",
+  "type": "loot",
+  "img": "icons/tools/hand/chisel-steel-brown.webp",
+  "folder": "bim0953f17c2b9fc",
+  "sort": 400,
+  "system": {
+    "description": {
+      "value": "<p>Choose an essence in a socket and take it out; the socket stays, empty, and the item loses the effect. No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
+      "chat": ""
+    },
+    "identifier": "unsocket",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarities": [],
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "Recipe",
+      "recipe": {
+        "version": 5,
+        "kind": "recipe",
+        "folder": "Imbuing",
+        "instruction": "<p>Choose an essence in a socket and take it out; the socket stays, empty, and the item loses the effect. No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
+        "activation": [
+          "craftingWindow"
+        ],
+        "modules": [
+          "beavers-imbued-gear"
+        ],
+        "time": "instantly",
+        "requires": [],
+        "costs": [],
+        "results": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.unsocket",
+                "ref": "beavers-imbued-gear.unsocket",
+                "qty": 1,
+                "name": "An imbued socket: its essence comes out",
+                "img": "icons/tools/hand/chisel-steel-brown.webp",
+                "data": {}
+              }
+            ]
+          }
+        ],
+        "checks": {
+          "steps": [
+            {
+              "hits": 1,
+              "options": [
+                {
+                  "type": "SkillTest",
+                  "data": {
+                    "dc": 10,
+                    "skill": "arc"
+                  }
+                }
+              ]
+            }
+          ],
+          "fails": 1,
+          "failsInARow": false
+        },
+        "consumeOnFail": false
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bim11d1d1a964e4a",
+  "_key": "!items!bim11d1d1a964e4a",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5204,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Renewal Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/renewal-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>At the start of your turn in combat you gain 4 temporary hit points.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "renewal-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "renewal",
+        "level": 4
+      }
+    }
+  }
+}

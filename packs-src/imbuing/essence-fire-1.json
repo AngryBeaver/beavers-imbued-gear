@@ -1,0 +1,49 @@
+{
+  "_id": "bim8b19e12a54dd7",
+  "_key": "!items!bim8b19e12a54dd7",
+  "folder": "bim76c2826618041",
+  "sort": 601,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Fire Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/fire-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1 extra fire damage.</p><p><em>Fits weapons; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "fire-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "fire",
+        "level": 1
+      }
+    }
+  }
+}

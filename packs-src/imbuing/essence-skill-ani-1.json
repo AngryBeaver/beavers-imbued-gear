@@ -1,0 +1,49 @@
+{
+  "_id": "bimee0fc54841408",
+  "_key": "!items!bimee0fc54841408",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5801,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Animal Handling Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-ani-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>Animal Handling checks +2.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "animal-handling-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-ani",
+        "level": 1
+      }
+    }
+  }
+}

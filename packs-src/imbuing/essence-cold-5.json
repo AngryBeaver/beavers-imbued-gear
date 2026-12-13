@@ -1,0 +1,49 @@
+{
+  "_id": "bim2d2cf036961ae",
+  "_key": "!items!bim2d2cf036961ae",
+  "folder": "bim76c2826618041",
+  "sort": 505,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Cold Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/cold-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 2d6 extra cold damage.</p><p><em>Fits weapons; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 8100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "cold-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "cold",
+        "level": 5
+      }
+    }
+  }
+}

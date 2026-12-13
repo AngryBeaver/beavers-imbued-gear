@@ -1,0 +1,49 @@
+{
+  "_id": "bima198639a1a72b",
+  "_key": "!items!bima198639a1a72b",
+  "folder": "bim76c2826618041",
+  "sort": 907,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Necrotic Essence VII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/necrotic-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 4d6 extra necrotic damage.</p><p><em>Fits weapons; level VII, worth 729.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 72900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "necrotic-essence-vii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "necrotic",
+        "level": 7
+      }
+    }
+  }
+}

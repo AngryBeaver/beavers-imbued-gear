@@ -1,0 +1,49 @@
+{
+  "_id": "bim09652cad01d48",
+  "_key": "!items!bim09652cad01d48",
+  "folder": "bimd420dd34a1be5",
+  "sort": 8407,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Blindsight Essence VII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/blindsight-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have blindsight out to 30 feet.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 72900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "blindsight-essence-vii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "blindsight",
+        "level": 7
+      }
+    }
+  }
+}

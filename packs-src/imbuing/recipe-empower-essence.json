@@ -1,0 +1,102 @@
+{
+  "_id": "bim7949a39536088",
+  "_key": "!items!bim7949a39536088",
+  "name": "Empower Essence",
+  "type": "loot",
+  "img": "icons/magic/unholy/orb-glowing-yellow-purple.webp",
+  "folder": "bim0953f17c2b9fc",
+  "sort": 800,
+  "system": {
+    "description": {
+      "value": "<p>Ten bonus essences of the same kind and step (Might, Edge, Honed, Warding, Resolve, Spellstrike, Spellbind, Focus) become one of the next step, up to +3: like a +N magic item, each step is worth ten of the one before. Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+      "chat": ""
+    },
+    "identifier": "empower-essence",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarities": [],
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "Recipe",
+      "recipe": {
+        "version": 5,
+        "kind": "recipe",
+        "folder": "Imbuing",
+        "instruction": "<p>Ten bonus essences of the same kind and step (Might, Edge, Honed, Warding, Resolve, Spellstrike, Spellbind, Focus) become one of the next step, up to +3: like a +N magic item, each step is worth ten of the one before. Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+        "activation": [
+          "craftingWindow"
+        ],
+        "modules": [
+          "beavers-imbued-gear"
+        ],
+        "time": "instantly",
+        "requires": [],
+        "costs": [],
+        "results": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.meld",
+                "ref": "beavers-imbued-gear.meld",
+                "qty": 1,
+                "name": "10 essences +N of one kind → one +N+1",
+                "img": "icons/magic/unholy/orb-glowing-yellow-purple.webp",
+                "data": {
+                  "ladder": "capped"
+                }
+              }
+            ]
+          }
+        ],
+        "checks": {
+          "steps": [
+            {
+              "hits": 1,
+              "options": [
+                {
+                  "type": "SkillTest",
+                  "data": {
+                    "dc": 10,
+                    "skill": "arc"
+                  }
+                }
+              ]
+            }
+          ],
+          "fails": 1,
+          "failsInARow": false
+        },
+        "consumeOnFail": false
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bimfde1a03886534",
+  "_key": "!items!bimfde1a03886534",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5108,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Vitality Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/vitality-8.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your hit point maximum increases by 5 for each of your levels (rounded down).</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 218700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "vitality-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "vitality",
+        "level": 8
+      }
+    }
+  }
+}

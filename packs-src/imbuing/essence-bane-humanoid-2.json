@@ -1,0 +1,49 @@
+{
+  "_id": "bim799a1c1cc468c",
+  "_key": "!items!bim799a1c1cc468c",
+  "folder": "bim76c2826618041",
+  "sort": 2502,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Humanoid Bane Essence II",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bane-humanoid-2.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon against a humanoid deals 2d6 extra damage of the weapon's type.</p><p><em>Fits weapons; level II, worth 3.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "humanoid-bane-essence-ii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bane-humanoid",
+        "level": 2
+      }
+    }
+  }
+}

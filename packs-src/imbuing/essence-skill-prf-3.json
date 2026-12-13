@@ -1,0 +1,49 @@
+{
+  "_id": "bim22599e037a955",
+  "_key": "!items!bim22599e037a955",
+  "folder": "bimd420dd34a1be5",
+  "sort": 6903,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Performance Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-prf-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Performance checks +7.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "performance-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-prf",
+        "level": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bimdd3509064f7a0",
+  "_key": "!items!bimdd3509064f7a0",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7301,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Stealth Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-ste-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>Stealth checks +2.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "stealth-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-ste",
+        "level": 1
+      }
+    }
+  }
+}

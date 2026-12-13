@@ -1,0 +1,49 @@
+{
+  "_id": "bime02cb59947917",
+  "_key": "!items!bime02cb59947917",
+  "folder": "bim879ca0ff7e143",
+  "sort": 3705,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Necrotic Ward Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ward-necrotic-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>Necrotic damage you take is reduced by 15.</p><p><em>Fits armor and shields; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 8100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "necrotic-ward-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ward-necrotic",
+        "level": 5
+      }
+    }
+  }
+}

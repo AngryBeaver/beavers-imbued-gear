@@ -1,0 +1,49 @@
+{
+  "_id": "bim9718cf071a1ed",
+  "_key": "!items!bim9718cf071a1ed",
+  "folder": "bim879ca0ff7e143",
+  "sort": 3906,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Poison Ward Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ward-poison-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>Poison damage you take is reduced by 20.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 24300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "poison-ward-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ward-poison",
+        "level": 6
+      }
+    }
+  }
+}

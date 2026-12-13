@@ -1,0 +1,277 @@
+// Sockets on items: the flag, the initial roll and the operations on them (imbue, unsocket, upgrade, add a socket,
+// meld). Each operation returns what undoes it: crafting reverts a result when the crafting fails after it was given.
+
+import {
+  DEFAULT_TABLE, MAX_SOCKETS, TIERS, essenceName, fits, kindOf, nextTier, rollSockets, worthOf, worthOfSockets,
+} from "./catalogue.ts";
+import type { EssenceKind, Filled, Socket, SocketTable, Tier } from "./catalogue.ts";
+import { MODULE, baseOf, effectData, essenceItemData, essenceOf, slotOf, valueUpdate } from "./dnd5e.ts";
+import type { Base } from "./dnd5e.ts";
+
+const g = () => globalThis as any;
+
+export function socketsOf(item: any): Socket[] | undefined {
+  const s = item?.flags?.[MODULE]?.sockets;
+  return Array.isArray(s) ? s : undefined;
+}
+
+export function tableSetting(): SocketTable {
+  try {
+    const t = g().game.settings.get(MODULE, "socketTable");
+    return t?.count && t?.tier ? t : DEFAULT_TABLE;
+  } catch {
+    return DEFAULT_TABLE;
+  }
+}
+
+/** preCreateItem: an item that lands in an actor's inventory without sockets gets them rolled (once) */
+export function rollOnCreate(item: any, data: any) {
+  if (!item.parent || item.parent.documentName !== "Actor") return;
+  if (!slotOf(item) || essenceOf(item)) return;
+  if (socketsOf(data) || socketsOf(item)) return;
+  item.updateSource({ [`flags.${MODULE}.sockets`]: rollSockets(tableSetting()) });
+}
+
+/** the GM's "Roll sockets" for an item without them */
+export async function rollFor(item: any) {
+  if (socketsOf(item) || !slotOf(item)) return;
+  await item.update({ [`flags.${MODULE}.sockets`]: rollSockets(tableSetting()) });
+}
+
+/* ---------------------------------------------------------------- */
+/*  Item state, saved before an operation and restored by revert     */
+/* ---------------------------------------------------------------- */
+
+interface ItemState {
+  sockets: Socket[];
+  base: Base | null;
+  rarities: string[];
+  price: number;
+  denomination: string;
+}
+
+function stateOf(item: any): ItemState {
+  return {
+    sockets: structuredClone(socketsOf(item) ?? []),
+    base: structuredClone(item.flags?.[MODULE]?.base ?? null),
+    rarities: [...(item.system?.rarities ?? [])],
+    price: item.system?.price?.value ?? 0,
+    denomination: item.system?.price?.denomination ?? "gp",
+  };
+}
+
+async function restore(item: any, s: ItemState) {
+  await item.update({
+    [`flags.${MODULE}.sockets`]: s.sockets,
+    [`flags.${MODULE}.base`]: s.base,
+    "system.rarities": s.rarities,
+    "system.price.value": s.price,
+    "system.price.denomination": s.denomination,
+  });
+}
+
+/** writes the sockets and the value that follows from them */
+async function writeSockets(item: any, sockets: Socket[]) {
+  const base: Base = item.flags?.[MODULE]?.base ?? baseOf(item);
+  const worth = worthOfSockets(sockets);
+  await item.update({
+    [`flags.${MODULE}.sockets`]: sockets,
+    [`flags.${MODULE}.base`]: worth > 0 ? base : null,
+    ...valueUpdate(worth, base),
+  });
+}
+
+async function itemOf(uuid: string): Promise<any> {
+  const item = await g().fromUuid(uuid);
+  if (!item) throw new Error(`Beaver's Imbued Gear: the item ${uuid} is gone`);
+  return item;
+}
+
+/* ---------------------------------------------------------------- */
+/*  Essence stacks                                                    */
+/* ---------------------------------------------------------------- */
+
+/** takes qty of an essence item; returns what gives it back */
+async function takeEssence(essence: any, qty: number): Promise<{ data: any; qty: number; actor: string }> {
+  const have = essence.system?.quantity ?? 1;
+  if (have < qty) throw new Error(`Beaver's Imbued Gear: not enough ${essence.name}`);
+  const data = essence.toObject();
+  delete data._id;
+  data.system.quantity = 1;
+  if (have === qty) await essence.delete();
+  else await essence.update({ "system.quantity": have - qty });
+  return { data, qty, actor: essence.parent.uuid };
+}
+
+/** gives qty of an essence to an actor: onto a stack of the same essence, or a new item */
+async function giveEssence(actor: any, data: any, qty: number): Promise<{ id: string; created: boolean; qty: number }> {
+  const e = data.flags?.[MODULE]?.essence;
+  const stack = actor.items.find((i: any) => {
+    const f = i.flags?.[MODULE]?.essence;
+    return f && e && f.kind === e.kind && f.level === e.level;
+  });
+  if (stack) {
+    await stack.update({ "system.quantity": (stack.system.quantity ?? 1) + qty });
+    return { id: stack.id, created: false, qty };
+  }
+  const [created] = await actor.createEmbeddedDocuments("Item", [{ ...data, system: { ...data.system, quantity: qty } }]);
+  return { id: created.id, created: true, qty };
+}
+
+async function ungiveEssence(actor: any, given: { id: string; created: boolean; qty: number }) {
+  const item = actor.items.get(given.id);
+  if (!item) return;
+  const left = (item.system.quantity ?? 1) - given.qty;
+  if (given.created || left <= 0) await item.delete();
+  else await item.update({ "system.quantity": left });
+}
+
+async function untakeEssence(taken: { data: any; qty: number; actor: string }) {
+  const actor = await g().fromUuid(taken.actor);
+  if (actor) await giveEssence(actor, taken.data, taken.qty);
+}
+
+/* ---------------------------------------------------------------- */
+/*  The operations                                                    */
+/* ---------------------------------------------------------------- */
+
+/** the first free socket of the item the essence fits, the smallest tier first */
+export function freeSocketFor(sockets: Socket[], worth: number): number {
+  let best = -1;
+  sockets.forEach((s, i) => {
+    if (s.essence || !fits(s.tier, worth)) return;
+    if (best < 0 || TIERS.indexOf(s.tier) < TIERS.indexOf(sockets[best].tier)) best = i;
+  });
+  return best;
+}
+
+/** at: the socket (the sheet's Sockets tab); none: the first free one that fits */
+export async function imbue(itemUuid: string, essenceUuid: string, at?: number) {
+  const item = await itemOf(itemUuid);
+  const essenceItem = await itemOf(essenceUuid);
+  const e = essenceOf(essenceItem);
+  if (!e) throw new Error(`Beaver's Imbued Gear: ${essenceItem.name} is no essence`);
+  if (e.kind.slot !== slotOf(item)) throw new Error(`Beaver's Imbued Gear: ${essenceItem.name} does not fit ${item.name}`);
+  const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
+  const worth = worthOf(e.kind, e.level);
+  const index = at !== undefined && sockets[at] && !sockets[at].essence && fits(sockets[at].tier, worth) ? at : freeSocketFor(sockets, worth);
+  if (index < 0) throw new Error(`Beaver's Imbued Gear: ${item.name} has no free socket for ${essenceItem.name}`);
+  const before = stateOf(item);
+  const taken = await takeEssence(essenceItem, 1);
+  const [effect] = await item.createEmbeddedDocuments("ActiveEffect", [effectData(e.kind, e.level, index)]);
+  sockets[index] = { tier: sockets[index].tier, essence: { kind: e.kind.id, level: e.level, effect: effect.id, item: taken.data } };
+  await writeSockets(item, sockets);
+  return { item: itemUuid, before, effect: effect.id, taken };
+}
+
+export async function unimbue(undo: any) {
+  const item = await itemOf(undo.item);
+  await item.effects.get(undo.effect)?.delete();
+  await restore(item, undo.before);
+  await untakeEssence(undo.taken);
+}
+
+/** the essence of a filled socket as item data (the item it was made from, or a new one) */
+function essenceData(filled: Filled) {
+  const kind = kindOf(filled.kind);
+  return filled.item ?? (kind ? essenceItemData(kind, filled.level) : undefined);
+}
+
+/**
+ * takes the essence out of a socket and gives it back. breaks: the item breaks in the process, it is gone and every
+ * essence in it comes back
+ */
+export async function unsocket(itemUuid: string, index: number, breaks: boolean) {
+  const item = await itemOf(itemUuid);
+  const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
+  const filled = sockets[index]?.essence;
+  if (!filled) throw new Error(`Beaver's Imbued Gear: socket ${index + 1} of ${item.name} is empty`);
+  const actor = item.parent;
+  if (breaks && actor) {
+    const given: Awaited<ReturnType<typeof giveEssence>>[] = [];
+    for (const s of sockets) {
+      const data = s.essence ? essenceData(s.essence) : undefined;
+      if (data) given.push(await giveEssence(actor, data, 1));
+    }
+    const source = item.toObject();
+    await item.delete();
+    return { item: itemUuid, actor: actor.uuid, broken: source, givenAll: given };
+  }
+  const before = stateOf(item);
+  const effect = item.effects.get(filled.effect);
+  const effectSource = effect?.toObject();
+  await effect?.delete();
+  sockets[index] = { tier: sockets[index].tier, essence: null };
+  await writeSockets(item, sockets);
+  let given;
+  const data = essenceData(filled);
+  if (actor && data) given = await giveEssence(actor, data, 1);
+  return { item: itemUuid, before, effectSource, given };
+}
+
+export async function ununsocket(undo: any) {
+  if (undo.broken) {
+    const actor = await g().fromUuid(undo.actor);
+    for (const given of [...undo.givenAll].reverse()) await ungiveEssence(actor, given);
+    await actor.createEmbeddedDocuments("Item", [undo.broken], { keepId: true });
+    return;
+  }
+  const item = await itemOf(undo.item);
+  if (undo.given && item.parent) await ungiveEssence(item.parent, undo.given);
+  if (undo.effectSource) await item.createEmbeddedDocuments("ActiveEffect", [undo.effectSource], { keepId: true });
+  await restore(item, undo.before);
+}
+
+/** an empty socket one tier up */
+export async function upgrade(itemUuid: string, index: number) {
+  const item = await itemOf(itemUuid);
+  const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
+  const s = sockets[index];
+  const up = s ? nextTier(s.tier) : undefined;
+  if (!s || s.essence || !up) throw new Error(`Beaver's Imbued Gear: socket ${index + 1} of ${item.name} can't be upgraded`);
+  const before = stateOf(item);
+  sockets[index] = { tier: up, essence: null };
+  await writeSockets(item, sockets);
+  return { item: itemUuid, before };
+}
+
+/** a new faint socket */
+export async function addSocket(itemUuid: string) {
+  const item = await itemOf(itemUuid);
+  const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
+  if (sockets.length >= MAX_SOCKETS) throw new Error(`Beaver's Imbued Gear: ${item.name} has ${MAX_SOCKETS} sockets already`);
+  const before = stateOf(item);
+  sockets.push({ tier: "faint", essence: null });
+  await writeSockets(item, sockets);
+  return { item: itemUuid, before };
+}
+
+export async function restoreItem(undo: any) {
+  await restore(await itemOf(undo.item), undo.before);
+}
+
+/**
+ * meld / empower / fuse: takes the inputs (essence item uuid → qty) and gives one essence of kind / level.
+ * The inputs are whole stacks of one actor.
+ */
+export async function combine(actorUuid: string, inputs: { uuid: string; qty: number }[], out: { kind: EssenceKind; level: number }) {
+  const actor = await itemOf(actorUuid);
+  const taken: { data: any; qty: number; actor: string }[] = [];
+  try {
+    for (const input of inputs) taken.push(await takeEssence(await itemOf(input.uuid), input.qty));
+  } catch (err) {
+    for (const t of taken) await untakeEssence(t);
+    throw err;
+  }
+  const given = await giveEssence(actor, essenceItemData(out.kind, out.level), 1);
+  return { actor: actorUuid, taken, given };
+}
+
+export async function uncombine(undo: any) {
+  const actor = await itemOf(undo.actor);
+  await ungiveEssence(actor, undo.given);
+  for (const t of undo.taken) await untakeEssence(t);
+}
+
+export { essenceName, TIERS };
+export type { Tier };

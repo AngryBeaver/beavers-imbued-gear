@@ -1,0 +1,49 @@
+{
+  "_id": "bimb409f819d8278",
+  "_key": "!items!bimb409f819d8278",
+  "folder": "bim76c2826618041",
+  "sort": 2404,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Giant Bane Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bane-giant-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon against a giant deals 4d6 extra damage of the weapon's type.</p><p><em>Fits weapons; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "giant-bane-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bane-giant",
+        "level": 4
+      }
+    }
+  }
+}

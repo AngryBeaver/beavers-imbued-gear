@@ -1,0 +1,49 @@
+{
+  "_id": "bimc6708008ebe81",
+  "_key": "!items!bimc6708008ebe81",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7603,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Dexterity Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ability-dex-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Dexterity checks, and so every skill of Dexterity, +5.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "dexterity-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ability-dex",
+        "level": 3
+      }
+    }
+  }
+}

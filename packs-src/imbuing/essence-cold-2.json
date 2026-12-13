@@ -1,0 +1,49 @@
+{
+  "_id": "bim4114f862a6b2e",
+  "_key": "!items!bim4114f862a6b2e",
+  "folder": "bim76c2826618041",
+  "sort": 502,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Cold Essence II",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/cold-2.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1d4 extra cold damage.</p><p><em>Fits weapons; level II, worth 3.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "cold-essence-ii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "cold",
+        "level": 2
+      }
+    }
+  }
+}

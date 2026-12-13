@@ -1,0 +1,49 @@
+{
+  "_id": "bim2b32f1b79ed14",
+  "_key": "!items!bim2b32f1b79ed14",
+  "folder": "bim76c2826618041",
+  "sort": 1803,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Celestial Bane Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bane-celestial-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon against a celestial deals 3d6 extra damage of the weapon's type.</p><p><em>Fits weapons; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "celestial-bane-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bane-celestial",
+        "level": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bim4191093ed8e2d",
+  "_key": "!items!bim4191093ed8e2d",
+  "folder": "bim76c2826618041",
+  "sort": 2204,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Fey Bane Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bane-fey-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon against a fey deals 4d6 extra damage of the weapon's type.</p><p><em>Fits weapons; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "fey-bane-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bane-fey",
+        "level": 4
+      }
+    }
+  }
+}

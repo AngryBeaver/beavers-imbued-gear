@@ -1,0 +1,49 @@
+{
+  "_id": "bima23c5545cef1f",
+  "_key": "!items!bima23c5545cef1f",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7701,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Constitution Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ability-con-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>Constitution checks, and so every skill of Constitution, +1.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "constitution-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ability-con",
+        "level": 1
+      }
+    }
+  }
+}

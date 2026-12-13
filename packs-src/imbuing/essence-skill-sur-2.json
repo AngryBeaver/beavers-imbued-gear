@@ -1,0 +1,49 @@
+{
+  "_id": "bim42785dd7c6404",
+  "_key": "!items!bim42785dd7c6404",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7402,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Survival Essence II",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-sur-2.webp",
+  "system": {
+    "description": {
+      "value": "<p>Survival checks +5.</p><p><em>Fits worn gear; level II, worth 3.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "survival-essence-ii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-sur",
+        "level": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bimcfe62d6bd197a",
+  "_key": "!items!bimcfe62d6bd197a",
+  "folder": "bim879ca0ff7e143",
+  "sort": 3406,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Fire Ward Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ward-fire-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>Fire damage you take is reduced by 20.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 24300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "fire-ward-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ward-fire",
+        "level": 6
+      }
+    }
+  }
+}

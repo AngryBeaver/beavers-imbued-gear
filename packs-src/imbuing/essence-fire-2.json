@@ -1,0 +1,49 @@
+{
+  "_id": "bim6aeb3d4437a25",
+  "_key": "!items!bim6aeb3d4437a25",
+  "folder": "bim76c2826618041",
+  "sort": 602,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Fire Essence II",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/fire-2.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1d4 extra fire damage.</p><p><em>Fits weapons; level II, worth 3.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "fire-essence-ii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "fire",
+        "level": 2
+      }
+    }
+  }
+}

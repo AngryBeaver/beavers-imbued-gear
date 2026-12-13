@@ -1,0 +1,49 @@
+{
+  "_id": "bim02a6cf53f6814",
+  "_key": "!items!bim02a6cf53f6814",
+  "folder": "bim76c2826618041",
+  "sort": 708,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Force Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/force-8.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 5d6 extra force damage.</p><p><em>Fits weapons; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 218700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "force-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "force",
+        "level": 8
+      }
+    }
+  }
+}

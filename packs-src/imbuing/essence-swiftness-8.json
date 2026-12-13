@@ -1,0 +1,49 @@
+{
+  "_id": "bimffb5b6e96405f",
+  "_key": "!items!bimffb5b6e96405f",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5308,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Swiftness Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/swiftness-8.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your walking speed increases by 60 feet.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 218700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "swiftness-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "swiftness",
+        "level": 8
+      }
+    }
+  }
+}

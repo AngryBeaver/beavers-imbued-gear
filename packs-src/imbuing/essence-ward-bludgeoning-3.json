@@ -1,0 +1,49 @@
+{
+  "_id": "bim4a634bea462a5",
+  "_key": "!items!bim4a634bea462a5",
+  "folder": "bim879ca0ff7e143",
+  "sort": 3203,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Bludgeoning Ward Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ward-bludgeoning-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Bludgeoning damage you take is reduced by 9.</p><p><em>Fits armor and shields; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "bludgeoning-ward-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ward-bludgeoning",
+        "level": 3
+      }
+    }
+  }
+}

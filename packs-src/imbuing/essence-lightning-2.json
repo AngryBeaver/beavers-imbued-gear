@@ -1,0 +1,49 @@
+{
+  "_id": "bim6c12d1fff35ae",
+  "_key": "!items!bim6c12d1fff35ae",
+  "folder": "bim76c2826618041",
+  "sort": 802,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Lightning Essence II",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/lightning-2.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1d4 extra lightning damage.</p><p><em>Fits weapons; level II, worth 3.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "lightning-essence-ii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "lightning",
+        "level": 2
+      }
+    }
+  }
+}

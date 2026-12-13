@@ -1,0 +1,49 @@
+{
+  "_id": "bime5df2bee0ac44",
+  "_key": "!items!bime5df2bee0ac44",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5803,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Animal Handling Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-ani-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Animal Handling checks +7.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "animal-handling-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-ani",
+        "level": 3
+      }
+    }
+  }
+}

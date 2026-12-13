@@ -1,0 +1,49 @@
+{
+  "_id": "bim70c795772d0d8",
+  "_key": "!items!bim70c795772d0d8",
+  "folder": "bim76c2826618041",
+  "sort": 404,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Bludgeoning Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bludgeoning-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 2d4 extra bludgeoning damage.</p><p><em>Fits weapons; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "bludgeoning-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bludgeoning",
+        "level": 4
+      }
+    }
+  }
+}

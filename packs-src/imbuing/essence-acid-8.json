@@ -1,0 +1,49 @@
+{
+  "_id": "bima259e7085e39a",
+  "_key": "!items!bima259e7085e39a",
+  "folder": "bim76c2826618041",
+  "sort": 308,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Acid Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/acid-8.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 5d6 extra acid damage.</p><p><em>Fits weapons; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 218700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "acid-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "acid",
+        "level": 8
+      }
+    }
+  }
+}

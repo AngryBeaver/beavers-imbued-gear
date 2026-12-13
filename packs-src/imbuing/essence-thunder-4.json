@@ -1,0 +1,49 @@
+{
+  "_id": "bim8e67fdbbe4ca0",
+  "_key": "!items!bim8e67fdbbe4ca0",
+  "folder": "bim76c2826618041",
+  "sort": 1504,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Thunder Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/thunder-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 2d4 extra thunder damage.</p><p><em>Fits weapons; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "thunder-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "thunder",
+        "level": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bimb1c146716f040",
+  "_key": "!items!bimb1c146716f040",
+  "folder": "bim879ca0ff7e143",
+  "sort": 4204,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Slashing Ward Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ward-slashing-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>Slashing damage you take is reduced by 12.</p><p><em>Fits armor and shields; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "slashing-ward-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ward-slashing",
+        "level": 4
+      }
+    }
+  }
+}

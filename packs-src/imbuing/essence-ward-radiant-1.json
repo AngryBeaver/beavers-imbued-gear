@@ -1,0 +1,49 @@
+{
+  "_id": "bim63f812e010f51",
+  "_key": "!items!bim63f812e010f51",
+  "folder": "bim879ca0ff7e143",
+  "sort": 4101,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Radiant Ward Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ward-radiant-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>Radiant damage you take is reduced by 3.</p><p><em>Fits armor and shields; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "radiant-ward-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ward-radiant",
+        "level": 1
+      }
+    }
+  }
+}

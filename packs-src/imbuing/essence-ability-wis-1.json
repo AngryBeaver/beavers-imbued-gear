@@ -1,0 +1,49 @@
+{
+  "_id": "bim882a04c9947d5",
+  "_key": "!items!bim882a04c9947d5",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7901,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Wisdom Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ability-wis-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>Wisdom checks, and so every skill of Wisdom, +1.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "wisdom-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ability-wis",
+        "level": 1
+      }
+    }
+  }
+}

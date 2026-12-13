@@ -1,0 +1,377 @@
+// The essences and their numbers (FEATURES.md 2, 4). Pure data and functions, no Foundry: the generator of the
+// compendium (tools/generate.ts) and the module use the same.
+//
+// An essence does one thing in one kind of item (weapon, armor, gear). Two ladders:
+// - scaling: levels 1–8, melded 3 → 1, worth 3^(level − 1)
+// - capped: +1 / +2 / +3, empowered 10 → 1, worth 2 / 20 / 200 (Honed, Focus, Warding: twice that; Might × 1.5 and
+//   Edge × 0.5, decided 2026-12-13: the attack bonus carries a +N weapon's price, +1 damage is worth what Cold I is)
+// - Missile Ward: worth × 3 (2026-12-13), so +2 against ranged stays below Warding +1 (Cloak of Protection) against all
+// The numbers follow the DMG 2024 (rebalanced 2026-12-12): 100 gp per worth, two levels per rarity (common 100 gp,
+// uncommon 400, rare 4000, very rare 40000, legendary 200000), each level's effect priced by DMG items doing the same.
+// A melding recipe takes as many as the worth ratio of the two steps (3 for a level, 10 for a +N).
+
+export type Slot = "weapon" | "armor" | "gear";
+export type Ladder = "scaling" | "capped";
+export type Tier = "faint" | "strong" | "mythic";
+export type Rarity = "" | "common" | "uncommon" | "rare" | "veryRare" | "legendary";
+
+/** what an essence changes, in the system's terms (the adapter turns it into an effect) */
+export interface Change {
+  /** "item": an enchantment of the item itself; "actor": an effect the item gives its owner */
+  on: "item" | "actor";
+  key: string;
+  type: "add" | "upgrade" | "downgrade" | "override";
+  /** a number or text; an object (e.g. a damage part) is stored as it is: Foundry 14.371 no longer parses JSON text here */
+  value: string | number | Record<string, unknown>;
+  /** "final": applied after the actor's derived data (Foundry 14), e.g. a spell slot's max */
+  phase?: "initial" | "final";
+}
+
+/** effects the system can't do by itself; this module's own code (src/specials.ts, src/blur.ts) reads them from the sockets */
+export type Special = "blur" | "renewal" | "bane" | "missileWard" | "spellWard";
+
+export interface EssenceKind {
+  /** stable id, e.g. "fire", "ward-fire", "skill-ath" */
+  id: string;
+  name: string;
+  slot: Slot;
+  ladder: Ladder;
+  /** the levels that exist (scaling: 1–8 unless set; capped: 1–3) */
+  levels: number[];
+  /** what one level does, for the item description */
+  describe(level: number): string;
+  /** the changes of one level */
+  changes(level: number): Change[];
+  special?: Special;
+  img: string;
+  /** worth relative to the others of its ladder (Honed, Focus, Warding: × 2; Might × 1.5, Edge × 0.5; Missile Ward × 3) */
+  worthFactor?: number;
+  /** named +N although a scaling kind, as its level is not its number (Missile Ward +1 is level II) */
+  bonusName?: boolean;
+}
+
+export const TIERS: Tier[] = ["faint", "strong", "mythic"];
+/** the most worth an essence may have to fit a socket of this tier (2026-12-12: faint up to II or a +1, strong up to V) */
+export const TIER_MAX_WORTH: Record<Tier, number> = { faint: 3, strong: 81, mythic: Infinity };
+export const MAX_SOCKETS = 6;
+export const GP_PER_WORTH = 100;
+export const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+
+export function worthOf(kind: EssenceKind, level: number): number {
+  const base = kind.ladder === "capped" ? [0, 2, 20, 200][level] : 3 ** (level - 1);
+  return base * (kind.worthFactor ?? 1);
+}
+
+/** the most worth a level holds (decided 2026-12-13): the worth of a plain essence of that level, so a plain level n is
+ *  level n and every melding step (× 3 or more) ends in a higher level; VIII holds everything above VII */
+export const LEVEL_MAX_WORTH = [0, 1, 3, 9, 27, 81, 243, 729, Infinity];
+
+/** the level of an essence (or of what an item holds) by its worth: its orb, its rarity, its recipe DCs */
+export function levelOf(worth: number): number {
+  let level = 1;
+  while (level < 8 && worth > LEVEL_MAX_WORTH[level]) level++;
+  return level;
+}
+
+/** the smallest socket an essence of this worth fits */
+export function tierFor(worth: number): Tier {
+  return TIERS.find((t) => fits(t, worth))!;
+}
+
+/** how many essences of this level one melding step takes: the worth ratio to the next level (3, or 10 for a +N) */
+export function meldCount(kind: EssenceKind, level: number): number | undefined {
+  const next = kind.levels[kind.levels.indexOf(level) + 1];
+  return next ? Math.round(worthOf(kind, next) / worthOf(kind, level)) : undefined;
+}
+
+/** rarity by worth: an essence by its own, an item by the sum of its filled sockets */
+export function rarityOf(worth: number): Rarity {
+  if (worth <= 0) return "";
+  // by level (2026-12-13), two levels a rarity as the DMG's ×10 a rarity: I common, II–III uncommon, IV–V rare,
+  // VI–VII very rare, VIII legendary
+  return (["", "common", "uncommon", "uncommon", "rare", "rare", "veryRare", "veryRare", "legendary"] as Rarity[])[levelOf(worth)];
+}
+
+export function fits(tier: Tier, worth: number): boolean {
+  return worth <= TIER_MAX_WORTH[tier];
+}
+
+export function nextTier(tier: Tier): Tier | undefined {
+  return TIERS[TIERS.indexOf(tier) + 1];
+}
+
+/* ---------------------------------------------------------------- */
+/*  The kinds                                                         */
+/* ---------------------------------------------------------------- */
+
+export const DAMAGE_TYPES: Record<string, { name: string; img: string }> = {
+  acid: { name: "Acid", img: "icons/magic/acid/dissolve-bone-white.webp" },
+  bludgeoning: { name: "Bludgeoning", img: "icons/skills/melee/strike-hammer-destructive-orange.webp" },
+  cold: { name: "Cold", img: "icons/magic/water/snowflake-ice-blue.webp" },
+  fire: { name: "Fire", img: "icons/magic/fire/flame-burning-campfire-orange.webp" },
+  force: { name: "Force", img: "icons/magic/sonic/explosion-shock-wave-teal.webp" },
+  lightning: { name: "Lightning", img: "icons/magic/lightning/bolt-strike-blue.webp" },
+  necrotic: { name: "Necrotic", img: "icons/magic/unholy/orb-glowing-purple.webp" },
+  piercing: { name: "Piercing", img: "icons/skills/ranged/arrow-flying-white-blue.webp" },
+  poison: { name: "Poison", img: "icons/magic/acid/projectile-faceted-glob.webp" },
+  psychic: { name: "Psychic", img: "icons/magic/control/hypnosis-mesmerism-swirl.webp" },
+  radiant: { name: "Radiant", img: "icons/magic/holy/projectiles-blades-salvo-yellow.webp" },
+  slashing: { name: "Slashing", img: "icons/skills/melee/strike-sword-slashing-red.webp" },
+  thunder: { name: "Thunder", img: "icons/magic/sonic/explosion-impact-shock-wave.webp" },
+};
+
+export const ABILITIES: Record<string, string> = {
+  str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma",
+};
+
+export const SKILLS: Record<string, { name: string; ability: string }> = {
+  acr: { name: "Acrobatics", ability: "dex" },
+  ani: { name: "Animal Handling", ability: "wis" },
+  arc: { name: "Arcana", ability: "int" },
+  ath: { name: "Athletics", ability: "str" },
+  dec: { name: "Deception", ability: "cha" },
+  his: { name: "History", ability: "int" },
+  ins: { name: "Insight", ability: "wis" },
+  itm: { name: "Intimidation", ability: "cha" },
+  inv: { name: "Investigation", ability: "int" },
+  med: { name: "Medicine", ability: "wis" },
+  nat: { name: "Nature", ability: "int" },
+  prc: { name: "Perception", ability: "wis" },
+  prf: { name: "Performance", ability: "cha" },
+  per: { name: "Persuasion", ability: "cha" },
+  rel: { name: "Religion", ability: "int" },
+  slt: { name: "Sleight of Hand", ability: "dex" },
+  ste: { name: "Stealth", ability: "dex" },
+  sur: { name: "Survival", ability: "wis" },
+};
+
+const ALL = [1, 2, 3, 4, 5, 6, 7, 8];
+const CAPPED = [1, 2, 3];
+const range = (from: number, to: number) => ALL.filter((l) => l >= from && l <= to);
+
+// the effect by level (index 0 unused), priced by the DMG item named
+/** extra damage of a weapon essence; Flame Tongue (2d6) rare, between IV and V */
+const EXTRA_DAMAGE = ["", "1", "1d4", "1d6", "2d4", "2d6", "3d6", "4d6", "5d6"];
+/** Bane, I–VI: extra damage against one creature type; Dragon Slayer (3d6) rare */
+const BANE = ["", "1d6", "2d6", "3d6", "4d6", "5d6", "6d6"];
+/** the flat reduction of an armor ward; Ring of Warmth (cold −2d8) uncommon */
+const WARD = [0, 3, 6, 9, 12, 15, 20, 25, 30];
+/** miss chance in %; Cloak of Displacement rare */
+const BLUR = [0, 5, 10, 15, 20, 25, 30, 35, 40];
+/** Missile Ward, I–V: AC against ranged attacks; Arrow-Catching Shield (+2) rare */
+const MISSILE_WARD = [0, 1, 2, 3, 4, 5];
+/** Spell Ward, I–V: saving throws against spells; Mantle of Spell Resistance rare */
+const SPELL_WARD = [0, 1, 2, 3, 4, 5];
+/** hit points per character level (2026-12-13: per level instead of %, native in dnd5e); IV = the Tough feat */
+const VITALITY = [0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5];
+/** walking speed in feet; Boots of Speed rare */
+const SWIFTNESS = [0, 5, 10, 15, 20, 30, 40, 50, 60];
+/** swimming and climbing speed in feet, I–V; Ring of Swimming (40) uncommon */
+const MOVE = [0, 10, 20, 30, 40, 60];
+/** initiative, I–V; Sentinel Shield uncommon */
+const ALERTNESS = [0, 1, 2, 3, 4, 5];
+/** a skill, I–IV; Gloves of Thievery (+5) uncommon */
+const SKILL = [0, 2, 5, 7, 10];
+/** an ability's checks, I–IV; Gauntlets of Ogre Power, Luckstone uncommon */
+const ABILITY = [0, 1, 3, 5, 7];
+/** feet, I–V; Goggles of Night (60) uncommon */
+const DARKVISION = [0, 10, 30, 60, 90, 120];
+/** feet: Tremorsense II–VII, Blindsight III–VIII, Truesight V–VIII (Robe of Eyes rare) */
+const TREMORSENSE = [0, 0, 5, 10, 15, 20, 30, 60];
+const BLINDSIGHT = [0, 0, 0, 5, 10, 15, 20, 30, 60];
+const TRUESIGHT = [0, 0, 0, 0, 0, 10, 20, 30, 60];
+/** Renewal: temporary hit points at I–IV, regeneration at V–VIII (Ring of Regeneration very rare) */
+const RENEWAL = [0, 1, 2, 3, 4, 1, 2, 3, 5];
+
+export const CREATURE_TYPES: Record<string, string> = {
+  aberration: "Aberration", beast: "Beast", celestial: "Celestial", construct: "Construct", dragon: "Dragon",
+  elemental: "Elemental", fey: "Fey", fiend: "Fiend", giant: "Giant", humanoid: "Humanoid", monstrosity: "Monstrosity",
+  ooze: "Ooze", plant: "Plant", undead: "Undead",
+};
+
+const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
+
+function capped(id: string, name: string, slot: Slot, img: string, what: string, changes: (n: number) => Change[], worthFactor?: number): EssenceKind {
+  return { id, name, slot, ladder: "capped", levels: CAPPED, img, worthFactor, describe: (n) => `${what} ${sign(n)}.`, changes };
+}
+
+function scaling(id: string, name: string, slot: Slot, img: string, levels: number[], describe: (l: number) => string,
+  changes: (l: number) => Change[] = () => [], special?: Special): EssenceKind {
+  return { id, name, slot, ladder: "scaling", levels, img, describe, changes, special };
+}
+
+const spellAttack = (n: number): Change[] => [
+  { on: "actor", key: "system.rolls.attack.msak.bonus", type: "add", value: `+${n}` },
+  { on: "actor", key: "system.rolls.attack.rsak.bonus", type: "add", value: `+${n}` },
+];
+const spellDc = (n: number): Change[] => [{ on: "actor", key: "system.bonuses.spell.dc", type: "add", value: `+${n}` }];
+
+function buildKinds(): EssenceKind[] {
+  const kinds: EssenceKind[] = [];
+
+  // weapon
+  kinds.push(capped("might", "Might", "weapon", "icons/skills/melee/hand-grip-sword-orange.webp", "Attack rolls with this weapon",
+    (n) => [{ on: "item", key: "activities[attack].attack.bonus", type: "add", value: `+${n}` }], 1.5));
+  kinds.push(capped("edge", "Edge", "weapon", "icons/weapons/swords/sword-guard-steel-green.webp", "Damage rolls with this weapon",
+    (n) => [{ on: "item", key: "system.damage.bonus", type: "add", value: `+${n}` }], 0.5));
+  kinds.push(capped("honed", "Honed", "weapon", "icons/weapons/swords/sword-guard-flanged-purple.webp", "Attack and damage rolls with this weapon (magical bonus)",
+    (n) => [{ on: "item", key: "system.magicalBonus", type: "add", value: n }], 2));
+  for (const [type, d] of Object.entries(DAMAGE_TYPES)) {
+    kinds.push(scaling(type, d.name, "weapon", d.img, ALL,
+      (l) => `A hit with this weapon deals ${EXTRA_DAMAGE[l]} extra ${type} damage.`,
+      (l) => [{ on: "item", key: "activities[attack].damage.parts", type: "add", value: damagePart(EXTRA_DAMAGE[l], type) }]));
+  }
+  for (const [type, name] of Object.entries(CREATURE_TYPES)) {
+    kinds.push(scaling(`bane-${type}`, `${name} Bane`, "weapon", "icons/weapons/swords/sword-runed-glowing.webp", range(1, 6),
+      (l) => `A hit with this weapon against ${type === "undead" ? "an undead" : `a ${type}`} deals ${BANE[l]} extra damage of the weapon's type.`,
+      undefined, "bane"));
+  }
+
+  // armor and shields
+  kinds.push(capped("warding", "Warding", "armor", "icons/equipment/shield/heater-steel-boss-red.webp", "Armor Class",
+    (n) => [{ on: "item", key: "system.armor.magicalBonus", type: "add", value: n }], 2));
+  for (const [type, d] of Object.entries(DAMAGE_TYPES)) {
+    kinds.push(scaling(`ward-${type}`, `${d.name} Ward`, "armor", d.img, ALL,
+      (l) => `${d.name} damage you take is reduced by ${WARD[l]}.`,
+      (l) => [{ on: "actor", key: `system.traits.dm.amount.${type}`, type: "add", value: `-${WARD[l]}` }]));
+  }
+  kinds.push(scaling("blur", "Blur", "armor", "icons/magic/air/air-smoke-casting.webp", ALL,
+    (l) => `A hit against you misses on a ${BLUR[l]} % chance.`, undefined, "blur"));
+  // worth × 3 (2026-12-13): +2 against ranged stays below Warding +1 against everything
+  kinds.push({ ...scaling("missileward", "Missile Ward", "armor", "icons/skills/ranged/arrow-flying-white-blue.webp", range(1, 5),
+    (l) => `Your Armor Class against ranged attacks ${sign(MISSILE_WARD[l])}.`, undefined, "missileWard"), worthFactor: 3, bonusName: true });
+  kinds.push(scaling("spellward", "Spell Ward", "armor", "icons/magic/defensive/shield-barrier-blue.webp", range(1, 5),
+    (l) => `Saving throws against spells ${sign(SPELL_WARD[l])}.`, undefined, "spellWard"));
+
+  // worn gear
+  kinds.push(capped("resolve", "Resolve", "gear", "icons/magic/defensive/shield-barrier-glowing-blue.webp", "Saving throws",
+    (n) => [{ on: "actor", key: "system.rolls.ability.save.bonus", type: "add", value: `+${n}` }]));
+  kinds.push(capped("spellstrike", "Spellstrike", "gear", "icons/magic/fire/projectile-fireball-orange.webp", "Spell attack rolls", spellAttack));
+  kinds.push(capped("spellbind", "Spellbind", "gear", "icons/magic/symbols/runes-star-pentagon-blue.webp", "Spell save DC", spellDc));
+  kinds.push(capped("focus", "Focus", "gear", "icons/weapons/staves/staff-ornate-purple.webp", "Spell attack rolls and spell save DC",
+    (n) => [...spellAttack(n), ...spellDc(n)], 2));
+  kinds.push(scaling("vitality", "Vitality", "gear", "icons/magic/life/heart-glowing-red.webp", ALL,
+    (l) => `Your hit point maximum increases by ${VITALITY[l]} for each of your levels (rounded down).`,
+    (l) => [{ on: "actor", key: "system.attributes.hp.bonuses.level", type: "add", value: `+${VITALITY[l]}` }]));
+  kinds.push(scaling("renewal", "Renewal", "gear", "icons/magic/life/cross-worn-green.webp", ALL,
+    (l) => (l <= 4
+      ? `At the start of your turn in combat you gain ${RENEWAL[l]} temporary hit points.`
+      : `At the start of your turn in combat you regain ${RENEWAL[l]} hit points, unless you took fire or acid damage since your last turn.`),
+    undefined, "renewal"));
+  kinds.push(scaling("swiftness", "Swiftness", "gear", "icons/equipment/feet/boots-leather-simple-brown.webp", ALL,
+    (l) => `Your walking speed increases by ${SWIFTNESS[l]} feet.`,
+    (l) => [{ on: "actor", key: "system.attributes.movement.speeds.walk", type: "add", value: SWIFTNESS[l] }]));
+  kinds.push(scaling("swimming", "Swimming", "gear", "icons/creatures/fish/fish-carp-green.webp", range(1, 5),
+    (l) => `You have a swimming speed of ${MOVE[l]} feet.`,
+    (l) => [{ on: "actor", key: "system.attributes.movement.speeds.swim", type: "upgrade", value: MOVE[l] }]));
+  kinds.push(scaling("climbing", "Climbing", "gear", "icons/tools/hand/claws-climbing.webp", range(1, 5),
+    (l) => `You have a climbing speed of ${MOVE[l]} feet.`,
+    (l) => [{ on: "actor", key: "system.attributes.movement.speeds.climb", type: "upgrade", value: MOVE[l] }]));
+  kinds.push(scaling("alertness", "Alertness", "gear", "icons/magic/perception/eye-slit-orange.webp", range(1, 5),
+    (l) => `Initiative ${sign(ALERTNESS[l])}.`,
+    (l) => [{ on: "actor", key: "system.attributes.init.bonus", type: "add", value: `+${ALERTNESS[l]}` }]));
+  for (const [id, s] of Object.entries(SKILLS)) {
+    kinds.push(scaling(`skill-${id}`, s.name, "gear", "icons/sundries/books/book-symbol-triangle-silver-blue.webp", range(1, 4),
+      (l) => `${s.name} checks ${sign(SKILL[l])}.`,
+      (l) => [{ on: "actor", key: `system.skills.${id}.roll.bonus`, type: "add", value: `+${SKILL[l]}` }]));
+  }
+  for (const [id, name] of Object.entries(ABILITIES)) {
+    kinds.push(scaling(`ability-${id}`, name, "gear", "icons/sundries/books/book-symbol-canterbury-cross.webp", range(1, 4),
+      (l) => `${name} checks, and so every skill of ${name}, ${sign(ABILITY[l])}.`,
+      (l) => [{ on: "actor", key: `system.abilities.${id}.check.roll.bonus`, type: "add", value: `+${ABILITY[l]}` }]));
+  }
+  // levels 1–8 are spell levels 1–8 (a 9th would need a 9th orb); the slot is added after dnd5e computed the slots
+  kinds.push(scaling("spellslot", "Spell Slot", "gear", "icons/magic/symbols/rune-sigil-black-pink.webp", ALL,
+    (l) => `You have one extra spell slot of level ${l}. A new slot starts expended and returns on a long rest.`,
+    (l) => [{ on: "actor", key: `system.spells.spell${l}.max`, type: "add", value: 1, phase: "final" }]));
+  const sense = (id: string, name: string, img: string, feet: number[], levels: number[]) =>
+    kinds.push(scaling(id, name, "gear", img, levels,
+      (l) => `You have ${id} out to ${feet[l]} feet.`,
+      (l) => [{ on: "actor", key: `system.attributes.senses.ranges.${id}`, type: "upgrade", value: feet[l] }]));
+  sense("darkvision", "Darkvision", "icons/magic/perception/eye-slit-orange.webp", DARKVISION, range(1, 5));
+  sense("tremorsense", "Tremorsense", "icons/magic/perception/third-eye-blue-red.webp", TREMORSENSE, range(2, 7));
+  sense("blindsight", "Blindsight", "icons/magic/perception/third-eye-blue-red.webp", BLINDSIGHT, range(3, 8));
+  sense("truesight", "Truesight", "icons/magic/perception/eye-ringed-green.webp", TRUESIGHT, range(5, 8));
+  return kinds;
+}
+
+/** a dnd5e damage part: "1" (a flat number) or "XdY" */
+function damagePart(formula: string, type: string) {
+  const m = formula.match(/^(\d+)d(\d+)$/);
+  return m
+    ? { number: Number(m[1]), denomination: Number(m[2]), types: [type] }
+    : { custom: { enabled: true, formula }, types: [type] };
+}
+
+export const KINDS: EssenceKind[] = buildKinds();
+const BY_ID = new Map(KINDS.map((k) => [k.id, k]));
+
+export function kindOf(id: string): EssenceKind | undefined {
+  return BY_ID.get(id);
+}
+
+/** the values of the special effects, for this module's hooks */
+export const SPECIAL = { blur: BLUR, renewal: RENEWAL, bane: BANE, missileWard: MISSILE_WARD, spellWard: SPELL_WARD };
+
+/** "Fire Essence III", "Might Essence +2" */
+export function essenceName(kind: EssenceKind, level: number): string {
+  return kind.ladder === "capped" || kind.bonusName ? `${kind.name} Essence +${level}` : `${kind.name} Essence ${ROMAN[level]}`;
+}
+
+/* ---------------------------------------------------------------- */
+/*  Sockets                                                           */
+/* ---------------------------------------------------------------- */
+
+/** what a socket holds; the essence's own item data comes back when it is taken out */
+export interface Filled {
+  kind: string;
+  level: number;
+  /** id of the effect on the item */
+  effect: string;
+  /** the essence item as it went in (toObject without _id), to give it back */
+  item?: Record<string, any>;
+}
+
+export interface Socket {
+  tier: Tier;
+  essence?: Filled | null;
+}
+
+export function worthOfSockets(sockets: Socket[]): number {
+  let worth = 0;
+  for (const s of sockets) {
+    const kind = s.essence ? kindOf(s.essence.kind) : undefined;
+    if (kind) worth += worthOf(kind, s.essence!.level);
+  }
+  return worth;
+}
+
+/** the table of the initial roll (FEATURES 1, draft numbers): chances of 0–6 sockets, and of each tier */
+export interface SocketTable {
+  count: number[];
+  tier: Record<Tier, number>;
+}
+
+export const DEFAULT_TABLE: SocketTable = {
+  count: [50, 30, 12, 5, 2, 0.7, 0.3],
+  tier: { faint: 85, strong: 13, mythic: 2 },
+};
+
+/** rolls the sockets of an item; random() in [0, 1) */
+export function rollSockets(table: SocketTable, random: () => number = Math.random): Socket[] {
+  const pick = (weights: number[]) => {
+    const total = weights.reduce((a, b) => a + b, 0);
+    let r = random() * total;
+    for (let i = 0; i < weights.length; i++) {
+      r -= weights[i];
+      if (r < 0) return i;
+    }
+    return weights.length - 1;
+  };
+  const count = Math.min(pick(table.count), MAX_SOCKETS);
+  const tierWeights = TIERS.map((t) => table.tier[t] ?? 0);
+  return Array.from({ length: count }, () => ({ tier: TIERS[pick(tierWeights)], essence: null }));
+}
+
+/** two capped essences of the same step that fuse into one (worth stays the same, one socket is saved) */
+export const FUSIONS: [string, string, string][] = [["might", "edge", "honed"], ["spellstrike", "spellbind", "focus"]];

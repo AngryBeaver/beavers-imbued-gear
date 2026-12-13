@@ -1,0 +1,49 @@
+{
+  "_id": "bim0b4258e3f7361",
+  "_key": "!items!bim0b4258e3f7361",
+  "folder": "bim76c2826618041",
+  "sort": 1404,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Slashing Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/slashing-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 2d4 extra slashing damage.</p><p><em>Fits weapons; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "slashing-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "slashing",
+        "level": 4
+      }
+    }
+  }
+}

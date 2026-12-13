@@ -1,0 +1,102 @@
+{
+  "_id": "bimb13d5e3065de2",
+  "_key": "!items!bimb13d5e3065de2",
+  "name": "Meld Essences",
+  "type": "loot",
+  "img": "icons/magic/fire/orb-vortex.webp",
+  "folder": "bim0953f17c2b9fc",
+  "sort": 700,
+  "system": {
+    "description": {
+      "value": "<p>Three essences of the same kind and level become one of the next level (each level is worth three of the one before). Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+      "chat": ""
+    },
+    "identifier": "meld-essences",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarities": [],
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "Recipe",
+      "recipe": {
+        "version": 5,
+        "kind": "recipe",
+        "folder": "Imbuing",
+        "instruction": "<p>Three essences of the same kind and level become one of the next level (each level is worth three of the one before). Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+        "activation": [
+          "craftingWindow"
+        ],
+        "modules": [
+          "beavers-imbued-gear"
+        ],
+        "time": "instantly",
+        "requires": [],
+        "costs": [],
+        "results": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.meld",
+                "ref": "beavers-imbued-gear.meld",
+                "qty": 1,
+                "name": "3 essences of one kind and level → one of the next level",
+                "img": "icons/magic/fire/orb-vortex.webp",
+                "data": {
+                  "ladder": "scaling"
+                }
+              }
+            ]
+          }
+        ],
+        "checks": {
+          "steps": [
+            {
+              "hits": 1,
+              "options": [
+                {
+                  "type": "SkillTest",
+                  "data": {
+                    "dc": 10,
+                    "skill": "arc"
+                  }
+                }
+              ]
+            }
+          ],
+          "fails": 1,
+          "failsInARow": false
+        },
+        "consumeOnFail": false
+      }
+    }
+  }
+}

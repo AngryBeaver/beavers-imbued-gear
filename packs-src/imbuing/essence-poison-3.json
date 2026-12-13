@@ -1,0 +1,49 @@
+{
+  "_id": "bimb10571ae3338c",
+  "_key": "!items!bimb10571ae3338c",
+  "folder": "bim76c2826618041",
+  "sort": 1103,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Poison Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/poison-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1d6 extra poison damage.</p><p><em>Fits weapons; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "poison-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "poison",
+        "level": 3
+      }
+    }
+  }
+}

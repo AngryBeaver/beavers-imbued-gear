@@ -1,0 +1,49 @@
+{
+  "_id": "bim02895965d2a86",
+  "_key": "!items!bim02895965d2a86",
+  "folder": "bim76c2826618041",
+  "sort": 306,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Acid Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/acid-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 3d6 extra acid damage.</p><p><em>Fits weapons; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 24300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "acid-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "acid",
+        "level": 6
+      }
+    }
+  }
+}

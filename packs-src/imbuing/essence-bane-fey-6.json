@@ -1,0 +1,49 @@
+{
+  "_id": "bimab5c86de8e750",
+  "_key": "!items!bimab5c86de8e750",
+  "folder": "bim76c2826618041",
+  "sort": 2206,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Fey Bane Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bane-fey-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon against a fey deals 6d6 extra damage of the weapon's type.</p><p><em>Fits weapons; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 24300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "fey-bane-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bane-fey",
+        "level": 6
+      }
+    }
+  }
+}

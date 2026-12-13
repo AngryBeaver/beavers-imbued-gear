@@ -1,0 +1,49 @@
+{
+  "_id": "bim549fd76cf2d88",
+  "_key": "!items!bim549fd76cf2d88",
+  "folder": "bimd420dd34a1be5",
+  "sort": 6401,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Intimidation Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-itm-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>Intimidation checks +2.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "intimidation-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-itm",
+        "level": 1
+      }
+    }
+  }
+}

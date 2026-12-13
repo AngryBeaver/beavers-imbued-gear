@@ -1,0 +1,102 @@
+{
+  "_id": "bimdd15fe251f82e",
+  "_key": "!items!bimdd15fe251f82e",
+  "name": "Imbue Weapon",
+  "type": "loot",
+  "img": "icons/weapons/daggers/dagger-magical-glowing-blue.webp",
+  "folder": "bim0953f17c2b9fc",
+  "sort": 100,
+  "system": {
+    "description": {
+      "value": "<p>Put a weapon essence into a free socket of a weapon that it fits. Arcana check, DC 10 + 2 per melding step of the essence's worth. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+      "chat": ""
+    },
+    "identifier": "imbue-weapon",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarities": [],
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "Recipe",
+      "recipe": {
+        "version": 5,
+        "kind": "recipe",
+        "folder": "Imbuing",
+        "instruction": "<p>Put a weapon essence into a free socket of a weapon that it fits. Arcana check, DC 10 + 2 per melding step of the essence's worth. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+        "activation": [
+          "craftingWindow"
+        ],
+        "modules": [
+          "beavers-imbued-gear"
+        ],
+        "time": "instantly",
+        "requires": [],
+        "costs": [],
+        "results": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.imbue",
+                "ref": "beavers-imbued-gear.imbue",
+                "qty": 1,
+                "name": "A weapon with a free socket and a weapon essence",
+                "img": "icons/weapons/daggers/dagger-magical-glowing-blue.webp",
+                "data": {
+                  "itemKind": "weapon"
+                }
+              }
+            ]
+          }
+        ],
+        "checks": {
+          "steps": [
+            {
+              "hits": 1,
+              "options": [
+                {
+                  "type": "SkillTest",
+                  "data": {
+                    "dc": 10,
+                    "skill": "arc"
+                  }
+                }
+              ]
+            }
+          ],
+          "fails": 1,
+          "failsInARow": false
+        },
+        "consumeOnFail": false
+      }
+    }
+  }
+}

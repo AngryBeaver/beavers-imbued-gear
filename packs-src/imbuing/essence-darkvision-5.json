@@ -1,0 +1,49 @@
+{
+  "_id": "bim5c6b6fad8d38d",
+  "_key": "!items!bim5c6b6fad8d38d",
+  "folder": "bimd420dd34a1be5",
+  "sort": 8205,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Darkvision Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/darkvision-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have darkvision out to 120 feet.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 8100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "darkvision-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "darkvision",
+        "level": 5
+      }
+    }
+  }
+}

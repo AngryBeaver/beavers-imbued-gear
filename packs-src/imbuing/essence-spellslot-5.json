@@ -1,0 +1,49 @@
+{
+  "_id": "bim109c7fa444bf7",
+  "_key": "!items!bim109c7fa444bf7",
+  "folder": "bimd420dd34a1be5",
+  "sort": 8105,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Spell Slot Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/spellslot-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have one extra spell slot of level 5. A new slot starts expended and returns on a long rest.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 8100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "spell-slot-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "spellslot",
+        "level": 5
+      }
+    }
+  }
+}

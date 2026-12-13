@@ -1,0 +1,49 @@
+{
+  "_id": "bim7f2b40c77175e",
+  "_key": "!items!bim7f2b40c77175e",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5602,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Alertness Essence II",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/alertness-2.webp",
+  "system": {
+    "description": {
+      "value": "<p>Initiative +2.</p><p><em>Fits worn gear; level II, worth 3.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "alertness-essence-ii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "alertness",
+        "level": 2
+      }
+    }
+  }
+}

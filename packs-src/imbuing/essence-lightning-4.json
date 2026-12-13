@@ -1,0 +1,49 @@
+{
+  "_id": "bimed1043ec0dc06",
+  "_key": "!items!bimed1043ec0dc06",
+  "folder": "bim76c2826618041",
+  "sort": 804,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Lightning Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/lightning-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 2d4 extra lightning damage.</p><p><em>Fits weapons; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "lightning-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "lightning",
+        "level": 4
+      }
+    }
+  }
+}

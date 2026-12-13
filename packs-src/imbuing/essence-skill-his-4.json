@@ -1,0 +1,49 @@
+{
+  "_id": "bim750f93716c180",
+  "_key": "!items!bim750f93716c180",
+  "folder": "bimd420dd34a1be5",
+  "sort": 6204,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "History Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-his-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>History checks +10.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "history-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-his",
+        "level": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bim789b5dd8f544c",
+  "_key": "!items!bim789b5dd8f544c",
+  "folder": "bim76c2826618041",
+  "sort": 1901,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Construct Bane Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bane-construct-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon against a construct deals 1d6 extra damage of the weapon's type.</p><p><em>Fits weapons; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "construct-bane-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bane-construct",
+        "level": 1
+      }
+    }
+  }
+}

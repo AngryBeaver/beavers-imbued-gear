@@ -1,0 +1,79 @@
+{
+  "title": "{{title}}",
+  "description": "{{description}}",
+  "id": "{{name}}",
+  "version": "{{version}}",
+  "authors": [
+    {
+      "name": "angryBeaver",
+      "url": "https://github.com/angrybeaver"
+    }
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "esmodules": "{{sources}}",
+  "styles": "{{css}}",
+  "socket": true,
+  "packs": [
+    {
+      "label": "Imbuing",
+      "name": "imbuing",
+      "path": "packs/imbuing",
+      "system": "dnd5e",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Beaver's Imbued Gear",
+      "sorting": "m",
+      "packs": [
+        "imbuing"
+      ]
+    }
+  ],
+  "url": "https://github.com/AngryBeaver/beavers-imbued-gear",
+  "readme": "https://github.com/AngryBeaver/beavers-imbued-gear#readme",
+  "manifest": "https://github.com/AngryBeaver/beavers-imbued-gear/releases/latest/download/module.json",
+  "download": "https://github.com/AngryBeaver/beavers-imbued-gear/releases/latest/download/beavers-imbued-gear.zip",
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.0.0",
+          "verified": "6.1.2"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "beavers-crafting",
+        "type": "module",
+        "manifest": "https://github.com/AngryBeaver/beavers-crafting/releases/latest/download/module.json",
+        "compatibility": {
+          "minimum": "5.2.0"
+        }
+      }
+    ]
+  },
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "flags": {
+    "beavers-crafting": {
+      "outdatedCheck": true
+    }
+  }
+}

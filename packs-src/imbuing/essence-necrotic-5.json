@@ -1,0 +1,49 @@
+{
+  "_id": "bim60864b0d51413",
+  "_key": "!items!bim60864b0d51413",
+  "folder": "bim76c2826618041",
+  "sort": 905,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Necrotic Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/necrotic-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 2d6 extra necrotic damage.</p><p><em>Fits weapons; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 8100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "necrotic-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "necrotic",
+        "level": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bim57d093740bb07",
+  "_key": "!items!bim57d093740bb07",
+  "folder": "bim879ca0ff7e143",
+  "sort": 4603,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Spell Ward Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/spellward-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Saving throws against spells +3.</p><p><em>Fits armor and shields; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "spell-ward-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "spellward",
+        "level": 3
+      }
+    }
+  }
+}

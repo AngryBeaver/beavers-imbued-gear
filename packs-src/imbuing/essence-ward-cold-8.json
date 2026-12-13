@@ -1,0 +1,49 @@
+{
+  "_id": "bim2a3002bb0928d",
+  "_key": "!items!bim2a3002bb0928d",
+  "folder": "bim879ca0ff7e143",
+  "sort": 3308,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Cold Ward Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ward-cold-8.webp",
+  "system": {
+    "description": {
+      "value": "<p>Cold damage you take is reduced by 30.</p><p><em>Fits armor and shields; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 218700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "cold-ward-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ward-cold",
+        "level": 8
+      }
+    }
+  }
+}

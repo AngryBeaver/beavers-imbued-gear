@@ -1,0 +1,49 @@
+{
+  "_id": "bimddba1613c3e91",
+  "_key": "!items!bimddba1613c3e91",
+  "folder": "bimd420dd34a1be5",
+  "sort": 5804,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Animal Handling Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-ani-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>Animal Handling checks +10.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "animal-handling-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-ani",
+        "level": 4
+      }
+    }
+  }
+}

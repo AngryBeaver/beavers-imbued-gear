@@ -1,0 +1,49 @@
+{
+  "_id": "bimff60c4e29de5e",
+  "_key": "!items!bimff60c4e29de5e",
+  "folder": "bim76c2826618041",
+  "sort": 1304,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Radiant Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/radiant-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 2d4 extra radiant damage.</p><p><em>Fits weapons; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "radiant-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "radiant",
+        "level": 4
+      }
+    }
+  }
+}

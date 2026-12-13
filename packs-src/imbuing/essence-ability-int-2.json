@@ -1,0 +1,49 @@
+{
+  "_id": "bim209f7d6689f2b",
+  "_key": "!items!bim209f7d6689f2b",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7802,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Intelligence Essence II",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ability-int-2.webp",
+  "system": {
+    "description": {
+      "value": "<p>Intelligence checks, and so every skill of Intelligence, +3.</p><p><em>Fits worn gear; level II, worth 3.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "intelligence-essence-ii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ability-int",
+        "level": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bimbe1071540c048",
+  "_key": "!items!bimbe1071540c048",
+  "folder": "bim76c2826618041",
+  "sort": 901,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Necrotic Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/necrotic-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1 extra necrotic damage.</p><p><em>Fits weapons; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "necrotic-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "necrotic",
+        "level": 1
+      }
+    }
+  }
+}

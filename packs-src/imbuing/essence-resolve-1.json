@@ -1,0 +1,49 @@
+{
+  "_id": "bimc683683f7ed2e",
+  "_key": "!items!bimc683683f7ed2e",
+  "folder": "bimd420dd34a1be5",
+  "sort": 4701,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Resolve Essence +1",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/resolve-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>Saving throws +1.</p><p><em>Fits worn gear; level II, worth 2.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "resolve-essence-1",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "resolve",
+        "level": 1
+      }
+    }
+  }
+}

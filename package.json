@@ -1,0 +1,39 @@
+{
+  "name": "beavers-imbued-gear",
+  "title": "Beaver's Imbued Gear",
+  "version": "0.1.0",
+  "description": "<p><strong>Sockets and essences for dnd5e: magic items that grow with you.</strong> Every weapon, armor and ring your party finds can come with up to 6 sockets: faint, strong or mythic. Fill them with essences (+2d6 fire damage, +2 to hit, a fire ward, darkvision, Blur, an extra spell slot …): 498 essences over 8 levels, melded from common to legendary. Built on Beaver's Crafting.</p>",
+  "devDir": "c:/vtts/v14.368/Data/modules",
+  "type": "module",
+  "main": "src/main.ts",
+  "scripts": {
+    "build": "node build.mjs build",
+    "watch": "node build.mjs watch",
+    "clean": "node build.mjs clean",
+    "devbuild": "node build.mjs dev",
+    "devwatch": "node build.mjs devwatch",
+    "release": "node build.mjs zip",
+    "typecheck": "tsc --noEmit",
+    "generate": "node tools/generate.ts && node tools/essences.ts",
+    "essences": "node tools/essences.ts",
+    "icons": "node tools/icons.ts"
+  },
+  "prettier": {
+    "tabWidth": 2,
+    "semi": true,
+    "quoteProps": "consistent",
+    "trailingComma": "all",
+    "printWidth": 120
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^1.1.0",
+    "@league-of-foundry-developers/foundry-vtt-types": "^0.8.8-9",
+    "@types/node": "^22.0.0",
+    "archiver": "^7.0.1",
+    "beavers-system-interface": "^2.3.4",
+    "esbuild": "^0.25.1",
+    "sharp": "^0.35.5",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bim6c62656fd819b",
+  "_key": "!items!bim6c62656fd819b",
+  "folder": "bimd420dd34a1be5",
+  "sort": 6104,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Deception Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-dec-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>Deception checks +10.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "deception-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-dec",
+        "level": 4
+      }
+    }
+  }
+}

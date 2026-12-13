@@ -1,0 +1,49 @@
+{
+  "_id": "bim0e0b9c0d636c8",
+  "_key": "!items!bim0e0b9c0d636c8",
+  "folder": "bim76c2826618041",
+  "sort": 801,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Lightning Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/lightning-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1 extra lightning damage.</p><p><em>Fits weapons; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "lightning-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "lightning",
+        "level": 1
+      }
+    }
+  }
+}

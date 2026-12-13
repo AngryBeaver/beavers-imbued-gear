@@ -1,0 +1,49 @@
+{
+  "_id": "bim39ba89a7e2d4c",
+  "_key": "!items!bim39ba89a7e2d4c",
+  "folder": "bim76c2826618041",
+  "sort": 1403,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Slashing Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/slashing-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1d6 extra slashing damage.</p><p><em>Fits weapons; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "slashing-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "slashing",
+        "level": 3
+      }
+    }
+  }
+}

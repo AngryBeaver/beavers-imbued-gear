@@ -1,0 +1,49 @@
+{
+  "_id": "bim6de2fd40b81ef",
+  "_key": "!items!bim6de2fd40b81ef",
+  "folder": "bim76c2826618041",
+  "sort": 703,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Force Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/force-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1d6 extra force damage.</p><p><em>Fits weapons; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "force-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "force",
+        "level": 3
+      }
+    }
+  }
+}

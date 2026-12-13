@@ -1,0 +1,49 @@
+{
+  "_id": "bime93f74e46506d",
+  "_key": "!items!bime93f74e46506d",
+  "folder": "bimd420dd34a1be5",
+  "sort": 6201,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "History Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-his-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>History checks +2.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "history-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-his",
+        "level": 1
+      }
+    }
+  }
+}

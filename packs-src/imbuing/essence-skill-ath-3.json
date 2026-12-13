@@ -1,0 +1,49 @@
+{
+  "_id": "bim5acfdcd4b8c45",
+  "_key": "!items!bim5acfdcd4b8c45",
+  "folder": "bimd420dd34a1be5",
+  "sort": 6003,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Athletics Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-ath-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Athletics checks +7.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "athletics-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-ath",
+        "level": 3
+      }
+    }
+  }
+}

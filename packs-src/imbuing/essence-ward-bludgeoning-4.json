@@ -1,0 +1,49 @@
+{
+  "_id": "bimca80d3f758425",
+  "_key": "!items!bimca80d3f758425",
+  "folder": "bim879ca0ff7e143",
+  "sort": 3204,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Bludgeoning Ward Essence IV",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ward-bludgeoning-4.webp",
+  "system": {
+    "description": {
+      "value": "<p>Bludgeoning damage you take is reduced by 12.</p><p><em>Fits armor and shields; level IV, worth 27.</em></p>"
+    },
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "bludgeoning-ward-essence-iv",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ward-bludgeoning",
+        "level": 4
+      }
+    }
+  }
+}
