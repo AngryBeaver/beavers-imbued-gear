@@ -1,7 +1,26 @@
 # Changelog
 
-## 0.1.0
-Not released. The first build:
+## 1.0.1
+Not released yet.
+- the README: pictures first; the rules and tables in GAME-RULES.md, the essence lists there with bigger icons
+- new pictures: the Fighter with four weapons (three with sockets), Imbue Armor in the crafting window, the forge's
+  right-click menu and its crafting window; the crafting window with only the Imbuing recipes open
+- the Forge's token shows its name, no hit point bar
+- for module developers: the API and the loot level flag in the README
+- essence prices vary inside each level (decided 2026-12-13): each level has a price band (I up to 100 gp, II 101–300,
+  III 301–900, … × 3 a level) and the price tells the level; Blur, Spell Slot, Force and Radiant cost the most of their
+  level (Blur I 100 gp), skills and Vitality the least (Vitality I 50 gp, Vitality II 200 gp). Melding never loses
+  gold, a step over several levels takes at least 3 essences per level (both checked when the compendium is built). The level, socket, rarity and melding stay by worth; an imbued item's price adds its essences' prices
+- Meld and Fuse look like recipes: the essences they take on the left, the one they give on the right
+- Empower Essence is part of Meld Essences (8 recipes): ten of a bonus → the next bonus
+- Might +2 is level IV (worth 22, 2,200 gp), Might +3 level VI (220, 22,000 gp); Might +1 → +2 takes seven
+- Fuse: one Might and two Edge become Honed; Honed is worth what goes in (5 / 42 / 420: 500 / 4,200 / 42,000 gp),
+  Honed +1 → +2 takes eight
+- an item counts as magical only when what is imbued in it reaches level III (worth 4): before, any weapon essence made
+  it magical. Items imbued in 1.0.0 keep the magic of their old effects until the essence is taken out and imbued again
+
+## 1.0.0
+The first release:
 - the name: Beaver's Imbued Gear, id beavers-imbued-gear (decided 2026-12-13)
 - the images are under their own license (LICENSE-ASSETS.md): used in Foundry VTT with this module, not changed, not used for other images or AI training; the code stays MIT. The README carries the Wizards of the Coast Fan Content and SRD 5.2 notices
 - sockets on weapons, armor and worn gear (dnd5e 6, Foundry 14): rolled once when an item first lands in an

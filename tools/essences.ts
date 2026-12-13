@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Writes the essence tables and the socket chances from src/catalogue.ts, so they never drift from the module:
-//   - README.md, between <!-- sockets:start --> and <!-- sockets:end -->: the socket roll by loot level
+//   - GAME-RULES.md, between <!-- sockets:start --> and <!-- sockets:end -->: the socket roll by loot level
 //   - ESSENCES.md: every essence (icon, name, level, price, rarity, socket, effect), one section per kind
-//   - README.md, between <!-- essences:start --> and <!-- essences:end -->: the same per kind, a family of kinds
+//   - GAME-RULES.md, between <!-- essences:start --> and <!-- essences:end -->: the same per kind, a family of kinds
 //     that differ only by type (13 damage types, 13 wards, 14 banes, 18 skills, 6 abilities) by one of them
 // Usage: node tools/essences.ts (pnpm essences); pnpm generate runs it too.
 
@@ -10,7 +10,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import {
-  CREATURE_TYPES, DAMAGE_TYPES, DEFAULT_CHANCES, GP_PER_WORTH, KINDS, ROMAN, essenceName, levelOf, rarityOf, socketOdds, tierFor,
+  CREATURE_TYPES, DAMAGE_TYPES, DEFAULT_CHANCES, KINDS, ROMAN, essenceName, levelOf, priceOf, rarityOf, socketOdds, tierFor,
   worthOf,
 } from "../src/catalogue.ts";
 import type { EssenceKind, Slot } from "../src/catalogue.ts";
@@ -28,13 +28,13 @@ const FAMILIES: { match: (k: EssenceKind) => boolean; show: string; others: stri
   { match: (k) => k.id.startsWith("ability-"), show: "ability-str", others: "the same for each ability" },
 ];
 
-const gp = (worth: number) => `${(worth * GP_PER_WORTH).toLocaleString("en-US")} gp`;
+const gp = (n: number) => `${n.toLocaleString("en-US")} gp`;
 
 function rows(kind: EssenceKind): string[] {
   return kind.levels.map((level) => {
     const worth = worthOf(kind, level);
-    const icon = `<img src="icons/essences/${kind.id}-${level}.webp" width="32" alt="">`;
-    return `| ${icon} | ${essenceName(kind, level)} | ${ROMAN[levelOf(worth)]} | ${gp(worth)} (${worth}) | ${RARITY[rarityOf(worth)]} | ${tierFor(worth)} | ${kind.describe(level)} |`;
+    const icon = `<img src="icons/essences/${kind.id}-${level}.webp" width="64" alt="">`;
+    return `| ${icon} | ${essenceName(kind, level)} | ${ROMAN[levelOf(worth)]} | ${gp(priceOf(kind, level))} (${worth}) | ${RARITY[rarityOf(worth)]} | ${tierFor(worth)} | ${kind.describe(level)} |`;
   });
 }
 
@@ -61,7 +61,7 @@ function essencesFile(): string {
     "",
     `Every essence of Beaver's Imbued Gear (${KINDS.reduce((n, k) => n + k.levels.length, 0)}), written by \`pnpm essences\` from`,
     "src/catalogue.ts. The level is a band of worth (I 1, II up to 3, III up to 9, … VII up to 729, VIII above), the orb",
-    "the essence shows and its rarity. Price: 100 gp per worth. Socket: the smallest one it fits (faint up to worth 3, strong up to 81, mythic any).",
+    "the essence shows and its rarity. Price: inside its level's band (I up to 100 gp, II 101–300, III 301–900, … × 3 a level), strong kinds at the top. Socket: the smallest one it fits (faint up to worth 3, strong up to 81, mythic any).",
     "",
   ];
   for (const [slot, title] of SLOTS) {
@@ -95,14 +95,14 @@ function socketsBlock(): string {
 /** replaces a generated block of the README: <!-- name:start --> … <!-- name:end --> */
 function fill(readme: string, name: string, content: string): string {
   const block = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
-  if (!block.test(readme)) throw new Error(`README.md: no <!-- ${name}:start --> … <!-- ${name}:end --> block`);
+  if (!block.test(readme)) throw new Error(`GAME-RULES.md: no <!-- ${name}:start --> … <!-- ${name}:end --> block`);
   return readme.replace(block, `$1\n${content}\n$2`);
 }
 
 fs.writeFileSync(path.join(ROOT, "ESSENCES.md"), essencesFile());
-const readmePath = path.join(ROOT, "README.md");
-let readme = fs.readFileSync(readmePath, "utf8");
+const rulesPath = path.join(ROOT, "GAME-RULES.md");
+let readme = fs.readFileSync(rulesPath, "utf8");
 readme = fill(readme, "essences", readmeBlock());
 readme = fill(readme, "sockets", socketsBlock());
-fs.writeFileSync(readmePath, readme);
-console.log(`essences: ESSENCES.md, the README's essence and socket tables`);
+fs.writeFileSync(rulesPath, readme);
+console.log(`essences: ESSENCES.md, the essence and socket tables of GAME-RULES.md`);

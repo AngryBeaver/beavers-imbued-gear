@@ -29,7 +29,8 @@
     "width": 1,
     "height": 1,
     "disposition": 0,
-    "displayName": 30,
+    "displayName": 50,
+    "displayBars": 0,
     "texture": {
       "src": "icons/tools/smithing/furnace-fire-metal-orange.webp"
     }

@@ -7,8 +7,10 @@
 //   beavers-imbued-gear.unsocket   data.itemKind?, data.breaks?            a filled socket: the essence out (or broken)
 //   beavers-imbued-gear.upgrade    data.itemKind?, data.fromTier?: faint|strong an empty socket one tier up
 //   beavers-imbued-gear.addSocket  data.itemKind?, data.breaks?            a new faint socket (or broken)
-//   beavers-imbued-gear.meld       data.ladder: scaling | capped       the worth ratio (3 / 10) of one essence → the next level
-//   beavers-imbued-gear.fuse                                           Might + Edge → Honed, Spellstrike + Spellbind → Focus (+N)
+//   beavers-imbued-gear.meld       data.ladder?: scaling | capped      the worth ratio (3, 10, …) of one essence → the next level
+//   beavers-imbued-gear.fuse                                           Might + 2 Edge → Honed, Spellstrike + Spellbind → Focus (+N)
+//   beavers-imbued-gear.essences   (a cost, shown only)                what a meld or fuse takes: the code "chosen" adds it on
+//                                                                     the left of the window; the result takes it
 
 import { FUSIONS, MAX_SOCKETS, essenceName, fits, kindOf, meldCount, worthOf } from "./catalogue.ts";
 import type { EssenceKind, Slot } from "./catalogue.ts";
@@ -188,18 +190,19 @@ export function registerKinds(api: any) {
     id: ID("meld"),
     async resolve(ing: Ingredient, actorUuid: string) {
       const actor = await actorOf(actorUuid);
-      const ladder = ing.data?.ladder ?? "scaling";
+      const ladder = ing.data?.ladder;
       const out: Ingredient[] = [];
       for (const e of essencesOf(actor)) {
-        if (e.kind.ladder !== ladder) continue;
+        if (ladder && e.kind.ladder !== ladder) continue;
         const need = meldCount(e.kind, e.level);
         const next = e.kind.levels[e.kind.levels.indexOf(e.level) + 1];
         if (!need || !next || e.qty < need) continue;
         out.push(candidate(ing, `${need} × ${essenceName(e.kind, e.level)} → ${essenceName(e.kind, next)}`, essenceIcon(e.kind, next), {
           owner: actorUuid, inputs: fromStacks(e.items, need), out: { kind: e.kind.id, level: next },
+          takes: [{ kind: e.kind.id, level: e.level, qty: need }],
         }));
       }
-      return resolved(out, `${ing.name}: not enough essences of one kind and level (${ladder === "capped" ? 10 : 3})`);
+      return resolved(out, `${ing.name}: not enough essences of one kind and level (3 of a level, 7 to 10 of a bonus)`);
     },
     apply: each((e) => combine(e.data!.owner, e.data!.inputs, { kind: kindOf(e.data!.out.kind)!, level: e.data!.out.level })),
     revert: each((e) => uncombine(e.undo)),
@@ -211,19 +214,34 @@ export function registerKinds(api: any) {
       const actor = await actorOf(actorUuid);
       const essences = essencesOf(actor);
       const out: Ingredient[] = [];
-      for (const [a, b, to] of FUSIONS) {
-        const fused = kindOf(to)!;
-        for (const x of essences.filter((e) => e.kind.id === a)) {
-          const y = essences.find((e) => e.kind.id === b && e.level === x.level);
-          if (!y) continue;
-          out.push(candidate(ing, `${essenceName(x.kind, x.level)} + ${essenceName(y.kind, y.level)} → ${essenceName(fused, x.level)}`, essenceIcon(fused, x.level), {
-            owner: actorUuid, inputs: [...fromStacks(x.items, 1), ...fromStacks(y.items, 1)], out: { kind: to, level: x.level },
+      for (const fusion of FUSIONS) {
+        const fused = kindOf(fusion.to)!;
+        for (const level of fused.levels) {
+          const parts = fusion.from.map(([id, qty]) => ({ e: essences.find((e) => e.kind.id === id && e.level === level), id, qty }));
+          if (parts.some((p) => !p.e || p.e.qty < p.qty)) continue;
+          const label = parts.map((p) => `${p.qty > 1 ? `${p.qty} × ` : ""}${essenceName(p.e!.kind, level)}`).join(" + ");
+          out.push(candidate(ing, `${label} → ${essenceName(fused, level)}`, essenceIcon(fused, level), {
+            owner: actorUuid, inputs: parts.flatMap((p) => fromStacks(p.e!.items, p.qty)), out: { kind: fusion.to, level },
+            takes: parts.map((p) => ({ kind: p.id, level, qty: p.qty })),
           }));
         }
       }
-      return resolved(out, `${ing.name}: no Might and Edge, or Spellstrike and Spellbind, of the same step`);
+      return resolved(out, `${ing.name}: no Might and two Edge, or Spellstrike and Spellbind, of the same bonus`);
     },
     apply: each((e) => combine(e.data!.owner, e.data!.inputs, { kind: kindOf(e.data!.out.kind)!, level: e.data!.out.level })),
     revert: each((e) => uncombine(e.undo)),
+  });
+
+  // what a meld or fuse takes, on the left of the window: shown and checked only, the result takes it (no apply)
+  api.registerKind({
+    id: ID("essences"),
+    async evaluate(ings: Ingredient[], actorUuid: string) {
+      const actor = await actorOf(actorUuid);
+      const stacks = essencesOf(actor);
+      return ings.map((ing) => {
+        const have = stacks.find((e) => `${e.kind.id}:${e.level}` === ing.ref)?.qty ?? 0;
+        return { ok: have >= ing.qty, have };
+      });
+    },
   });
 }

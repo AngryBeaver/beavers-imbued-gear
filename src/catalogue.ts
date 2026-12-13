@@ -3,8 +3,9 @@
 //
 // An essence does one thing in one kind of item (weapon, armor, gear). Two ladders:
 // - scaling: levels 1–8, melded 3 → 1, worth 3^(level − 1)
-// - capped: +1 / +2 / +3, empowered 10 → 1, worth 2 / 20 / 200 (Honed, Focus, Warding: twice that; Might × 1.5 and
-//   Edge × 0.5, decided 2026-12-13: the attack bonus carries a +N weapon's price, +1 damage is worth what Cold I is)
+// - capped: +1 / +2 / +3, melded 10 → 1, worth 2 / 20 / 200 (Focus, Warding: twice that; Edge × 0.5: +1 damage is
+//   worth what Cold I is). Might 3 / 22 / 220 and Honed 5 / 42 / 420 (decided 2026-12-13): Honed is fused from one
+//   Might and two Edge, so it is worth what goes in; Might +2 is level IV, its first step takes 7
 // - Missile Ward: worth × 3 (2026-12-13), so +2 against ranged stays below Warding +1 (Cloak of Protection) against all
 // The numbers follow the DMG 2024 (rebalanced 2026-12-12): 100 gp per worth, two levels per rarity (common 100 gp,
 // uncommon 400, rare 4000, very rare 40000, legendary 200000), each level's effect priced by DMG items doing the same.
@@ -46,6 +47,10 @@ export interface EssenceKind {
   img: string;
   /** worth relative to the others of its ladder (Honed, Focus, Warding: × 2; Might × 1.5, Edge × 0.5; Missile Ward × 3) */
   worthFactor?: number;
+  /** the worth of each level, instead of the ladder's (Might, Honed) */
+  worths?: Record<number, number>;
+  /** where its price sits in its level's price band (0 … 1, the top is the plain worth × 100 gp); see priceOf */
+  pricePosition?: number;
 }
 
 export const TIERS: Tier[] = ["faint", "strong", "mythic"];
@@ -55,9 +60,45 @@ export const MAX_SOCKETS = 6;
 export const GP_PER_WORTH = 100;
 export const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
+/**
+ * The price bands (decided 2026-12-13): a level's prices lie above the top of the level below and up to the worth of a
+ * plain essence of that level × 100 gp (I: up to 100 gp, II: 101–300, III: 301–900 …), so the price tells the level.
+ * Inside its band a kind sits at its pricePosition: Vitality I 50 gp, Vitality II 200 gp. Three Vitality I (150 gp) melded
+ * give a Vitality II worth 200 gp: the extra pays for the sockets saved and the luck of finding three of a kind.
+ * Price only: the level, the socket, the rarity and the melding stay by worth.
+ */
+export function priceTop(level: number): number {
+  return GP_PER_WORTH * 3 ** (level - 1);
+}
+
+export function priceBottom(level: number): number {
+  return level <= 1 ? 0 : priceTop(level - 1);
+}
+
+/** a price rounded up: to 10 gp below 1000, to 100 gp above (every band's top is a multiple of it, so it stays inside) */
+function roundUp(gp: number): number {
+  const step = gp < 1000 ? 10 : 100;
+  return Math.ceil(gp / step - 1e-9) * step;
+}
+
+/**
+ * The price of an essence in gp: the worth × 100 gp, or by its place in its level's band. Two rules always hold (decided
+ * 2026-12-13), checked by tools/generate.ts: the price lies in its level's band, and it is at least what the essences
+ * melded into it cost (3 × the step before, 10 × for a +N).
+ */
+export function priceOf(kind: EssenceKind, level: number): number {
+  const worth = worthOf(kind, level);
+  if (kind.pricePosition === undefined) return worth * GP_PER_WORTH;
+  const l = levelOf(worth);
+  const inBand = priceBottom(l) + (priceTop(l) - priceBottom(l)) * kind.pricePosition;
+  const i = kind.levels.indexOf(level);
+  const melded = i > 0 ? meldCount(kind, kind.levels[i - 1])! * priceOf(kind, kind.levels[i - 1]) : 0;
+  return roundUp(Math.max(inBand, melded));
+}
+
 export function worthOf(kind: EssenceKind, level: number): number {
   const base = kind.ladder === "capped" ? [0, 2, 20, 200][level] : 3 ** (level - 1);
-  return base * (kind.worthFactor ?? 1);
+  return kind.worths?.[level] ?? base * (kind.worthFactor ?? 1);
 }
 
 /** the most worth a level holds (decided 2026-12-13): the worth of a plain essence of that level, so a plain level n is
@@ -189,8 +230,12 @@ export const CREATURE_TYPES: Record<string, string> = {
 
 const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 
-function capped(id: string, name: string, slot: Slot, img: string, what: string, changes: (n: number) => Change[], worthFactor?: number): EssenceKind {
-  return { id, name, slot, ladder: "capped", levels: CAPPED, img, worthFactor, describe: (n) => `${what} ${sign(n)}.`, changes };
+function capped(id: string, name: string, slot: Slot, img: string, what: string, changes: (n: number) => Change[],
+  worth?: number | Record<number, number>): EssenceKind {
+  const kind: EssenceKind = { id, name, slot, ladder: "capped", levels: CAPPED, img, describe: (n) => `${what} ${sign(n)}.`, changes };
+  if (typeof worth === "number") kind.worthFactor = worth;
+  else if (worth) kind.worths = worth;
+  return kind;
 }
 
 function scaling(id: string, name: string, slot: Slot, img: string, levels: number[], describe: (l: number) => string,
@@ -209,11 +254,11 @@ function buildKinds(): EssenceKind[] {
 
   // weapon
   kinds.push(capped("might", "Might", "weapon", "icons/skills/melee/hand-grip-sword-orange.webp", "Attack rolls with this weapon",
-    (n) => [{ on: "item", key: "activities[attack].attack.bonus", type: "add", value: `+${n}` }], 1.5));
+    (n) => [{ on: "item", key: "activities[attack].attack.bonus", type: "add", value: `+${n}` }], { 1: 3, 2: 22, 3: 220 }));
   kinds.push(capped("edge", "Edge", "weapon", "icons/weapons/swords/sword-guard-steel-green.webp", "Damage rolls with this weapon",
     (n) => [{ on: "item", key: "system.damage.bonus", type: "add", value: `+${n}` }], 0.5));
   kinds.push(capped("honed", "Honed", "weapon", "icons/weapons/swords/sword-guard-flanged-purple.webp", "Attack and damage rolls with this weapon (magical bonus)",
-    (n) => [{ on: "item", key: "system.magicalBonus", type: "add", value: n }], 2));
+    (n) => [{ on: "item", key: "system.magicalBonus", type: "add", value: n }], { 1: 5, 2: 42, 3: 420 }));
   for (const [type, d] of Object.entries(DAMAGE_TYPES)) {
     kinds.push(scaling(type, d.name, "weapon", d.img, ALL,
       (l) => `A hit with this weapon deals ${EXTRA_DAMAGE[l]} extra ${type} damage.`,
@@ -301,7 +346,20 @@ function damagePart(formula: string, type: string) {
     : { custom: { enabled: true, formula }, types: [type] };
 }
 
-export const KINDS: EssenceKind[] = buildKinds();
+/**
+ * Price positions (decided 2026-12-13), only for plain ladders (worth 3^(level − 1)): what is strong for its level keeps
+ * the top of the band (Blur, Spell Slot, Force, Radiant), what is narrow or often resisted is cheaper.
+ */
+function pricePositionOf(kind: EssenceKind): number | undefined {
+  if (kind.ladder !== "scaling" || kind.worthFactor !== undefined) return undefined;
+  const id = kind.id;
+  if (["blur", "spellslot", "force", "radiant"].includes(id)) return undefined;
+  if (id === "vitality" || id.startsWith("skill-")) return 0.5;
+  if (id === "poison" || id.startsWith("bane-") || id.startsWith("ability-") || ["swimming", "climbing", "darkvision"].includes(id)) return 0.6;
+  return 0.8;
+}
+
+export const KINDS: EssenceKind[] = buildKinds().map((k) => ({ ...k, pricePosition: pricePositionOf(k) }));
 const BY_ID = new Map(KINDS.map((k) => [k.id, k]));
 
 export function kindOf(id: string): EssenceKind | undefined {
@@ -334,6 +392,16 @@ export interface Filled {
 export interface Socket {
   tier: Tier;
   essence?: Filled | null;
+}
+
+/** the price in gp of what the sockets hold */
+export function priceOfSockets(sockets: Socket[]): number {
+  let gp = 0;
+  for (const s of sockets) {
+    const kind = s.essence ? kindOf(s.essence.kind) : undefined;
+    if (kind) gp += priceOf(kind, s.essence!.level);
+  }
+  return gp;
 }
 
 export function worthOfSockets(sockets: Socket[]): number {
@@ -402,5 +470,8 @@ export function rollSockets(chances: SocketChances, level: number, random: () =>
   });
 }
 
-/** two capped essences of the same step that fuse into one (worth stays the same, one socket is saved) */
-export const FUSIONS: [string, string, string][] = [["might", "edge", "honed"], ["spellstrike", "spellbind", "focus"]];
+/** capped essences of the same step that fuse into one that does both: [kind, how many][] → kind (worth at least what goes in) */
+export const FUSIONS: { from: [string, number][]; to: string }[] = [
+  { from: [["might", 1], ["edge", 2]], to: "honed" },
+  { from: [["spellstrike", 1], ["spellbind", 1]], to: "focus" },
+];

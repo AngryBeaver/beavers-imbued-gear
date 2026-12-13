@@ -12,7 +12,7 @@
   "img": "modules/beavers-imbued-gear/icons/essences/honed-1.webp",
   "system": {
     "description": {
-      "value": "<p>Attack and damage rolls with this weapon (magical bonus) +1.</p><p><em>Fits weapons; level III, worth 4.</em></p>"
+      "value": "<p>Attack and damage rolls with this weapon (magical bonus) +1.</p><p><em>Fits weapons; level III, worth 5.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,7 +24,7 @@
       "units": "lb"
     },
     "price": {
-      "value": 400,
+      "value": 500,
       "denomination": "gp"
     },
     "rarities": [

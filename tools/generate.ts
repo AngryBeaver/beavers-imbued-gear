@@ -8,7 +8,7 @@ import { createHash } from "crypto";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { KINDS, essenceName, levelOf, worthOf } from "../src/catalogue.ts";
+import { FUSIONS, KINDS, essenceName, kindOf, levelOf, meldCount, priceBottom, priceOf, priceTop, worthOf } from "../src/catalogue.ts";
 import type { Slot } from "../src/catalogue.ts";
 import { essenceItemData } from "../src/dnd5e.ts";
 import { iconFile } from "./icons.ts";
@@ -29,7 +29,33 @@ for (const kind of KINDS) {
     const from = levelOf(worthOf(kind, kind.levels[i]));
     const to = levelOf(worthOf(kind, next));
     if (to <= from) throw new Error(`${essenceName(kind, kind.levels[i])} → ${essenceName(kind, next)} stays at level ${from}`);
+    // at least 3 essences for each level gained (decided 2026-12-13)
+    const count = meldCount(kind, kind.levels[i])!;
+    if (count < 3 * (to - from)) throw new Error(`${essenceName(kind, kind.levels[i])} → ${essenceName(kind, next)}: ${count} for ${to - from} levels, at least ${3 * (to - from)}`);
+    // melding never loses gold: the next costs at least what goes in
+    const gpIn = count * priceOf(kind, kind.levels[i]);
+    if (priceOf(kind, next) < gpIn) throw new Error(`${essenceName(kind, next)}: ${priceOf(kind, next)} gp, less than the ${gpIn} gp melded into it`);
   });
+}
+
+// a fuse never loses gold either: the fused essence costs at least what goes in
+for (const fusion of FUSIONS) {
+  const to = kindOf(fusion.to)!;
+  for (const level of to.levels) {
+    const gpIn = fusion.from.reduce((sum, [id, qty]) => sum + qty * priceOf(kindOf(id)!, level), 0);
+    if (priceOf(to, level) < gpIn) throw new Error(`${essenceName(to, level)}: ${priceOf(to, level)} gp, less than the ${gpIn} gp fused into it`);
+  }
+}
+
+// every price lies in its level's band (decided 2026-12-13): the price tells the level
+for (const kind of KINDS) {
+  for (const level of kind.levels) {
+    const l = levelOf(worthOf(kind, level));
+    const gp = priceOf(kind, level);
+    if (gp <= priceBottom(l) || (l < 8 && gp > priceTop(l))) {
+      throw new Error(`${essenceName(kind, level)}: ${gp} gp is outside level ${l}'s prices (${priceBottom(l)} < price ≤ ${priceTop(l)})`);
+    }
+  }
 }
 
 const dir = path.join(ROOT, "packs-src", PACK);
@@ -117,7 +143,7 @@ fs.writeFileSync(path.join(forgeDir, "actor-forge.json"), JSON.stringify({
     attributes: { hp: { value: 100, max: 100 }, ac: { flat: 19, calc: "flat" } },
     details: { biography: { value: "<p>A forge. Next to it a character can add a socket to an item or upgrade an empty one: right-click the forge. Place it wherever the party may improve its gear.</p>" } },
   },
-  prototypeToken: { name: "Forge", actorLink: false, width: 1, height: 1, disposition: 0, displayName: 30, texture: { src: FORGE_IMG } },
+  prototypeToken: { name: "Forge", actorLink: false, width: 1, height: 1, disposition: 0, displayName: 50, displayBars: 0, texture: { src: FORGE_IMG } },
   items: [], effects: [], ownership: { default: 0 },
   flags: { [NS]: { forge: true } },
 }, null, 2) + "\n");
@@ -206,19 +232,14 @@ const RECIPE_DEFS: RecipeDef[] = [
     instruction: `<p>Only at a forge: right-click a forge next to you. An item gets a new faint socket (at most 6) for 1000 gp. DC 12 + 3 for each socket the item already has. There is a 1% chance the item breaks: it is gone, every essence in it comes back. ${work}${noChecks}</p>`,
   },
   {
-    name: "Meld Essences", img: "icons/magic/fire/orb-vortex.webp", kind: "meld", data: { ladder: "scaling" },
-    label: "3 essences of one kind and level → one of the next level",
-    instruction: `<p>Three essences of the same kind and level become one of the next level (each level is worth three of the one before). ${meldCheck}${noChecks}</p>`,
-  },
-  {
-    name: "Empower Essence", img: "icons/magic/unholy/orb-glowing-yellow-purple.webp", kind: "meld", data: { ladder: "capped" },
-    label: "10 bonus essences of one kind → one with the next bonus (+1 → +2 → +3)",
-    instruction: `<p>Ten bonus essences of the same kind and step (Might, Edge, Honed, Warding, Resolve, Spellstrike, Spellbind, Focus) become one of the next step, up to +3: like a +N magic item, each step is worth ten of the one before. ${meldCheck}${noChecks}</p>`,
+    name: "Meld Essences", img: "icons/magic/fire/orb-vortex.webp", kind: "meld", data: {},
+    label: "Essences of one kind and level → one of the next level",
+    instruction: `<p>Essences of the same kind and level become one of the next level: three of a level (each level is worth three of the one before), ten of a bonus essence (+1 → +2 → +3: like a +N magic item, each step is worth ten of the one before; Might +1 → +2 seven, Honed +1 → +2 eight). ${meldCheck}${noChecks}</p>`,
   },
   {
     name: "Fuse Essences", img: "icons/magic/holy/yin-yang-balance-symbol.webp", kind: "fuse",
-    label: "Might and Edge of the same bonus → Honed; Spellstrike and Spellbind → Focus",
-    instruction: `<p>Two bonus essences of the same step become one that does both, in one socket: Might and Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). ${meldCheck}${noChecks}</p>`,
+    label: "Might and two Edge of the same bonus → Honed; Spellstrike and Spellbind → Focus",
+    instruction: `<p>Bonus essences of the same step become one that does both, in one socket: one Might and two Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). ${meldCheck}${noChecks}</p>`,
   },
 ];
 

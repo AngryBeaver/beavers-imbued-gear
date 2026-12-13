@@ -2,7 +2,7 @@
 // meld). Each operation returns what undoes it: crafting reverts a result when the crafting fails after it was given.
 
 import {
-  DEFAULT_CHANCES, MAX_SOCKETS, TIERS, essenceName, fits, kindOf, lootLevelOf, nextTier, rollSockets, worthOf, worthOfSockets,
+  DEFAULT_CHANCES, MAX_SOCKETS, TIERS, essenceName, fits, kindOf, lootLevelOf, nextTier, priceOfSockets, rollSockets, worthOf, worthOfSockets,
 } from "./catalogue.ts";
 import type { EssenceKind, Filled, Socket, SocketChances, Tier } from "./catalogue.ts";
 import { MODULE, baseOf, effectData, essenceItemData, essenceOf, slotOf, valueUpdate } from "./dnd5e.ts";
@@ -99,7 +99,7 @@ async function writeSockets(item: any, sockets: Socket[]) {
   await item.update({
     [`flags.${MODULE}.sockets`]: sockets,
     [`flags.${MODULE}.base`]: worth > 0 ? base : null,
-    ...valueUpdate(worth, base),
+    ...valueUpdate(item, worth, priceOfSockets(sockets), base),
   });
 }
 

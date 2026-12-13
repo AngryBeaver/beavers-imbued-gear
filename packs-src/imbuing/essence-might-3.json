@@ -7,12 +7,12 @@
   "ownership": {
     "default": 0
   },
-  "name": "Might Essence VII",
+  "name": "Might Essence VI",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/might-3.webp",
   "system": {
     "description": {
-      "value": "<p>Attack rolls with this weapon +3.</p><p><em>Fits weapons; level VII, worth 300.</em></p>"
+      "value": "<p>Attack rolls with this weapon +3.</p><p><em>Fits weapons; level VI, worth 220.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 30000,
+      "value": 22000,
       "denomination": "gp"
     },
     "rarities": [
       "veryRare"
     ],
-    "identifier": "might-essence-vii",
+    "identifier": "might-essence-vi",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

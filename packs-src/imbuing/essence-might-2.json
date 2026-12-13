@@ -7,12 +7,12 @@
   "ownership": {
     "default": 0
   },
-  "name": "Might Essence V",
+  "name": "Might Essence IV",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/might-2.webp",
   "system": {
     "description": {
-      "value": "<p>Attack rolls with this weapon +2.</p><p><em>Fits weapons; level V, worth 30.</em></p>"
+      "value": "<p>Attack rolls with this weapon +2.</p><p><em>Fits weapons; level IV, worth 22.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 3000,
+      "value": 2200,
       "denomination": "gp"
     },
     "rarities": [
       "rare"
     ],
-    "identifier": "might-essence-v",
+    "identifier": "might-essence-iv",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

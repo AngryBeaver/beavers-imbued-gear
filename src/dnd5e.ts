@@ -1,7 +1,7 @@
 // The dnd5e part (dnd5e 6 on Foundry 14): which items take sockets, how an essence becomes an effect, rarity and
 // price. Other systems would get a file like this one.
 
-import { GP_PER_WORTH, ROMAN, essenceName, kindOf, levelOf, rarityOf, worthOf } from "./catalogue.ts";
+import { ROMAN, essenceName, kindOf, levelOf, priceOf, rarityOf, worthOf } from "./catalogue.ts";
 import type { EssenceKind, Rarity, Slot } from "./catalogue.ts";
 
 export const MODULE = "beavers-imbued-gear";
@@ -42,8 +42,6 @@ export function effectData(kind: EssenceKind, level: number, socket: number): Re
   const changes = (enchant ? onItem : onActor).map((c) => ({
     key: c.key, type: c.type, value: typeof c.value === "object" ? c.value : String(c.value), ...(c.phase ? { phase: c.phase } : {}),
   }));
-  // magical bonuses count only on a magical item (dnd5e: magicAvailable)
-  if (enchant) changes.push({ key: "system.properties", type: "add", value: "mgc" });
   return {
     name: essenceName(kind, level),
     img: essenceIcon(kind, level),
@@ -60,23 +58,51 @@ export interface Base {
   rarities: string[];
   price: number;
   denomination: string;
+  /** magical before the first essence (a +1 sword) */
+  magical?: boolean;
 }
 
 export function baseOf(item: any): Base {
   const system = item.system ?? {};
-  return { rarities: [...(system.rarities ?? [])], price: system.price?.value ?? 0, denomination: system.price?.denomination ?? "gp" };
+  return {
+    rarities: [...(system.rarities ?? [])], price: system.price?.value ?? 0, denomination: system.price?.denomination ?? "gp",
+    magical: hasMagic(item),
+  };
 }
 
-/** price and rarity of an item by the worth imbued in it */
-export function valueUpdate(worth: number, base: Base): Record<string, any> {
+/** the item's own properties (its source, not what effects add) */
+function ownProperties(item: any): string[] {
+  const p = item?._source?.system?.properties ?? item?.system?.properties ?? [];
+  return [...p];
+}
+
+function hasMagic(item: any): boolean {
+  return ownProperties(item).includes("mgc");
+}
+
+/** an item becomes magical (dnd5e "mgc": past resistance to nonmagical attacks, and magical bonuses count) when what is
+ *  imbued in it reaches level III, worth 4 (decided 2026-12-13); a magical item stays magical */
+export const MAGIC_FROM_WORTH = 4;
+
+function magicUpdate(item: any, worth: number, base: Base): Record<string, any> {
+  const own = ownProperties(item).filter((p) => p !== "mgc");
+  // items imbued before 1.0.1 have no base.magical: their mgc came from an effect, so their own mgc is the base's
+  const baseMagical = base.magical ?? hasMagic(item);
+  return { "system.properties": baseMagical || worth >= MAGIC_FROM_WORTH ? [...own, "mgc"] : own };
+}
+
+/** rarity by the worth imbued in an item, price by the base price and the price of its essences (gp), magic by the worth */
+export function valueUpdate(item: any, worth: number, gp: number, base: Base): Record<string, any> {
   const rarity: Rarity = rarityOf(worth);
-  if (!rarity) return { "system.rarities": base.rarities, "system.price.value": base.price, "system.price.denomination": base.denomination };
+  const magic = magicUpdate(item, worth, base);
+  if (!rarity) return { "system.rarities": base.rarities, "system.price.value": base.price, "system.price.denomination": base.denomination, ...magic };
   // the essences in gold; the base price converted to gold (dnd5e: conversion = coins per gold piece)
   const conversion = (globalThis as any).CONFIG?.DND5E?.currencies?.[base.denomination]?.conversion || 1;
   return {
     "system.rarities": [rarity],
-    "system.price.value": Math.round((base.price / conversion + worth * GP_PER_WORTH) * 100) / 100,
+    "system.price.value": Math.round((base.price / conversion + gp) * 100) / 100,
     "system.price.denomination": "gp",
+    ...magic,
   };
 }
 
@@ -94,7 +120,7 @@ export function essenceItemData(kind: EssenceKind, level: number): Record<string
       type: { value: ESSENCE_TYPE, subtype: "" },
       quantity: 1,
       weight: { value: 0, units: "lb" },
-      price: { value: worth * GP_PER_WORTH, denomination: "gp" },
+      price: { value: priceOf(kind, level), denomination: "gp" },
       rarities: rarity ? [rarity] : [],
     },
     flags: { [MODULE]: { essence: { kind: kind.id, level } } },

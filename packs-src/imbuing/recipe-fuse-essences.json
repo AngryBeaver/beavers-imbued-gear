@@ -5,10 +5,10 @@
   "type": "loot",
   "img": "icons/magic/holy/yin-yang-balance-symbol.webp",
   "folder": "bim0953f17c2b9fc",
-  "sort": 900,
+  "sort": 800,
   "system": {
     "description": {
-      "value": "<p>Two bonus essences of the same step become one that does both, in one socket: Might and Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+      "value": "<p>Bonus essences of the same step become one that does both, in one socket: one Might and two Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
       "chat": ""
     },
     "identifier": "fuse-essences",
@@ -50,7 +50,7 @@
         "version": 5,
         "kind": "recipe",
         "folder": "Imbuing",
-        "instruction": "<p>Two bonus essences of the same step become one that does both, in one socket: Might and Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+        "instruction": "<p>Bonus essences of the same step become one that does both, in one socket: one Might and two Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
         "activation": [
           "craftingWindow"
         ],
@@ -68,7 +68,7 @@
                 "kind": "beavers-imbued-gear.fuse",
                 "ref": "beavers-imbued-gear.fuse",
                 "qty": 1,
-                "name": "Might and Edge of the same bonus → Honed; Spellstrike and Spellbind → Focus",
+                "name": "Might and two Edge of the same bonus → Honed; Spellstrike and Spellbind → Focus",
                 "img": "icons/magic/holy/yin-yang-balance-symbol.webp",
                 "data": {}
               }

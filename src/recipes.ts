@@ -9,8 +9,8 @@
 // The setting noChecks: the step is one increment step instead (IncrementStep, no roll), everything just works.
 // Numbers: FEATURES.md 5.
 
-import { kindOf, levelOf, worthOf } from "./catalogue.ts";
-import { MODULE, essenceOf } from "./dnd5e.ts";
+import { essenceName, kindOf, levelOf, worthOf } from "./catalogue.ts";
+import { MODULE, essenceIcon, essenceOf } from "./dnd5e.ts";
 import { socketsOf } from "./sockets.ts";
 
 const g = () => globalThis as any;
@@ -94,6 +94,22 @@ async function maybeBreaks(ctx: Ctx, ing: Ingredient, preview: boolean) {
   ctx.note(`${item?.name ?? "The item"} breaks; every essence in it comes back.`);
 }
 
+/**
+ * a meld or fuse looks like a recipe: what it takes on the left (a cost of kind essences, shown only), the essence it
+ * gives on the right
+ */
+function showAsRecipe(ctx: Ctx, ing: Ingredient, kind: any, data: any) {
+  for (const t of data.takes ?? []) {
+    const from = kindOf(t.kind);
+    if (!from) continue;
+    ctx.costs.add({
+      kind: `${MODULE}.essences`, ref: `${t.kind}:${t.level}`, qty: t.qty, name: essenceName(from, t.level), img: essenceIcon(from, t.level),
+    });
+  }
+  ing.name = essenceName(kind, data.out.level);
+  ing.img = essenceIcon(kind, data.out.level);
+}
+
 /** moment "chosen" (the hook): sets the check and the price by the chosen result */
 export async function prepare(ctx: Ctx, ing: Ingredient, section: string, preview: boolean) {
   if (section !== "results" || !ing.kind.startsWith(`${MODULE}.`)) return;
@@ -114,9 +130,10 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
     return;
   }
   if (op === "meld" || op === "fuse") {
-    if (noChecks) return void (ctx.checks = NO_ROLL);
     const kind = kindOf(data.out?.kind);
     if (!kind) return;
+    showAsRecipe(ctx, ing, kind, data);
+    if (noChecks) return void (ctx.checks = NO_ROLL);
     const worth = worthOf(kind, data.out.level);
     ctx.checks = only({ type: "SkillTest", data: { dc: 5 + 2 * levelOf(worth), skill: "arc" } });
     return;

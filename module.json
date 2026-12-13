@@ -13,12 +13,17 @@
     {
       "type": "cover",
       "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/inventory.png",
-      "caption": "A Fighter's gear with sockets: a lucky longsword with a fire and a Might essence, a warded chain mail, an amulet"
+      "caption": "A Fighter's gear with sockets: a lucky longsword with a fire and a Might essence, a radiant greatsword, a warded chain mail"
     },
     {
       "type": "screenshot",
       "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/sockets-tab.png",
       "caption": "The Sockets tab: each socket, its essence and what it does; Imbue and Unsocket"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/crafting-imbue.png",
+      "caption": "Imbue Armor: the essence goes into the weakest free socket it fits"
     },
     {
       "type": "screenshot",
@@ -28,7 +33,17 @@
     {
       "type": "screenshot",
       "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/crafting-fuse.png",
-      "caption": "Fuse Essences: Might and Edge become Honed, attack and damage in one socket"
+      "caption": "Fuse Essences: one Might and two Edge become Honed, attack and damage in one socket"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/forge-menu.png",
+      "caption": "At a forge: right-click it to add or upgrade a socket"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/forge-window.png",
+      "caption": "Add Socket with the forge filled in"
     },
     {
       "type": "screenshot",

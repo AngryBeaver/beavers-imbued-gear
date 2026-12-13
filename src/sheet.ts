@@ -5,8 +5,8 @@
 //   worth, and buttons that start this module's recipes for exactly that item or socket (kinds.ts: focus)
 // - E: small socket rings next to each item in the actor's inventory
 
-import { GP_PER_WORTH, essenceName, kindOf, nextTier, rarityOf, worthOf, worthOfSockets } from "./catalogue.ts";
-import type { Socket, Tier } from "./catalogue.ts";
+import { essenceName, kindOf, nextTier, priceOf, rarityOf, worthOf, worthOfSockets } from "./catalogue.ts";
+import type { EssenceKind, Socket, Tier } from "./catalogue.ts";
 import { MODULE, essenceIcon, essenceOf, slotOf } from "./dnd5e.ts";
 import { withFocus } from "./kinds.ts";
 import { rollFor, socketsOf } from "./sockets.ts";
@@ -105,15 +105,15 @@ function recipeEntry(name: string): any {
 }
 
 /** "worth 3 · 300 gp" (the level is in the name) */
-function worthLine(worth: number): string {
-  return `worth ${worth} · ${(worth * GP_PER_WORTH).toLocaleString()} gp`;
+function worthLine(kind: EssenceKind, level: number): string {
+  return `worth ${worthOf(kind, level)} · ${priceOf(kind, level).toLocaleString()} gp`;
 }
 
 function socketRow(item: any, s: Socket, index: number, canAct: boolean): string {
   const kind = s.essence ? kindOf(s.essence.kind) : undefined;
   const title = kind ? essenceName(kind, s.essence!.level) : "Empty";
   const detail = kind
-    ? `${escape(kind.describe(s.essence!.level))} · ${worthLine(worthOf(kind, s.essence!.level))}`
+    ? `${escape(kind.describe(s.essence!.level))} · ${worthLine(kind, s.essence!.level)}`
     : `${FITS[s.tier]}${nextTier(s.tier) ? ` · a forge can make it ${nextTier(s.tier)}` : ""}`;
   const buttons = canAct
     ? actionsFor(item, s, index).map((a, i) => `<button type="button" class="${MODULE}-act${a.gold ? " gold" : ""}" data-socket="${index}" data-act="${i}">`
