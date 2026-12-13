@@ -8,7 +8,7 @@
   "sort": 500,
   "system": {
     "description": {
-      "value": "<p>An empty socket becomes stronger: faint → strong (DC 15, 200 gp) or strong → mythic (DC 20, 2000 gp). A check with the tool that fits the item: Smith's Tools (metal weapons and armor), Leatherworker's Tools (leather, hide, clothing, whips, slings), Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear). Without the tool a check of its ability, DC +3. On a fail half the price is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+      "value": "<p>Only at a forge: right-click a forge next to you. An empty socket becomes stronger: faint → strong (DC 15, 200 gp) or strong → mythic (DC 20, 2000 gp). A check with the tool that fits the item: Smith's Tools (metal weapons and armor), Leatherworker's Tools (leather, hide, clothing, whips, slings), Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear). Without the tool a check of its ability, DC +3. On a fail half the price is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
       "chat": ""
     },
     "identifier": "upgrade-socket",
@@ -50,15 +50,44 @@
         "version": 5,
         "kind": "recipe",
         "folder": "Imbuing",
-        "instruction": "<p>An empty socket becomes stronger: faint → strong (DC 15, 200 gp) or strong → mythic (DC 20, 2000 gp). A check with the tool that fits the item: Smith's Tools (metal weapons and armor), Leatherworker's Tools (leather, hide, clothing, whips, slings), Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear). Without the tool a check of its ability, DC +3. On a fail half the price is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+        "instruction": "<p>Only at a forge: right-click a forge next to you. An empty socket becomes stronger: faint → strong (DC 15, 200 gp) or strong → mythic (DC 20, 2000 gp). A check with the tool that fits the item: Smith's Tools (metal weapons and armor), Leatherworker's Tools (leather, hide, clothing, whips, slings), Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear). Without the tool a check of its ability, DC +3. On a fail half the price is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
         "activation": [
-          "craftingWindow"
+          "tokenContext"
         ],
         "modules": [
           "beavers-imbued-gear"
         ],
         "time": "instantly",
-        "requires": [],
+        "requires": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "anyOf",
+                "ref": "Compendium.beavers-imbued-gear.imbuing.Item.bima44cdf75c1434",
+                "qty": 1,
+                "name": "A forge next to you",
+                "img": "icons/tools/smithing/furnace-fire-metal-orange.webp",
+                "data": {
+                  "component": {
+                    "id": "bima44cdf75c1434",
+                    "uuid": "Compendium.beavers-imbued-gear.imbuing.Item.bima44cdf75c1434",
+                    "img": "icons/tools/smithing/furnace-fire-metal-orange.webp",
+                    "name": "A forge next to you",
+                    "type": "AnyOf",
+                    "quantity": 1,
+                    "itemType": "loot",
+                    "flags": {
+                      "beavers-crafting": {
+                        "anyOfTarget": "actors"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
         "costs": [],
         "results": [
           {

@@ -15,7 +15,7 @@
       "value": "<p>Cold damage you take is reduced by 3.</p><p><em>Fits armor and shields; level I, worth 1.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

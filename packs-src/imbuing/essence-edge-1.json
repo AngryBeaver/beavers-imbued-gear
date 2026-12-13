@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Edge Essence +1",
+  "name": "Edge Essence I",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/edge-1.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Damage rolls with this weapon +1.</p><p><em>Fits weapons; level I, worth 1.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "common"
     ],
-    "identifier": "edge-essence-1",
+    "identifier": "edge-essence-i",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

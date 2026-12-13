@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Spellstrike Essence +1",
+  "name": "Spellstrike Essence II",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/spellstrike-1.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Spell attack rolls +1.</p><p><em>Fits worn gear; level II, worth 2.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "uncommon"
     ],
-    "identifier": "spellstrike-essence-1",
+    "identifier": "spellstrike-essence-ii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

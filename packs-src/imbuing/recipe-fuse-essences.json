@@ -68,7 +68,7 @@
                 "kind": "beavers-imbued-gear.fuse",
                 "ref": "beavers-imbued-gear.fuse",
                 "qty": 1,
-                "name": "Might +N and Edge +N → Honed +N; Spellstrike +N and Spellbind +N → Focus +N",
+                "name": "Might and Edge of the same bonus → Honed; Spellstrike and Spellbind → Focus",
                 "img": "icons/magic/holy/yin-yang-balance-symbol.webp",
                 "data": {}
               }

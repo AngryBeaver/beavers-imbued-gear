@@ -15,7 +15,7 @@
       "value": "<p>Medicine checks +5.</p><p><em>Fits worn gear; level II, worth 3.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

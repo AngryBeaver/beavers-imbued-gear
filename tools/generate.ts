@@ -79,6 +79,50 @@ KINDS.forEach((kind, k) => {
 
 const RECIPES = folder("Recipes", 100);
 
+/* ---------------------------------------------------------------- */
+/*  The forge: Add Socket and Upgrade Socket only next to one         */
+/* ---------------------------------------------------------------- */
+
+// any token whose actor is flagged as a forge or whose name says "forge" (api.isForge); the compendium "Forges" has one
+const FORGE_IMG = "icons/tools/smithing/furnace-fire-metal-orange.webp";
+const FORGE_ANYOF_ID = id("anyof-forge");
+const FORGE_ANYOF_NAME = "A forge next to you";
+write("anyof-forge.json", {
+  _id: FORGE_ANYOF_ID, _key: `!items!${FORGE_ANYOF_ID}`, name: FORGE_ANYOF_NAME, type: "loot", img: FORGE_IMG, folder: RECIPES, sort: 1000,
+  system: {
+    description: { value: "<p>A forge next to you: a token whose name says Forge, or the Forge of this module's compendium.</p>", chat: "" },
+    identifier: "a-forge-next-to-you", source: SOURCE, quantity: 1, weight: { value: 0, units: "lb" }, price: { value: 0, denomination: "gp" },
+    rarities: [], identified: true, unidentified: { description: "" }, container: null, type: { value: "", subtype: "" }, properties: [],
+  },
+  effects: [], ownership: { default: 0 },
+  flags: { "beavers-crafting": { subtype: "AnyOf", anyOf: { macro: `return game.modules.get("${NS}")?.api?.isForge(actor, token) ?? false;`, target: "actors" } } },
+});
+const FORGE_UUID = `Compendium.${NS}.${PACK}.Item.${FORGE_ANYOF_ID}`;
+const FORGE_OPTION = {
+  kind: "anyOf", ref: FORGE_UUID, qty: 1, name: FORGE_ANYOF_NAME, img: FORGE_IMG,
+  data: { component: {
+    id: FORGE_ANYOF_ID, uuid: FORGE_UUID, img: FORGE_IMG, name: FORGE_ANYOF_NAME, type: "AnyOf", quantity: 1, itemType: "loot",
+    flags: { "beavers-crafting": { anyOfTarget: "actors" } },
+  } },
+};
+
+// the compendium "Forges": a forge for the GM to place on a scene
+const forgeDir = path.join(ROOT, "packs-src", "forges");
+fs.rmSync(forgeDir, { recursive: true, force: true });
+fs.mkdirSync(forgeDir, { recursive: true });
+const FORGE_ACTOR_ID = id("actor-forge");
+fs.writeFileSync(path.join(forgeDir, "actor-forge.json"), JSON.stringify({
+  _id: FORGE_ACTOR_ID, _key: `!actors!${FORGE_ACTOR_ID}`, name: "Forge", type: "npc", img: FORGE_IMG, folder: null, sort: 0,
+  system: {
+    attributes: { hp: { value: 100, max: 100 }, ac: { flat: 19, calc: "flat" } },
+    details: { biography: { value: "<p>A forge. Next to it a character can add a socket to an item or upgrade an empty one: right-click the forge. Place it wherever the party may improve its gear.</p>" } },
+  },
+  prototypeToken: { name: "Forge", actorLink: false, width: 1, height: 1, disposition: 0, displayName: 30, texture: { src: FORGE_IMG } },
+  items: [], effects: [], ownership: { default: 0 },
+  flags: { [NS]: { forge: true } },
+}, null, 2) + "\n");
+
+
 interface RecipeDef {
   name: string;
   img: string;
@@ -88,6 +132,8 @@ interface RecipeDef {
   data?: Record<string, unknown>;
   costs?: object[];
   instruction: string;
+  /** only at a forge: started by right-clicking a forge token next to you (decided 2026-12-13) */
+  forge?: boolean;
 }
 
 function recipe(def: RecipeDef, sort: number): Doc {
@@ -97,11 +143,11 @@ function recipe(def: RecipeDef, sort: number): Doc {
     kind: "recipe",
     folder: "Imbuing",
     instruction: def.instruction,
-    activation: ["craftingWindow"],
+    activation: def.forge ? ["tokenContext"] : ["craftingWindow"],
     modules: [NS],
     // one step: the check (with the setting noChecks one increment step), done at once
     time: "instantly",
-    requires: [],
+    requires: def.forge ? [{ id: "1", options: [FORGE_OPTION] }] : [],
     costs: (def.costs ?? []).map((c, i) => ({ id: String(i + 1), options: [c] })),
     results: [{ id: "1", options: [{ kind: `${NS}.${def.kind}`, ref: `${NS}.${def.kind}`, qty: 1, name: def.label, img: def.img, data: def.data ?? {} }] }],
     // the module's hook "beavers-crafting.chosen" sets the real check when the result is chosen; this one is a placeholder
@@ -150,14 +196,14 @@ const RECIPE_DEFS: RecipeDef[] = [
       + "No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
   },
   {
-    name: "Upgrade Socket", img: "icons/tools/smithing/anvil.webp", kind: "upgrade",
+    name: "Upgrade Socket", img: "icons/tools/smithing/anvil.webp", kind: "upgrade", forge: true,
     label: "An empty socket one tier up",
-    instruction: `<p>An empty socket becomes stronger: faint → strong (DC 15, 200 gp) or strong → mythic (DC 20, 2000 gp). ${work}${noChecks}</p>`,
+    instruction: `<p>Only at a forge: right-click a forge next to you. An empty socket becomes stronger: faint → strong (DC 15, 200 gp) or strong → mythic (DC 20, 2000 gp). ${work}${noChecks}</p>`,
   },
   {
-    name: "Add Socket", img: "icons/tools/smithing/hammer-sledge-steel-grey.webp", kind: "addSocket",
+    name: "Add Socket", img: "icons/tools/smithing/hammer-sledge-steel-grey.webp", kind: "addSocket", forge: true,
     label: "A new faint socket",
-    instruction: `<p>An item gets a new faint socket (at most 6) for 1000 gp. DC 12 + 3 for each socket the item already has. ${work}${noChecks}</p>`,
+    instruction: `<p>Only at a forge: right-click a forge next to you. An item gets a new faint socket (at most 6) for 1000 gp. DC 12 + 3 for each socket the item already has. There is a 1% chance the item breaks: it is gone, every essence in it comes back. ${work}${noChecks}</p>`,
   },
   {
     name: "Meld Essences", img: "icons/magic/fire/orb-vortex.webp", kind: "meld", data: { ladder: "scaling" },
@@ -166,16 +212,16 @@ const RECIPE_DEFS: RecipeDef[] = [
   },
   {
     name: "Empower Essence", img: "icons/magic/unholy/orb-glowing-yellow-purple.webp", kind: "meld", data: { ladder: "capped" },
-    label: "10 essences +N of one kind → one +N+1",
+    label: "10 bonus essences of one kind → one with the next bonus (+1 → +2 → +3)",
     instruction: `<p>Ten bonus essences of the same kind and step (Might, Edge, Honed, Warding, Resolve, Spellstrike, Spellbind, Focus) become one of the next step, up to +3: like a +N magic item, each step is worth ten of the one before. ${meldCheck}${noChecks}</p>`,
   },
   {
     name: "Fuse Essences", img: "icons/magic/holy/yin-yang-balance-symbol.webp", kind: "fuse",
-    label: "Might +N and Edge +N → Honed +N; Spellstrike +N and Spellbind +N → Focus +N",
+    label: "Might and Edge of the same bonus → Honed; Spellstrike and Spellbind → Focus",
     instruction: `<p>Two bonus essences of the same step become one that does both, in one socket: Might and Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). ${meldCheck}${noChecks}</p>`,
   },
 ];
 
 RECIPE_DEFS.forEach((def, i) => write(`recipe-${slug(def.name)}.json`, recipe(def, (i + 1) * 100)));
 
-console.log(`${PACK}: ${RECIPE_DEFS.length} recipes, ${essences} essences`);
+console.log(`${PACK}: ${RECIPE_DEFS.length} recipes, ${essences} essences; forges: 1`);

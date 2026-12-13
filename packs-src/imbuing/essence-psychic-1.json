@@ -15,7 +15,7 @@
       "value": "<p>A hit with this weapon deals 1 extra psychic damage.</p><p><em>Fits weapons; level I, worth 1.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

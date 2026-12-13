@@ -15,7 +15,7 @@
       "value": "<p>At the start of your turn in combat you gain 3 temporary hit points.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

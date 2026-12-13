@@ -6,7 +6,7 @@
 //   beavers-imbued-gear.imbue      data.itemKind?: weapon | armor | gear   an item with a free socket + an essence that fits
 //   beavers-imbued-gear.unsocket   data.itemKind?, data.breaks?            a filled socket: the essence out (or broken)
 //   beavers-imbued-gear.upgrade    data.itemKind?, data.fromTier?: faint|strong an empty socket one tier up
-//   beavers-imbued-gear.addSocket  data.itemKind?                          a new faint socket
+//   beavers-imbued-gear.addSocket  data.itemKind?, data.breaks?            a new faint socket (or broken)
 //   beavers-imbued-gear.meld       data.ladder: scaling | capped       the worth ratio (3 / 10) of one essence → the next level
 //   beavers-imbued-gear.fuse                                           Might + Edge → Honed, Spellstrike + Spellbind → Focus (+N)
 
@@ -27,9 +27,9 @@ const ID = (name: string) => `${MODULE}.${name}`;
  * the Sockets tab of the item sheet starts a recipe for one item (and socket): while it runs, only that item and
  * socket are candidates, so the crafting asks no more than which essence
  */
-let focus: { item: string; socket?: number } | undefined;
+let focus: { item: string; socket?: number; essence?: string } | undefined;
 
-export async function withFocus<T>(f: { item: string; socket?: number }, run: () => Promise<T>): Promise<T> {
+export async function withFocus<T>(f: { item: string; socket?: number; essence?: string }, run: () => Promise<T>): Promise<T> {
   focus = f;
   try {
     return await run();
@@ -111,12 +111,15 @@ export function registerKinds(api: any) {
         const at = focus?.socket;
         for (const e of essences) {
           if (e.kind.slot !== slotOf(item)) continue;
+          // dropped on the sheet: only that essence
+          const chosen = focus?.essence ? e.items.find((i) => i.uuid === focus!.essence) : e.items[0];
+          if (!chosen) continue;
           const worth = worthOf(e.kind, e.level);
           if (at !== undefined) {
             if (!sockets[at] || sockets[at].essence || !fits(sockets[at].tier, worth)) continue;
           } else if (freeSocketFor(sockets, worth) < 0) continue;
           out.push(candidate(ing, `${item.name} ← ${essenceName(e.kind, e.level)}`, essenceIcon(e.kind, e.level), {
-            item: item.uuid, essence: e.items[0].uuid, ...(at !== undefined ? { socket: at } : {}),
+            item: item.uuid, essence: chosen.uuid, ...(at !== undefined ? { socket: at } : {}),
           }));
         }
       }
@@ -177,7 +180,7 @@ export function registerKinds(api: any) {
       }
       return resolved(out, `${ing.name}: no item that can take another socket`);
     },
-    apply: each((e) => addSocket(e.data!.item)),
+    apply: each((e) => addSocket(e.data!.item, !!e.data!.breaks)),
     revert: each((e) => restoreItem(e.undo)),
   });
 

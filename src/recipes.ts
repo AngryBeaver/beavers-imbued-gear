@@ -2,6 +2,7 @@
 // the check and the price of a crafting are set when its result is chosen, by what was chosen. One step: the check.
 //   imbue                 Arcana, DC by the worth of the essence
 //   unsocket              no check; the item breaks with the chance of the setting breakChance (1%)
+//   addSocket             the tool check; on success the item may break too, the same chance
 //   meld, fuse            Arcana DC 5 + 2 × the level of the result
 //   upgrade, addSocket    the check of the tool that fits the item, or without the tool a check of its ability at
 //                         DC +3; a fail keeps half the money
@@ -85,6 +86,14 @@ function halfLostOnFail(ctx: Ctx, gp: number) {
   ctx.costs.money("gp", gp - Math.floor(gp / 2));
 }
 
+/** unsocketing and adding a socket: the item breaks with the chance of the setting breakChance (1%) */
+async function maybeBreaks(ctx: Ctx, ing: Ingredient, preview: boolean) {
+  if (preview || Math.random() >= Number(setting("breakChance") ?? 0.01)) return;
+  ing.data = { ...ing.data, breaks: true };
+  const item = await g().fromUuid(ing.data.item);
+  ctx.note(`${item?.name ?? "The item"} breaks; every essence in it comes back.`);
+}
+
 /** moment "chosen" (the hook): sets the check and the price by the chosen result */
 export async function prepare(ctx: Ctx, ing: Ingredient, section: string, preview: boolean) {
   if (section !== "results" || !ing.kind.startsWith(`${MODULE}.`)) return;
@@ -94,11 +103,7 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
 
   if (op === "unsocket") {
     ctx.checks = NONE;
-    if (!preview && Math.random() < Number(setting("breakChance") ?? 0.01)) {
-      ing.data = { ...data, breaks: true };
-      const item = await g().fromUuid(data.item);
-      ctx.note(`${item?.name ?? "The item"} breaks; every essence in it comes back.`);
-    }
+    await maybeBreaks(ctx, ing, preview);
     return;
   }
   if (op === "imbue") {
@@ -119,6 +124,7 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
   if (op === "upgrade" || op === "addSocket") {
     const item = await g().fromUuid(data.item);
     if (!item) return;
+    if (op === "addSocket") await maybeBreaks(ctx, ing, preview);
     const sockets = socketsOf(item) ?? [];
     const tier = sockets[data.socket]?.tier ?? "faint";
     const gp = op === "upgrade" ? UPGRADE_GP[tier] ?? 2000 : ADD_GP;

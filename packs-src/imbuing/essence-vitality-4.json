@@ -15,7 +15,7 @@
       "value": "<p>Your hit point maximum increases by 2 for each of your levels (rounded down).</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

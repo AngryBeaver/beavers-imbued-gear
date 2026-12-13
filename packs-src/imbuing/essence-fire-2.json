@@ -15,7 +15,7 @@
       "value": "<p>A hit with this weapon deals 1d4 extra fire damage.</p><p><em>Fits weapons; level II, worth 3.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

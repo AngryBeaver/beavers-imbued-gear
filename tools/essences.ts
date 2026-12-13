@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Writes the essence tables from src/catalogue.ts, so they never drift from the compendium:
+// Writes the essence tables and the socket chances from src/catalogue.ts, so they never drift from the module:
+//   - README.md, between <!-- sockets:start --> and <!-- sockets:end -->: the socket roll by loot level
 //   - ESSENCES.md: every essence (icon, name, level, price, rarity, socket, effect), one section per kind
 //   - README.md, between <!-- essences:start --> and <!-- essences:end -->: the same per kind, a family of kinds
 //     that differ only by type (13 damage types, 13 wards, 14 banes, 18 skills, 6 abilities) by one of them
@@ -8,7 +9,10 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { CREATURE_TYPES, DAMAGE_TYPES, GP_PER_WORTH, KINDS, ROMAN, essenceName, levelOf, rarityOf, tierFor, worthOf } from "../src/catalogue.ts";
+import {
+  CREATURE_TYPES, DAMAGE_TYPES, DEFAULT_CHANCES, GP_PER_WORTH, KINDS, ROMAN, essenceName, levelOf, rarityOf, socketOdds, tierFor,
+  worthOf,
+} from "../src/catalogue.ts";
 import type { EssenceKind, Slot } from "../src/catalogue.ts";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -67,10 +71,38 @@ function essencesFile(): string {
   return out.join("\n");
 }
 
+/** a chance as text: 35 %, 4.5 %, 0.3 %, 0.01 % */
+function percent(p: number): string {
+  const v = p * 100;
+  if (v <= 0) return "–";
+  if (v < 0.01) return "< 0.01 %";
+  return `${v >= 10 ? Math.round(v) : v >= 1 ? v.toFixed(1).replace(/\.0$/, "") : Number(v.toPrecision(1))} %`;
+}
+
+/** the socket roll by loot level, from DEFAULT_CHANCES (src/catalogue.ts) */
+function socketsBlock(): string {
+  const out = [
+    "| Loot level | no socket | 1 | 2 | 3 | 4 | 5 | 6 | a socket is strong | a socket is mythic |",
+    "|---|---|---|---|---|---|---|---|---|---|",
+  ];
+  for (const level of [1, 3, 5, 8, 10, 12, 15, 17, 20]) {
+    const o = socketOdds(DEFAULT_CHANCES, level);
+    out.push(`| ${level} | ${o.count.map(percent).join(" | ")} | ${percent(o.strong)} | ${percent(o.mythic)} |`);
+  }
+  return out.join("\n");
+}
+
+/** replaces a generated block of the README: <!-- name:start --> … <!-- name:end --> */
+function fill(readme: string, name: string, content: string): string {
+  const block = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
+  if (!block.test(readme)) throw new Error(`README.md: no <!-- ${name}:start --> … <!-- ${name}:end --> block`);
+  return readme.replace(block, `$1\n${content}\n$2`);
+}
+
 fs.writeFileSync(path.join(ROOT, "ESSENCES.md"), essencesFile());
 const readmePath = path.join(ROOT, "README.md");
-const readme = fs.readFileSync(readmePath, "utf8");
-const block = /(<!-- essences:start -->)[\s\S]*?(<!-- essences:end -->)/;
-if (!block.test(readme)) throw new Error("README.md: no <!-- essences:start --> … <!-- essences:end --> block");
-fs.writeFileSync(readmePath, readme.replace(block, `$1\n${readmeBlock()}\n$2`));
-console.log(`essences: ESSENCES.md and the README table`);
+let readme = fs.readFileSync(readmePath, "utf8");
+readme = fill(readme, "essences", readmeBlock());
+readme = fill(readme, "sockets", socketsBlock());
+fs.writeFileSync(readmePath, readme);
+console.log(`essences: ESSENCES.md, the README's essence and socket tables`);

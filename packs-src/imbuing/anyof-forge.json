@@ -1,0 +1,55 @@
+{
+  "_id": "bima44cdf75c1434",
+  "_key": "!items!bima44cdf75c1434",
+  "name": "A forge next to you",
+  "type": "loot",
+  "img": "icons/tools/smithing/furnace-fire-metal-orange.webp",
+  "folder": "bim0953f17c2b9fc",
+  "sort": 1000,
+  "system": {
+    "description": {
+      "value": "<p>A forge next to you: a token whose name says Forge, or the Forge of this module's compendium.</p>",
+      "chat": ""
+    },
+    "identifier": "a-forge-next-to-you",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarities": [],
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "AnyOf",
+      "anyOf": {
+        "macro": "return game.modules.get(\"beavers-imbued-gear\")?.api?.isForge(actor, token) ?? false;",
+        "target": "actors"
+      }
+    }
+  }
+}

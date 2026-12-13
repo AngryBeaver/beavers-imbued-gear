@@ -15,7 +15,7 @@
       "value": "<p>Fire damage you take is reduced by 20.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

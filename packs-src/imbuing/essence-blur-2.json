@@ -15,7 +15,7 @@
       "value": "<p>A hit against you misses on a 10 % chance.</p><p><em>Fits armor and shields; level II, worth 3.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

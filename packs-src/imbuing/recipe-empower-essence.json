@@ -68,7 +68,7 @@
                 "kind": "beavers-imbued-gear.meld",
                 "ref": "beavers-imbued-gear.meld",
                 "qty": 1,
-                "name": "10 essences +N of one kind → one +N+1",
+                "name": "10 bonus essences of one kind → one with the next bonus (+1 → +2 → +3)",
                 "img": "icons/magic/unholy/orb-glowing-yellow-purple.webp",
                 "data": {
                   "ladder": "capped"

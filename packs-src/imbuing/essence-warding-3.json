@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Warding Essence +3",
+  "name": "Warding Essence VII",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/warding-3.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Armor Class +3.</p><p><em>Fits armor and shields; level VII, worth 400.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "veryRare"
     ],
-    "identifier": "warding-essence-3",
+    "identifier": "warding-essence-vii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

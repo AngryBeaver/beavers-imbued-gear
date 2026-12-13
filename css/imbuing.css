@@ -74,7 +74,10 @@
 .beavers-imbued-gear-slot-name.empty { opacity: 0.65; }
 .beavers-imbued-gear-slot-detail { font-size: var(--font-size-12, 12px); opacity: 0.75; }
 .beavers-imbued-gear-slot-actions { display: flex; gap: 6px; }
-.beavers-imbued-gear-slot-actions button, .beavers-imbued-gear-add { width: auto; white-space: nowrap; font-size: var(--font-size-12, 12px); padding: 2px 8px; }
+.beavers-imbued-gear-slot-actions button { width: auto; white-space: nowrap; font-size: var(--font-size-12, 12px); padding: 2px 8px 2px 3px; display: inline-flex; align-items: center; gap: 5px; }
+.beavers-imbued-gear-slot-actions button img { width: 22px; height: 22px; border: none; border-radius: 3px; }
+/* drag and drop: the socket an essence is dragged over */
+.beavers-imbued-gear-slot.drop, .beavers-imbued-gear-socket.drop { outline: 2px dashed #d9a441; outline-offset: 2px; }
 .beavers-imbued-gear-act.gold { border-color: #d9a441; color: #d9a441; }
 .beavers-imbued-gear-tab-footer { display: flex; justify-content: space-between; align-items: center; font-size: var(--font-size-12, 12px); opacity: 0.85; }
 

@@ -15,7 +15,7 @@
       "value": "<p>You have a swimming speed of 10 feet.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

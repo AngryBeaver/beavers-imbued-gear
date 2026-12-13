@@ -9,6 +9,38 @@
       "url": "https://github.com/angrybeaver"
     }
   ],
+  "media": [
+    {
+      "type": "cover",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/inventory.png",
+      "caption": "A Fighter's gear with sockets: a lucky longsword with a fire and a Might essence, a warded chain mail, an amulet"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/sockets-tab.png",
+      "caption": "The Sockets tab: each socket, its essence and what it does; Imbue and Unsocket"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/crafting-meld.png",
+      "caption": "Meld Essences: three Fire Essences I become one Fire Essence II"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/crafting-fuse.png",
+      "caption": "Fuse Essences: Might and Edge become Honed, attack and damage in one socket"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/essences-compendium.png",
+      "caption": "498 essences over 8 levels, each with its painted icon"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/pictures/blur-popup.png",
+      "caption": "Blur: the player rolls the d100 when hit"
+    }
+  ],
   "languages": [
     {
       "lang": "en",
@@ -30,6 +62,17 @@
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
+    },
+    {
+      "label": "Forges",
+      "name": "forges",
+      "path": "packs/forges",
+      "system": "dnd5e",
+      "type": "Actor",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "packFolders": [
@@ -37,7 +80,8 @@
       "name": "Beaver's Imbued Gear",
       "sorting": "m",
       "packs": [
-        "imbuing"
+        "imbuing",
+        "forges"
       ]
     }
   ],

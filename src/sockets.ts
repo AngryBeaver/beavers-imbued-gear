@@ -2,9 +2,9 @@
 // meld). Each operation returns what undoes it: crafting reverts a result when the crafting fails after it was given.
 
 import {
-  DEFAULT_TABLE, MAX_SOCKETS, TIERS, essenceName, fits, kindOf, nextTier, rollSockets, worthOf, worthOfSockets,
+  DEFAULT_CHANCES, MAX_SOCKETS, TIERS, essenceName, fits, kindOf, lootLevelOf, nextTier, rollSockets, worthOf, worthOfSockets,
 } from "./catalogue.ts";
-import type { EssenceKind, Filled, Socket, SocketTable, Tier } from "./catalogue.ts";
+import type { EssenceKind, Filled, Socket, SocketChances, Tier } from "./catalogue.ts";
 import { MODULE, baseOf, effectData, essenceItemData, essenceOf, slotOf, valueUpdate } from "./dnd5e.ts";
 import type { Base } from "./dnd5e.ts";
 
@@ -15,13 +15,35 @@ export function socketsOf(item: any): Socket[] | undefined {
   return Array.isArray(s) ? s : undefined;
 }
 
-export function tableSetting(): SocketTable {
+export function chancesSetting(): SocketChances {
   try {
-    const t = g().game.settings.get(MODULE, "socketTable");
-    return t?.count && t?.tier ? t : DEFAULT_TABLE;
+    const t = g().game.settings.get(MODULE, "socketChances");
+    return t?.anchors?.length ? t : DEFAULT_CHANCES;
   } catch {
-    return DEFAULT_TABLE;
+    return DEFAULT_CHANCES;
   }
+}
+
+/**
+ * the loot level an item's sockets are rolled at:
+ * 1. flags.beavers-imbued-gear.lootLevel on the item (e.g. the CR of the creature it was looted from, set by a loot
+ *    module, a macro or a shop),
+ * 2. the setting "Loot level" when the GM fixed one,
+ * 3. the actor that gets it: a character's level, a creature's CR.
+ */
+export function lootLevelFor(item: any, data?: any): number {
+  const flagged = data?.flags?.[MODULE]?.lootLevel ?? item?.flags?.[MODULE]?.lootLevel;
+  if (flagged !== undefined && flagged !== null) return lootLevelOf(flagged);
+  let fixed = 0;
+  try {
+    fixed = Number(g().game.settings.get(MODULE, "lootLevel")) || 0;
+  } catch {
+    /* settings not ready */
+  }
+  if (fixed > 0) return lootLevelOf(fixed);
+  const actor = item?.parent;
+  const sys = actor?.system;
+  return lootLevelOf(actor?.type === "character" ? sys?.details?.level : sys?.details?.cr ?? sys?.details?.level ?? 1);
 }
 
 /** preCreateItem: an item that lands in an actor's inventory without sockets gets them rolled (once) */
@@ -29,13 +51,13 @@ export function rollOnCreate(item: any, data: any) {
   if (!item.parent || item.parent.documentName !== "Actor") return;
   if (!slotOf(item) || essenceOf(item)) return;
   if (socketsOf(data) || socketsOf(item)) return;
-  item.updateSource({ [`flags.${MODULE}.sockets`]: rollSockets(tableSetting()) });
+  item.updateSource({ [`flags.${MODULE}.sockets`]: rollSockets(chancesSetting(), lootLevelFor(item, data)) });
 }
 
 /** the GM's "Roll sockets" for an item without them */
 export async function rollFor(item: any) {
   if (socketsOf(item) || !slotOf(item)) return;
-  await item.update({ [`flags.${MODULE}.sockets`]: rollSockets(tableSetting()) });
+  await item.update({ [`flags.${MODULE}.sockets`]: rollSockets(chancesSetting(), lootLevelFor(item)) });
 }
 
 /* ---------------------------------------------------------------- */
@@ -187,16 +209,7 @@ export async function unsocket(itemUuid: string, index: number, breaks: boolean)
   const filled = sockets[index]?.essence;
   if (!filled) throw new Error(`Beaver's Imbued Gear: socket ${index + 1} of ${item.name} is empty`);
   const actor = item.parent;
-  if (breaks && actor) {
-    const given: Awaited<ReturnType<typeof giveEssence>>[] = [];
-    for (const s of sockets) {
-      const data = s.essence ? essenceData(s.essence) : undefined;
-      if (data) given.push(await giveEssence(actor, data, 1));
-    }
-    const source = item.toObject();
-    await item.delete();
-    return { item: itemUuid, actor: actor.uuid, broken: source, givenAll: given };
-  }
+  if (breaks && actor) return breakItem(item);
   const before = stateOf(item);
   const effect = item.effects.get(filled.effect);
   const effectSource = effect?.toObject();
@@ -209,13 +222,28 @@ export async function unsocket(itemUuid: string, index: number, breaks: boolean)
   return { item: itemUuid, before, effectSource, given };
 }
 
-export async function ununsocket(undo: any) {
-  if (undo.broken) {
-    const actor = await g().fromUuid(undo.actor);
-    for (const given of [...undo.givenAll].reverse()) await ungiveEssence(actor, given);
-    await actor.createEmbeddedDocuments("Item", [undo.broken], { keepId: true });
-    return;
+/** the item breaks: it is gone, every essence in it comes back to its actor */
+async function breakItem(item: any) {
+  const actor = item.parent;
+  const given: Awaited<ReturnType<typeof giveEssence>>[] = [];
+  for (const s of socketsOf(item) ?? []) {
+    const data = s.essence ? essenceData(s.essence) : undefined;
+    if (data) given.push(await giveEssence(actor, data, 1));
   }
+  const source = item.toObject();
+  await item.delete();
+  return { item: item.uuid, actor: actor.uuid, broken: source, givenAll: given };
+}
+
+/** undoes breakItem: the essences go, the item is back */
+async function unbreak(undo: any) {
+  const actor = await g().fromUuid(undo.actor);
+  for (const given of [...undo.givenAll].reverse()) await ungiveEssence(actor, given);
+  await actor.createEmbeddedDocuments("Item", [undo.broken], { keepId: true });
+}
+
+export async function ununsocket(undo: any) {
+  if (undo.broken) return unbreak(undo);
   const item = await itemOf(undo.item);
   if (undo.given && item.parent) await ungiveEssence(item.parent, undo.given);
   if (undo.effectSource) await item.createEmbeddedDocuments("ActiveEffect", [undo.effectSource], { keepId: true });
@@ -235,9 +263,10 @@ export async function upgrade(itemUuid: string, index: number) {
   return { item: itemUuid, before };
 }
 
-/** a new faint socket */
-export async function addSocket(itemUuid: string) {
+/** a new faint socket; breaks: the item breaks instead (decided 2026-12-13, the same chance as unsocketing) */
+export async function addSocket(itemUuid: string, breaks = false) {
   const item = await itemOf(itemUuid);
+  if (breaks && item.parent) return breakItem(item);
   const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
   if (sockets.length >= MAX_SOCKETS) throw new Error(`Beaver's Imbued Gear: ${item.name} has ${MAX_SOCKETS} sockets already`);
   const before = stateOf(item);
@@ -247,6 +276,7 @@ export async function addSocket(itemUuid: string) {
 }
 
 export async function restoreItem(undo: any) {
+  if (undo.broken) return unbreak(undo);
   await restore(await itemOf(undo.item), undo.before);
 }
 

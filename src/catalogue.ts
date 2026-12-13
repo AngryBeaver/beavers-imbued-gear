@@ -46,8 +46,6 @@ export interface EssenceKind {
   img: string;
   /** worth relative to the others of its ladder (Honed, Focus, Warding: × 2; Might × 1.5, Edge × 0.5; Missile Ward × 3) */
   worthFactor?: number;
-  /** named +N although a scaling kind, as its level is not its number (Missile Ward +1 is level II) */
-  bonusName?: boolean;
 }
 
 export const TIERS: Tier[] = ["faint", "strong", "mythic"];
@@ -239,7 +237,7 @@ function buildKinds(): EssenceKind[] {
     (l) => `A hit against you misses on a ${BLUR[l]} % chance.`, undefined, "blur"));
   // worth × 3 (2026-12-13): +2 against ranged stays below Warding +1 against everything
   kinds.push({ ...scaling("missileward", "Missile Ward", "armor", "icons/skills/ranged/arrow-flying-white-blue.webp", range(1, 5),
-    (l) => `Your Armor Class against ranged attacks ${sign(MISSILE_WARD[l])}.`, undefined, "missileWard"), worthFactor: 3, bonusName: true });
+    (l) => `Your Armor Class against ranged attacks ${sign(MISSILE_WARD[l])}.`, undefined, "missileWard"), worthFactor: 3 });
   kinds.push(scaling("spellward", "Spell Ward", "armor", "icons/magic/defensive/shield-barrier-blue.webp", range(1, 5),
     (l) => `Saving throws against spells ${sign(SPELL_WARD[l])}.`, undefined, "spellWard"));
 
@@ -313,9 +311,10 @@ export function kindOf(id: string): EssenceKind | undefined {
 /** the values of the special effects, for this module's hooks */
 export const SPECIAL = { blur: BLUR, renewal: RENEWAL, bane: BANE, missileWard: MISSILE_WARD, spellWard: SPELL_WARD };
 
-/** "Fire Essence III", "Might Essence +2" */
+/** by its level, for every essence (decided 2026-12-13): "Fire Essence III"; Might +2 (worth 30) is "Might Essence V",
+ *  what it does is in its description */
 export function essenceName(kind: EssenceKind, level: number): string {
-  return kind.ladder === "capped" || kind.bonusName ? `${kind.name} Essence +${level}` : `${kind.name} Essence ${ROMAN[level]}`;
+  return `${kind.name} Essence ${ROMAN[levelOf(worthOf(kind, level))]}`;
 }
 
 /* ---------------------------------------------------------------- */
@@ -347,30 +346,60 @@ export function worthOfSockets(sockets: Socket[]): number {
 }
 
 /** the table of the initial roll (FEATURES 1, draft numbers): chances of 0–6 sockets, and of each tier */
-export interface SocketTable {
-  count: number[];
-  tier: Record<Tier, number>;
+/**
+ * The socket roll by loot level (decided 2026-12-13): the level of what the item comes from (the slain creature's CR,
+ * the character's level, or the GM's choice), 1–20. atLeast[n − 1] is the chance that an item has n or more sockets;
+ * between two anchor levels the chances are interpolated. Each socket is mythic with the chance of 4 or more sockets
+ * and strong with the chance of 3 or more (the user's rule: one strong socket is as rare as three faint ones, one mythic
+ * as rare as four), else faint. Higher levels give more and stronger sockets; 4 and more stay rare at every level.
+ */
+export interface SocketChances {
+  anchors: { level: number; atLeast: number[] }[];
+}
+export const DEFAULT_CHANCES: SocketChances = {
+  anchors: [
+    { level: 1, atLeast: [0.4, 0.12, 0.01, 0.001, 0.0002, 0.00005] },
+    { level: 5, atLeast: [0.55, 0.22, 0.06, 0.003, 0.0005, 0.0001] },
+    { level: 10, atLeast: [0.7, 0.35, 0.15, 0.01, 0.002, 0.0004] },
+    { level: 15, atLeast: [0.8, 0.48, 0.22, 0.05, 0.01, 0.002] },
+    { level: 20, atLeast: [0.9, 0.6, 0.35, 0.2, 0.05, 0.01] },
+  ],
+};
+export const MAX_LOOT_LEVEL = 20;
+
+/** a loot level from a level or CR: 1–20, whole */
+export function lootLevelOf(value: unknown): number {
+  const n = Number(value);
+  return Math.min(MAX_LOOT_LEVEL, Math.max(1, Math.round(Number.isFinite(n) ? n : 1)));
 }
 
-export const DEFAULT_TABLE: SocketTable = {
-  count: [50, 30, 12, 5, 2, 0.7, 0.3],
-  tier: { faint: 85, strong: 13, mythic: 2 },
-};
+/** the chances of n or more sockets (n = 1…6) at a loot level */
+export function atLeastAt(chances: SocketChances, level: number): number[] {
+  const anchors = [...chances.anchors].sort((x, y) => x.level - y.level);
+  const l = lootLevelOf(level);
+  const hi = anchors.findIndex((x) => x.level >= l);
+  if (hi <= 0) return [...anchors[hi < 0 ? anchors.length - 1 : 0].atLeast];
+  const [from, to] = [anchors[hi - 1], anchors[hi]];
+  const t = (l - from.level) / (to.level - from.level);
+  return from.atLeast.map((p, i) => p + (to.atLeast[i] - p) * t);
+}
 
-/** rolls the sockets of an item; random() in [0, 1) */
-export function rollSockets(table: SocketTable, random: () => number = Math.random): Socket[] {
-  const pick = (weights: number[]) => {
-    const total = weights.reduce((a, b) => a + b, 0);
-    let r = random() * total;
-    for (let i = 0; i < weights.length; i++) {
-      r -= weights[i];
-      if (r < 0) return i;
-    }
-    return weights.length - 1;
-  };
-  const count = Math.min(pick(table.count), MAX_SOCKETS);
-  const tierWeights = TIERS.map((t) => table.tier[t] ?? 0);
-  return Array.from({ length: count }, () => ({ tier: TIERS[pick(tierWeights)], essence: null }));
+/** what can drop at a loot level: the chance of exactly 0…6 sockets, and of one socket being strong or mythic */
+export function socketOdds(chances: SocketChances, level: number) {
+  const atLeast = atLeastAt(chances, level);
+  const count = [1 - atLeast[0], ...atLeast.map((p, i) => p - (atLeast[i + 1] ?? 0))];
+  return { count, strong: atLeast[2], mythic: atLeast[3], faint: 1 - atLeast[2] - atLeast[3] };
+}
+
+export function rollSockets(chances: SocketChances, level: number, random: () => number = Math.random): Socket[] {
+  const atLeast = atLeastAt(chances, level);
+  const r = random();
+  const count = Math.min(MAX_SOCKETS, atLeast.filter((p) => r < p).length);
+  return Array.from({ length: count }, () => {
+    const t = random();
+    const tier: Tier = t < atLeast[3] ? "mythic" : t < atLeast[3] + atLeast[2] ? "strong" : "faint";
+    return { tier, essence: null };
+  });
 }
 
 /** two capped essences of the same step that fuse into one (worth stays the same, one socket is saved) */

@@ -5,6 +5,8 @@ import { GP_PER_WORTH, ROMAN, essenceName, kindOf, levelOf, rarityOf, worthOf } 
 import type { EssenceKind, Rarity, Slot } from "./catalogue.ts";
 
 export const MODULE = "beavers-imbued-gear";
+/** the loot type of an essence item (CONFIG.DND5E.lootTypes) */
+export const ESSENCE_TYPE = "essence";
 
 /** the painted icon of an essence (tools/icons.ts), shipped with the module */
 export const essenceIcon = (kind: EssenceKind, level: number) => `modules/${MODULE}/icons/essences/${kind.id}-${level}.webp`;
@@ -88,7 +90,8 @@ export function essenceItemData(kind: EssenceKind, level: number): Record<string
     img: essenceIcon(kind, level),
     system: {
       description: { value: `<p>${kind.describe(level)}</p><p><em>Fits ${kind.slot === "gear" ? "worn gear" : kind.slot === "armor" ? "armor and shields" : "weapons"}; level ${ROMAN[levelOf(worth)]}, worth ${worth}.</em></p>` },
-      type: { value: "gem", subtype: "" },
+      // a loot type of its own (registered in main.ts): the inventory and the compendium say "Essence", not "Gemstone"
+      type: { value: ESSENCE_TYPE, subtype: "" },
       quantity: 1,
       weight: { value: 0, units: "lb" },
       price: { value: worth * GP_PER_WORTH, denomination: "gp" },

@@ -15,7 +15,7 @@
       "value": "<p>Initiative +5.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

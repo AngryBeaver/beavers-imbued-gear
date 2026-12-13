@@ -15,7 +15,7 @@
       "value": "<p>Your walking speed increases by 50 feet.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

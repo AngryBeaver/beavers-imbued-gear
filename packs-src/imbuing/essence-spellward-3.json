@@ -15,7 +15,7 @@
       "value": "<p>Saving throws against spells +3.</p><p><em>Fits armor and shields; level III, worth 9.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

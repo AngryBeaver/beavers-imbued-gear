@@ -15,7 +15,7 @@
       "value": "<p>You have one extra spell slot of level 3. A new slot starts expended and returns on a long rest.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

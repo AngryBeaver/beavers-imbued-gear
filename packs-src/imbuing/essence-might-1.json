@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Might Essence +1",
+  "name": "Might Essence II",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/might-1.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Attack rolls with this weapon +1.</p><p><em>Fits weapons; level II, worth 3.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "uncommon"
     ],
-    "identifier": "might-essence-1",
+    "identifier": "might-essence-ii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

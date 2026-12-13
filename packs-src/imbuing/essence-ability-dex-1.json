@@ -15,7 +15,7 @@
       "value": "<p>Dexterity checks, and so every skill of Dexterity, +1.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

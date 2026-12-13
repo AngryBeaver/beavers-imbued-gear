@@ -44,6 +44,22 @@ Not released. The first build:
   rare, VIII legendary) and the recipe DCs; every melding step ends in a higher level (the generator checks it);
   Honed, Focus, Warding +1 are level III; Missile Ward is named +1 … +5; the level shows in the socket tooltip, the
   Sockets tab and the essence's description
+- every essence is named by its level (decided 2026-12-13): Might +1 is Might Essence II, Edge +1 Edge Essence I,
+  Honed +1 Honed Essence III; the bonus is in the description; empty sockets say "fits level II / V or lower"
+- the Sockets tab (decided 2026-12-13): the buttons show the recipes' icons; no "Add socket" button (adding a socket
+  is meant to be rare); imbuing by drag and drop of an essence onto a socket
+- Add Socket: 1% chance the item breaks, every essence in it comes back (the same setting as unsocketing)
+- sockets by loot level (decided 2026-12-13): the loot level (1–20) is the item's flag `lootLevel` (e.g. a slain
+  creature's CR), else the setting "Loot level", else the receiving actor's level or CR; higher levels give more and
+  stronger sockets (no socket 60 % at level 1, 10 % at 20; 4 or more 0.1 % at 1, 1 % at 10, 20 % at 20); a socket is
+  strong as often as 3+ sockets, mythic as often as 4+; the table in the README is generated from the rule
+- the forge (decided 2026-12-13): Add Socket and Upgrade Socket only next to a forge, started by right-clicking it
+  (crafting's token context), not from the crafting window or the Sockets tab; the compendium "Forges" has one to place;
+  any token whose name says "forge" counts too (`isForge(actor, token)` in the API)
+- essences are their own loot type "Essence" (not "Gemstone")
+- the pictures (README and the module's media, the cover the Fighter's inventory): the Player's Handbook's Fighter with
+  PHB equipment and realistic sockets, the Sockets tab, Meld and Fuse in the crafting window, the compendium, Blur
+- the module API: `imbue(itemUuid, essenceUuid, at?)` and `unsocket(itemUuid, index)`, without a recipe or check; `socketOdds(level)`
 - the essence tables: every essence with icon, level, price, rarity, socket and effect in ESSENCES.md, each kind in
   the README (`pnpm essences`, run by `pnpm generate` too, from src/catalogue.ts)
 - not yet: uniques, attunement, the reader of compendium magic items, decompose

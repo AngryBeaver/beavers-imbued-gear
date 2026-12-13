@@ -15,7 +15,7 @@
       "value": "<p>Psychic damage you take is reduced by 30.</p><p><em>Fits armor and shields; level VIII, worth 2187.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

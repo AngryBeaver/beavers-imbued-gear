@@ -15,7 +15,7 @@
       "value": "<p>You have a climbing speed of 60 feet.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

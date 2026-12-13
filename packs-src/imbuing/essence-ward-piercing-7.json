@@ -15,7 +15,7 @@
       "value": "<p>Piercing damage you take is reduced by 25.</p><p><em>Fits armor and shields; level VII, worth 729.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

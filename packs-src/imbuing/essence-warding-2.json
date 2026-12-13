@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Warding Essence +2",
+  "name": "Warding Essence V",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/warding-2.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Armor Class +2.</p><p><em>Fits armor and shields; level V, worth 40.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "rare"
     ],
-    "identifier": "warding-essence-2",
+    "identifier": "warding-essence-v",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

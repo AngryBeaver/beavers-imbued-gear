@@ -15,7 +15,7 @@
       "value": "<p>Fire damage you take is reduced by 12.</p><p><em>Fits armor and shields; level IV, worth 27.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

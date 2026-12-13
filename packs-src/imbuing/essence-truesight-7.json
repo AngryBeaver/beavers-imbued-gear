@@ -15,7 +15,7 @@
       "value": "<p>You have truesight out to 30 feet.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

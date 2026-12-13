@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Focus Essence +3",
+  "name": "Focus Essence VII",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/focus-3.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Spell attack rolls and spell save DC +3.</p><p><em>Fits worn gear; level VII, worth 400.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "veryRare"
     ],
-    "identifier": "focus-essence-3",
+    "identifier": "focus-essence-vii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

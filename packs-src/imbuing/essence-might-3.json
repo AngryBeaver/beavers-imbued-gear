@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Might Essence +3",
+  "name": "Might Essence VII",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/might-3.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Attack rolls with this weapon +3.</p><p><em>Fits weapons; level VII, worth 300.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "veryRare"
     ],
-    "identifier": "might-essence-3",
+    "identifier": "might-essence-vii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

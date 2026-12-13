@@ -15,7 +15,7 @@
       "value": "<p>A hit with this weapon against a fey deals 2d6 extra damage of the weapon's type.</p><p><em>Fits weapons; level II, worth 3.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

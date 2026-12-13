@@ -5,16 +5,16 @@
 //   worth, and buttons that start this module's recipes for exactly that item or socket (kinds.ts: focus)
 // - E: small socket rings next to each item in the actor's inventory
 
-import { GP_PER_WORTH, ROMAN, essenceName, kindOf, levelOf, nextTier, rarityOf, worthOf, worthOfSockets } from "./catalogue.ts";
+import { GP_PER_WORTH, essenceName, kindOf, nextTier, rarityOf, worthOf, worthOfSockets } from "./catalogue.ts";
 import type { Socket, Tier } from "./catalogue.ts";
-import { MODULE, essenceIcon, slotOf } from "./dnd5e.ts";
+import { MODULE, essenceIcon, essenceOf, slotOf } from "./dnd5e.ts";
 import { withFocus } from "./kinds.ts";
 import { rollFor, socketsOf } from "./sockets.ts";
 
 const g = () => globalThis as any;
 
 const TIER_LABEL: Record<Tier, string> = { faint: "Faint", strong: "Strong", mythic: "Mythic" };
-const FITS: Record<Tier, string> = { faint: "fits I–II or +1", strong: "fits I–V, +1 or +2", mythic: "fits any essence" };
+const FITS: Record<Tier, string> = { faint: "fits level II or lower", strong: "fits level V or lower", mythic: "fits any level" };
 const RARITY: Record<string, string> = { common: "common", uncommon: "uncommon", rare: "rare", veryRare: "very rare", legendary: "legendary" };
 const TAB = "imbuedSockets";
 
@@ -23,15 +23,16 @@ function escape(text: string): string {
 }
 
 /** one socket as a ring: empty in its tier's colour, filled with the essence */
-function ring(s: Socket, extra = ""): string {
+function ring(s: Socket, extra = "", index?: number): string {
+  const at = index === undefined ? "" : ` data-socket="${index}"`;
   const kind = s.essence ? kindOf(s.essence.kind) : undefined;
   if (kind) {
     const worth = worthOf(kind, s.essence!.level);
-    const tip = `${essenceName(kind, s.essence!.level)}, level ${ROMAN[levelOf(worth)]} (${TIER_LABEL[s.tier]} socket): ${kind.describe(s.essence!.level)}`;
+    const tip = `${essenceName(kind, s.essence!.level)} (${TIER_LABEL[s.tier]} socket, worth ${worth}): ${kind.describe(s.essence!.level)}`;
     const img = essenceIcon(kind, s.essence!.level);
-    return `<span class="${MODULE}-socket filled ${s.tier} ${extra}" data-tooltip="${escape(tip)}"><img src="${escape(img)}" alt=""></span>`;
+    return `<span class="${MODULE}-socket filled ${s.tier} ${extra}"${at} data-tooltip="${escape(tip)}"><img src="${escape(img)}" alt=""></span>`;
   }
-  return `<span class="${MODULE}-socket empty ${s.tier} ${extra}" data-tooltip="${TIER_LABEL[s.tier]} socket, empty: ${FITS[s.tier]}"></span>`;
+  return `<span class="${MODULE}-socket empty ${s.tier} ${extra}"${at} data-tooltip="${TIER_LABEL[s.tier]} socket, empty: ${FITS[s.tier]}"></span>`;
 }
 
 /* ---------------------------------------------------------------- */
@@ -56,9 +57,10 @@ export function renderSockets(app: any, html: any) {
   } else if (sockets.length === 0) {
     row.innerHTML = `<span class="${MODULE}-none">No sockets</span>`;
   } else {
-    row.innerHTML = sockets.map((s) => ring(s)).join("");
+    row.innerHTML = sockets.map((s, i) => ring(s, "", i)).join("");
   }
   anchor.appendChild(row);
+  if (sockets?.length && item.actor && item.isOwner) acceptEssences(row, item);
   fillTab(item, element);
 }
 
@@ -84,20 +86,27 @@ export function registerSocketsTab() {
   Sheet.PARTS = parts;
 }
 
-type Action = { label: string; icon: string; recipe: string; focus: { socket?: number }; gold?: boolean };
+type Action = { label: string; recipe: string; focus: { socket?: number }; gold?: boolean };
 
-/** the recipes a socket offers, by name in this module's compendium */
+const imbueRecipe = (item: any) => ({ weapon: "Imbue Weapon", armor: "Imbue Armor", gear: "Imbue Gear" })[slotOf(item)!];
+
+/**
+ * the recipes a socket offers, by name in this module's compendium. Adding and upgrading a socket happen only at a forge
+ * (decided 2026-12-13): right-click a forge token, not here
+ */
 function actionsFor(item: any, s: Socket, index: number): Action[] {
-  if (s.essence) return [{ label: "Unsocket", icon: "fa-hand-sparkles", recipe: "Unsocket", focus: { socket: index } }];
-  const imbue = { weapon: "Imbue Weapon", armor: "Imbue Armor", gear: "Imbue Gear" }[slotOf(item)!];
-  const out: Action[] = [{ label: "Imbue", icon: "fa-gem", recipe: imbue, focus: { socket: index }, gold: true }];
-  if (nextTier(s.tier)) out.push({ label: "Upgrade", icon: "fa-arrow-up", recipe: "Upgrade Socket", focus: { socket: index } });
-  return out;
+  if (s.essence) return [{ label: "Unsocket", recipe: "Unsocket", focus: { socket: index } }];
+  return [{ label: "Imbue", recipe: imbueRecipe(item), focus: { socket: index }, gold: true }];
 }
 
-/** "level II · worth 3 · 300 gp" */
+/** a recipe of this module's compendium by name */
+function recipeEntry(name: string): any {
+  return g().game.packs.get(`${MODULE}.imbuing`)?.index.find((e: any) => e.name === name);
+}
+
+/** "worth 3 · 300 gp" (the level is in the name) */
 function worthLine(worth: number): string {
-  return `level ${ROMAN[levelOf(worth)]} · worth ${worth} · ${(worth * GP_PER_WORTH).toLocaleString()} gp`;
+  return `worth ${worth} · ${(worth * GP_PER_WORTH).toLocaleString()} gp`;
 }
 
 function socketRow(item: any, s: Socket, index: number, canAct: boolean): string {
@@ -105,12 +114,12 @@ function socketRow(item: any, s: Socket, index: number, canAct: boolean): string
   const title = kind ? essenceName(kind, s.essence!.level) : "Empty";
   const detail = kind
     ? `${escape(kind.describe(s.essence!.level))} · ${worthLine(worthOf(kind, s.essence!.level))}`
-    : `${FITS[s.tier]}${nextTier(s.tier) ? ` · upgrade to ${nextTier(s.tier)}` : ""}`;
+    : `${FITS[s.tier]}${nextTier(s.tier) ? ` · a forge can make it ${nextTier(s.tier)}` : ""}`;
   const buttons = canAct
     ? actionsFor(item, s, index).map((a, i) => `<button type="button" class="${MODULE}-act${a.gold ? " gold" : ""}" data-socket="${index}" data-act="${i}">`
-      + `<i class="fa-solid ${a.icon}"></i> ${a.label}</button>`).join("")
+      + `<img src="${escape(recipeEntry(a.recipe)?.img ?? "")}" alt=""> ${a.label}</button>`).join("")
     : "";
-  return `<li class="${MODULE}-slot ${s.tier}">
+  return `<li class="${MODULE}-slot ${s.tier}" data-socket="${index}">
       ${ring(s)}
       <div class="${MODULE}-slot-text">
         <div class="${MODULE}-tier">${TIER_LABEL[s.tier]}</div>
@@ -135,21 +144,48 @@ function fillTab(item: any, element: HTMLElement) {
     ${sockets.length === 0 ? `<p class="${MODULE}-none">This item has no sockets.</p>` : ""}
     <footer class="${MODULE}-tab-footer">
       <span>${filled} of ${sockets.length} filled${worth > 0 ? ` · worth ${worth} · ${RARITY[rarity] ?? rarity}` : ""}</span>
-      ${canAct && sockets.length < 6 ? `<button type="button" class="${MODULE}-add"><i class="fa-solid fa-plus"></i> Add socket</button>` : ""}
+      <span class="${MODULE}-forge-hint" data-tooltip="Right-click a forge next to you: Add Socket, Upgrade Socket"><i class="fa-solid fa-fire"></i> more sockets: at a forge</span>
     </footer>`;
   box.querySelectorAll<HTMLButtonElement>(`.${MODULE}-act`).forEach((b) => b.addEventListener("click", () => {
     const index = Number(b.dataset.socket);
     const action = actionsFor(item, sockets[index], index)[Number(b.dataset.act)];
     void run(item, action.recipe, action.focus);
   }));
-  box.querySelector(`.${MODULE}-add`)?.addEventListener("click", () => void run(item, "Add Socket", {}));
+  if (canAct && sockets.length) acceptEssences(box as HTMLElement, item);
+}
+
+/**
+ * imbuing by drag and drop: an essence of the item's actor dropped on a socket (or anywhere on the tab: the first free
+ * one it fits) starts the Imbue recipe for exactly that essence and socket
+ */
+function acceptEssences(zone: HTMLElement, item: any) {
+  zone.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    (event.target as HTMLElement).closest?.("[data-socket]")?.classList.add("drop");
+  });
+  zone.addEventListener("dragleave", (event) => (event.target as HTMLElement).closest?.("[data-socket]")?.classList.remove("drop"));
+  zone.addEventListener("drop", async (event) => {
+    const data = g().foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+    if (data?.type !== "Item") return;
+    event.preventDefault();
+    event.stopPropagation();
+    zone.querySelectorAll(".drop").forEach((el) => el.classList.remove("drop"));
+    const dropped = await g().fromUuid(data.uuid);
+    if (!essenceOf(dropped)) return;
+    if (dropped.parent !== item.actor) {
+      g().ui.notifications.warn(`${dropped.name}: put it into ${item.actor.name}'s inventory first`);
+      return;
+    }
+    const at = (event.target as HTMLElement).closest?.("[data-socket]") as HTMLElement | null;
+    const socket = at ? Number(at.dataset.socket) : undefined;
+    await run(item, imbueRecipe(item), { ...(socket !== undefined ? { socket } : {}), essence: dropped.uuid });
+  });
 }
 
 /** starts one of this module's recipes for this item (or socket), crafted at once with its check */
-async function run(item: any, recipeName: string, focus: { socket?: number }) {
+async function run(item: any, recipeName: string, focus: { socket?: number; essence?: string }) {
   const api = g().game["beavers-crafting"];
-  const pack = g().game.packs.get(`${MODULE}.imbuing`);
-  const recipe = pack?.index.find((e: any) => e.name === recipeName);
+  const recipe = recipeEntry(recipeName);
   if (!api?.craft || !recipe) {
     g().ui.notifications.warn(`${recipeName}: needs Beaver's Crafting and this module's compendium`);
     return;

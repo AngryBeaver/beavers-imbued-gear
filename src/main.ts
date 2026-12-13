@@ -10,12 +10,12 @@
 // - src/specials.ts, src/blur.ts, src/attack.ts: the essences dnd5e can't do by itself (Bane, wards, Renewal, Blur)
 // Design and decisions: FEATURES.md.
 
-import { DEFAULT_TABLE, KINDS, essenceName, worthOf } from "./catalogue.ts";
-import { MODULE, essenceItemData } from "./dnd5e.ts";
+import { DEFAULT_CHANCES, KINDS, essenceName, socketOdds, worthOf } from "./catalogue.ts";
+import { ESSENCE_TYPE, MODULE, essenceItemData } from "./dnd5e.ts";
 import { registerKinds } from "./kinds.ts";
 import { prepare } from "./recipes.ts";
 import { registerSocketsTab, renderInventory, renderSockets } from "./sheet.ts";
-import { rollFor, rollOnCreate, socketsOf } from "./sockets.ts";
+import { chancesSetting, imbue, rollFor, rollOnCreate, socketsOf, unsocket } from "./sockets.ts";
 import { ATTACK_HOOK, registerAttackHook } from "./attack.ts";
 import { blurDialog, listenBlur, registerBlur } from "./blur.ts";
 import { registerSpecials } from "./specials.ts";
@@ -23,13 +23,24 @@ import { registerSpecials } from "./specials.ts";
 const g = () => globalThis as any;
 
 Hooks.once("init", () => {
-  g().game.settings.register(MODULE, "socketTable", {
-    name: "Socket table",
-    hint: "Chances of 0–6 sockets and of each tier when an item first lands in an inventory.",
+  // essences are their own kind of loot
+  const lootTypes = g().CONFIG?.DND5E?.lootTypes;
+  if (lootTypes && !lootTypes[ESSENCE_TYPE]) lootTypes[ESSENCE_TYPE] = { label: "Essence" };
+  g().game.settings.register(MODULE, "socketChances", {
+    name: "Socket chances",
+    hint: "By loot level: the chances of 1–6 or more sockets when an item first lands in an inventory (README).",
     scope: "world",
     config: false,
     type: Object,
-    default: DEFAULT_TABLE,
+    default: DEFAULT_CHANCES,
+  });
+  g().game.settings.register(MODULE, "lootLevel", {
+    name: "Loot level",
+    hint: "The level sockets are rolled at, 1–20: higher gives more and stronger sockets. 0: by the actor that gets the item (a character's level, a creature's CR). An item flagged with its own loot level (a looted creature's CR) keeps that.",
+    scope: "world",
+    config: true,
+    type: Number,
+    default: 0,
   });
   g().game.settings.register(MODULE, "noChecks", {
     name: "Imbuing without checks",
@@ -40,7 +51,7 @@ Hooks.once("init", () => {
     default: false,
   });
   g().game.settings.register(MODULE, "breakChance", {
-    name: "Chance that an item breaks when unsocketed",
+    name: "Chance that an item breaks when unsocketed or given a new socket",
     scope: "world",
     config: false,
     type: Number,
@@ -55,6 +66,19 @@ Hooks.once("init", () => {
     blurDialog,
     socketsOf,
     rollFor,
+    /**
+     * is this a forge (Add Socket and Upgrade Socket happen next to one): an actor flagged forge (the compendium
+     * "Forges"), or a token or actor whose name says "forge"; the AnyOf "A forge next to you" asks it
+     */
+    isForge: (actor: any, token?: any) =>
+      !!actor?.flags?.[MODULE]?.forge || /forge/i.test(token?.name ?? token?.document?.name ?? "") || /forge/i.test(actor?.name ?? ""),
+    /** the chances at a loot level (1–20): exactly 0…6 sockets, a socket strong / mythic */
+    socketOdds: (level: number) => socketOdds(chancesSetting(), level),
+    /** puts an essence the actor holds (one of its stack) into a socket of an item, without a recipe or check;
+     *  at: the socket's index, else the first free one it fits */
+    imbue: (itemUuid: string, essenceUuid: string, at?: number) => imbue(itemUuid, essenceUuid, at),
+    /** takes the essence out of socket index of an item, back to its actor, without a recipe or check */
+    unsocket: (itemUuid: string, index: number) => unsocket(itemUuid, index, false),
     kinds: KINDS,
     essenceName,
     worthOf,

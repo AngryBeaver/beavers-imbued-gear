@@ -15,7 +15,7 @@
       "value": "<p>A hit with this weapon deals 2d6 extra necrotic damage.</p><p><em>Fits weapons; level V, worth 81.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

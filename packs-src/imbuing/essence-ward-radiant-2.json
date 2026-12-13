@@ -15,7 +15,7 @@
       "value": "<p>Radiant damage you take is reduced by 6.</p><p><em>Fits armor and shields; level II, worth 3.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

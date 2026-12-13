@@ -15,7 +15,7 @@
       "value": "<p>Dexterity checks, and so every skill of Dexterity, +7.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

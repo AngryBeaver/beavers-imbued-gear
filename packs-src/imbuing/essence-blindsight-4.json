@@ -15,7 +15,7 @@
       "value": "<p>You have blindsight out to 10 feet.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

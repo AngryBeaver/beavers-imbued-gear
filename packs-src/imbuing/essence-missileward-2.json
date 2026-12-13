@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Missile Ward Essence +2",
+  "name": "Missile Ward Essence III",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/missileward-2.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Your Armor Class against ranged attacks +2.</p><p><em>Fits armor and shields; level III, worth 9.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "uncommon"
     ],
-    "identifier": "missile-ward-essence-2",
+    "identifier": "missile-ward-essence-iii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

@@ -15,7 +15,7 @@
       "value": "<p>You have one extra spell slot of level 1. A new slot starts expended and returns on a long rest.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

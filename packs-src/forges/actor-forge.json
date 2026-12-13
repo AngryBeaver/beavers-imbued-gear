@@ -1,0 +1,47 @@
+{
+  "_id": "bimee82855a2a102",
+  "_key": "!actors!bimee82855a2a102",
+  "name": "Forge",
+  "type": "npc",
+  "img": "icons/tools/smithing/furnace-fire-metal-orange.webp",
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "attributes": {
+      "hp": {
+        "value": 100,
+        "max": 100
+      },
+      "ac": {
+        "flat": 19,
+        "calc": "flat"
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "<p>A forge. Next to it a character can add a socket to an item or upgrade an empty one: right-click the forge. Place it wherever the party may improve its gear.</p>"
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Forge",
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "disposition": 0,
+    "displayName": 30,
+    "texture": {
+      "src": "icons/tools/smithing/furnace-fire-metal-orange.webp"
+    }
+  },
+  "items": [],
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "forge": true
+    }
+  }
+}

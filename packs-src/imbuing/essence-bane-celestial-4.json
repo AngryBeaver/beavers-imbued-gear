@@ -15,7 +15,7 @@
       "value": "<p>A hit with this weapon against a celestial deals 4d6 extra damage of the weapon's type.</p><p><em>Fits weapons; level IV, worth 27.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

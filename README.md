@@ -20,20 +20,52 @@ essence out, upgrading a socket and melding essences are recipes in the crafting
 
 **Not released yet.**
 
+![A Fighter's gear with sockets](pictures/inventory.png)
+
 ## Sockets
 - An item gets its sockets when it first lands in an inventory: 0 to 6, each one rarer, of three tiers: **faint**,
   **strong**, **mythic**. They stay with the item, also when it is given to another actor. An item whose sockets were
   set before (by the Gamemaster or a module) keeps them. The Gamemaster can roll them on a world item ("Roll sockets"
   on its sheet).
+
+### Lucky finds: sockets by loot level
+
+Every mundane sword, armor or ring can be the lucky find. How lucky depends on the **loot level** (1–20):
+- the level of what the item comes from, when a loot module, a shop or a macro sets it on the item
+  (`flags.beavers-imbued-gear.lootLevel`, for example the CR of the slain creature);
+- else the setting **Loot level**, when the Gamemaster fixed one;
+- else the one who gets the item: a character's level, a creature's CR.
+
+Higher levels give more and stronger sockets, and fewer items without any. Four or more sockets stay rare at every
+level. One rule ties strength to count: **a socket is strong as often as an item has 3 or more sockets, and mythic as
+often as it has 4 or more.** A strong socket is as rare as three faint ones.
+
+<!-- sockets:start -->
+| Loot level | no socket | 1 | 2 | 3 | 4 | 5 | 6 | a socket is strong | a socket is mythic |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 60 % | 28 % | 11 % | 0.9 % | 0.08 % | 0.02 % | < 0.01 % | 1 % | 0.1 % |
+| 3 | 52 % | 31 % | 13 % | 3.3 % | 0.2 % | 0.03 % | < 0.01 % | 3.5 % | 0.2 % |
+| 5 | 45 % | 33 % | 16 % | 5.7 % | 0.3 % | 0.04 % | 0.01 % | 6 % | 0.3 % |
+| 8 | 36 % | 34 % | 18 % | 11 % | 0.6 % | 0.1 % | 0.03 % | 11 % | 0.7 % |
+| 10 | 30 % | 35 % | 20 % | 14 % | 0.8 % | 0.2 % | 0.04 % | 15 % | 1 % |
+| 12 | 26 % | 34 % | 22 % | 15 % | 2.1 % | 0.4 % | 0.1 % | 18 % | 2.6 % |
+| 15 | 20 % | 32 % | 26 % | 17 % | 4 % | 0.8 % | 0.2 % | 22 % | 5 % |
+| 17 | 16 % | 31 % | 26 % | 16 % | 8.4 % | 2.1 % | 0.5 % | 27 % | 11 % |
+| 20 | 10 % | 30 % | 25 % | 15 % | 15 % | 4 % | 1 % | 35 % | 20 % |
+<!-- sockets:end -->
+
+Generated from the module's own numbers (`DEFAULT_CHANCES` in src/catalogue.ts; levels in between are interpolated).
+A world can set its own in the setting `socketChances`.
 - The sockets are shown under the item's name: empty ones in the colour of their tier (faint: a thin grey ring,
   strong: a blue double ring, mythic: gold with a rune circle), filled ones with the essence; the tooltip says what it
   does.
 - The **Sockets** tab of the item sheet lists each socket with its strength, essence, effect and worth, with buttons
-  that start the recipes for exactly that item or socket: Imbue, Upgrade, Unsocket, Add socket.
+  (the recipes' icons) that start the recipes for exactly that item or socket: Imbue, Unsocket.
+- **Drag an essence** from the character's inventory onto a socket (on the tab or under the item's name) to imbue it
+  there; dropped anywhere on the tab it goes into the first free socket it fits.
 - In the character's inventory, small rings next to each item show its sockets at a glance.
 
 ![The Sockets tab](pictures/sockets-tab.png)
-![Sockets in the inventory](pictures/inventory.png)
 - Empty sockets cost nothing: a plain sword with two empty strong sockets is still a plain sword, until it is imbued.
 
 ## Essences
@@ -49,6 +81,8 @@ Each essence does one thing and fits one kind of item:
 
 - **Levels I–VIII**, a kind may start later or end earlier; **three of a level meld into one of the next**. The
   bonuses **+1/+2/+3** need **ten** of the step before.
+- **Every essence is named by its level**: Might +1 is worth 3, so it is *Might Essence II*; its description says
+  what it does.
 - **Worth**, counted in level I essences, decides the price (100 gp per worth), the rarity and the socket it fits.
   The numbers follow the DMG: each rarity is about ten times the price of the one before, so two levels make one
   rarity, and a +N essence is priced like a +N magic item. Each level's effect is priced by DMG items that do the
@@ -63,7 +97,7 @@ ends in a higher level; the level is the orb an essence shows, its rarity and it
 | rarity | common | uncommon | uncommon | rare | rare | very rare | very rare | legendary |
 | smallest socket | faint | faint | strong | strong | strong | mythic | mythic | mythic |
 
-The +N essences by their worth (Missile Ward: +1 … +5 worth 3 … 243, so +2 against ranged attacks stays below Warding
+The bonus essences (+1 / +2 / +3) by their level and worth (Missile Ward: +1 … +5 worth 3 … 243, so +2 against ranged attacks stays below Warding
 +1 against all):
 
 | | +1 | +2 | +3 |
@@ -85,15 +119,15 @@ Each kind with every level; kinds that differ only by their type show one of the
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/might-1.webp" width="32" alt=""> | Might Essence +1 | II | 300 gp (3) | uncommon | faint | Attack rolls with this weapon +1. |
-| <img src="icons/essences/might-2.webp" width="32" alt=""> | Might Essence +2 | V | 3,000 gp (30) | rare | strong | Attack rolls with this weapon +2. |
-| <img src="icons/essences/might-3.webp" width="32" alt=""> | Might Essence +3 | VII | 30,000 gp (300) | very rare | mythic | Attack rolls with this weapon +3. |
-| <img src="icons/essences/edge-1.webp" width="32" alt=""> | Edge Essence +1 | I | 100 gp (1) | common | faint | Damage rolls with this weapon +1. |
-| <img src="icons/essences/edge-2.webp" width="32" alt=""> | Edge Essence +2 | IV | 1,000 gp (10) | rare | strong | Damage rolls with this weapon +2. |
-| <img src="icons/essences/edge-3.webp" width="32" alt=""> | Edge Essence +3 | VI | 10,000 gp (100) | very rare | mythic | Damage rolls with this weapon +3. |
-| <img src="icons/essences/honed-1.webp" width="32" alt=""> | Honed Essence +1 | III | 400 gp (4) | uncommon | strong | Attack and damage rolls with this weapon (magical bonus) +1. |
-| <img src="icons/essences/honed-2.webp" width="32" alt=""> | Honed Essence +2 | V | 4,000 gp (40) | rare | strong | Attack and damage rolls with this weapon (magical bonus) +2. |
-| <img src="icons/essences/honed-3.webp" width="32" alt=""> | Honed Essence +3 | VII | 40,000 gp (400) | very rare | mythic | Attack and damage rolls with this weapon (magical bonus) +3. |
+| <img src="icons/essences/might-1.webp" width="32" alt=""> | Might Essence II | II | 300 gp (3) | uncommon | faint | Attack rolls with this weapon +1. |
+| <img src="icons/essences/might-2.webp" width="32" alt=""> | Might Essence V | V | 3,000 gp (30) | rare | strong | Attack rolls with this weapon +2. |
+| <img src="icons/essences/might-3.webp" width="32" alt=""> | Might Essence VII | VII | 30,000 gp (300) | very rare | mythic | Attack rolls with this weapon +3. |
+| <img src="icons/essences/edge-1.webp" width="32" alt=""> | Edge Essence I | I | 100 gp (1) | common | faint | Damage rolls with this weapon +1. |
+| <img src="icons/essences/edge-2.webp" width="32" alt=""> | Edge Essence IV | IV | 1,000 gp (10) | rare | strong | Damage rolls with this weapon +2. |
+| <img src="icons/essences/edge-3.webp" width="32" alt=""> | Edge Essence VI | VI | 10,000 gp (100) | very rare | mythic | Damage rolls with this weapon +3. |
+| <img src="icons/essences/honed-1.webp" width="32" alt=""> | Honed Essence III | III | 400 gp (4) | uncommon | strong | Attack and damage rolls with this weapon (magical bonus) +1. |
+| <img src="icons/essences/honed-2.webp" width="32" alt=""> | Honed Essence V | V | 4,000 gp (40) | rare | strong | Attack and damage rolls with this weapon (magical bonus) +2. |
+| <img src="icons/essences/honed-3.webp" width="32" alt=""> | Honed Essence VII | VII | 40,000 gp (400) | very rare | mythic | Attack and damage rolls with this weapon (magical bonus) +3. |
 | | **Fire**: the same for each of the 13 damage types | | | | | |
 | <img src="icons/essences/fire-1.webp" width="32" alt=""> | Fire Essence I | I | 100 gp (1) | common | faint | A hit with this weapon deals 1 extra fire damage. |
 | <img src="icons/essences/fire-2.webp" width="32" alt=""> | Fire Essence II | II | 300 gp (3) | uncommon | faint | A hit with this weapon deals 1d4 extra fire damage. |
@@ -117,9 +151,9 @@ Each kind with every level; kinds that differ only by their type show one of the
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/warding-1.webp" width="32" alt=""> | Warding Essence +1 | III | 400 gp (4) | uncommon | strong | Armor Class +1. |
-| <img src="icons/essences/warding-2.webp" width="32" alt=""> | Warding Essence +2 | V | 4,000 gp (40) | rare | strong | Armor Class +2. |
-| <img src="icons/essences/warding-3.webp" width="32" alt=""> | Warding Essence +3 | VII | 40,000 gp (400) | very rare | mythic | Armor Class +3. |
+| <img src="icons/essences/warding-1.webp" width="32" alt=""> | Warding Essence III | III | 400 gp (4) | uncommon | strong | Armor Class +1. |
+| <img src="icons/essences/warding-2.webp" width="32" alt=""> | Warding Essence V | V | 4,000 gp (40) | rare | strong | Armor Class +2. |
+| <img src="icons/essences/warding-3.webp" width="32" alt=""> | Warding Essence VII | VII | 40,000 gp (400) | very rare | mythic | Armor Class +3. |
 | | **Fire Ward**: the same for each of the 13 damage types | | | | | |
 | <img src="icons/essences/ward-fire-1.webp" width="32" alt=""> | Fire Ward Essence I | I | 100 gp (1) | common | faint | Fire damage you take is reduced by 3. |
 | <img src="icons/essences/ward-fire-2.webp" width="32" alt=""> | Fire Ward Essence II | II | 300 gp (3) | uncommon | faint | Fire damage you take is reduced by 6. |
@@ -137,11 +171,11 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/blur-6.webp" width="32" alt=""> | Blur Essence VI | VI | 24,300 gp (243) | very rare | mythic | A hit against you misses on a 30 % chance. |
 | <img src="icons/essences/blur-7.webp" width="32" alt=""> | Blur Essence VII | VII | 72,900 gp (729) | very rare | mythic | A hit against you misses on a 35 % chance. |
 | <img src="icons/essences/blur-8.webp" width="32" alt=""> | Blur Essence VIII | VIII | 218,700 gp (2187) | legendary | mythic | A hit against you misses on a 40 % chance. |
-| <img src="icons/essences/missileward-1.webp" width="32" alt=""> | Missile Ward Essence +1 | II | 300 gp (3) | uncommon | faint | Your Armor Class against ranged attacks +1. |
-| <img src="icons/essences/missileward-2.webp" width="32" alt=""> | Missile Ward Essence +2 | III | 900 gp (9) | uncommon | strong | Your Armor Class against ranged attacks +2. |
-| <img src="icons/essences/missileward-3.webp" width="32" alt=""> | Missile Ward Essence +3 | IV | 2,700 gp (27) | rare | strong | Your Armor Class against ranged attacks +3. |
-| <img src="icons/essences/missileward-4.webp" width="32" alt=""> | Missile Ward Essence +4 | V | 8,100 gp (81) | rare | strong | Your Armor Class against ranged attacks +4. |
-| <img src="icons/essences/missileward-5.webp" width="32" alt=""> | Missile Ward Essence +5 | VI | 24,300 gp (243) | very rare | mythic | Your Armor Class against ranged attacks +5. |
+| <img src="icons/essences/missileward-1.webp" width="32" alt=""> | Missile Ward Essence II | II | 300 gp (3) | uncommon | faint | Your Armor Class against ranged attacks +1. |
+| <img src="icons/essences/missileward-2.webp" width="32" alt=""> | Missile Ward Essence III | III | 900 gp (9) | uncommon | strong | Your Armor Class against ranged attacks +2. |
+| <img src="icons/essences/missileward-3.webp" width="32" alt=""> | Missile Ward Essence IV | IV | 2,700 gp (27) | rare | strong | Your Armor Class against ranged attacks +3. |
+| <img src="icons/essences/missileward-4.webp" width="32" alt=""> | Missile Ward Essence V | V | 8,100 gp (81) | rare | strong | Your Armor Class against ranged attacks +4. |
+| <img src="icons/essences/missileward-5.webp" width="32" alt=""> | Missile Ward Essence VI | VI | 24,300 gp (243) | very rare | mythic | Your Armor Class against ranged attacks +5. |
 | <img src="icons/essences/spellward-1.webp" width="32" alt=""> | Spell Ward Essence I | I | 100 gp (1) | common | faint | Saving throws against spells +1. |
 | <img src="icons/essences/spellward-2.webp" width="32" alt=""> | Spell Ward Essence II | II | 300 gp (3) | uncommon | faint | Saving throws against spells +2. |
 | <img src="icons/essences/spellward-3.webp" width="32" alt=""> | Spell Ward Essence III | III | 900 gp (9) | uncommon | strong | Saving throws against spells +3. |
@@ -154,18 +188,18 @@ Each kind with every level; kinds that differ only by their type show one of the
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resolve-1.webp" width="32" alt=""> | Resolve Essence +1 | II | 200 gp (2) | uncommon | faint | Saving throws +1. |
-| <img src="icons/essences/resolve-2.webp" width="32" alt=""> | Resolve Essence +2 | IV | 2,000 gp (20) | rare | strong | Saving throws +2. |
-| <img src="icons/essences/resolve-3.webp" width="32" alt=""> | Resolve Essence +3 | VI | 20,000 gp (200) | very rare | mythic | Saving throws +3. |
-| <img src="icons/essences/spellstrike-1.webp" width="32" alt=""> | Spellstrike Essence +1 | II | 200 gp (2) | uncommon | faint | Spell attack rolls +1. |
-| <img src="icons/essences/spellstrike-2.webp" width="32" alt=""> | Spellstrike Essence +2 | IV | 2,000 gp (20) | rare | strong | Spell attack rolls +2. |
-| <img src="icons/essences/spellstrike-3.webp" width="32" alt=""> | Spellstrike Essence +3 | VI | 20,000 gp (200) | very rare | mythic | Spell attack rolls +3. |
-| <img src="icons/essences/spellbind-1.webp" width="32" alt=""> | Spellbind Essence +1 | II | 200 gp (2) | uncommon | faint | Spell save DC +1. |
-| <img src="icons/essences/spellbind-2.webp" width="32" alt=""> | Spellbind Essence +2 | IV | 2,000 gp (20) | rare | strong | Spell save DC +2. |
-| <img src="icons/essences/spellbind-3.webp" width="32" alt=""> | Spellbind Essence +3 | VI | 20,000 gp (200) | very rare | mythic | Spell save DC +3. |
-| <img src="icons/essences/focus-1.webp" width="32" alt=""> | Focus Essence +1 | III | 400 gp (4) | uncommon | strong | Spell attack rolls and spell save DC +1. |
-| <img src="icons/essences/focus-2.webp" width="32" alt=""> | Focus Essence +2 | V | 4,000 gp (40) | rare | strong | Spell attack rolls and spell save DC +2. |
-| <img src="icons/essences/focus-3.webp" width="32" alt=""> | Focus Essence +3 | VII | 40,000 gp (400) | very rare | mythic | Spell attack rolls and spell save DC +3. |
+| <img src="icons/essences/resolve-1.webp" width="32" alt=""> | Resolve Essence II | II | 200 gp (2) | uncommon | faint | Saving throws +1. |
+| <img src="icons/essences/resolve-2.webp" width="32" alt=""> | Resolve Essence IV | IV | 2,000 gp (20) | rare | strong | Saving throws +2. |
+| <img src="icons/essences/resolve-3.webp" width="32" alt=""> | Resolve Essence VI | VI | 20,000 gp (200) | very rare | mythic | Saving throws +3. |
+| <img src="icons/essences/spellstrike-1.webp" width="32" alt=""> | Spellstrike Essence II | II | 200 gp (2) | uncommon | faint | Spell attack rolls +1. |
+| <img src="icons/essences/spellstrike-2.webp" width="32" alt=""> | Spellstrike Essence IV | IV | 2,000 gp (20) | rare | strong | Spell attack rolls +2. |
+| <img src="icons/essences/spellstrike-3.webp" width="32" alt=""> | Spellstrike Essence VI | VI | 20,000 gp (200) | very rare | mythic | Spell attack rolls +3. |
+| <img src="icons/essences/spellbind-1.webp" width="32" alt=""> | Spellbind Essence II | II | 200 gp (2) | uncommon | faint | Spell save DC +1. |
+| <img src="icons/essences/spellbind-2.webp" width="32" alt=""> | Spellbind Essence IV | IV | 2,000 gp (20) | rare | strong | Spell save DC +2. |
+| <img src="icons/essences/spellbind-3.webp" width="32" alt=""> | Spellbind Essence VI | VI | 20,000 gp (200) | very rare | mythic | Spell save DC +3. |
+| <img src="icons/essences/focus-1.webp" width="32" alt=""> | Focus Essence III | III | 400 gp (4) | uncommon | strong | Spell attack rolls and spell save DC +1. |
+| <img src="icons/essences/focus-2.webp" width="32" alt=""> | Focus Essence V | V | 4,000 gp (40) | rare | strong | Spell attack rolls and spell save DC +2. |
+| <img src="icons/essences/focus-3.webp" width="32" alt=""> | Focus Essence VII | VII | 40,000 gp (400) | very rare | mythic | Spell attack rolls and spell save DC +3. |
 | <img src="icons/essences/vitality-1.webp" width="32" alt=""> | Vitality Essence I | I | 100 gp (1) | common | faint | Your hit point maximum increases by 0.5 for each of your levels (rounded down). |
 | <img src="icons/essences/vitality-2.webp" width="32" alt=""> | Vitality Essence II | II | 300 gp (3) | uncommon | faint | Your hit point maximum increases by 1 for each of your levels (rounded down). |
 | <img src="icons/essences/vitality-3.webp" width="32" alt=""> | Vitality Essence III | III | 900 gp (9) | uncommon | strong | Your hit point maximum increases by 1.5 for each of your levels (rounded down). |
@@ -252,15 +286,26 @@ Each kind with every level; kinds that differ only by their type show one of the
 ## Recipes
 In the compendium "Imbuing" (folder "Beaver's Imbued Gear"), crafted from the compendium:
 
+![Meld Essences in the crafting window](pictures/crafting-meld.png)
+![Fuse Essences in the crafting window](pictures/crafting-fuse.png)
+
 | Recipe | | Check | On a fail |
 |---|---|---|---|
 | Imbue Weapon / Armor / Gear | an essence into a free socket it fits | Arcana, DC 10 + 2 per melding step of its worth | nothing is lost |
 | Unsocket | choose an essence: it comes out, the socket stays empty | none | — (1%: the item breaks, every essence in it comes back) |
-| Upgrade Socket | an empty socket one tier up (200 / 2000 gp) | the tool that fits the item, DC 15 / 20 | half the price is lost |
-| Add Socket | a new faint socket (1000 gp, at most 6) | the tool, DC 12 + 3 per socket the item has | half the price is lost |
+| Upgrade Socket | **at a forge**: an empty socket one tier up (200 / 2000 gp) | the tool that fits the item, DC 15 / 20 | half the price is lost |
+| Add Socket | **at a forge**: a new faint socket (1000 gp, at most 6); 1%: the item breaks, every essence in it comes back | the tool, DC 12 + 3 per socket the item has | half the price is lost |
 | Meld Essences | 3 of a level → 1 of the next | Arcana, DC 5 + 2 × the level of the result | nothing is lost |
-| Empower Essence | 10 of +N → 1 of +N+1 | the same (counted by worth: +2 as level IV, +3 as VI) | nothing is lost |
-| Fuse Essences | Might + Edge → Honed, Spellstrike + Spellbind → Focus, of the same +N | the same | nothing is lost |
+| Empower Essence | 10 of a bonus → 1 of the next bonus (+1 → +2 → +3) | the same, by the level of the result | nothing is lost |
+| Fuse Essences | Might + Edge → Honed, Spellstrike + Spellbind → Focus, of the same bonus | the same | nothing is lost |
+
+### The forge
+
+Adding a socket or upgrading one happens only **at a forge**. The Gamemaster decides where and when: place the
+**Forge** from the compendium "Forges" on a scene, or any token whose name says *forge* (an actor of your own,
+"Old Dwarven Forge"). A character next to it right-clicks the forge: Add Socket and Upgrade Socket are listed there
+(Beaver's Crafting's token context; in reach, no wall in between), not in the crafting window. So a lucky find stays a
+lucky find, and improving gear is a journey to the smith.
 
 Each recipe has one step: the check. Without the tool: a check of the tool's ability, DC +3. The setting **Imbuing
 without checks** makes that step one increment step instead: nothing is rolled, it just works; a socket's price is

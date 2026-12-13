@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Might Essence +2",
+  "name": "Might Essence V",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/might-2.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Attack rolls with this weapon +2.</p><p><em>Fits weapons; level V, worth 30.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "rare"
     ],
-    "identifier": "might-essence-2",
+    "identifier": "might-essence-v",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

@@ -15,7 +15,7 @@
       "value": "<p>A hit with this weapon deals 3d6 extra slashing damage.</p><p><em>Fits weapons; level VI, worth 243.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

@@ -15,7 +15,7 @@
       "value": "<p>At the start of your turn in combat you regain 5 hit points, unless you took fire or acid damage since your last turn.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

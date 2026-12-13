@@ -15,7 +15,7 @@
       "value": "<p>Nature checks +7.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

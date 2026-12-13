@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Spellbind Essence +1",
+  "name": "Spellbind Essence II",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/spellbind-1.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Spell save DC +1.</p><p><em>Fits worn gear; level II, worth 2.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "uncommon"
     ],
-    "identifier": "spellbind-essence-1",
+    "identifier": "spellbind-essence-ii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

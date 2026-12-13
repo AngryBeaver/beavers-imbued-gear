@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Spellbind Essence +3",
+  "name": "Spellbind Essence VI",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/spellbind-3.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Spell save DC +3.</p><p><em>Fits worn gear; level VI, worth 200.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "veryRare"
     ],
-    "identifier": "spellbind-essence-3",
+    "identifier": "spellbind-essence-vi",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

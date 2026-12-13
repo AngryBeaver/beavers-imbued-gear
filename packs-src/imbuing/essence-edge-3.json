@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Edge Essence +3",
+  "name": "Edge Essence VI",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/edge-3.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Damage rolls with this weapon +3.</p><p><em>Fits weapons; level VI, worth 100.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "veryRare"
     ],
-    "identifier": "edge-essence-3",
+    "identifier": "edge-essence-vi",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

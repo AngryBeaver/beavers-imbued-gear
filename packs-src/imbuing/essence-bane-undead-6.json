@@ -15,7 +15,7 @@
       "value": "<p>A hit with this weapon against an undead deals 6d6 extra damage of the weapon's type.</p><p><em>Fits weapons; level VI, worth 243.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

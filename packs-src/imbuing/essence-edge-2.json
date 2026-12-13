@@ -7,7 +7,7 @@
   "ownership": {
     "default": 0
   },
-  "name": "Edge Essence +2",
+  "name": "Edge Essence IV",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/edge-2.webp",
   "system": {
@@ -15,7 +15,7 @@
       "value": "<p>Damage rolls with this weapon +2.</p><p><em>Fits weapons; level IV, worth 10.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,
@@ -30,7 +30,7 @@
     "rarities": [
       "rare"
     ],
-    "identifier": "edge-essence-2",
+    "identifier": "edge-essence-iv",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

@@ -15,7 +15,7 @@
       "value": "<p>You have tremorsense out to 30 feet.</p><p><em>Fits worn gear; level VI, worth 243.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

@@ -15,7 +15,7 @@
       "value": "<p>A hit with this weapon deals 2d4 extra force damage.</p><p><em>Fits weapons; level IV, worth 27.</em></p>"
     },
     "type": {
-      "value": "gem",
+      "value": "essence",
       "subtype": ""
     },
     "quantity": 1,

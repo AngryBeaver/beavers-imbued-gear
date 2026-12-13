@@ -10,25 +10,25 @@ the essence shows and its rarity. Price: 100 gp per worth. Socket: the smallest 
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/might-1.webp" width="32" alt=""> | Might Essence +1 | II | 300 gp (3) | uncommon | faint | Attack rolls with this weapon +1. |
-| <img src="icons/essences/might-2.webp" width="32" alt=""> | Might Essence +2 | V | 3,000 gp (30) | rare | strong | Attack rolls with this weapon +2. |
-| <img src="icons/essences/might-3.webp" width="32" alt=""> | Might Essence +3 | VII | 30,000 gp (300) | very rare | mythic | Attack rolls with this weapon +3. |
+| <img src="icons/essences/might-1.webp" width="32" alt=""> | Might Essence II | II | 300 gp (3) | uncommon | faint | Attack rolls with this weapon +1. |
+| <img src="icons/essences/might-2.webp" width="32" alt=""> | Might Essence V | V | 3,000 gp (30) | rare | strong | Attack rolls with this weapon +2. |
+| <img src="icons/essences/might-3.webp" width="32" alt=""> | Might Essence VII | VII | 30,000 gp (300) | very rare | mythic | Attack rolls with this weapon +3. |
 
 ### Edge
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/edge-1.webp" width="32" alt=""> | Edge Essence +1 | I | 100 gp (1) | common | faint | Damage rolls with this weapon +1. |
-| <img src="icons/essences/edge-2.webp" width="32" alt=""> | Edge Essence +2 | IV | 1,000 gp (10) | rare | strong | Damage rolls with this weapon +2. |
-| <img src="icons/essences/edge-3.webp" width="32" alt=""> | Edge Essence +3 | VI | 10,000 gp (100) | very rare | mythic | Damage rolls with this weapon +3. |
+| <img src="icons/essences/edge-1.webp" width="32" alt=""> | Edge Essence I | I | 100 gp (1) | common | faint | Damage rolls with this weapon +1. |
+| <img src="icons/essences/edge-2.webp" width="32" alt=""> | Edge Essence IV | IV | 1,000 gp (10) | rare | strong | Damage rolls with this weapon +2. |
+| <img src="icons/essences/edge-3.webp" width="32" alt=""> | Edge Essence VI | VI | 10,000 gp (100) | very rare | mythic | Damage rolls with this weapon +3. |
 
 ### Honed
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/honed-1.webp" width="32" alt=""> | Honed Essence +1 | III | 400 gp (4) | uncommon | strong | Attack and damage rolls with this weapon (magical bonus) +1. |
-| <img src="icons/essences/honed-2.webp" width="32" alt=""> | Honed Essence +2 | V | 4,000 gp (40) | rare | strong | Attack and damage rolls with this weapon (magical bonus) +2. |
-| <img src="icons/essences/honed-3.webp" width="32" alt=""> | Honed Essence +3 | VII | 40,000 gp (400) | very rare | mythic | Attack and damage rolls with this weapon (magical bonus) +3. |
+| <img src="icons/essences/honed-1.webp" width="32" alt=""> | Honed Essence III | III | 400 gp (4) | uncommon | strong | Attack and damage rolls with this weapon (magical bonus) +1. |
+| <img src="icons/essences/honed-2.webp" width="32" alt=""> | Honed Essence V | V | 4,000 gp (40) | rare | strong | Attack and damage rolls with this weapon (magical bonus) +2. |
+| <img src="icons/essences/honed-3.webp" width="32" alt=""> | Honed Essence VII | VII | 40,000 gp (400) | very rare | mythic | Attack and damage rolls with this weapon (magical bonus) +3. |
 
 ### Acid
 
@@ -359,9 +359,9 @@ the essence shows and its rarity. Price: 100 gp per worth. Socket: the smallest 
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/warding-1.webp" width="32" alt=""> | Warding Essence +1 | III | 400 gp (4) | uncommon | strong | Armor Class +1. |
-| <img src="icons/essences/warding-2.webp" width="32" alt=""> | Warding Essence +2 | V | 4,000 gp (40) | rare | strong | Armor Class +2. |
-| <img src="icons/essences/warding-3.webp" width="32" alt=""> | Warding Essence +3 | VII | 40,000 gp (400) | very rare | mythic | Armor Class +3. |
+| <img src="icons/essences/warding-1.webp" width="32" alt=""> | Warding Essence III | III | 400 gp (4) | uncommon | strong | Armor Class +1. |
+| <img src="icons/essences/warding-2.webp" width="32" alt=""> | Warding Essence V | V | 4,000 gp (40) | rare | strong | Armor Class +2. |
+| <img src="icons/essences/warding-3.webp" width="32" alt=""> | Warding Essence VII | VII | 40,000 gp (400) | very rare | mythic | Armor Class +3. |
 
 ### Acid Ward
 
@@ -549,11 +549,11 @@ the essence shows and its rarity. Price: 100 gp per worth. Socket: the smallest 
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/missileward-1.webp" width="32" alt=""> | Missile Ward Essence +1 | II | 300 gp (3) | uncommon | faint | Your Armor Class against ranged attacks +1. |
-| <img src="icons/essences/missileward-2.webp" width="32" alt=""> | Missile Ward Essence +2 | III | 900 gp (9) | uncommon | strong | Your Armor Class against ranged attacks +2. |
-| <img src="icons/essences/missileward-3.webp" width="32" alt=""> | Missile Ward Essence +3 | IV | 2,700 gp (27) | rare | strong | Your Armor Class against ranged attacks +3. |
-| <img src="icons/essences/missileward-4.webp" width="32" alt=""> | Missile Ward Essence +4 | V | 8,100 gp (81) | rare | strong | Your Armor Class against ranged attacks +4. |
-| <img src="icons/essences/missileward-5.webp" width="32" alt=""> | Missile Ward Essence +5 | VI | 24,300 gp (243) | very rare | mythic | Your Armor Class against ranged attacks +5. |
+| <img src="icons/essences/missileward-1.webp" width="32" alt=""> | Missile Ward Essence II | II | 300 gp (3) | uncommon | faint | Your Armor Class against ranged attacks +1. |
+| <img src="icons/essences/missileward-2.webp" width="32" alt=""> | Missile Ward Essence III | III | 900 gp (9) | uncommon | strong | Your Armor Class against ranged attacks +2. |
+| <img src="icons/essences/missileward-3.webp" width="32" alt=""> | Missile Ward Essence IV | IV | 2,700 gp (27) | rare | strong | Your Armor Class against ranged attacks +3. |
+| <img src="icons/essences/missileward-4.webp" width="32" alt=""> | Missile Ward Essence V | V | 8,100 gp (81) | rare | strong | Your Armor Class against ranged attacks +4. |
+| <img src="icons/essences/missileward-5.webp" width="32" alt=""> | Missile Ward Essence VI | VI | 24,300 gp (243) | very rare | mythic | Your Armor Class against ranged attacks +5. |
 
 ### Spell Ward
 
@@ -571,33 +571,33 @@ the essence shows and its rarity. Price: 100 gp per worth. Socket: the smallest 
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resolve-1.webp" width="32" alt=""> | Resolve Essence +1 | II | 200 gp (2) | uncommon | faint | Saving throws +1. |
-| <img src="icons/essences/resolve-2.webp" width="32" alt=""> | Resolve Essence +2 | IV | 2,000 gp (20) | rare | strong | Saving throws +2. |
-| <img src="icons/essences/resolve-3.webp" width="32" alt=""> | Resolve Essence +3 | VI | 20,000 gp (200) | very rare | mythic | Saving throws +3. |
+| <img src="icons/essences/resolve-1.webp" width="32" alt=""> | Resolve Essence II | II | 200 gp (2) | uncommon | faint | Saving throws +1. |
+| <img src="icons/essences/resolve-2.webp" width="32" alt=""> | Resolve Essence IV | IV | 2,000 gp (20) | rare | strong | Saving throws +2. |
+| <img src="icons/essences/resolve-3.webp" width="32" alt=""> | Resolve Essence VI | VI | 20,000 gp (200) | very rare | mythic | Saving throws +3. |
 
 ### Spellstrike
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/spellstrike-1.webp" width="32" alt=""> | Spellstrike Essence +1 | II | 200 gp (2) | uncommon | faint | Spell attack rolls +1. |
-| <img src="icons/essences/spellstrike-2.webp" width="32" alt=""> | Spellstrike Essence +2 | IV | 2,000 gp (20) | rare | strong | Spell attack rolls +2. |
-| <img src="icons/essences/spellstrike-3.webp" width="32" alt=""> | Spellstrike Essence +3 | VI | 20,000 gp (200) | very rare | mythic | Spell attack rolls +3. |
+| <img src="icons/essences/spellstrike-1.webp" width="32" alt=""> | Spellstrike Essence II | II | 200 gp (2) | uncommon | faint | Spell attack rolls +1. |
+| <img src="icons/essences/spellstrike-2.webp" width="32" alt=""> | Spellstrike Essence IV | IV | 2,000 gp (20) | rare | strong | Spell attack rolls +2. |
+| <img src="icons/essences/spellstrike-3.webp" width="32" alt=""> | Spellstrike Essence VI | VI | 20,000 gp (200) | very rare | mythic | Spell attack rolls +3. |
 
 ### Spellbind
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/spellbind-1.webp" width="32" alt=""> | Spellbind Essence +1 | II | 200 gp (2) | uncommon | faint | Spell save DC +1. |
-| <img src="icons/essences/spellbind-2.webp" width="32" alt=""> | Spellbind Essence +2 | IV | 2,000 gp (20) | rare | strong | Spell save DC +2. |
-| <img src="icons/essences/spellbind-3.webp" width="32" alt=""> | Spellbind Essence +3 | VI | 20,000 gp (200) | very rare | mythic | Spell save DC +3. |
+| <img src="icons/essences/spellbind-1.webp" width="32" alt=""> | Spellbind Essence II | II | 200 gp (2) | uncommon | faint | Spell save DC +1. |
+| <img src="icons/essences/spellbind-2.webp" width="32" alt=""> | Spellbind Essence IV | IV | 2,000 gp (20) | rare | strong | Spell save DC +2. |
+| <img src="icons/essences/spellbind-3.webp" width="32" alt=""> | Spellbind Essence VI | VI | 20,000 gp (200) | very rare | mythic | Spell save DC +3. |
 
 ### Focus
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/focus-1.webp" width="32" alt=""> | Focus Essence +1 | III | 400 gp (4) | uncommon | strong | Spell attack rolls and spell save DC +1. |
-| <img src="icons/essences/focus-2.webp" width="32" alt=""> | Focus Essence +2 | V | 4,000 gp (40) | rare | strong | Spell attack rolls and spell save DC +2. |
-| <img src="icons/essences/focus-3.webp" width="32" alt=""> | Focus Essence +3 | VII | 40,000 gp (400) | very rare | mythic | Spell attack rolls and spell save DC +3. |
+| <img src="icons/essences/focus-1.webp" width="32" alt=""> | Focus Essence III | III | 400 gp (4) | uncommon | strong | Spell attack rolls and spell save DC +1. |
+| <img src="icons/essences/focus-2.webp" width="32" alt=""> | Focus Essence V | V | 4,000 gp (40) | rare | strong | Spell attack rolls and spell save DC +2. |
+| <img src="icons/essences/focus-3.webp" width="32" alt=""> | Focus Essence VII | VII | 40,000 gp (400) | very rare | mythic | Spell attack rolls and spell save DC +3. |
 
 ### Vitality
 
