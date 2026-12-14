@@ -12,7 +12,7 @@
   "img": "modules/beavers-imbued-gear/icons/essences/ward-piercing-1.webp",
   "system": {
     "description": {
-      "value": "<p>Piercing damage you take is reduced by 3.</p><p><em>Fits armor and shields; level I, worth 1.</em></p>"
+      "value": "<p>Piercing damage you take is reduced by 2.</p><p><em>Fits armor and shields; level I, worth 1.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,7 +24,7 @@
       "units": "lb"
     },
     "price": {
-      "value": 80,
+      "value": 75,
       "denomination": "gp"
     },
     "rarities": [

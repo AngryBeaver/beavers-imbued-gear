@@ -1,8 +1,8 @@
 // The hook "beavers-crafting.chosen" (src/main.ts) asks this for every chosen imbuing result:
 // the check and the price of a crafting are set when its result is chosen, by what was chosen. One step: the check.
 //   imbue                 Arcana, DC by the worth of the essence
-//   unsocket              no check; the item breaks with the chance of the setting breakChance (1%)
-//   addSocket             the tool check; on success the item may break too, the same chance
+//   unsocket              no check; the item breaks with the chance of the setting breakChance (1%, a d100 in chat)
+//   addSocket             the tool check; on success the item may break too, the same chance and roll
 //   meld, fuse            Arcana DC 5 + 2 × the level of the result
 //   upgrade, addSocket    the check of the tool that fits the item, or without the tool a check of its ability at
 //                         DC +3; a fail keeps half the money
@@ -11,7 +11,7 @@
 
 import { essenceName, kindOf, levelOf, worthOf } from "./catalogue.ts";
 import { MODULE, essenceIcon, essenceOf } from "./dnd5e.ts";
-import { freeSocketFor, socketsOf } from "./sockets.ts";
+import { breakPercent, freeSocketFor, socketsOf } from "./sockets.ts";
 
 const g = () => globalThis as any;
 
@@ -87,13 +87,16 @@ function halfLostOnFail(ctx: Ctx, gp: number) {
   ctx.costs.money("gp", gp - Math.floor(gp / 2));
 }
 
-/** unsocketing and adding a socket: the item breaks with the chance of the setting breakChance (1%) */
-async function maybeBreaks(ctx: Ctx, ing: Ingredient, preview: boolean) {
-  if (preview || Math.random() >= Number(setting("breakChance") ?? 0.01)) return;
-  ing.data = { ...ing.data, breaks: true };
-  const item = await g().fromUuid(ing.data.item);
-  ctx.note(`${item?.name ?? "The item"} breaks; every essence in it comes back.`);
+/** unsocketing and adding a socket: a result line says the item may break (the d100 is rolled when it is carried out) */
+function showBreak(ctx: Ctx) {
+  const percent = breakPercent();
+  if (percent <= 0) return;
+  ctx.results.add({
+    kind: `${MODULE}.shown`, ref: "", qty: 1, img: BREAK_IMG,
+    name: `${percent} %: the item breaks (d100 of ${percent} or lower); it is gone, every essence in it comes back`,
+  });
 }
+const BREAK_IMG = "icons/commodities/metal/fragments-sword-steel.webp";
 
 /**
  * a meld or fuse looks like a recipe: what it takes on the left (a cost of kind essences, shown only), the essence it
@@ -138,7 +141,7 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
 
   if (op === "unsocket") {
     ctx.checks = NONE;
-    await maybeBreaks(ctx, ing, preview);
+    showBreak(ctx);
     return;
   }
   if (op === "imbue") {
@@ -161,7 +164,7 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
   if (op === "upgrade" || op === "addSocket") {
     const item = await g().fromUuid(data.item);
     if (!item) return;
-    if (op === "addSocket") await maybeBreaks(ctx, ing, preview);
+    if (op === "addSocket") showBreak(ctx);
     const sockets = socketsOf(item) ?? [];
     const tier = sockets[data.socket]?.tier ?? "faint";
     const gp = op === "upgrade" ? UPGRADE_GP[tier] ?? 2000 : ADD_GP;

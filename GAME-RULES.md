@@ -112,9 +112,9 @@ In the compendium "Imbuing" (folder "Beaver's Imbued Gear").
 | Recipe | | Check | On a fail |
 |---|---|---|---|
 | Imbue Weapon / Armor / Gear | an essence into a free socket it fits | Arcana, DC 10 + 2 per melding step of its worth | nothing is lost |
-| Unsocket | choose an essence: it comes out, the socket stays empty | none | — (1%: the item breaks, every essence in it comes back) |
+| Unsocket | choose an essence: it comes out, the socket stays empty | none | — (1%, a d100 in chat: the item breaks, every essence in it comes back) |
 | Upgrade Socket | **at a forge**: an empty socket one tier up (200 / 2000 gp) | the tool that fits the item, DC 15 / 20 | half the price is lost |
-| Add Socket | **at a forge**: a new faint socket (100 gp, at most 6); 1%: the item breaks, every essence in it comes back | the tool, DC 12 + 3 per socket the item has | half the price is lost |
+| Add Socket | **at a forge**: a new faint socket (100 gp, at most 6); 1% (a d100 in chat, only after the check passed): the item breaks, every essence in it comes back | the tool, DC 12 + 3 per socket the item has | half the price is lost |
 | Meld Essences | 3 of a level → 1 of the next; 10 of a bonus → the next bonus (+1 → +2 → +3; Might +1 seven, Honed +1 eight) | Arcana, DC 5 + 2 × the level of the result | nothing is lost |
 | Fuse Essences | one Might + two Edge → Honed, Spellstrike + Spellbind → Focus, of the same bonus | the same | nothing is lost |
 
@@ -199,14 +199,14 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/warding-2.webp" width="64" alt=""> | Warding Essence V | V | 4,000 gp (40) | rare | strong | Armor Class +2. |
 | <img src="icons/essences/warding-3.webp" width="64" alt=""> | Warding Essence VII | VII | 40,000 gp (400) | very rare | mythic | Armor Class +3. |
 | | **Fire Ward**: the same for each of the 13 damage types | | | | | |
-| <img src="icons/essences/ward-fire-1.webp" width="64" alt=""> | Fire Ward Essence I | I | 80 gp (1) | common | faint | Fire damage you take is reduced by 3. |
-| <img src="icons/essences/ward-fire-2.webp" width="64" alt=""> | Fire Ward Essence II | II | 260 gp (3) | uncommon | faint | Fire damage you take is reduced by 6. |
-| <img src="icons/essences/ward-fire-3.webp" width="64" alt=""> | Fire Ward Essence III | III | 780 gp (9) | uncommon | strong | Fire damage you take is reduced by 9. |
-| <img src="icons/essences/ward-fire-4.webp" width="64" alt=""> | Fire Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Fire damage you take is reduced by 12. |
-| <img src="icons/essences/ward-fire-5.webp" width="64" alt=""> | Fire Ward Essence V | V | 7,200 gp (81) | rare | strong | Fire damage you take is reduced by 15. |
-| <img src="icons/essences/ward-fire-6.webp" width="64" alt=""> | Fire Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Fire damage you take is reduced by 20. |
-| <img src="icons/essences/ward-fire-7.webp" width="64" alt=""> | Fire Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Fire damage you take is reduced by 25. |
-| <img src="icons/essences/ward-fire-8.webp" width="64" alt=""> | Fire Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Fire damage you take is reduced by 30. |
+| <img src="icons/essences/ward-fire-1.webp" width="64" alt=""> | Fire Ward Essence I | I | 75 gp (1) | common | faint | Fire damage you take is reduced by 2. |
+| <img src="icons/essences/ward-fire-2.webp" width="64" alt=""> | Fire Ward Essence II | II | 250 gp (3) | uncommon | faint | Fire damage you take is reduced by 5. |
+| <img src="icons/essences/ward-fire-3.webp" width="64" alt=""> | Fire Ward Essence III | III | 750 gp (9) | uncommon | strong | Fire damage you take is reduced by 9. |
+| <img src="icons/essences/ward-fire-4.webp" width="64" alt=""> | Fire Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Fire damage you take is reduced by 12. |
+| <img src="icons/essences/ward-fire-5.webp" width="64" alt=""> | Fire Ward Essence V | V | 6,900 gp (81) | rare | strong | Fire damage you take is reduced by 15. |
+| <img src="icons/essences/ward-fire-6.webp" width="64" alt=""> | Fire Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Fire damage you take is reduced by 20. |
+| <img src="icons/essences/ward-fire-7.webp" width="64" alt=""> | Fire Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Fire damage you take is reduced by 25. |
+| <img src="icons/essences/ward-fire-8.webp" width="64" alt=""> | Fire Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Fire damage you take is reduced by 30. |
 | <img src="icons/essences/blur-1.webp" width="64" alt=""> | Blur Essence I | I | 100 gp (1) | common | faint | A hit against you misses on a 5 % chance. |
 | <img src="icons/essences/blur-2.webp" width="64" alt=""> | Blur Essence II | II | 300 gp (3) | uncommon | faint | A hit against you misses on a 10 % chance. |
 | <img src="icons/essences/blur-3.webp" width="64" alt=""> | Blur Essence III | III | 900 gp (9) | uncommon | strong | A hit against you misses on a 15 % chance. |

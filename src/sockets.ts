@@ -203,13 +203,13 @@ function essenceData(filled: Filled) {
  * takes the essence out of a socket and gives it back. breaks: the item breaks in the process, it is gone and every
  * essence in it comes back
  */
-export async function unsocket(itemUuid: string, index: number, breaks: boolean) {
+export async function unsocket(itemUuid: string, index: number, breaks = false) {
   const item = await itemOf(itemUuid);
   const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
   const filled = sockets[index]?.essence;
   if (!filled) throw new Error(`Beaver's Imbued Gear: socket ${index + 1} of ${item.name} is empty`);
   const actor = item.parent;
-  if (breaks && actor) return breakItem(item);
+  if (actor && (breaks || (await rollsBreak(item)))) return breakItem(item);
   const before = stateOf(item);
   const effect = item.effects.get(filled.effect);
   const effectSource = effect?.toObject();
@@ -223,6 +223,33 @@ export async function unsocket(itemUuid: string, index: number, breaks: boolean)
 }
 
 /** the item breaks: it is gone, every essence in it comes back to its actor */
+/** the chance that an item breaks when unsocketed or given a new socket: the setting breakChance, in whole percent */
+export function breakPercent(): number {
+  let chance = 0.01;
+  try {
+    chance = Number(g().game.settings.get(MODULE, "breakChance") ?? 0.01);
+  } catch {
+    /* settings not ready */
+  }
+  return Math.max(0, Math.min(100, Math.round(chance * 100)));
+}
+
+/**
+ * the break roll (decided 2026-12-14): a d100 in chat, the item breaks on the chance or lower. Rolled when the
+ * unsocketing or the new socket is carried out (after a passed check), so it is never rolled for a failed one.
+ */
+async function rollsBreak(item: any): Promise<boolean> {
+  const percent = breakPercent();
+  if (percent <= 0) return false;
+  const roll = await new (g().Roll)("1d100").evaluate();
+  const breaks = roll.total <= percent;
+  await roll.toMessage({
+    speaker: g().ChatMessage.getSpeaker({ actor: item.parent }),
+    flavor: `${item.name}: on ${percent} or lower it breaks. ${breaks ? "It breaks; every essence in it comes back." : "It holds."}`,
+  });
+  return breaks;
+}
+
 async function breakItem(item: any) {
   const actor = item.parent;
   const given: Awaited<ReturnType<typeof giveEssence>>[] = [];
@@ -266,7 +293,7 @@ export async function upgrade(itemUuid: string, index: number) {
 /** a new faint socket; breaks: the item breaks instead (decided 2026-12-13, the same chance as unsocketing) */
 export async function addSocket(itemUuid: string, breaks = false) {
   const item = await itemOf(itemUuid);
-  if (breaks && item.parent) return breakItem(item);
+  if (item.parent && (breaks || (await rollsBreak(item)))) return breakItem(item);
   const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
   if (sockets.length >= MAX_SOCKETS) throw new Error(`Beaver's Imbued Gear: ${item.name} has ${MAX_SOCKETS} sockets already`);
   const before = stateOf(item);

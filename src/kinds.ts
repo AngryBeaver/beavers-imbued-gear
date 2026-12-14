@@ -4,9 +4,9 @@
 // the choices of the result line.
 //
 //   beavers-imbued-gear.imbue      data.itemKind?: weapon | armor | gear   an item with a free socket + an essence that fits
-//   beavers-imbued-gear.unsocket   data.itemKind?, data.breaks?            a filled socket: the essence out (or broken)
+//   beavers-imbued-gear.unsocket   data.itemKind?, data.breaks?            a filled socket: the essence out (or broken: a d100)
 //   beavers-imbued-gear.upgrade    data.itemKind?, data.fromTier?: faint|strong an empty socket one tier up
-//   beavers-imbued-gear.addSocket  data.itemKind?, data.breaks?            a new faint socket (or broken)
+//   beavers-imbued-gear.addSocket  data.itemKind?, data.breaks?            a new faint socket (or broken: a d100)
 //   beavers-imbued-gear.meld       data.ladder?: scaling | capped      the worth ratio (3, 10, …) of one essence → the next level
 //   beavers-imbued-gear.fuse                                           Might + 2 Edge → Honed, Spellstrike + Spellbind → Focus (+N)
 //   beavers-imbued-gear.essences   (a cost, shown only)                what a meld or fuse takes: the code "chosen" adds it on

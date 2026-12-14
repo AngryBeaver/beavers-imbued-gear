@@ -75,9 +75,10 @@ export function priceBottom(level: number): number {
   return level <= 1 ? 0 : priceTop(level - 1);
 }
 
-/** a price rounded up: to 10 gp below 1000, to 100 gp above (every band's top is a multiple of it, so it stays inside) */
+/** a price rounded up: to 5 gp below 100 (Ward I 75 gp), to 10 gp below 1000, to 100 gp above (every band's top is a
+ *  multiple of it, so it stays inside) */
 function roundUp(gp: number): number {
-  const step = gp < 1000 ? 10 : 100;
+  const step = gp < 100 ? 5 : gp < 1000 ? 10 : 100;
   return Math.ceil(gp / step - 1e-9) * step;
 }
 
@@ -194,7 +195,7 @@ const EXTRA_DAMAGE = ["", "1", "1d4", "1d6", "2d4", "2d6", "3d6", "4d6", "5d6"];
 /** Bane, I–VI: extra damage against one creature type; Dragon Slayer (3d6) rare */
 const BANE = ["", "1d6", "2d6", "3d6", "4d6", "5d6", "6d6"];
 /** the flat reduction of an armor ward; Ring of Warmth (cold −2d8) uncommon */
-const WARD = [0, 3, 6, 9, 12, 15, 20, 25, 30];
+const WARD = [0, 2, 5, 9, 12, 15, 20, 25, 30];
 /** miss chance in %; Cloak of Displacement rare */
 const BLUR = [0, 5, 10, 15, 20, 25, 30, 35, 40];
 /** Missile Ward, I–V: AC against ranged attacks; Arrow-Catching Shield (+2) rare */
@@ -355,6 +356,8 @@ function pricePositionOf(kind: EssenceKind): number | undefined {
   const id = kind.id;
   if (["blur", "spellslot", "force", "radiant"].includes(id)) return undefined;
   if (id === "vitality" || id.startsWith("skill-")) return 0.5;
+  // decided 2026-12-15: Ward I reduces by 2 and costs 75 gp; the higher levels follow a little cheaper too
+  if (id.startsWith("ward-")) return 0.75;
   if (id === "poison" || id.startsWith("bane-") || id.startsWith("ability-") || ["swimming", "climbing", "darkvision"].includes(id)) return 0.6;
   return 0.8;
 }

@@ -367,170 +367,170 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-acid-1.webp" width="64" alt=""> | Acid Ward Essence I | I | 80 gp (1) | common | faint | Acid damage you take is reduced by 3. |
-| <img src="icons/essences/ward-acid-2.webp" width="64" alt=""> | Acid Ward Essence II | II | 260 gp (3) | uncommon | faint | Acid damage you take is reduced by 6. |
-| <img src="icons/essences/ward-acid-3.webp" width="64" alt=""> | Acid Ward Essence III | III | 780 gp (9) | uncommon | strong | Acid damage you take is reduced by 9. |
-| <img src="icons/essences/ward-acid-4.webp" width="64" alt=""> | Acid Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Acid damage you take is reduced by 12. |
-| <img src="icons/essences/ward-acid-5.webp" width="64" alt=""> | Acid Ward Essence V | V | 7,200 gp (81) | rare | strong | Acid damage you take is reduced by 15. |
-| <img src="icons/essences/ward-acid-6.webp" width="64" alt=""> | Acid Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Acid damage you take is reduced by 20. |
-| <img src="icons/essences/ward-acid-7.webp" width="64" alt=""> | Acid Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Acid damage you take is reduced by 25. |
-| <img src="icons/essences/ward-acid-8.webp" width="64" alt=""> | Acid Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Acid damage you take is reduced by 30. |
+| <img src="icons/essences/ward-acid-1.webp" width="64" alt=""> | Acid Ward Essence I | I | 75 gp (1) | common | faint | Acid damage you take is reduced by 2. |
+| <img src="icons/essences/ward-acid-2.webp" width="64" alt=""> | Acid Ward Essence II | II | 250 gp (3) | uncommon | faint | Acid damage you take is reduced by 5. |
+| <img src="icons/essences/ward-acid-3.webp" width="64" alt=""> | Acid Ward Essence III | III | 750 gp (9) | uncommon | strong | Acid damage you take is reduced by 9. |
+| <img src="icons/essences/ward-acid-4.webp" width="64" alt=""> | Acid Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Acid damage you take is reduced by 12. |
+| <img src="icons/essences/ward-acid-5.webp" width="64" alt=""> | Acid Ward Essence V | V | 6,900 gp (81) | rare | strong | Acid damage you take is reduced by 15. |
+| <img src="icons/essences/ward-acid-6.webp" width="64" alt=""> | Acid Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Acid damage you take is reduced by 20. |
+| <img src="icons/essences/ward-acid-7.webp" width="64" alt=""> | Acid Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Acid damage you take is reduced by 25. |
+| <img src="icons/essences/ward-acid-8.webp" width="64" alt=""> | Acid Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Acid damage you take is reduced by 30. |
 
 ### Bludgeoning Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-bludgeoning-1.webp" width="64" alt=""> | Bludgeoning Ward Essence I | I | 80 gp (1) | common | faint | Bludgeoning damage you take is reduced by 3. |
-| <img src="icons/essences/ward-bludgeoning-2.webp" width="64" alt=""> | Bludgeoning Ward Essence II | II | 260 gp (3) | uncommon | faint | Bludgeoning damage you take is reduced by 6. |
-| <img src="icons/essences/ward-bludgeoning-3.webp" width="64" alt=""> | Bludgeoning Ward Essence III | III | 780 gp (9) | uncommon | strong | Bludgeoning damage you take is reduced by 9. |
-| <img src="icons/essences/ward-bludgeoning-4.webp" width="64" alt=""> | Bludgeoning Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Bludgeoning damage you take is reduced by 12. |
-| <img src="icons/essences/ward-bludgeoning-5.webp" width="64" alt=""> | Bludgeoning Ward Essence V | V | 7,200 gp (81) | rare | strong | Bludgeoning damage you take is reduced by 15. |
-| <img src="icons/essences/ward-bludgeoning-6.webp" width="64" alt=""> | Bludgeoning Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Bludgeoning damage you take is reduced by 20. |
-| <img src="icons/essences/ward-bludgeoning-7.webp" width="64" alt=""> | Bludgeoning Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Bludgeoning damage you take is reduced by 25. |
-| <img src="icons/essences/ward-bludgeoning-8.webp" width="64" alt=""> | Bludgeoning Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Bludgeoning damage you take is reduced by 30. |
+| <img src="icons/essences/ward-bludgeoning-1.webp" width="64" alt=""> | Bludgeoning Ward Essence I | I | 75 gp (1) | common | faint | Bludgeoning damage you take is reduced by 2. |
+| <img src="icons/essences/ward-bludgeoning-2.webp" width="64" alt=""> | Bludgeoning Ward Essence II | II | 250 gp (3) | uncommon | faint | Bludgeoning damage you take is reduced by 5. |
+| <img src="icons/essences/ward-bludgeoning-3.webp" width="64" alt=""> | Bludgeoning Ward Essence III | III | 750 gp (9) | uncommon | strong | Bludgeoning damage you take is reduced by 9. |
+| <img src="icons/essences/ward-bludgeoning-4.webp" width="64" alt=""> | Bludgeoning Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Bludgeoning damage you take is reduced by 12. |
+| <img src="icons/essences/ward-bludgeoning-5.webp" width="64" alt=""> | Bludgeoning Ward Essence V | V | 6,900 gp (81) | rare | strong | Bludgeoning damage you take is reduced by 15. |
+| <img src="icons/essences/ward-bludgeoning-6.webp" width="64" alt=""> | Bludgeoning Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Bludgeoning damage you take is reduced by 20. |
+| <img src="icons/essences/ward-bludgeoning-7.webp" width="64" alt=""> | Bludgeoning Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Bludgeoning damage you take is reduced by 25. |
+| <img src="icons/essences/ward-bludgeoning-8.webp" width="64" alt=""> | Bludgeoning Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Bludgeoning damage you take is reduced by 30. |
 
 ### Cold Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-cold-1.webp" width="64" alt=""> | Cold Ward Essence I | I | 80 gp (1) | common | faint | Cold damage you take is reduced by 3. |
-| <img src="icons/essences/ward-cold-2.webp" width="64" alt=""> | Cold Ward Essence II | II | 260 gp (3) | uncommon | faint | Cold damage you take is reduced by 6. |
-| <img src="icons/essences/ward-cold-3.webp" width="64" alt=""> | Cold Ward Essence III | III | 780 gp (9) | uncommon | strong | Cold damage you take is reduced by 9. |
-| <img src="icons/essences/ward-cold-4.webp" width="64" alt=""> | Cold Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Cold damage you take is reduced by 12. |
-| <img src="icons/essences/ward-cold-5.webp" width="64" alt=""> | Cold Ward Essence V | V | 7,200 gp (81) | rare | strong | Cold damage you take is reduced by 15. |
-| <img src="icons/essences/ward-cold-6.webp" width="64" alt=""> | Cold Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Cold damage you take is reduced by 20. |
-| <img src="icons/essences/ward-cold-7.webp" width="64" alt=""> | Cold Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Cold damage you take is reduced by 25. |
-| <img src="icons/essences/ward-cold-8.webp" width="64" alt=""> | Cold Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Cold damage you take is reduced by 30. |
+| <img src="icons/essences/ward-cold-1.webp" width="64" alt=""> | Cold Ward Essence I | I | 75 gp (1) | common | faint | Cold damage you take is reduced by 2. |
+| <img src="icons/essences/ward-cold-2.webp" width="64" alt=""> | Cold Ward Essence II | II | 250 gp (3) | uncommon | faint | Cold damage you take is reduced by 5. |
+| <img src="icons/essences/ward-cold-3.webp" width="64" alt=""> | Cold Ward Essence III | III | 750 gp (9) | uncommon | strong | Cold damage you take is reduced by 9. |
+| <img src="icons/essences/ward-cold-4.webp" width="64" alt=""> | Cold Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Cold damage you take is reduced by 12. |
+| <img src="icons/essences/ward-cold-5.webp" width="64" alt=""> | Cold Ward Essence V | V | 6,900 gp (81) | rare | strong | Cold damage you take is reduced by 15. |
+| <img src="icons/essences/ward-cold-6.webp" width="64" alt=""> | Cold Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Cold damage you take is reduced by 20. |
+| <img src="icons/essences/ward-cold-7.webp" width="64" alt=""> | Cold Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Cold damage you take is reduced by 25. |
+| <img src="icons/essences/ward-cold-8.webp" width="64" alt=""> | Cold Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Cold damage you take is reduced by 30. |
 
 ### Fire Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-fire-1.webp" width="64" alt=""> | Fire Ward Essence I | I | 80 gp (1) | common | faint | Fire damage you take is reduced by 3. |
-| <img src="icons/essences/ward-fire-2.webp" width="64" alt=""> | Fire Ward Essence II | II | 260 gp (3) | uncommon | faint | Fire damage you take is reduced by 6. |
-| <img src="icons/essences/ward-fire-3.webp" width="64" alt=""> | Fire Ward Essence III | III | 780 gp (9) | uncommon | strong | Fire damage you take is reduced by 9. |
-| <img src="icons/essences/ward-fire-4.webp" width="64" alt=""> | Fire Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Fire damage you take is reduced by 12. |
-| <img src="icons/essences/ward-fire-5.webp" width="64" alt=""> | Fire Ward Essence V | V | 7,200 gp (81) | rare | strong | Fire damage you take is reduced by 15. |
-| <img src="icons/essences/ward-fire-6.webp" width="64" alt=""> | Fire Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Fire damage you take is reduced by 20. |
-| <img src="icons/essences/ward-fire-7.webp" width="64" alt=""> | Fire Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Fire damage you take is reduced by 25. |
-| <img src="icons/essences/ward-fire-8.webp" width="64" alt=""> | Fire Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Fire damage you take is reduced by 30. |
+| <img src="icons/essences/ward-fire-1.webp" width="64" alt=""> | Fire Ward Essence I | I | 75 gp (1) | common | faint | Fire damage you take is reduced by 2. |
+| <img src="icons/essences/ward-fire-2.webp" width="64" alt=""> | Fire Ward Essence II | II | 250 gp (3) | uncommon | faint | Fire damage you take is reduced by 5. |
+| <img src="icons/essences/ward-fire-3.webp" width="64" alt=""> | Fire Ward Essence III | III | 750 gp (9) | uncommon | strong | Fire damage you take is reduced by 9. |
+| <img src="icons/essences/ward-fire-4.webp" width="64" alt=""> | Fire Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Fire damage you take is reduced by 12. |
+| <img src="icons/essences/ward-fire-5.webp" width="64" alt=""> | Fire Ward Essence V | V | 6,900 gp (81) | rare | strong | Fire damage you take is reduced by 15. |
+| <img src="icons/essences/ward-fire-6.webp" width="64" alt=""> | Fire Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Fire damage you take is reduced by 20. |
+| <img src="icons/essences/ward-fire-7.webp" width="64" alt=""> | Fire Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Fire damage you take is reduced by 25. |
+| <img src="icons/essences/ward-fire-8.webp" width="64" alt=""> | Fire Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Fire damage you take is reduced by 30. |
 
 ### Force Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-force-1.webp" width="64" alt=""> | Force Ward Essence I | I | 80 gp (1) | common | faint | Force damage you take is reduced by 3. |
-| <img src="icons/essences/ward-force-2.webp" width="64" alt=""> | Force Ward Essence II | II | 260 gp (3) | uncommon | faint | Force damage you take is reduced by 6. |
-| <img src="icons/essences/ward-force-3.webp" width="64" alt=""> | Force Ward Essence III | III | 780 gp (9) | uncommon | strong | Force damage you take is reduced by 9. |
-| <img src="icons/essences/ward-force-4.webp" width="64" alt=""> | Force Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Force damage you take is reduced by 12. |
-| <img src="icons/essences/ward-force-5.webp" width="64" alt=""> | Force Ward Essence V | V | 7,200 gp (81) | rare | strong | Force damage you take is reduced by 15. |
-| <img src="icons/essences/ward-force-6.webp" width="64" alt=""> | Force Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Force damage you take is reduced by 20. |
-| <img src="icons/essences/ward-force-7.webp" width="64" alt=""> | Force Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Force damage you take is reduced by 25. |
-| <img src="icons/essences/ward-force-8.webp" width="64" alt=""> | Force Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Force damage you take is reduced by 30. |
+| <img src="icons/essences/ward-force-1.webp" width="64" alt=""> | Force Ward Essence I | I | 75 gp (1) | common | faint | Force damage you take is reduced by 2. |
+| <img src="icons/essences/ward-force-2.webp" width="64" alt=""> | Force Ward Essence II | II | 250 gp (3) | uncommon | faint | Force damage you take is reduced by 5. |
+| <img src="icons/essences/ward-force-3.webp" width="64" alt=""> | Force Ward Essence III | III | 750 gp (9) | uncommon | strong | Force damage you take is reduced by 9. |
+| <img src="icons/essences/ward-force-4.webp" width="64" alt=""> | Force Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Force damage you take is reduced by 12. |
+| <img src="icons/essences/ward-force-5.webp" width="64" alt=""> | Force Ward Essence V | V | 6,900 gp (81) | rare | strong | Force damage you take is reduced by 15. |
+| <img src="icons/essences/ward-force-6.webp" width="64" alt=""> | Force Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Force damage you take is reduced by 20. |
+| <img src="icons/essences/ward-force-7.webp" width="64" alt=""> | Force Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Force damage you take is reduced by 25. |
+| <img src="icons/essences/ward-force-8.webp" width="64" alt=""> | Force Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Force damage you take is reduced by 30. |
 
 ### Lightning Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-lightning-1.webp" width="64" alt=""> | Lightning Ward Essence I | I | 80 gp (1) | common | faint | Lightning damage you take is reduced by 3. |
-| <img src="icons/essences/ward-lightning-2.webp" width="64" alt=""> | Lightning Ward Essence II | II | 260 gp (3) | uncommon | faint | Lightning damage you take is reduced by 6. |
-| <img src="icons/essences/ward-lightning-3.webp" width="64" alt=""> | Lightning Ward Essence III | III | 780 gp (9) | uncommon | strong | Lightning damage you take is reduced by 9. |
-| <img src="icons/essences/ward-lightning-4.webp" width="64" alt=""> | Lightning Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Lightning damage you take is reduced by 12. |
-| <img src="icons/essences/ward-lightning-5.webp" width="64" alt=""> | Lightning Ward Essence V | V | 7,200 gp (81) | rare | strong | Lightning damage you take is reduced by 15. |
-| <img src="icons/essences/ward-lightning-6.webp" width="64" alt=""> | Lightning Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Lightning damage you take is reduced by 20. |
-| <img src="icons/essences/ward-lightning-7.webp" width="64" alt=""> | Lightning Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Lightning damage you take is reduced by 25. |
-| <img src="icons/essences/ward-lightning-8.webp" width="64" alt=""> | Lightning Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Lightning damage you take is reduced by 30. |
+| <img src="icons/essences/ward-lightning-1.webp" width="64" alt=""> | Lightning Ward Essence I | I | 75 gp (1) | common | faint | Lightning damage you take is reduced by 2. |
+| <img src="icons/essences/ward-lightning-2.webp" width="64" alt=""> | Lightning Ward Essence II | II | 250 gp (3) | uncommon | faint | Lightning damage you take is reduced by 5. |
+| <img src="icons/essences/ward-lightning-3.webp" width="64" alt=""> | Lightning Ward Essence III | III | 750 gp (9) | uncommon | strong | Lightning damage you take is reduced by 9. |
+| <img src="icons/essences/ward-lightning-4.webp" width="64" alt=""> | Lightning Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Lightning damage you take is reduced by 12. |
+| <img src="icons/essences/ward-lightning-5.webp" width="64" alt=""> | Lightning Ward Essence V | V | 6,900 gp (81) | rare | strong | Lightning damage you take is reduced by 15. |
+| <img src="icons/essences/ward-lightning-6.webp" width="64" alt=""> | Lightning Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Lightning damage you take is reduced by 20. |
+| <img src="icons/essences/ward-lightning-7.webp" width="64" alt=""> | Lightning Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Lightning damage you take is reduced by 25. |
+| <img src="icons/essences/ward-lightning-8.webp" width="64" alt=""> | Lightning Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Lightning damage you take is reduced by 30. |
 
 ### Necrotic Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-necrotic-1.webp" width="64" alt=""> | Necrotic Ward Essence I | I | 80 gp (1) | common | faint | Necrotic damage you take is reduced by 3. |
-| <img src="icons/essences/ward-necrotic-2.webp" width="64" alt=""> | Necrotic Ward Essence II | II | 260 gp (3) | uncommon | faint | Necrotic damage you take is reduced by 6. |
-| <img src="icons/essences/ward-necrotic-3.webp" width="64" alt=""> | Necrotic Ward Essence III | III | 780 gp (9) | uncommon | strong | Necrotic damage you take is reduced by 9. |
-| <img src="icons/essences/ward-necrotic-4.webp" width="64" alt=""> | Necrotic Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Necrotic damage you take is reduced by 12. |
-| <img src="icons/essences/ward-necrotic-5.webp" width="64" alt=""> | Necrotic Ward Essence V | V | 7,200 gp (81) | rare | strong | Necrotic damage you take is reduced by 15. |
-| <img src="icons/essences/ward-necrotic-6.webp" width="64" alt=""> | Necrotic Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Necrotic damage you take is reduced by 20. |
-| <img src="icons/essences/ward-necrotic-7.webp" width="64" alt=""> | Necrotic Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Necrotic damage you take is reduced by 25. |
-| <img src="icons/essences/ward-necrotic-8.webp" width="64" alt=""> | Necrotic Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Necrotic damage you take is reduced by 30. |
+| <img src="icons/essences/ward-necrotic-1.webp" width="64" alt=""> | Necrotic Ward Essence I | I | 75 gp (1) | common | faint | Necrotic damage you take is reduced by 2. |
+| <img src="icons/essences/ward-necrotic-2.webp" width="64" alt=""> | Necrotic Ward Essence II | II | 250 gp (3) | uncommon | faint | Necrotic damage you take is reduced by 5. |
+| <img src="icons/essences/ward-necrotic-3.webp" width="64" alt=""> | Necrotic Ward Essence III | III | 750 gp (9) | uncommon | strong | Necrotic damage you take is reduced by 9. |
+| <img src="icons/essences/ward-necrotic-4.webp" width="64" alt=""> | Necrotic Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Necrotic damage you take is reduced by 12. |
+| <img src="icons/essences/ward-necrotic-5.webp" width="64" alt=""> | Necrotic Ward Essence V | V | 6,900 gp (81) | rare | strong | Necrotic damage you take is reduced by 15. |
+| <img src="icons/essences/ward-necrotic-6.webp" width="64" alt=""> | Necrotic Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Necrotic damage you take is reduced by 20. |
+| <img src="icons/essences/ward-necrotic-7.webp" width="64" alt=""> | Necrotic Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Necrotic damage you take is reduced by 25. |
+| <img src="icons/essences/ward-necrotic-8.webp" width="64" alt=""> | Necrotic Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Necrotic damage you take is reduced by 30. |
 
 ### Piercing Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-piercing-1.webp" width="64" alt=""> | Piercing Ward Essence I | I | 80 gp (1) | common | faint | Piercing damage you take is reduced by 3. |
-| <img src="icons/essences/ward-piercing-2.webp" width="64" alt=""> | Piercing Ward Essence II | II | 260 gp (3) | uncommon | faint | Piercing damage you take is reduced by 6. |
-| <img src="icons/essences/ward-piercing-3.webp" width="64" alt=""> | Piercing Ward Essence III | III | 780 gp (9) | uncommon | strong | Piercing damage you take is reduced by 9. |
-| <img src="icons/essences/ward-piercing-4.webp" width="64" alt=""> | Piercing Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Piercing damage you take is reduced by 12. |
-| <img src="icons/essences/ward-piercing-5.webp" width="64" alt=""> | Piercing Ward Essence V | V | 7,200 gp (81) | rare | strong | Piercing damage you take is reduced by 15. |
-| <img src="icons/essences/ward-piercing-6.webp" width="64" alt=""> | Piercing Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Piercing damage you take is reduced by 20. |
-| <img src="icons/essences/ward-piercing-7.webp" width="64" alt=""> | Piercing Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Piercing damage you take is reduced by 25. |
-| <img src="icons/essences/ward-piercing-8.webp" width="64" alt=""> | Piercing Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Piercing damage you take is reduced by 30. |
+| <img src="icons/essences/ward-piercing-1.webp" width="64" alt=""> | Piercing Ward Essence I | I | 75 gp (1) | common | faint | Piercing damage you take is reduced by 2. |
+| <img src="icons/essences/ward-piercing-2.webp" width="64" alt=""> | Piercing Ward Essence II | II | 250 gp (3) | uncommon | faint | Piercing damage you take is reduced by 5. |
+| <img src="icons/essences/ward-piercing-3.webp" width="64" alt=""> | Piercing Ward Essence III | III | 750 gp (9) | uncommon | strong | Piercing damage you take is reduced by 9. |
+| <img src="icons/essences/ward-piercing-4.webp" width="64" alt=""> | Piercing Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Piercing damage you take is reduced by 12. |
+| <img src="icons/essences/ward-piercing-5.webp" width="64" alt=""> | Piercing Ward Essence V | V | 6,900 gp (81) | rare | strong | Piercing damage you take is reduced by 15. |
+| <img src="icons/essences/ward-piercing-6.webp" width="64" alt=""> | Piercing Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Piercing damage you take is reduced by 20. |
+| <img src="icons/essences/ward-piercing-7.webp" width="64" alt=""> | Piercing Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Piercing damage you take is reduced by 25. |
+| <img src="icons/essences/ward-piercing-8.webp" width="64" alt=""> | Piercing Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Piercing damage you take is reduced by 30. |
 
 ### Poison Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-poison-1.webp" width="64" alt=""> | Poison Ward Essence I | I | 80 gp (1) | common | faint | Poison damage you take is reduced by 3. |
-| <img src="icons/essences/ward-poison-2.webp" width="64" alt=""> | Poison Ward Essence II | II | 260 gp (3) | uncommon | faint | Poison damage you take is reduced by 6. |
-| <img src="icons/essences/ward-poison-3.webp" width="64" alt=""> | Poison Ward Essence III | III | 780 gp (9) | uncommon | strong | Poison damage you take is reduced by 9. |
-| <img src="icons/essences/ward-poison-4.webp" width="64" alt=""> | Poison Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Poison damage you take is reduced by 12. |
-| <img src="icons/essences/ward-poison-5.webp" width="64" alt=""> | Poison Ward Essence V | V | 7,200 gp (81) | rare | strong | Poison damage you take is reduced by 15. |
-| <img src="icons/essences/ward-poison-6.webp" width="64" alt=""> | Poison Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Poison damage you take is reduced by 20. |
-| <img src="icons/essences/ward-poison-7.webp" width="64" alt=""> | Poison Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Poison damage you take is reduced by 25. |
-| <img src="icons/essences/ward-poison-8.webp" width="64" alt=""> | Poison Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Poison damage you take is reduced by 30. |
+| <img src="icons/essences/ward-poison-1.webp" width="64" alt=""> | Poison Ward Essence I | I | 75 gp (1) | common | faint | Poison damage you take is reduced by 2. |
+| <img src="icons/essences/ward-poison-2.webp" width="64" alt=""> | Poison Ward Essence II | II | 250 gp (3) | uncommon | faint | Poison damage you take is reduced by 5. |
+| <img src="icons/essences/ward-poison-3.webp" width="64" alt=""> | Poison Ward Essence III | III | 750 gp (9) | uncommon | strong | Poison damage you take is reduced by 9. |
+| <img src="icons/essences/ward-poison-4.webp" width="64" alt=""> | Poison Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Poison damage you take is reduced by 12. |
+| <img src="icons/essences/ward-poison-5.webp" width="64" alt=""> | Poison Ward Essence V | V | 6,900 gp (81) | rare | strong | Poison damage you take is reduced by 15. |
+| <img src="icons/essences/ward-poison-6.webp" width="64" alt=""> | Poison Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Poison damage you take is reduced by 20. |
+| <img src="icons/essences/ward-poison-7.webp" width="64" alt=""> | Poison Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Poison damage you take is reduced by 25. |
+| <img src="icons/essences/ward-poison-8.webp" width="64" alt=""> | Poison Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Poison damage you take is reduced by 30. |
 
 ### Psychic Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-psychic-1.webp" width="64" alt=""> | Psychic Ward Essence I | I | 80 gp (1) | common | faint | Psychic damage you take is reduced by 3. |
-| <img src="icons/essences/ward-psychic-2.webp" width="64" alt=""> | Psychic Ward Essence II | II | 260 gp (3) | uncommon | faint | Psychic damage you take is reduced by 6. |
-| <img src="icons/essences/ward-psychic-3.webp" width="64" alt=""> | Psychic Ward Essence III | III | 780 gp (9) | uncommon | strong | Psychic damage you take is reduced by 9. |
-| <img src="icons/essences/ward-psychic-4.webp" width="64" alt=""> | Psychic Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Psychic damage you take is reduced by 12. |
-| <img src="icons/essences/ward-psychic-5.webp" width="64" alt=""> | Psychic Ward Essence V | V | 7,200 gp (81) | rare | strong | Psychic damage you take is reduced by 15. |
-| <img src="icons/essences/ward-psychic-6.webp" width="64" alt=""> | Psychic Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Psychic damage you take is reduced by 20. |
-| <img src="icons/essences/ward-psychic-7.webp" width="64" alt=""> | Psychic Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Psychic damage you take is reduced by 25. |
-| <img src="icons/essences/ward-psychic-8.webp" width="64" alt=""> | Psychic Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Psychic damage you take is reduced by 30. |
+| <img src="icons/essences/ward-psychic-1.webp" width="64" alt=""> | Psychic Ward Essence I | I | 75 gp (1) | common | faint | Psychic damage you take is reduced by 2. |
+| <img src="icons/essences/ward-psychic-2.webp" width="64" alt=""> | Psychic Ward Essence II | II | 250 gp (3) | uncommon | faint | Psychic damage you take is reduced by 5. |
+| <img src="icons/essences/ward-psychic-3.webp" width="64" alt=""> | Psychic Ward Essence III | III | 750 gp (9) | uncommon | strong | Psychic damage you take is reduced by 9. |
+| <img src="icons/essences/ward-psychic-4.webp" width="64" alt=""> | Psychic Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Psychic damage you take is reduced by 12. |
+| <img src="icons/essences/ward-psychic-5.webp" width="64" alt=""> | Psychic Ward Essence V | V | 6,900 gp (81) | rare | strong | Psychic damage you take is reduced by 15. |
+| <img src="icons/essences/ward-psychic-6.webp" width="64" alt=""> | Psychic Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Psychic damage you take is reduced by 20. |
+| <img src="icons/essences/ward-psychic-7.webp" width="64" alt=""> | Psychic Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Psychic damage you take is reduced by 25. |
+| <img src="icons/essences/ward-psychic-8.webp" width="64" alt=""> | Psychic Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Psychic damage you take is reduced by 30. |
 
 ### Radiant Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-radiant-1.webp" width="64" alt=""> | Radiant Ward Essence I | I | 80 gp (1) | common | faint | Radiant damage you take is reduced by 3. |
-| <img src="icons/essences/ward-radiant-2.webp" width="64" alt=""> | Radiant Ward Essence II | II | 260 gp (3) | uncommon | faint | Radiant damage you take is reduced by 6. |
-| <img src="icons/essences/ward-radiant-3.webp" width="64" alt=""> | Radiant Ward Essence III | III | 780 gp (9) | uncommon | strong | Radiant damage you take is reduced by 9. |
-| <img src="icons/essences/ward-radiant-4.webp" width="64" alt=""> | Radiant Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Radiant damage you take is reduced by 12. |
-| <img src="icons/essences/ward-radiant-5.webp" width="64" alt=""> | Radiant Ward Essence V | V | 7,200 gp (81) | rare | strong | Radiant damage you take is reduced by 15. |
-| <img src="icons/essences/ward-radiant-6.webp" width="64" alt=""> | Radiant Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Radiant damage you take is reduced by 20. |
-| <img src="icons/essences/ward-radiant-7.webp" width="64" alt=""> | Radiant Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Radiant damage you take is reduced by 25. |
-| <img src="icons/essences/ward-radiant-8.webp" width="64" alt=""> | Radiant Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Radiant damage you take is reduced by 30. |
+| <img src="icons/essences/ward-radiant-1.webp" width="64" alt=""> | Radiant Ward Essence I | I | 75 gp (1) | common | faint | Radiant damage you take is reduced by 2. |
+| <img src="icons/essences/ward-radiant-2.webp" width="64" alt=""> | Radiant Ward Essence II | II | 250 gp (3) | uncommon | faint | Radiant damage you take is reduced by 5. |
+| <img src="icons/essences/ward-radiant-3.webp" width="64" alt=""> | Radiant Ward Essence III | III | 750 gp (9) | uncommon | strong | Radiant damage you take is reduced by 9. |
+| <img src="icons/essences/ward-radiant-4.webp" width="64" alt=""> | Radiant Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Radiant damage you take is reduced by 12. |
+| <img src="icons/essences/ward-radiant-5.webp" width="64" alt=""> | Radiant Ward Essence V | V | 6,900 gp (81) | rare | strong | Radiant damage you take is reduced by 15. |
+| <img src="icons/essences/ward-radiant-6.webp" width="64" alt=""> | Radiant Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Radiant damage you take is reduced by 20. |
+| <img src="icons/essences/ward-radiant-7.webp" width="64" alt=""> | Radiant Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Radiant damage you take is reduced by 25. |
+| <img src="icons/essences/ward-radiant-8.webp" width="64" alt=""> | Radiant Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Radiant damage you take is reduced by 30. |
 
 ### Slashing Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-slashing-1.webp" width="64" alt=""> | Slashing Ward Essence I | I | 80 gp (1) | common | faint | Slashing damage you take is reduced by 3. |
-| <img src="icons/essences/ward-slashing-2.webp" width="64" alt=""> | Slashing Ward Essence II | II | 260 gp (3) | uncommon | faint | Slashing damage you take is reduced by 6. |
-| <img src="icons/essences/ward-slashing-3.webp" width="64" alt=""> | Slashing Ward Essence III | III | 780 gp (9) | uncommon | strong | Slashing damage you take is reduced by 9. |
-| <img src="icons/essences/ward-slashing-4.webp" width="64" alt=""> | Slashing Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Slashing damage you take is reduced by 12. |
-| <img src="icons/essences/ward-slashing-5.webp" width="64" alt=""> | Slashing Ward Essence V | V | 7,200 gp (81) | rare | strong | Slashing damage you take is reduced by 15. |
-| <img src="icons/essences/ward-slashing-6.webp" width="64" alt=""> | Slashing Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Slashing damage you take is reduced by 20. |
-| <img src="icons/essences/ward-slashing-7.webp" width="64" alt=""> | Slashing Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Slashing damage you take is reduced by 25. |
-| <img src="icons/essences/ward-slashing-8.webp" width="64" alt=""> | Slashing Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Slashing damage you take is reduced by 30. |
+| <img src="icons/essences/ward-slashing-1.webp" width="64" alt=""> | Slashing Ward Essence I | I | 75 gp (1) | common | faint | Slashing damage you take is reduced by 2. |
+| <img src="icons/essences/ward-slashing-2.webp" width="64" alt=""> | Slashing Ward Essence II | II | 250 gp (3) | uncommon | faint | Slashing damage you take is reduced by 5. |
+| <img src="icons/essences/ward-slashing-3.webp" width="64" alt=""> | Slashing Ward Essence III | III | 750 gp (9) | uncommon | strong | Slashing damage you take is reduced by 9. |
+| <img src="icons/essences/ward-slashing-4.webp" width="64" alt=""> | Slashing Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Slashing damage you take is reduced by 12. |
+| <img src="icons/essences/ward-slashing-5.webp" width="64" alt=""> | Slashing Ward Essence V | V | 6,900 gp (81) | rare | strong | Slashing damage you take is reduced by 15. |
+| <img src="icons/essences/ward-slashing-6.webp" width="64" alt=""> | Slashing Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Slashing damage you take is reduced by 20. |
+| <img src="icons/essences/ward-slashing-7.webp" width="64" alt=""> | Slashing Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Slashing damage you take is reduced by 25. |
+| <img src="icons/essences/ward-slashing-8.webp" width="64" alt=""> | Slashing Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Slashing damage you take is reduced by 30. |
 
 ### Thunder Ward
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ward-thunder-1.webp" width="64" alt=""> | Thunder Ward Essence I | I | 80 gp (1) | common | faint | Thunder damage you take is reduced by 3. |
-| <img src="icons/essences/ward-thunder-2.webp" width="64" alt=""> | Thunder Ward Essence II | II | 260 gp (3) | uncommon | faint | Thunder damage you take is reduced by 6. |
-| <img src="icons/essences/ward-thunder-3.webp" width="64" alt=""> | Thunder Ward Essence III | III | 780 gp (9) | uncommon | strong | Thunder damage you take is reduced by 9. |
-| <img src="icons/essences/ward-thunder-4.webp" width="64" alt=""> | Thunder Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Thunder damage you take is reduced by 12. |
-| <img src="icons/essences/ward-thunder-5.webp" width="64" alt=""> | Thunder Ward Essence V | V | 7,200 gp (81) | rare | strong | Thunder damage you take is reduced by 15. |
-| <img src="icons/essences/ward-thunder-6.webp" width="64" alt=""> | Thunder Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Thunder damage you take is reduced by 20. |
-| <img src="icons/essences/ward-thunder-7.webp" width="64" alt=""> | Thunder Ward Essence VII | VII | 64,800 gp (729) | very rare | mythic | Thunder damage you take is reduced by 25. |
-| <img src="icons/essences/ward-thunder-8.webp" width="64" alt=""> | Thunder Ward Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Thunder damage you take is reduced by 30. |
+| <img src="icons/essences/ward-thunder-1.webp" width="64" alt=""> | Thunder Ward Essence I | I | 75 gp (1) | common | faint | Thunder damage you take is reduced by 2. |
+| <img src="icons/essences/ward-thunder-2.webp" width="64" alt=""> | Thunder Ward Essence II | II | 250 gp (3) | uncommon | faint | Thunder damage you take is reduced by 5. |
+| <img src="icons/essences/ward-thunder-3.webp" width="64" alt=""> | Thunder Ward Essence III | III | 750 gp (9) | uncommon | strong | Thunder damage you take is reduced by 9. |
+| <img src="icons/essences/ward-thunder-4.webp" width="64" alt=""> | Thunder Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Thunder damage you take is reduced by 12. |
+| <img src="icons/essences/ward-thunder-5.webp" width="64" alt=""> | Thunder Ward Essence V | V | 6,900 gp (81) | rare | strong | Thunder damage you take is reduced by 15. |
+| <img src="icons/essences/ward-thunder-6.webp" width="64" alt=""> | Thunder Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Thunder damage you take is reduced by 20. |
+| <img src="icons/essences/ward-thunder-7.webp" width="64" alt=""> | Thunder Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Thunder damage you take is reduced by 25. |
+| <img src="icons/essences/ward-thunder-8.webp" width="64" alt=""> | Thunder Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Thunder damage you take is reduced by 30. |
 
 ### Blur
 

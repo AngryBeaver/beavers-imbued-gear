@@ -26,6 +26,10 @@ Not released yet.
   1,000, never three; a socket is strong 1 in 1,000, never mythic. Strong and mythic have their own chances by loot
   level (the setting socketChances takes `strong` and `mythic` per anchor; without them as before)
 - Add Socket costs 100 gp (was 1,000 gp)
+- Ward I reduces the damage by 2 (was 3) and costs 75 gp, Ward II by 5 (was 6) (decided 2026-12-15); the higher Wards cost a little less
+  too (II 250 gp, III 750 gp, IV 2,300 gp …), their reduction stays
+- the 1 % break is rolled in the open: a d100 in chat when Unsocket or Add Socket is carried out (Add Socket only after
+  its check passed), and the recipe shows it as a line: "1 %: the item breaks …"
 
 ## 1.0.0
 The first release:
