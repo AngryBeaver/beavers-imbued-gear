@@ -26,22 +26,22 @@ Every mundane sword, armor or ring can be the lucky find. How lucky depends on t
 - else the setting **Loot level**, when the Gamemaster fixed one;
 - else the one who gets the item: a character's level, a creature's CR.
 
-Higher levels give more and stronger sockets, and fewer items without any. Four or more sockets stay rare at every
-level. One rule ties strength to count: **a socket is strong as often as an item has 3 or more sockets, and mythic as
-often as it has 4 or more.** A strong socket is as rare as three faint ones.
+Sockets are rare, and a second socket is rarer still: two faint sockets (2 × Fire II, 520 gp) must not undercut one
+strong socket (Fire IV, 2,400 gp), so the rarity pays for that gap. At levels 1–4 one item in 1,000 has two sockets,
+none has three, one socket in 1,000 is strong, none is mythic. Higher levels give more and stronger sockets.
 
 <!-- sockets:start -->
 | Loot level | no socket | 1 | 2 | 3 | 4 | 5 | 6 | a socket is strong | a socket is mythic |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 60 % | 28 % | 11 % | 0.9 % | 0.08 % | 0.02 % | < 0.01 % | 1 % | 0.1 % |
-| 3 | 52 % | 31 % | 13 % | 3.3 % | 0.2 % | 0.03 % | < 0.01 % | 3.5 % | 0.2 % |
-| 5 | 45 % | 33 % | 16 % | 5.7 % | 0.3 % | 0.04 % | 0.01 % | 6 % | 0.3 % |
-| 8 | 36 % | 34 % | 18 % | 11 % | 0.6 % | 0.1 % | 0.03 % | 11 % | 0.7 % |
-| 10 | 30 % | 35 % | 20 % | 14 % | 0.8 % | 0.2 % | 0.04 % | 15 % | 1 % |
-| 12 | 26 % | 34 % | 22 % | 15 % | 2.1 % | 0.4 % | 0.1 % | 18 % | 2.6 % |
-| 15 | 20 % | 32 % | 26 % | 17 % | 4 % | 0.8 % | 0.2 % | 22 % | 5 % |
-| 17 | 16 % | 31 % | 26 % | 16 % | 8.4 % | 2.1 % | 0.5 % | 27 % | 11 % |
-| 20 | 10 % | 30 % | 25 % | 15 % | 15 % | 4 % | 1 % | 35 % | 20 % |
+| 1 | 70 % | 30 % | 0.1 % | – | – | – | – | 0.1 % | – |
+| 4 | 70 % | 30 % | 0.1 % | – | – | – | – | 0.1 % | – |
+| 5 | 65 % | 34 % | 1 % | 0.05 % | – | – | – | 0.3 % | – |
+| 8 | 59 % | 38 % | 2.6 % | 0.2 % | 0.01 % | – | – | 1 % | 0.06 % |
+| 10 | 55 % | 41 % | 3.7 % | 0.3 % | 0.02 % | – | – | 1.5 % | 0.1 % |
+| 12 | 51 % | 43 % | 5.6 % | 0.7 % | 0.05 % | < 0.01 % | – | 2.9 % | 0.3 % |
+| 15 | 45 % | 45 % | 8.5 % | 1.4 % | 0.09 % | 0.01 % | – | 5 % | 0.5 % |
+| 17 | 41 % | 45 % | 11 % | 2.6 % | 0.2 % | 0.02 % | < 0.01 % | 7.8 % | 1.1 % |
+| 20 | 35 % | 45 % | 15 % | 4.5 % | 0.5 % | 0.04 % | < 0.01 % | 12 % | 2 % |
 <!-- sockets:end -->
 
 Generated from the module's own numbers (`DEFAULT_CHANCES` in src/catalogue.ts; levels in between are interpolated).
@@ -52,7 +52,8 @@ A world can set its own in the setting `socketChances`.
 Each essence does one thing and fits one kind of item (weapons; armor and shields; worn gear).
 
 - **Levels I–VIII**, a kind may start later or end earlier; **three of a level meld into one of the next**. The
-  bonuses **+1/+2/+3** need **ten** of the step before (Might +1 → +2 seven, Honed +1 → +2 eight). A step over several
+  bonuses **+1/+2/+3** need **ten** of the step before (Might +1 → +2 seven, Honed +1 → +2 eight; Edge three: its +1/+2/+3
+  damage is priced like the extra damage dice, levels I/II/III). A step over several
   levels always takes at least 3 per level.
 - **Every essence is named by its level**: Might +1 is worth 3, so it is *Might Essence II*; its description says
   what it does.
@@ -75,7 +76,7 @@ The bonus essences (+1 / +2 / +3) by their level and worth (Missile Ward: +1 …
 
 | | +1 | +2 | +3 |
 |---|---|---|---|
-| Edge (damage, like Cold I) | I · worth 1 | IV · 10 | VI · 100 |
+| Edge (damage, priced like Fire I / II / III) | I · worth 1 | II · 3 | III · 9 |
 | Resolve, Spellstrike, Spellbind | II · 2 | IV · 20 | VI · 200 |
 | Might (to hit) | II · 3 | IV · 22 | VI · 220 |
 | Honed (one Might + two Edge) | III · 5 | V · 42 | VII · 420 |
@@ -113,7 +114,7 @@ In the compendium "Imbuing" (folder "Beaver's Imbued Gear").
 | Imbue Weapon / Armor / Gear | an essence into a free socket it fits | Arcana, DC 10 + 2 per melding step of its worth | nothing is lost |
 | Unsocket | choose an essence: it comes out, the socket stays empty | none | — (1%: the item breaks, every essence in it comes back) |
 | Upgrade Socket | **at a forge**: an empty socket one tier up (200 / 2000 gp) | the tool that fits the item, DC 15 / 20 | half the price is lost |
-| Add Socket | **at a forge**: a new faint socket (1000 gp, at most 6); 1%: the item breaks, every essence in it comes back | the tool, DC 12 + 3 per socket the item has | half the price is lost |
+| Add Socket | **at a forge**: a new faint socket (100 gp, at most 6); 1%: the item breaks, every essence in it comes back | the tool, DC 12 + 3 per socket the item has | half the price is lost |
 | Meld Essences | 3 of a level → 1 of the next; 10 of a bonus → the next bonus (+1 → +2 → +3; Might +1 seven, Honed +1 eight) | Arcana, DC 5 + 2 × the level of the result | nothing is lost |
 | Fuse Essences | one Might + two Edge → Honed, Spellstrike + Spellbind → Focus, of the same bonus | the same | nothing is lost |
 
@@ -166,8 +167,8 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/might-2.webp" width="64" alt=""> | Might Essence IV | IV | 2,200 gp (22) | rare | strong | Attack rolls with this weapon +2. |
 | <img src="icons/essences/might-3.webp" width="64" alt=""> | Might Essence VI | VI | 22,000 gp (220) | very rare | mythic | Attack rolls with this weapon +3. |
 | <img src="icons/essences/edge-1.webp" width="64" alt=""> | Edge Essence I | I | 100 gp (1) | common | faint | Damage rolls with this weapon +1. |
-| <img src="icons/essences/edge-2.webp" width="64" alt=""> | Edge Essence IV | IV | 1,000 gp (10) | rare | strong | Damage rolls with this weapon +2. |
-| <img src="icons/essences/edge-3.webp" width="64" alt=""> | Edge Essence VI | VI | 10,000 gp (100) | very rare | mythic | Damage rolls with this weapon +3. |
+| <img src="icons/essences/edge-2.webp" width="64" alt=""> | Edge Essence II | II | 300 gp (3) | uncommon | faint | Damage rolls with this weapon +2. |
+| <img src="icons/essences/edge-3.webp" width="64" alt=""> | Edge Essence III | III | 900 gp (9) | uncommon | strong | Damage rolls with this weapon +3. |
 | <img src="icons/essences/honed-1.webp" width="64" alt=""> | Honed Essence III | III | 500 gp (5) | uncommon | strong | Attack and damage rolls with this weapon (magical bonus) +1. |
 | <img src="icons/essences/honed-2.webp" width="64" alt=""> | Honed Essence V | V | 4,200 gp (42) | rare | strong | Attack and damage rolls with this weapon (magical bonus) +2. |
 | <img src="icons/essences/honed-3.webp" width="64" alt=""> | Honed Essence VII | VII | 42,000 gp (420) | very rare | mythic | Attack and damage rolls with this weapon (magical bonus) +3. |

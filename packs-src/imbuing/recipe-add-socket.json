@@ -8,7 +8,7 @@
   "sort": 600,
   "system": {
     "description": {
-      "value": "<p>Only at a forge: right-click a forge next to you. An item gets a new faint socket (at most 6) for 1000 gp. DC 12 + 3 for each socket the item already has. There is a 1% chance the item breaks: it is gone, every essence in it comes back. A check with the tool that fits the item: Smith's Tools (metal weapons and armor), Leatherworker's Tools (leather, hide, clothing, whips, slings), Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear). Without the tool a check of its ability, DC +3. On a fail half the price is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+      "value": "<p>Only at a forge: right-click a forge next to you. An item gets a new faint socket (at most 6) for 100 gp. DC 12 + 3 for each socket the item already has. There is a 1% chance the item breaks: it is gone, every essence in it comes back. A check with the tool that fits the item: Smith's Tools (metal weapons and armor), Leatherworker's Tools (leather, hide, clothing, whips, slings), Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear). Without the tool a check of its ability, DC +3. On a fail half the price is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
       "chat": ""
     },
     "identifier": "add-socket",
@@ -50,7 +50,7 @@
         "version": 5,
         "kind": "recipe",
         "folder": "Imbuing",
-        "instruction": "<p>Only at a forge: right-click a forge next to you. An item gets a new faint socket (at most 6) for 1000 gp. DC 12 + 3 for each socket the item already has. There is a 1% chance the item breaks: it is gone, every essence in it comes back. A check with the tool that fits the item: Smith's Tools (metal weapons and armor), Leatherworker's Tools (leather, hide, clothing, whips, slings), Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear). Without the tool a check of its ability, DC +3. On a fail half the price is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+        "instruction": "<p>Only at a forge: right-click a forge next to you. An item gets a new faint socket (at most 6) for 100 gp. DC 12 + 3 for each socket the item already has. There is a 1% chance the item breaks: it is gone, every essence in it comes back. A check with the tool that fits the item: Smith's Tools (metal weapons and armor), Leatherworker's Tools (leather, hide, clothing, whips, slings), Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear). Without the tool a check of its ability, DC +3. On a fail half the price is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
         "activation": [
           "tokenContext"
         ],

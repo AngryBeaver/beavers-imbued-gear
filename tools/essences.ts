@@ -85,7 +85,7 @@ function socketsBlock(): string {
     "| Loot level | no socket | 1 | 2 | 3 | 4 | 5 | 6 | a socket is strong | a socket is mythic |",
     "|---|---|---|---|---|---|---|---|---|---|",
   ];
-  for (const level of [1, 3, 5, 8, 10, 12, 15, 17, 20]) {
+  for (const level of [1, 4, 5, 8, 10, 12, 15, 17, 20]) {
     const o = socketOdds(DEFAULT_CHANCES, level);
     out.push(`| ${level} | ${o.count.map(percent).join(" | ")} | ${percent(o.strong)} | ${percent(o.mythic)} |`);
   }

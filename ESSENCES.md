@@ -19,8 +19,8 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
 | <img src="icons/essences/edge-1.webp" width="64" alt=""> | Edge Essence I | I | 100 gp (1) | common | faint | Damage rolls with this weapon +1. |
-| <img src="icons/essences/edge-2.webp" width="64" alt=""> | Edge Essence IV | IV | 1,000 gp (10) | rare | strong | Damage rolls with this weapon +2. |
-| <img src="icons/essences/edge-3.webp" width="64" alt=""> | Edge Essence VI | VI | 10,000 gp (100) | very rare | mythic | Damage rolls with this weapon +3. |
+| <img src="icons/essences/edge-2.webp" width="64" alt=""> | Edge Essence II | II | 300 gp (3) | uncommon | faint | Damage rolls with this weapon +2. |
+| <img src="icons/essences/edge-3.webp" width="64" alt=""> | Edge Essence III | III | 900 gp (9) | uncommon | strong | Damage rolls with this weapon +3. |
 
 ### Honed
 

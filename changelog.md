@@ -18,6 +18,14 @@ Not released yet.
   Honed +1 → +2 takes eight
 - an item counts as magical only when what is imbued in it reaches level III (worth 4): before, any weapon essence made
   it magical. Items imbued in 1.0.0 keep the magic of their old effects until the essence is taken out and imbued again
+- Imbue looks like a recipe: the item with an empty socket is required, the essence is the cost, the result is the item
+  with the essence and the effect it gives
+- Edge is priced like the extra damage dice (decided 2026-12-14): +1 level I (100 gp), +2 level II (300 gp), +3 level
+  III (900 gp), three meld into the next; before +2 was level IV (1,000 gp) and +3 level VI (10,000 gp)
+- sockets are rarer (decided 2026-12-14): at loot levels 1–4 an item has a socket 30 % of the time, two sockets 1 in
+  1,000, never three; a socket is strong 1 in 1,000, never mythic. Strong and mythic have their own chances by loot
+  level (the setting socketChances takes `strong` and `mythic` per anchor; without them as before)
+- Add Socket costs 100 gp (was 1,000 gp)
 
 ## 1.0.0
 The first release:

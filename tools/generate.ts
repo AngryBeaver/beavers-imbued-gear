@@ -229,12 +229,12 @@ const RECIPE_DEFS: RecipeDef[] = [
   {
     name: "Add Socket", img: "icons/tools/smithing/hammer-sledge-steel-grey.webp", kind: "addSocket", forge: true,
     label: "A new faint socket",
-    instruction: `<p>Only at a forge: right-click a forge next to you. An item gets a new faint socket (at most 6) for 1000 gp. DC 12 + 3 for each socket the item already has. There is a 1% chance the item breaks: it is gone, every essence in it comes back. ${work}${noChecks}</p>`,
+    instruction: `<p>Only at a forge: right-click a forge next to you. An item gets a new faint socket (at most 6) for 100 gp. DC 12 + 3 for each socket the item already has. There is a 1% chance the item breaks: it is gone, every essence in it comes back. ${work}${noChecks}</p>`,
   },
   {
     name: "Meld Essences", img: "icons/magic/fire/orb-vortex.webp", kind: "meld", data: {},
     label: "Essences of one kind and level → one of the next level",
-    instruction: `<p>Essences of the same kind and level become one of the next level: three of a level (each level is worth three of the one before), ten of a bonus essence (+1 → +2 → +3: like a +N magic item, each step is worth ten of the one before; Might +1 → +2 seven, Honed +1 → +2 eight). ${meldCheck}${noChecks}</p>`,
+    instruction: `<p>Essences of the same kind and level become one of the next level: three of a level (each level is worth three of the one before), ten of a bonus essence (+1 → +2 → +3: like a +N magic item, each step is worth ten of the one before; Might +1 → +2 seven, Honed +1 → +2 eight, Edge three as its damage is priced like a level). ${meldCheck}${noChecks}</p>`,
   },
   {
     name: "Fuse Essences", img: "icons/magic/holy/yin-yang-balance-symbol.webp", kind: "fuse",

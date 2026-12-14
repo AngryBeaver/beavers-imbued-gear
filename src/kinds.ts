@@ -11,6 +11,8 @@
 //   beavers-imbued-gear.fuse                                           Might + 2 Edge → Honed, Spellstrike + Spellbind → Focus (+N)
 //   beavers-imbued-gear.essences   (a cost, shown only)                what a meld or fuse takes: the code "chosen" adds it on
 //                                                                     the left of the window; the result takes it
+//   beavers-imbued-gear.shown      (shown only)                        the item an imbuing works on (required), what it does
+//                                                                     (a result line): the result does it
 
 import { FUSIONS, MAX_SOCKETS, essenceName, fits, kindOf, meldCount, worthOf } from "./catalogue.ts";
 import type { EssenceKind, Slot } from "./catalogue.ts";
@@ -230,6 +232,14 @@ export function registerKinds(api: any) {
     },
     apply: each((e) => combine(e.data!.owner, e.data!.inputs, { kind: kindOf(e.data!.out.kind)!, level: e.data!.out.level })),
     revert: each((e) => uncombine(e.undo)),
+  });
+
+  // shown only: the item an imbuing needs (it is there: the result was resolved from it), the effect it gets
+  api.registerKind({
+    id: ID("shown"),
+    async evaluate(ings: Ingredient[]) {
+      return ings.map(() => ({ ok: true, have: 1 }));
+    },
   });
 
   // what a meld or fuse takes, on the left of the window: shown and checked only, the result takes it (no apply)

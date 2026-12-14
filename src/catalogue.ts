@@ -3,8 +3,8 @@
 //
 // An essence does one thing in one kind of item (weapon, armor, gear). Two ladders:
 // - scaling: levels 1–8, melded 3 → 1, worth 3^(level − 1)
-// - capped: +1 / +2 / +3, melded 10 → 1, worth 2 / 20 / 200 (Focus, Warding: twice that; Edge × 0.5: +1 damage is
-//   worth what Cold I is). Might 3 / 22 / 220 and Honed 5 / 42 / 420 (decided 2026-12-13): Honed is fused from one
+// - capped: +1 / +2 / +3, melded 10 → 1, worth 2 / 20 / 200 (Focus, Warding: twice that). Edge 1 / 3 / 9 (decided
+//   2026-12-14): damage only, priced like the extra damage dice (Fire I 1, II 1d4, III 1d6), melded 3 → 1. Might 3 / 22 / 220 and Honed 5 / 42 / 420 (decided 2026-12-13): Honed is fused from one
 //   Might and two Edge, so it is worth what goes in; Might +2 is level IV, its first step takes 7
 // - Missile Ward: worth × 3 (2026-12-13), so +2 against ranged stays below Warding +1 (Cloak of Protection) against all
 // The numbers follow the DMG 2024 (rebalanced 2026-12-12): 100 gp per worth, two levels per rarity (common 100 gp,
@@ -45,9 +45,9 @@ export interface EssenceKind {
   changes(level: number): Change[];
   special?: Special;
   img: string;
-  /** worth relative to the others of its ladder (Honed, Focus, Warding: × 2; Might × 1.5, Edge × 0.5; Missile Ward × 3) */
+  /** worth relative to the others of its ladder (Focus, Warding: × 2; Missile Ward × 3) */
   worthFactor?: number;
-  /** the worth of each level, instead of the ladder's (Might, Honed) */
+  /** the worth of each level, instead of the ladder's (Might, Edge, Honed) */
   worths?: Record<number, number>;
   /** where its price sits in its level's price band (0 … 1, the top is the plain worth × 100 gp); see priceOf */
   pricePosition?: number;
@@ -256,7 +256,7 @@ function buildKinds(): EssenceKind[] {
   kinds.push(capped("might", "Might", "weapon", "icons/skills/melee/hand-grip-sword-orange.webp", "Attack rolls with this weapon",
     (n) => [{ on: "item", key: "activities[attack].attack.bonus", type: "add", value: `+${n}` }], { 1: 3, 2: 22, 3: 220 }));
   kinds.push(capped("edge", "Edge", "weapon", "icons/weapons/swords/sword-guard-steel-green.webp", "Damage rolls with this weapon",
-    (n) => [{ on: "item", key: "system.damage.bonus", type: "add", value: `+${n}` }], 0.5));
+    (n) => [{ on: "item", key: "system.damage.bonus", type: "add", value: `+${n}` }], { 1: 1, 2: 3, 3: 9 }));
   kinds.push(capped("honed", "Honed", "weapon", "icons/weapons/swords/sword-guard-flanged-purple.webp", "Attack and damage rolls with this weapon (magical bonus)",
     (n) => [{ on: "item", key: "system.magicalBonus", type: "add", value: n }], { 1: 5, 2: 42, 3: 420 }));
   for (const [type, d] of Object.entries(DAMAGE_TYPES)) {
@@ -413,26 +413,35 @@ export function worthOfSockets(sockets: Socket[]): number {
   return worth;
 }
 
-/** the table of the initial roll (FEATURES 1, draft numbers): chances of 0–6 sockets, and of each tier */
 /**
  * The socket roll by loot level (decided 2026-12-13): the level of what the item comes from (the slain creature's CR,
  * the character's level, or the GM's choice), 1–20. atLeast[n − 1] is the chance that an item has n or more sockets;
- * between two anchor levels the chances are interpolated. Each socket is mythic with the chance of 4 or more sockets
- * and strong with the chance of 3 or more (the user's rule: one strong socket is as rare as three faint ones, one mythic
- * as rare as four), else faint. Higher levels give more and stronger sockets; 4 and more stay rare at every level.
+ * between two anchor levels the chances are interpolated. Each socket is strong with the chance strong, mythic with the
+ * chance mythic, else faint (without them, as before: strong as often as 3 or more sockets, mythic as 4 or more).
+ * Rebalanced 2026-12-14: sockets are rare, a second one rarer still, so two faint sockets (2 × Fire II, 520 gp) do not
+ * undercut one strong socket (Fire IV, 2400 gp). Levels 1–4: 1 in 1000 has two sockets, none three, 1 in 1000 a socket
+ * is strong, none mythic.
  */
 export interface SocketChances {
-  anchors: { level: number; atLeast: number[] }[];
+  anchors: { level: number; atLeast: number[]; strong?: number; mythic?: number }[];
 }
 export const DEFAULT_CHANCES: SocketChances = {
   anchors: [
-    { level: 1, atLeast: [0.4, 0.12, 0.01, 0.001, 0.0002, 0.00005] },
-    { level: 5, atLeast: [0.55, 0.22, 0.06, 0.003, 0.0005, 0.0001] },
-    { level: 10, atLeast: [0.7, 0.35, 0.15, 0.01, 0.002, 0.0004] },
-    { level: 15, atLeast: [0.8, 0.48, 0.22, 0.05, 0.01, 0.002] },
-    { level: 20, atLeast: [0.9, 0.6, 0.35, 0.2, 0.05, 0.01] },
+    { level: 1, atLeast: [0.3, 0.001, 0, 0, 0, 0], strong: 0.001, mythic: 0 },
+    { level: 4, atLeast: [0.3, 0.001, 0, 0, 0, 0], strong: 0.001, mythic: 0 },
+    { level: 5, atLeast: [0.35, 0.01, 0.0005, 0, 0, 0], strong: 0.003, mythic: 0 },
+    { level: 10, atLeast: [0.45, 0.04, 0.003, 0.0002, 0, 0], strong: 0.015, mythic: 0.001 },
+    { level: 15, atLeast: [0.55, 0.1, 0.015, 0.001, 0.0001, 0], strong: 0.05, mythic: 0.005 },
+    { level: 20, atLeast: [0.65, 0.2, 0.05, 0.005, 0.0005, 0.00005], strong: 0.12, mythic: 0.02 },
   ],
 };
+
+/** the chances at a loot level: atLeast[n − 1] for n or more sockets, and of one socket being strong / mythic */
+interface ChancesAt { atLeast: number[]; strong: number; mythic: number }
+
+function tiersOf(a: SocketChances["anchors"][number]): ChancesAt {
+  return { atLeast: [...a.atLeast], strong: a.strong ?? a.atLeast[2] ?? 0, mythic: a.mythic ?? a.atLeast[3] ?? 0 };
+}
 export const MAX_LOOT_LEVEL = 20;
 
 /** a loot level from a level or CR: 1–20, whole */
@@ -441,31 +450,37 @@ export function lootLevelOf(value: unknown): number {
   return Math.min(MAX_LOOT_LEVEL, Math.max(1, Math.round(Number.isFinite(n) ? n : 1)));
 }
 
-/** the chances of n or more sockets (n = 1…6) at a loot level */
-export function atLeastAt(chances: SocketChances, level: number): number[] {
+/** the chances at a loot level, interpolated between the two anchors around it */
+export function chancesAt(chances: SocketChances, level: number): ChancesAt {
   const anchors = [...chances.anchors].sort((x, y) => x.level - y.level);
   const l = lootLevelOf(level);
   const hi = anchors.findIndex((x) => x.level >= l);
-  if (hi <= 0) return [...anchors[hi < 0 ? anchors.length - 1 : 0].atLeast];
-  const [from, to] = [anchors[hi - 1], anchors[hi]];
-  const t = (l - from.level) / (to.level - from.level);
-  return from.atLeast.map((p, i) => p + (to.atLeast[i] - p) * t);
+  if (hi <= 0) return tiersOf(anchors[hi < 0 ? anchors.length - 1 : 0]);
+  const [from, to] = [tiersOf(anchors[hi - 1]), tiersOf(anchors[hi])];
+  const t = (l - anchors[hi - 1].level) / (anchors[hi].level - anchors[hi - 1].level);
+  const mix = (a: number, b: number) => a + (b - a) * t;
+  return { atLeast: from.atLeast.map((p, i) => mix(p, to.atLeast[i] ?? 0)), strong: mix(from.strong, to.strong), mythic: mix(from.mythic, to.mythic) };
+}
+
+/** the chances of n or more sockets (n = 1…6) at a loot level */
+export function atLeastAt(chances: SocketChances, level: number): number[] {
+  return chancesAt(chances, level).atLeast;
 }
 
 /** what can drop at a loot level: the chance of exactly 0…6 sockets, and of one socket being strong or mythic */
 export function socketOdds(chances: SocketChances, level: number) {
-  const atLeast = atLeastAt(chances, level);
+  const { atLeast, strong, mythic } = chancesAt(chances, level);
   const count = [1 - atLeast[0], ...atLeast.map((p, i) => p - (atLeast[i + 1] ?? 0))];
-  return { count, strong: atLeast[2], mythic: atLeast[3], faint: 1 - atLeast[2] - atLeast[3] };
+  return { count, strong, mythic, faint: 1 - strong - mythic };
 }
 
 export function rollSockets(chances: SocketChances, level: number, random: () => number = Math.random): Socket[] {
-  const atLeast = atLeastAt(chances, level);
+  const { atLeast, strong, mythic } = chancesAt(chances, level);
   const r = random();
   const count = Math.min(MAX_SOCKETS, atLeast.filter((p) => r < p).length);
   return Array.from({ length: count }, () => {
     const t = random();
-    const tier: Tier = t < atLeast[3] ? "mythic" : t < atLeast[3] + atLeast[2] ? "strong" : "faint";
+    const tier: Tier = t < mythic ? "mythic" : t < mythic + strong ? "strong" : "faint";
     return { tier, essence: null };
   });
 }
