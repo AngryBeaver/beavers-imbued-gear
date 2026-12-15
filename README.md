@@ -15,7 +15,7 @@ from level 1 can become your legendary blade at level 17.
 ![A Fighter's gear with sockets](pictures/inventory.png)
 
 For D&D 5e (2024 rules, dnd5e 6) on Foundry VTT 14, built on
-[Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.2.0 or newer). Plain dnd5e effects, rarity and
+[Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.3.0 or newer). Plain dnd5e effects, rarity and
 price by the DMG, with or without midi-qol. All numbers and tables: **[GAME-RULES.md](GAME-RULES.md)**.
 
 ## Lucky finds
@@ -29,10 +29,15 @@ The rings under an item's name and next to it in the inventory show its sockets:
 ## Imbue
 
 The **Sockets** tab of the item sheet shows each socket and what its essence does. **Imbue** fills an empty socket,
-**Unsocket** takes the essence out again. Or drag an essence from the inventory onto a socket. The Imbue recipes
-in the crafting window list every item and essence that fit; the essence goes into the weakest free socket it fits.
+**Unsocket** takes the essence out again. Or drag an essence from the inventory onto a socket.
+
+In the crafting window an Imbue recipe reads like any recipe: **required** is the item, picked like an AnyOf and shown
+with its sockets, its first empty one marked (click another ring to take that one); the **cost** is the essence,
+listed are only those that fit the socket; the **result** is the item with the essence and what it does.
 
 ![The Sockets tab](pictures/sockets-tab.png)
+
+![Imbue Weapon: the Longsword picked, the essences that fit its socket](pictures/crafting-imbue-pick.png)
 
 ![Imbue Armor in the crafting window](pictures/crafting-imbue.png)
 

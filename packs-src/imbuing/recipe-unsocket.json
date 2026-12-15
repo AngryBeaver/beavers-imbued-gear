@@ -58,7 +58,23 @@
           "beavers-imbued-gear"
         ],
         "time": "instantly",
-        "requires": [],
+        "requires": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.socket",
+                "ref": "beavers-imbued-gear.socket",
+                "qty": 1,
+                "name": "An item with an imbued socket",
+                "img": "icons/tools/hand/chisel-steel-brown.webp",
+                "data": {
+                  "want": "filled"
+                }
+              }
+            ]
+          }
+        ],
         "costs": [],
         "results": [
           {
@@ -68,7 +84,7 @@
                 "kind": "beavers-imbued-gear.unsocket",
                 "ref": "beavers-imbued-gear.unsocket",
                 "qty": 1,
-                "name": "An imbued socket: its essence comes out",
+                "name": "The essence comes back",
                 "img": "icons/tools/hand/chisel-steel-brown.webp",
                 "data": {}
               }

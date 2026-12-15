@@ -121,7 +121,7 @@
         "type": "module",
         "manifest": "https://github.com/AngryBeaver/beavers-crafting/releases/latest/download/module.json",
         "compatibility": {
-          "minimum": "5.2.0"
+          "minimum": "5.3.0"
         }
       }
     ]

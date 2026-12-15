@@ -1,12 +1,16 @@
-// The ingredient kinds this module registers with Beaver's Crafting 5.2 (registerKind). All are results: what they
-// do happens when the crafting succeeds, and crafting undoes it (revert) when the crafting fails afterwards.
-// Each resolves to a choice among concrete candidates in the crafter's inventory; the crafting window shows them as
-// the choices of the result line.
+// The ingredient kinds this module registers with Beaver's Crafting 5.3 (registerKind). The results do their work when
+// the crafting succeeds, and crafting undoes it (revert) when the crafting fails afterwards.
+// Decided 2026-12-15: a recipe reads like any recipe. Required: the item and its socket (kind socket, picked in the
+// window, drawn with its rings by src/pick.ts). Cost: the essence that fits that socket (kind essence; crafting 5.3.0
+// hands the picks above to resolve as context, so the list follows the socket). Result: what comes of it, resolved
+// from those picks (a question mark until they are made).
 //
-//   beavers-imbued-gear.imbue      data.itemKind?: weapon | armor | gear   an item with a free socket + an essence that fits
-//   beavers-imbued-gear.unsocket   data.itemKind?, data.breaks?            a filled socket: the essence out (or broken: a d100)
-//   beavers-imbued-gear.upgrade    data.itemKind?, data.fromTier?: faint|strong an empty socket one tier up
-//   beavers-imbued-gear.addSocket  data.itemKind?, data.breaks?            a new faint socket (or broken: a d100)
+//   beavers-imbued-gear.socket     data.want: empty|filled|upgradable|item, data.itemKind?, data.fromTier?   required
+//   beavers-imbued-gear.essence    data.itemKind?                         cost: an essence that fits the socket picked
+//   beavers-imbued-gear.imbue      result: the essence picked into the socket picked
+//   beavers-imbued-gear.unsocket   data.breaks?                           result: the essence comes back (or broken: a d100)
+//   beavers-imbued-gear.upgrade    result: the socket picked one tier up
+//   beavers-imbued-gear.addSocket  data.breaks?                           result: the item picked, a new faint socket (or broken)
 //   beavers-imbued-gear.meld       data.ladder?: scaling | capped      the worth ratio (3, 10, …) of one essence → the next level
 //   beavers-imbued-gear.fuse                                           Might + 2 Edge → Honed, Spellstrike + Spellbind → Focus (+N)
 //   beavers-imbued-gear.essences   (a cost, shown only)                what a meld or fuse takes: the code "chosen" adds it on
@@ -15,11 +19,12 @@
 //                                                                     (a result line): the result does it
 
 import { FUSIONS, MAX_SOCKETS, essenceName, fits, kindOf, meldCount, worthOf } from "./catalogue.ts";
-import type { EssenceKind, Slot } from "./catalogue.ts";
+import type { EssenceKind, Slot, Socket, Tier } from "./catalogue.ts";
 import { MODULE, essenceIcon, essenceOf, slotOf } from "./dnd5e.ts";
 import {
   addSocket, combine, freeSocketFor, imbue, restoreItem, socketsOf, uncombine, unimbue, unsocket, ununsocket, upgrade,
 } from "./sockets.ts";
+import { socketView } from "./pick.ts";
 
 type Ingredient = BeaversCrafting.Ingredient;
 type Entry = BeaversCrafting.Entry;
@@ -102,87 +107,174 @@ function fromStacks(items: any[], qty: number) {
   return out;
 }
 
+/** what the socket requirement asks for (data.want) */
+export type Want = "empty" | "filled" | "upgradable" | "item";
+
+function wanted(want: Want, s: Socket, fromTier?: string): boolean {
+  if (want === "empty") return !s.essence;
+  if (want === "filled") return !!s.essence;
+  if (want === "upgradable") return !s.essence && s.tier !== "mythic" && (!fromTier || s.tier === fromTier);
+  return false;
+}
+
+const NOTHING: Record<Want, string> = {
+  empty: "no item with an empty socket",
+  filled: "no item with an imbued socket",
+  upgradable: "no item with an empty socket to upgrade",
+  item: "no weapon, armor or gear that can take another socket",
+};
+
+/** what the requirement picked (crafting 5.3.0 hands it over as context): the item and its socket */
+function pickedSocket(context: any): { item: string; socket?: number; tier?: Tier } | undefined {
+  const r = context?.requires?.find((i: Ingredient) => i.kind === ID("socket"));
+  return r?.data?.item ? { item: r.data.item, socket: r.data.socket, tier: r.data.tier } : undefined;
+}
+
+/** the essence the cost picked */
+function pickedEssence(context: any): Ingredient | undefined {
+  return context?.costs?.find((i: Ingredient) => i.kind === ID("essence") && i.data?.essence);
+}
+
+/** a result still waiting for the picks above it: a question mark (the window shows it until they are made) */
+const WAITING = "icons/magic/symbols/question-stone-yellow.webp";
+function waiting(ing: Ingredient, preview: boolean, what: string) {
+  return preview ? { ingredients: [{ ...ing, img: WAITING, data: { ...ing.data, waiting: true } }] } : { problem: `${ing.name}: choose ${what} first` };
+}
+
 export function registerKinds(api: any) {
+  // required: an item and one of its sockets (data.want: an empty one, an imbued one, one to upgrade, or only the item
+  // for a new socket); weapons, armor and worn gear, never loot. It stays: nothing is taken.
   api.registerKind({
-    id: ID("imbue"),
+    id: ID("socket"),
     async resolve(ing: Ingredient, actorUuid: string) {
       const actor = await actorOf(actorUuid);
-      const essences = essencesOf(actor);
+      const want: Want = ing.data?.want ?? "empty";
       const out: Ingredient[] = [];
       for (const item of actor.items) {
+        if (!slotFits(item, ing.data?.itemKind) || essenceOf(item) || !focused(item)) continue;
         const sockets = socketsOf(item);
-        if (!sockets?.length || !slotFits(item, ing.data?.itemKind) || !focused(item)) continue;
-        const at = focus?.socket;
-        for (const e of essences) {
-          if (e.kind.slot !== slotOf(item)) continue;
-          // dropped on the sheet: only that essence
-          const chosen = focus?.essence ? e.items.find((i) => i.uuid === focus!.essence) : e.items[0];
-          if (!chosen) continue;
-          const worth = worthOf(e.kind, e.level);
-          if (at !== undefined) {
-            if (!sockets[at] || sockets[at].essence || !fits(sockets[at].tier, worth)) continue;
-          } else if (freeSocketFor(sockets, worth) < 0) continue;
-          out.push(candidate(ing, `${item.name} ← ${essenceName(e.kind, e.level)}`, essenceIcon(e.kind, e.level), {
-            item: item.uuid, essence: chosen.uuid, ...(at !== undefined ? { socket: at } : {}),
-          }));
+        if (want === "item") {
+          if ((sockets?.length ?? 0) < MAX_SOCKETS) out.push(candidate(ing, item.name, item.img, { item: item.uuid, want }));
+          continue;
         }
+        (sockets ?? []).forEach((s, index) => {
+          if (!focused(item, index) || !wanted(want, s, ing.data?.fromTier)) return;
+          out.push(candidate(ing, `${item.name} · socket ${index + 1} (${s.tier})`, item.img, { item: item.uuid, socket: index, tier: s.tier, want }));
+        });
       }
-      return resolved(out, `${ing.name}: no item with a free socket and an essence that fits it`);
+      return resolved(out, `${ing.name}: ${NOTHING[want]}`);
+    },
+    async evaluate(ings: Ingredient[], actorUuid: string) {
+      const out: { ok: boolean; have: number; reason?: string }[] = [];
+      for (const ing of ings) {
+        // not picked yet (the recipe list, an open choice): is there anything to pick?
+        if (!ing.data?.item) {
+          const found = await this.resolve(ing, actorUuid);
+          const have = "problem" in found ? 0 : ("candidates" in found ? found.candidates : found.ingredients).length;
+          out.push({ ok: have > 0, have, ...(have ? {} : { reason: found.problem }) });
+          continue;
+        }
+        const item = await g().fromUuid(ing.data.item);
+        const s = item ? socketsOf(item)?.[ing.data!.socket] : undefined;
+        const ok = !!item && (ing.data?.want === "item" || (!!s && wanted(ing.data?.want ?? "empty", s)));
+        out.push({ ok, have: ok ? 1 : 0, ...(ok ? {} : { reason: "the socket is not there any more" }) });
+      }
+      return out;
+    },
+    view: (candidates: Ingredient[], context: { chosen?: number }) => socketView(candidates, context.chosen),
+  });
+
+  // cost: an essence that fits the socket picked above (crafting 5.3.0: the list follows the socket). Shown and
+  // checked here; the imbuing result takes it (no apply).
+  api.registerKind({
+    id: ID("essence"),
+    async resolve(ing: Ingredient, actorUuid: string, _preview: boolean, _section: string, context: any) {
+      const actor = await actorOf(actorUuid);
+      const socket = pickedSocket(context);
+      const slot: Slot | undefined = ing.data?.itemKind;
+      const out: Ingredient[] = [];
+      for (const e of essencesOf(actor)) {
+        if (slot && e.kind.slot !== slot) continue;
+        if (socket?.tier && !fits(socket.tier, worthOf(e.kind, e.level))) continue;
+        const chosen = focus?.essence ? e.items.find((i) => i.uuid === focus!.essence) : e.items[0];
+        if (!chosen) continue;
+        out.push({
+          kind: ing.kind, ref: `${e.kind.id}:${e.level}`, qty: ing.qty, name: essenceName(e.kind, e.level), img: essenceIcon(e.kind, e.level),
+          data: { ...ing.data, essence: chosen.uuid, have: e.qty },
+        });
+      }
+      out.sort((a, b) => a.name.localeCompare(b.name));
+      const where = socket?.tier ? ` that fits a ${socket.tier} socket` : "";
+      return resolved(out, `${ing.name}: no ${slot ?? ""} essence${where}`.replace("  ", " "));
+    },
+    async evaluate(ings: Ingredient[], actorUuid: string) {
+      const stacks = essencesOf(await actorOf(actorUuid));
+      return ings.map((ing) => {
+        // not picked yet (the recipe list, an open choice): the essences of the item kind there are
+        const have = ing.data?.essence
+          ? stacks.find((e) => `${e.kind.id}:${e.level}` === ing.ref)?.qty ?? 0
+          : stacks.filter((e) => !ing.data?.itemKind || e.kind.slot === ing.data.itemKind).reduce((sum, e) => sum + e.qty, 0);
+        return { ok: have >= ing.qty, have };
+      });
+    },
+  });
+
+  // result: the essence picked goes into the socket picked
+  api.registerKind({
+    id: ID("imbue"),
+    async resolve(ing: Ingredient, _actor: string, preview: boolean, _section: string, context: any) {
+      const socket = pickedSocket(context);
+      const essence = pickedEssence(context);
+      if (!socket || !essence) return waiting(ing, preview, "the item, its socket and the essence");
+      const item = await g().fromUuid(socket.item);
+      return { ingredients: [{ ...ing, ref: socket.item, name: `${item?.name ?? "The item"} with ${essence.name}`, img: item?.img ?? ing.img,
+        data: { ...ing.data, item: socket.item, socket: socket.socket, essence: essence.data!.essence } }] };
     },
     apply: each((e) => imbue(e.data!.item, e.data!.essence, e.data!.socket)),
     revert: each((e) => unimbue(e.undo)),
   });
 
+  // result: the essence of the socket picked comes back
   api.registerKind({
     id: ID("unsocket"),
-    async resolve(ing: Ingredient, actorUuid: string) {
-      const actor = await actorOf(actorUuid);
-      const out: Ingredient[] = [];
-      for (const item of actor.items) {
-        if (!slotFits(item, ing.data?.itemKind) || !focused(item)) continue;
-        (socketsOf(item) ?? []).forEach((s, index) => {
-          const kind = s.essence ? kindOf(s.essence.kind) : undefined;
-          if (!kind || !focused(item, index)) return;
-          out.push(candidate(ing, `${essenceName(kind, s.essence!.level)} out of ${item.name}`, essenceIcon(kind, s.essence!.level), { item: item.uuid, socket: index }));
-        });
-      }
-      return resolved(out, `${ing.name}: no item with an imbued socket`);
+    async resolve(ing: Ingredient, _actor: string, preview: boolean, _section: string, context: any) {
+      const socket = pickedSocket(context);
+      if (!socket) return waiting(ing, preview, "the item and the socket");
+      const item = await g().fromUuid(socket.item);
+      const filled = socketsOf(item)?.[socket.socket!]?.essence;
+      const kind = filled ? kindOf(filled.kind) : undefined;
+      if (!kind) return waiting(ing, preview, "an imbued socket");
+      return { ingredients: [{ ...ing, ref: socket.item, name: essenceName(kind, filled!.level), img: essenceIcon(kind, filled!.level),
+        data: { ...ing.data, item: socket.item, socket: socket.socket } }] };
     },
     apply: each((e) => unsocket(e.data!.item, e.data!.socket, !!e.data!.breaks)),
     revert: each((e) => ununsocket(e.undo)),
   });
 
+  // result: the empty socket picked, one tier up
   api.registerKind({
     id: ID("upgrade"),
-    async resolve(ing: Ingredient, actorUuid: string) {
-      const actor = await actorOf(actorUuid);
-      const out: Ingredient[] = [];
-      for (const item of actor.items) {
-        if (!slotFits(item, ing.data?.itemKind) || !focused(item)) continue;
-        (socketsOf(item) ?? []).forEach((s, index) => {
-          if (s.essence || s.tier === "mythic" || !focused(item, index)) return;
-          if (ing.data?.fromTier && s.tier !== ing.data.fromTier) return;
-          const to = s.tier === "faint" ? "strong" : "mythic";
-          out.push(candidate(ing, `${item.name}: ${s.tier} → ${to} socket`, item.img, { item: item.uuid, socket: index }));
-        });
-      }
-      return resolved(out, `${ing.name}: no item with an empty socket to upgrade`);
+    async resolve(ing: Ingredient, _actor: string, preview: boolean, _section: string, context: any) {
+      const socket = pickedSocket(context);
+      if (!socket?.tier) return waiting(ing, preview, "the item and the socket");
+      const item = await g().fromUuid(socket.item);
+      const to = socket.tier === "faint" ? "strong" : "mythic";
+      return { ingredients: [{ ...ing, ref: socket.item, name: `${item?.name ?? "The item"}: socket ${socket.socket! + 1} ${to}`, img: item?.img ?? ing.img,
+        data: { ...ing.data, item: socket.item, socket: socket.socket } }] };
     },
     apply: each((e) => upgrade(e.data!.item, e.data!.socket)),
     revert: each((e) => restoreItem(e.undo)),
   });
 
+  // result: the item picked with one more (faint) socket
   api.registerKind({
     id: ID("addSocket"),
-    async resolve(ing: Ingredient, actorUuid: string) {
-      const actor = await actorOf(actorUuid);
-      const out: Ingredient[] = [];
-      for (const item of actor.items) {
-        if (!slotFits(item, ing.data?.itemKind) || essenceOf(item) || !focused(item)) continue;
-        if ((socketsOf(item)?.length ?? 0) >= MAX_SOCKETS) continue;
-        out.push(candidate(ing, `${item.name}: a new faint socket`, item.img, { item: item.uuid }));
-      }
-      return resolved(out, `${ing.name}: no item that can take another socket`);
+    async resolve(ing: Ingredient, _actor: string, preview: boolean, _section: string, context: any) {
+      const socket = pickedSocket(context);
+      if (!socket) return waiting(ing, preview, "the item");
+      const item = await g().fromUuid(socket.item);
+      return { ingredients: [{ ...ing, ref: socket.item, name: `${item?.name ?? "The item"} with a new faint socket`, img: item?.img ?? ing.img,
+        data: { ...ing.data, item: socket.item } }] };
     },
     apply: each((e) => addSocket(e.data!.item, !!e.data!.breaks)),
     revert: each((e) => restoreItem(e.undo)),

@@ -11,7 +11,7 @@
 
 import { essenceName, kindOf, levelOf, worthOf } from "./catalogue.ts";
 import { MODULE, essenceIcon, essenceOf } from "./dnd5e.ts";
-import { breakPercent, freeSocketFor, socketsOf } from "./sockets.ts";
+import { breakPercent, socketsOf } from "./sockets.ts";
 
 const g = () => globalThis as any;
 
@@ -115,20 +115,10 @@ function showAsRecipe(ctx: Ctx, ing: Ingredient, kind: any, data: any) {
 }
 
 /**
- * an imbuing looks like a recipe: the item and its free socket required, the essence it takes (a cost), the item with
- * the essence in it as the result and, below it, what the essence does
+ * an imbuing: the item and its socket are required, the essence is the cost (their own lines, src/kinds.ts); the
+ * result is the item with the essence, and below it what the essence does
  */
-async function showImbue(ctx: Ctx, ing: Ingredient, data: any, e: { kind: any; level: number }) {
-  const item = await g().fromUuid(data.item);
-  if (!item) return;
-  const sockets = socketsOf(item) ?? [];
-  const at = data.socket ?? freeSocketFor(sockets, worthOf(e.kind, e.level));
-  const tier = sockets[at]?.tier ?? "faint";
-  const name = essenceName(e.kind, e.level);
-  ctx.requires.add({ kind: `${MODULE}.shown`, ref: item.uuid, qty: 1, name: `${item.name}: an empty ${tier} socket`, img: item.img });
-  ctx.costs.add({ kind: `${MODULE}.essences`, ref: `${e.kind.id}:${e.level}`, qty: 1, name, img: essenceIcon(e.kind, e.level) });
-  ing.name = `${item.name} with ${name}`;
-  ing.img = item.img;
+function showEffect(ctx: Ctx, e: { kind: any; level: number }) {
   ctx.results.add({ kind: `${MODULE}.shown`, ref: "", qty: 1, name: e.kind.describe(e.level), img: essenceIcon(e.kind, e.level) });
 }
 
@@ -145,9 +135,9 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
     return;
   }
   if (op === "imbue") {
+    const e = data.essence ? essenceOf(await g().fromUuid(data.essence)) : undefined;
+    if (e) showEffect(ctx, e);
     if (noChecks) return void (ctx.checks = NO_ROLL);
-    const e = essenceOf(await g().fromUuid(data.essence));
-    if (e) await showImbue(ctx, ing, data, e);
     const dc = e ? arcanaDc(worthOf(e.kind, e.level)) : 10;
     ctx.checks = only({ type: "SkillTest", data: { dc, skill: "arc" } });
     return;

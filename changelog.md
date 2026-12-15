@@ -18,8 +18,13 @@ Not released yet.
   Honed +1 → +2 takes eight
 - an item counts as magical only when what is imbued in it reaches level III (worth 4): before, any weapon essence made
   it magical. Items imbued in 1.0.0 keep the magic of their old effects until the essence is taken out and imbued again
-- Imbue looks like a recipe: the item with an empty socket is required, the essence is the cost, the result is the item
-  with the essence and the effect it gives
+- needs Beaver's Crafting 5.3.0
+- Imbue reads like a recipe (decided 2026-12-15): required is the item, picked in the crafting window like an AnyOf and
+  drawn with its sockets, the first empty one picked (a click on another ring takes that one); the cost is the
+  essence, listed are only those that fit the picked socket; the result is the item with the essence and what it
+  does, a question mark until both are picked. Before, one list of every item and essence
+- Unsocket, Upgrade Socket and Add Socket the same way: the item and its socket are required (Add Socket: only
+  weapons, armor and worn gear, never loot), the result is what comes of it
 - Edge is priced like the extra damage dice (decided 2026-12-14): +1 level I (100 gp), +2 level II (300 gp), +3 level
   III (900 gp), three meld into the next; before +2 was level IV (1,000 gp) and +3 level VI (10,000 gp)
 - sockets are rarer (decided 2026-12-14): at loot levels 1–4 an item has a socket 30 % of the time, two sockets 1 in

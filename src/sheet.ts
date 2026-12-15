@@ -10,30 +10,12 @@ import type { EssenceKind, Socket, Tier } from "./catalogue.ts";
 import { MODULE, essenceIcon, essenceOf, slotOf } from "./dnd5e.ts";
 import { withFocus } from "./kinds.ts";
 import { rollFor, socketsOf } from "./sockets.ts";
+import { FITS, TIER_LABEL, escape, ring } from "./rings.ts";
 
 const g = () => globalThis as any;
 
-const TIER_LABEL: Record<Tier, string> = { faint: "Faint", strong: "Strong", mythic: "Mythic" };
-const FITS: Record<Tier, string> = { faint: "fits level II or lower", strong: "fits level V or lower", mythic: "fits any level" };
 const RARITY: Record<string, string> = { common: "common", uncommon: "uncommon", rare: "rare", veryRare: "very rare", legendary: "legendary" };
 const TAB = "imbuedSockets";
-
-function escape(text: string): string {
-  return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-}
-
-/** one socket as a ring: empty in its tier's colour, filled with the essence */
-function ring(s: Socket, extra = "", index?: number): string {
-  const at = index === undefined ? "" : ` data-socket="${index}"`;
-  const kind = s.essence ? kindOf(s.essence.kind) : undefined;
-  if (kind) {
-    const worth = worthOf(kind, s.essence!.level);
-    const tip = `${essenceName(kind, s.essence!.level)} (${TIER_LABEL[s.tier]} socket, worth ${worth}): ${kind.describe(s.essence!.level)}`;
-    const img = essenceIcon(kind, s.essence!.level);
-    return `<span class="${MODULE}-socket filled ${s.tier} ${extra}"${at} data-tooltip="${escape(tip)}"><img src="${escape(img)}" alt=""></span>`;
-  }
-  return `<span class="${MODULE}-socket empty ${s.tier} ${extra}"${at} data-tooltip="${TIER_LABEL[s.tier]} socket, empty: ${FITS[s.tier]}"></span>`;
-}
 
 /* ---------------------------------------------------------------- */
 /*  A: the row under the name                                         */

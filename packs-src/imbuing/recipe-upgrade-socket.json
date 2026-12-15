@@ -86,6 +86,21 @@
                 }
               }
             ]
+          },
+          {
+            "id": "2",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.socket",
+                "ref": "beavers-imbued-gear.socket",
+                "qty": 1,
+                "name": "An item with an empty faint or strong socket",
+                "img": "icons/tools/smithing/anvil.webp",
+                "data": {
+                  "want": "upgradable"
+                }
+              }
+            ]
           }
         ],
         "costs": [],
@@ -97,7 +112,7 @@
                 "kind": "beavers-imbued-gear.upgrade",
                 "ref": "beavers-imbued-gear.upgrade",
                 "qty": 1,
-                "name": "An empty socket one tier up",
+                "name": "The socket one tier up",
                 "img": "icons/tools/smithing/anvil.webp",
                 "data": {}
               }

@@ -58,8 +58,41 @@
           "beavers-imbued-gear"
         ],
         "time": "instantly",
-        "requires": [],
-        "costs": [],
+        "requires": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.socket",
+                "ref": "beavers-imbued-gear.socket",
+                "qty": 1,
+                "name": "Armor or a shield with an empty socket",
+                "img": "icons/equipment/shield/heater-steel-boss-red.webp",
+                "data": {
+                  "want": "empty",
+                  "itemKind": "armor"
+                }
+              }
+            ]
+          }
+        ],
+        "costs": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.essence",
+                "ref": "beavers-imbued-gear.essence",
+                "qty": 1,
+                "name": "An armor essence that fits the socket",
+                "img": "icons/magic/fire/orb-vortex.webp",
+                "data": {
+                  "itemKind": "armor"
+                }
+              }
+            ]
+          }
+        ],
         "results": [
           {
             "id": "1",
@@ -68,7 +101,7 @@
                 "kind": "beavers-imbued-gear.imbue",
                 "ref": "beavers-imbued-gear.imbue",
                 "qty": 1,
-                "name": "Armor or a shield with a free socket and an armor essence",
+                "name": "The armor with the essence in its socket",
                 "img": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
                 "data": {
                   "itemKind": "armor"

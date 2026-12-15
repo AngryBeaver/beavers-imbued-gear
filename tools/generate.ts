@@ -156,6 +156,8 @@ interface RecipeDef {
   kind: string;
   label: string;
   data?: Record<string, unknown>;
+  /** crafting 5.3.0: the required item and its socket (src/kinds.ts "socket"), before the result that uses them */
+  requires?: object[];
   costs?: object[];
   instruction: string;
   /** only at a forge: started by right-clicking a forge token next to you (decided 2026-12-13) */
@@ -173,7 +175,7 @@ function recipe(def: RecipeDef, sort: number): Doc {
     modules: [NS],
     // one step: the check (with the setting noChecks one increment step), done at once
     time: "instantly",
-    requires: def.forge ? [{ id: "1", options: [FORGE_OPTION] }] : [],
+    requires: [...(def.forge ? [FORGE_OPTION] : []), ...(def.requires ?? [])].map((o, i) => ({ id: String(i + 1), options: [o] })),
     costs: (def.costs ?? []).map((c, i) => ({ id: String(i + 1), options: [c] })),
     results: [{ id: "1", options: [{ kind: `${NS}.${def.kind}`, ref: `${NS}.${def.kind}`, qty: 1, name: def.label, img: def.img, data: def.data ?? {} }] }],
     // the module's hook "beavers-crafting.chosen" sets the real check when the result is chosen; this one is a placeholder
@@ -199,36 +201,51 @@ const work = "A check with the tool that fits the item: Smith's Tools (metal wea
   + "slings), Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear). "
   + "Without the tool a check of its ability, DC +3. On a fail half the price is lost.";
 const noChecks = " With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.";
+/** the required item and socket (kind "socket", data.want): picked in the crafting window, its sockets drawn */
+const socketOf = (want: string, name: string, img: string, data: Record<string, unknown> = {}) =>
+  ({ kind: `${NS}.socket`, ref: `${NS}.socket`, qty: 1, name, img, data: { want, ...data } });
+/** the cost: an essence that fits the socket picked (kind "essence") */
+const essenceFor = (itemKind: string, name: string) =>
+  ({ kind: `${NS}.essence`, ref: `${NS}.essence`, qty: 1, name, img: "icons/magic/fire/orb-vortex.webp", data: { itemKind } });
 const RECIPE_DEFS: RecipeDef[] = [
   {
     name: "Imbue Weapon", img: "icons/weapons/daggers/dagger-magical-glowing-blue.webp", kind: "imbue", data: { itemKind: "weapon" },
-    label: "A weapon with a free socket and a weapon essence",
+    requires: [socketOf("empty", "A weapon with an empty socket", "icons/weapons/swords/sword-guard-steel-green.webp", { itemKind: "weapon" })],
+    costs: [essenceFor("weapon", "A weapon essence that fits the socket")],
+    label: "The weapon with the essence in its socket",
     instruction: `<p>Put a weapon essence into a free socket of a weapon that it fits. ${arcana} On a fail nothing is lost.${noChecks}</p>`,
   },
   {
     name: "Imbue Armor", img: "icons/magic/defensive/shield-barrier-glowing-blue.webp", kind: "imbue", data: { itemKind: "armor" },
-    label: "Armor or a shield with a free socket and an armor essence",
+    requires: [socketOf("empty", "Armor or a shield with an empty socket", "icons/equipment/shield/heater-steel-boss-red.webp", { itemKind: "armor" })],
+    costs: [essenceFor("armor", "An armor essence that fits the socket")],
+    label: "The armor with the essence in its socket",
     instruction: `<p>Put an armor essence into a free socket of armor or a shield. ${arcana}${noChecks}</p>`,
   },
   {
     name: "Imbue Gear", img: "icons/equipment/neck/pendant-bronze-gem-blue.webp", kind: "imbue", data: { itemKind: "gear" },
-    label: "Worn gear with a free socket and a gear essence",
+    requires: [socketOf("empty", "Worn gear with an empty socket", "icons/equipment/neck/pendant-bronze-gem-blue.webp", { itemKind: "gear" })],
+    costs: [essenceFor("gear", "A gear essence that fits the socket")],
+    label: "The gear with the essence in its socket",
     instruction: `<p>Put a gear essence into a free socket of a ring, an amulet, a cloak, boots or other worn gear. ${arcana}${noChecks}</p>`,
   },
   {
     name: "Unsocket", img: "icons/tools/hand/chisel-steel-brown.webp", kind: "unsocket",
-    label: "An imbued socket: its essence comes out",
+    requires: [socketOf("filled", "An item with an imbued socket", "icons/tools/hand/chisel-steel-brown.webp")],
+    label: "The essence comes back",
     instruction: "<p>Choose an essence in a socket and take it out; the socket stays, empty, and the item loses the effect. "
       + "No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
   },
   {
     name: "Upgrade Socket", img: "icons/tools/smithing/anvil.webp", kind: "upgrade", forge: true,
-    label: "An empty socket one tier up",
+    requires: [socketOf("upgradable", "An item with an empty faint or strong socket", "icons/tools/smithing/anvil.webp")],
+    label: "The socket one tier up",
     instruction: `<p>Only at a forge: right-click a forge next to you. An empty socket becomes stronger: faint → strong (DC 15, 200 gp) or strong → mythic (DC 20, 2000 gp). ${work}${noChecks}</p>`,
   },
   {
     name: "Add Socket", img: "icons/tools/smithing/hammer-sledge-steel-grey.webp", kind: "addSocket", forge: true,
-    label: "A new faint socket",
+    requires: [socketOf("item", "A weapon, armor or worn gear (not loot)", "icons/tools/smithing/hammer-sledge-steel-grey.webp")],
+    label: "The item with a new faint socket",
     instruction: `<p>Only at a forge: right-click a forge next to you. An item gets a new faint socket (at most 6) for 100 gp. DC 12 + 3 for each socket the item already has. There is a 1% chance the item breaks: it is gone, every essence in it comes back. ${work}${noChecks}</p>`,
   },
   {

@@ -58,8 +58,41 @@
           "beavers-imbued-gear"
         ],
         "time": "instantly",
-        "requires": [],
-        "costs": [],
+        "requires": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.socket",
+                "ref": "beavers-imbued-gear.socket",
+                "qty": 1,
+                "name": "Worn gear with an empty socket",
+                "img": "icons/equipment/neck/pendant-bronze-gem-blue.webp",
+                "data": {
+                  "want": "empty",
+                  "itemKind": "gear"
+                }
+              }
+            ]
+          }
+        ],
+        "costs": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.essence",
+                "ref": "beavers-imbued-gear.essence",
+                "qty": 1,
+                "name": "A gear essence that fits the socket",
+                "img": "icons/magic/fire/orb-vortex.webp",
+                "data": {
+                  "itemKind": "gear"
+                }
+              }
+            ]
+          }
+        ],
         "results": [
           {
             "id": "1",
@@ -68,7 +101,7 @@
                 "kind": "beavers-imbued-gear.imbue",
                 "ref": "beavers-imbued-gear.imbue",
                 "qty": 1,
-                "name": "Worn gear with a free socket and a gear essence",
+                "name": "The gear with the essence in its socket",
                 "img": "icons/equipment/neck/pendant-bronze-gem-blue.webp",
                 "data": {
                   "itemKind": "gear"

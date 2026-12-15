@@ -86,6 +86,21 @@
                 }
               }
             ]
+          },
+          {
+            "id": "2",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.socket",
+                "ref": "beavers-imbued-gear.socket",
+                "qty": 1,
+                "name": "A weapon, armor or worn gear (not loot)",
+                "img": "icons/tools/smithing/hammer-sledge-steel-grey.webp",
+                "data": {
+                  "want": "item"
+                }
+              }
+            ]
           }
         ],
         "costs": [],
@@ -97,7 +112,7 @@
                 "kind": "beavers-imbued-gear.addSocket",
                 "ref": "beavers-imbued-gear.addSocket",
                 "qty": 1,
-                "name": "A new faint socket",
+                "name": "The item with a new faint socket",
                 "img": "icons/tools/smithing/hammer-sledge-steel-grey.webp",
                 "data": {}
               }
