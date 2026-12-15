@@ -49,7 +49,7 @@
       "recipe": {
         "version": 5,
         "kind": "recipe",
-        "folder": "Imbuing",
+        "folder": "Upgrade",
         "instruction": "<p>Put an armor essence into a free socket of armor or a shield. Arcana check, DC 10 + 2 per melding step of the essence's worth. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
         "activation": [
           "craftingWindow"
@@ -66,8 +66,8 @@
                 "kind": "beavers-imbued-gear.socket",
                 "ref": "beavers-imbued-gear.socket",
                 "qty": 1,
-                "name": "Armor or a shield with an empty socket",
-                "img": "icons/equipment/shield/heater-steel-boss-red.webp",
+                "name": "Select an Armor",
+                "img": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
                 "data": {
                   "want": "empty",
                   "itemKind": "armor"
@@ -84,7 +84,7 @@
                 "kind": "beavers-imbued-gear.essence",
                 "ref": "beavers-imbued-gear.essence",
                 "qty": 1,
-                "name": "An armor essence that fits the socket",
+                "name": "An Armor Essence",
                 "img": "icons/magic/fire/orb-vortex.webp",
                 "data": {
                   "itemKind": "armor"
@@ -101,7 +101,7 @@
                 "kind": "beavers-imbued-gear.imbue",
                 "ref": "beavers-imbued-gear.imbue",
                 "qty": 1,
-                "name": "The armor with the essence in its socket",
+                "name": "Armor + Essence",
                 "img": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
                 "data": {
                   "itemKind": "armor"

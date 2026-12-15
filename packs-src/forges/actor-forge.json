@@ -19,7 +19,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p>A forge. Next to it a character can add a socket to an item or upgrade an empty one: right-click the forge. Place it wherever the party may improve its gear.</p>"
+        "value": "<p>A forge. Next to it a character can add a socket to an item or upgrade an empty one: right-click the forge (or open the crafting window next to it). Place it wherever the party may improve its gear.</p>"
       }
     }
   },

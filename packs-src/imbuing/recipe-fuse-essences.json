@@ -49,7 +49,7 @@
       "recipe": {
         "version": 5,
         "kind": "recipe",
-        "folder": "Imbuing",
+        "folder": "Upgrade",
         "instruction": "<p>Bonus essences of the same step become one that does both, in one socket: one Might and two Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
         "activation": [
           "craftingWindow"
@@ -59,7 +59,23 @@
         ],
         "time": "instantly",
         "requires": [],
-        "costs": [],
+        "costs": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.melding",
+                "ref": "beavers-imbued-gear.melding",
+                "qty": 1,
+                "name": "A Might or Spellstrike essence",
+                "img": "icons/magic/holy/yin-yang-balance-symbol.webp",
+                "data": {
+                  "mode": "fuse"
+                }
+              }
+            ]
+          }
+        ],
         "results": [
           {
             "id": "1",
@@ -68,7 +84,7 @@
                 "kind": "beavers-imbued-gear.fuse",
                 "ref": "beavers-imbued-gear.fuse",
                 "qty": 1,
-                "name": "Might and two Edge of the same bonus → Honed; Spellstrike and Spellbind → Focus",
+                "name": "Honed or Focus of the same bonus",
                 "img": "icons/magic/holy/yin-yang-balance-symbol.webp",
                 "data": {}
               }

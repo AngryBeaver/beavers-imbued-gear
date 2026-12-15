@@ -126,7 +126,7 @@ function fillTab(item: any, element: HTMLElement) {
     ${sockets.length === 0 ? `<p class="${MODULE}-none">This item has no sockets.</p>` : ""}
     <footer class="${MODULE}-tab-footer">
       <span>${filled} of ${sockets.length} filled${worth > 0 ? ` · worth ${worth} · ${RARITY[rarity] ?? rarity}` : ""}</span>
-      <span class="${MODULE}-forge-hint" data-tooltip="Right-click a forge next to you: Add Socket, Upgrade Socket"><i class="fa-solid fa-fire"></i> more sockets: at a forge</span>
+      <span class="${MODULE}-forge-hint" data-tooltip="Next to a forge: Add Socket, Upgrade Socket (right-click the forge, or the crafting window)"><i class="fa-solid fa-fire"></i> more sockets: at a forge</span>
     </footer>`;
   box.querySelectorAll<HTMLButtonElement>(`.${MODULE}-act`).forEach((b) => b.addEventListener("click", () => {
     const index = Number(b.dataset.socket);

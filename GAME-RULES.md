@@ -123,7 +123,8 @@ In the compendium "Imbuing" (folder "Beaver's Imbued Gear").
 Adding a socket or upgrading one happens only **at a forge**. The Gamemaster decides where and when: place the
 **Forge** from the compendium "Forges" on a scene, or any token whose name says *forge* (an actor of your own,
 "Old Dwarven Forge"). A character next to it right-clicks the forge: Add Socket and Upgrade Socket are listed there
-(Beaver's Crafting's token context; in reach, no wall in between), not in the crafting window. So a lucky find stays a
+(Beaver's Crafting's token context; in reach, no wall in between). They are in the crafting window too, but need the
+forge next to you there as well. So a lucky find stays a
 lucky find, and improving gear is a journey to the smith.
 
 Each recipe has one step: the check. Without the tool: a check of the tool's ability, DC +3. The setting **Imbuing

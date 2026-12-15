@@ -280,47 +280,85 @@ export function registerKinds(api: any) {
     revert: each((e) => restoreItem(e.undo)),
   });
 
+  // cost of Meld / Fuse (decided 2026-12-15, the user: "a cost that I can not pay"): the essences that go in, picked
+  // like an AnyOf; listed is every essence there is to meld (or the first part of a fusion), also when there are too
+  // few: the line then shows have / need and is not met. Shown and checked here; the result takes them (no apply).
   api.registerKind({
-    id: ID("meld"),
+    id: ID("melding"),
     async resolve(ing: Ingredient, actorUuid: string) {
       const actor = await actorOf(actorUuid);
-      const ladder = ing.data?.ladder;
+      const essences = essencesOf(actor);
       const out: Ingredient[] = [];
-      for (const e of essencesOf(actor)) {
-        if (ladder && e.kind.ladder !== ladder) continue;
-        const need = meldCount(e.kind, e.level);
-        const next = e.kind.levels[e.kind.levels.indexOf(e.level) + 1];
-        if (!need || !next || e.qty < need) continue;
-        out.push(candidate(ing, `${need} × ${essenceName(e.kind, e.level)} → ${essenceName(e.kind, next)}`, essenceIcon(e.kind, next), {
-          owner: actorUuid, inputs: fromStacks(e.items, need), out: { kind: e.kind.id, level: next },
-          takes: [{ kind: e.kind.id, level: e.level, qty: need }],
-        }));
+      if (ing.data?.mode === "fuse") {
+        for (const fusion of FUSIONS) {
+          const [[id, qty]] = fusion.from;
+          for (const e of essences.filter((x) => x.kind.id === id && kindOf(fusion.to)!.levels.includes(x.level))) {
+            out.push({ kind: ing.kind, ref: `${id}:${e.level}`, qty, name: essenceName(e.kind, e.level), img: essenceIcon(e.kind, e.level),
+              data: { ...ing.data, have: e.qty, kind: id, level: e.level, fusion: fusion.to } });
+          }
+        }
+      } else {
+        for (const e of essences) {
+          if (ing.data?.ladder && e.kind.ladder !== ing.data.ladder) continue;
+          const need = meldCount(e.kind, e.level);
+          if (!need) continue;
+          out.push({ kind: ing.kind, ref: `${e.kind.id}:${e.level}`, qty: need, name: essenceName(e.kind, e.level), img: essenceIcon(e.kind, e.level),
+            data: { ...ing.data, have: e.qty, kind: e.kind.id, level: e.level } });
+        }
       }
-      return resolved(out, `${ing.name}: not enough essences of one kind and level (3 of a level, 7 to 10 of a bonus)`);
+      out.sort((a, b) => a.name.localeCompare(b.name));
+      return out.length ? { candidates: out } : { problem: `${ing.name}: none` };
+    },
+    async evaluate(ings: Ingredient[], actorUuid: string) {
+      const stacks = essencesOf(await actorOf(actorUuid));
+      const out: { ok: boolean; have?: number; reason?: string }[] = [];
+      for (const ing of ings) {
+        // not picked yet (the recipe list, an open choice): is there enough of one of them?
+        if (!ing.data?.kind) {
+          const found = await this.resolve(ing, actorUuid);
+          const enough = "candidates" in found && found.candidates.some((c: Ingredient) => (c.data?.have ?? 0) >= c.qty);
+          out.push({ ok: enough, ...(enough ? {} : { reason: "not enough essences of one kind and level" }) });
+          continue;
+        }
+        const have = stacks.find((e) => e.kind.id === ing.data!.kind && e.level === ing.data!.level)?.qty ?? 0;
+        out.push({ ok: have >= ing.qty, have });
+      }
+      return out;
+    },
+  });
+
+  // result of Meld: the essence picked, one level up (a question mark until it is picked)
+  api.registerKind({
+    id: ID("meld"),
+    async resolve(ing: Ingredient, actorUuid: string, preview: boolean, _section: string, context: any) {
+      const picked = context?.costs?.find((i: Ingredient) => i.kind === ID("melding") && i.data?.kind);
+      if (!picked) return waiting(ing, preview, "the essences to meld");
+      const kind = kindOf(picked.data!.kind)!;
+      const level = picked.data!.level;
+      const next = kind.levels[kind.levels.indexOf(level) + 1];
+      const stack = essencesOf(await actorOf(actorUuid)).find((e) => e.kind.id === kind.id && e.level === level);
+      return { ingredients: [{ ...ing, ref: `${kind.id}:${next}`, name: essenceName(kind, next), img: essenceIcon(kind, next),
+        data: { ...ing.data, owner: actorUuid, inputs: fromStacks(stack?.items ?? [], picked.qty), out: { kind: kind.id, level: next }, takes: [] } }] };
     },
     apply: each((e) => combine(e.data!.owner, e.data!.inputs, { kind: kindOf(e.data!.out.kind)!, level: e.data!.out.level })),
     revert: each((e) => uncombine(e.undo)),
   });
 
+  // result of Fuse: the fused essence of the part picked; the other parts (two Edge, a Spellbind) are a cost line the
+  // hook "chosen" adds (src/recipes.ts)
   api.registerKind({
     id: ID("fuse"),
-    async resolve(ing: Ingredient, actorUuid: string) {
-      const actor = await actorOf(actorUuid);
-      const essences = essencesOf(actor);
-      const out: Ingredient[] = [];
-      for (const fusion of FUSIONS) {
-        const fused = kindOf(fusion.to)!;
-        for (const level of fused.levels) {
-          const parts = fusion.from.map(([id, qty]) => ({ e: essences.find((e) => e.kind.id === id && e.level === level), id, qty }));
-          if (parts.some((p) => !p.e || p.e.qty < p.qty)) continue;
-          const label = parts.map((p) => `${p.qty > 1 ? `${p.qty} × ` : ""}${essenceName(p.e!.kind, level)}`).join(" + ");
-          out.push(candidate(ing, `${label} → ${essenceName(fused, level)}`, essenceIcon(fused, level), {
-            owner: actorUuid, inputs: parts.flatMap((p) => fromStacks(p.e!.items, p.qty)), out: { kind: fusion.to, level },
-            takes: parts.map((p) => ({ kind: p.id, level, qty: p.qty })),
-          }));
-        }
-      }
-      return resolved(out, `${ing.name}: no Might and two Edge, or Spellstrike and Spellbind, of the same bonus`);
+    async resolve(ing: Ingredient, actorUuid: string, preview: boolean, _section: string, context: any) {
+      const picked = context?.costs?.find((i: Ingredient) => i.kind === ID("melding") && i.data?.fusion);
+      if (!picked) return waiting(ing, preview, "the essences to fuse");
+      const fusion = FUSIONS.find((f) => f.to === picked.data!.fusion)!;
+      const fused = kindOf(fusion.to)!;
+      const level = picked.data!.level;
+      const essences = essencesOf(await actorOf(actorUuid));
+      const inputs = fusion.from.flatMap(([id, qty]) => fromStacks(essences.find((e) => e.kind.id === id && e.level === level)?.items ?? [], qty));
+      return { ingredients: [{ ...ing, ref: `${fusion.to}:${level}`, name: essenceName(fused, level), img: essenceIcon(fused, level),
+        data: { ...ing.data, owner: actorUuid, inputs, out: { kind: fusion.to, level },
+          takes: fusion.from.slice(1).map(([id, qty]) => ({ kind: id, level, qty })) } }] };
     },
     apply: each((e) => combine(e.data!.owner, e.data!.inputs, { kind: kindOf(e.data!.out.kind)!, level: e.data!.out.level })),
     revert: each((e) => uncombine(e.undo)),

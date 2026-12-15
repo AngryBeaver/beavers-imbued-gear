@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit",
     "generate": "node tools/generate.ts && node tools/essences.ts",
     "essences": "node tools/essences.ts",
-    "icons": "node tools/icons.ts"
+    "icons": "node tools/icons.ts",
+    "readme:foundry": "node tools/readme-foundry.mjs"
   },
   "prettier": {
     "tabWidth": 2,

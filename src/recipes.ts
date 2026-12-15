@@ -84,7 +84,10 @@ const only = (check: BeaversCrafting.CheckDef): BeaversCrafting.CheckPlan => ({ 
 function halfLostOnFail(ctx: Ctx, gp: number) {
   const lost = ctx.costs.money("gp", Math.floor(gp / 2));
   ctx.costs.keepOnFail((i: Ingredient) => i === lost);
-  ctx.costs.money("gp", gp - Math.floor(gp / 2));
+  const back = ctx.costs.money("gp", gp - Math.floor(gp / 2));
+  // two lines in the window: say which half is lost on a fail
+  lost.name = `Gold (${lost.qty} gp lost on a fail)`;
+  back.name = `Gold (${back.qty} gp back on a fail)`;
 }
 
 /** unsocketing and adding a socket: a result line says the item may break (the d100 is rolled when it is carried out) */
@@ -99,8 +102,8 @@ function showBreak(ctx: Ctx) {
 const BREAK_IMG = "icons/commodities/metal/fragments-sword-steel.webp";
 
 /**
- * a meld or fuse looks like a recipe: what it takes on the left (a cost of kind essences, shown only), the essence it
- * gives on the right
+ * a meld or fuse: the essences picked are the recipe's cost line (src/kinds.ts "melding"); a fusion's other parts (two
+ * Edge, a Spellbind) are added here as cost lines (kind essences, shown and checked only), the result takes them all
  */
 function showAsRecipe(ctx: Ctx, ing: Ingredient, kind: any, data: any) {
   for (const t of data.takes ?? []) {
@@ -143,16 +146,19 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
     return;
   }
   if (op === "meld" || op === "fuse") {
+    // noChecks also before the pick: else the recipe's placeholder (Arcana) shows until the essences are picked
+    if (noChecks) ctx.checks = NO_ROLL;
     const kind = kindOf(data.out?.kind);
     if (!kind) return;
     showAsRecipe(ctx, ing, kind, data);
-    if (noChecks) return void (ctx.checks = NO_ROLL);
+    if (noChecks) return;
     const worth = worthOf(kind, data.out.level);
     ctx.checks = only({ type: "SkillTest", data: { dc: 5 + 2 * levelOf(worth), skill: "arc" } });
     return;
   }
   if (op === "upgrade" || op === "addSocket") {
-    const item = await g().fromUuid(data.item);
+    if (noChecks) ctx.checks = NO_ROLL;
+    const item = data.item ? await g().fromUuid(data.item) : undefined;
     if (!item) return;
     if (op === "addSocket") showBreak(ctx);
     const sockets = socketsOf(item) ?? [];

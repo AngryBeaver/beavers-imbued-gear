@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.0.2
+Not released yet.
+- Meld and Fuse read like recipes (decided 2026-12-15): the cost is the essences that go in, picked like an AnyOf;
+  listed is every essence there is, also when there are too few (the line shows have / need and is not met). Fuse
+  adds the other parts as a second cost line (2 × Edge, a Spellbind). The result is the essence that comes out, a
+  question mark until the cost is picked
+- Upgrade Socket and Add Socket: the two gold lines of the price say which half is lost on a fail and which comes back
+- the recipes in the crafting window: in the folder Upgrade (was Imbuing); the required line reads as what to do
+  (Select a Weapon, Select an Armor, Select a Gear, Select an Item, Select an Imbued Item) with the recipe's icon, the
+  cost is short (A Weapon Essence, An Armor Essence, A Gear Essence), the result until picked too (Weapon + Essence,
+  Armor + Essence, Gear + Essence)
+- the crafting window: the essence in a mythic socket no longer sticks out under its ring (the line scrolled), all
+  rings of an item the same size
+- setting "Imbuing without checks": Meld, Fuse, Upgrade Socket and Add Socket show no roll also before anything is
+  picked (before: an Arcana check until the essences or the item were picked)
+- Upgrade Socket and Add Socket are listed in the crafting window too (before: only by right-clicking a forge); they
+  still need a forge next to you
+
 ## 1.0.1
 Not released yet.
 - the README: pictures first; the rules and tables in GAME-RULES.md, the essence lists there with bigger icons

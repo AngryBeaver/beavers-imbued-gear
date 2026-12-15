@@ -49,7 +49,7 @@
       "recipe": {
         "version": 5,
         "kind": "recipe",
-        "folder": "Imbuing",
+        "folder": "Upgrade",
         "instruction": "<p>Essences of the same kind and level become one of the next level: three of a level (each level is worth three of the one before), ten of a bonus essence (+1 → +2 → +3: like a +N magic item, each step is worth ten of the one before; Might +1 → +2 seven, Honed +1 → +2 eight, Edge three as its damage is priced like a level). Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
         "activation": [
           "craftingWindow"
@@ -59,7 +59,23 @@
         ],
         "time": "instantly",
         "requires": [],
-        "costs": [],
+        "costs": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.melding",
+                "ref": "beavers-imbued-gear.melding",
+                "qty": 1,
+                "name": "Essences of one kind and level",
+                "img": "icons/magic/fire/orb-vortex.webp",
+                "data": {
+                  "mode": "meld"
+                }
+              }
+            ]
+          }
+        ],
         "results": [
           {
             "id": "1",
@@ -68,7 +84,7 @@
                 "kind": "beavers-imbued-gear.meld",
                 "ref": "beavers-imbued-gear.meld",
                 "qty": 1,
-                "name": "Essences of one kind and level → one of the next level",
+                "name": "One essence of the next level",
                 "img": "icons/magic/fire/orb-vortex.webp",
                 "data": {}
               }

@@ -49,7 +49,7 @@
       "recipe": {
         "version": 5,
         "kind": "recipe",
-        "folder": "Imbuing",
+        "folder": "Upgrade",
         "instruction": "<p>Choose an essence in a socket and take it out; the socket stays, empty, and the item loses the effect. No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
         "activation": [
           "craftingWindow"
@@ -66,7 +66,7 @@
                 "kind": "beavers-imbued-gear.socket",
                 "ref": "beavers-imbued-gear.socket",
                 "qty": 1,
-                "name": "An item with an imbued socket",
+                "name": "Select an Imbued Item",
                 "img": "icons/tools/hand/chisel-steel-brown.webp",
                 "data": {
                   "want": "filled"

@@ -93,12 +93,14 @@
 .beavers-imbued-gear-pick-item { display: inline-flex; align-items: center; gap: 8px; flex: 1; min-width: 0; border-radius: 4px; }
 .beavers-imbued-gear-pick-item[data-candidate] { cursor: pointer; }
 .beavers-imbued-gear-pick-item[data-candidate]:hover .beavers-imbued-gear-pick-name { color: #d9a441; }
-.beavers-imbued-gear-pick-img { width: 32px; height: 32px; border: none; border-radius: 4px; flex: none; }
+/* crafting sizes every picture of a line (.bc-slot img, 36px): the item and the essences keep their own size */
+.beavers-crafting.crafting-app .beavers-imbued-gear-pick img.beavers-imbued-gear-pick-img { width: 32px; height: 32px; border: none; border-radius: 4px; background: none; flex: none; }
+.beavers-crafting.crafting-app .beavers-imbued-gear-pick .beavers-imbued-gear-socket img { width: 100%; height: 100%; border: none; border-radius: 50%; background: none; }
 .beavers-imbued-gear-pick-name { font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .beavers-imbued-gear-pick .beavers-imbued-gear-sockets { margin: 0; flex: none; }
 .beavers-imbued-gear-pick-ring { display: inline-flex; border-radius: 50%; }
 .beavers-imbued-gear-pick-ring[data-candidate] { cursor: pointer; }
-.beavers-imbued-gear-pick-ring .beavers-imbued-gear-socket { width: 26px; height: 26px; }
+.beavers-imbued-gear-pick .beavers-imbued-gear-socket { width: 26px; height: 26px; }
 .beavers-imbued-gear-pick-ring[data-candidate]:hover { outline: 2px dashed #d9a441; outline-offset: 2px; }
 .beavers-imbued-gear-pick-ring.chosen { outline: 2px solid #d9a441; outline-offset: 2px; }
 .beavers-imbued-gear-pick-add .beavers-imbued-gear-socket { align-items: center; justify-content: center; font-size: 11px; opacity: 0.85; }

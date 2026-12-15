@@ -141,7 +141,7 @@ fs.writeFileSync(path.join(forgeDir, "actor-forge.json"), JSON.stringify({
   _id: FORGE_ACTOR_ID, _key: `!actors!${FORGE_ACTOR_ID}`, name: "Forge", type: "npc", img: FORGE_IMG, folder: null, sort: 0,
   system: {
     attributes: { hp: { value: 100, max: 100 }, ac: { flat: 19, calc: "flat" } },
-    details: { biography: { value: "<p>A forge. Next to it a character can add a socket to an item or upgrade an empty one: right-click the forge. Place it wherever the party may improve its gear.</p>" } },
+    details: { biography: { value: "<p>A forge. Next to it a character can add a socket to an item or upgrade an empty one: right-click the forge (or open the crafting window next to it). Place it wherever the party may improve its gear.</p>" } },
   },
   prototypeToken: { name: "Forge", actorLink: false, width: 1, height: 1, disposition: 0, displayName: 50, displayBars: 0, texture: { src: FORGE_IMG } },
   items: [], effects: [], ownership: { default: 0 },
@@ -160,7 +160,8 @@ interface RecipeDef {
   requires?: object[];
   costs?: object[];
   instruction: string;
-  /** only at a forge: started by right-clicking a forge token next to you (decided 2026-12-13) */
+  /** only at a forge (a forge next to you is required): in the crafting window and by right-clicking the forge token
+   *  (2026-12-15, the user: also in the crafting window; before only the right-click) */
   forge?: boolean;
 }
 
@@ -169,9 +170,9 @@ function recipe(def: RecipeDef, sort: number): Doc {
   const data = {
     version: 5,
     kind: "recipe",
-    folder: "Imbuing",
+    folder: "Upgrade",
     instruction: def.instruction,
-    activation: def.forge ? ["tokenContext"] : ["craftingWindow"],
+    activation: def.forge ? ["craftingWindow", "tokenContext"] : ["craftingWindow"],
     modules: [NS],
     // one step: the check (with the setting noChecks one increment step), done at once
     time: "instantly",
@@ -210,52 +211,54 @@ const essenceFor = (itemKind: string, name: string) =>
 const RECIPE_DEFS: RecipeDef[] = [
   {
     name: "Imbue Weapon", img: "icons/weapons/daggers/dagger-magical-glowing-blue.webp", kind: "imbue", data: { itemKind: "weapon" },
-    requires: [socketOf("empty", "A weapon with an empty socket", "icons/weapons/swords/sword-guard-steel-green.webp", { itemKind: "weapon" })],
-    costs: [essenceFor("weapon", "A weapon essence that fits the socket")],
-    label: "The weapon with the essence in its socket",
+    requires: [socketOf("empty", "Select a Weapon", "icons/weapons/daggers/dagger-magical-glowing-blue.webp", { itemKind: "weapon" })],
+    costs: [essenceFor("weapon", "A Weapon Essence")],
+    label: "Weapon + Essence",
     instruction: `<p>Put a weapon essence into a free socket of a weapon that it fits. ${arcana} On a fail nothing is lost.${noChecks}</p>`,
   },
   {
     name: "Imbue Armor", img: "icons/magic/defensive/shield-barrier-glowing-blue.webp", kind: "imbue", data: { itemKind: "armor" },
-    requires: [socketOf("empty", "Armor or a shield with an empty socket", "icons/equipment/shield/heater-steel-boss-red.webp", { itemKind: "armor" })],
-    costs: [essenceFor("armor", "An armor essence that fits the socket")],
-    label: "The armor with the essence in its socket",
+    requires: [socketOf("empty", "Select an Armor", "icons/magic/defensive/shield-barrier-glowing-blue.webp", { itemKind: "armor" })],
+    costs: [essenceFor("armor", "An Armor Essence")],
+    label: "Armor + Essence",
     instruction: `<p>Put an armor essence into a free socket of armor or a shield. ${arcana}${noChecks}</p>`,
   },
   {
     name: "Imbue Gear", img: "icons/equipment/neck/pendant-bronze-gem-blue.webp", kind: "imbue", data: { itemKind: "gear" },
-    requires: [socketOf("empty", "Worn gear with an empty socket", "icons/equipment/neck/pendant-bronze-gem-blue.webp", { itemKind: "gear" })],
-    costs: [essenceFor("gear", "A gear essence that fits the socket")],
-    label: "The gear with the essence in its socket",
+    requires: [socketOf("empty", "Select a Gear", "icons/equipment/neck/pendant-bronze-gem-blue.webp", { itemKind: "gear" })],
+    costs: [essenceFor("gear", "A Gear Essence")],
+    label: "Gear + Essence",
     instruction: `<p>Put a gear essence into a free socket of a ring, an amulet, a cloak, boots or other worn gear. ${arcana}${noChecks}</p>`,
   },
   {
     name: "Unsocket", img: "icons/tools/hand/chisel-steel-brown.webp", kind: "unsocket",
-    requires: [socketOf("filled", "An item with an imbued socket", "icons/tools/hand/chisel-steel-brown.webp")],
+    requires: [socketOf("filled", "Select an Imbued Item", "icons/tools/hand/chisel-steel-brown.webp")],
     label: "The essence comes back",
     instruction: "<p>Choose an essence in a socket and take it out; the socket stays, empty, and the item loses the effect. "
       + "No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
   },
   {
     name: "Upgrade Socket", img: "icons/tools/smithing/anvil.webp", kind: "upgrade", forge: true,
-    requires: [socketOf("upgradable", "An item with an empty faint or strong socket", "icons/tools/smithing/anvil.webp")],
+    requires: [socketOf("upgradable", "Select an Item", "icons/tools/smithing/anvil.webp")],
     label: "The socket one tier up",
-    instruction: `<p>Only at a forge: right-click a forge next to you. An empty socket becomes stronger: faint → strong (DC 15, 200 gp) or strong → mythic (DC 20, 2000 gp). ${work}${noChecks}</p>`,
+    instruction: `<p>Only next to a forge: in the crafting window, or right-click the forge. An empty socket becomes stronger: faint → strong (DC 15, 200 gp) or strong → mythic (DC 20, 2000 gp). ${work}${noChecks}</p>`,
   },
   {
     name: "Add Socket", img: "icons/tools/smithing/hammer-sledge-steel-grey.webp", kind: "addSocket", forge: true,
-    requires: [socketOf("item", "A weapon, armor or worn gear (not loot)", "icons/tools/smithing/hammer-sledge-steel-grey.webp")],
+    requires: [socketOf("item", "Select an Item", "icons/tools/smithing/hammer-sledge-steel-grey.webp")],
     label: "The item with a new faint socket",
-    instruction: `<p>Only at a forge: right-click a forge next to you. An item gets a new faint socket (at most 6) for 100 gp. DC 12 + 3 for each socket the item already has. There is a 1% chance the item breaks: it is gone, every essence in it comes back. ${work}${noChecks}</p>`,
+    instruction: `<p>Only next to a forge: in the crafting window, or right-click the forge. An item gets a new faint socket (at most 6) for 100 gp. DC 12 + 3 for each socket the item already has. There is a 1% chance the item breaks: it is gone, every essence in it comes back. ${work}${noChecks}</p>`,
   },
   {
     name: "Meld Essences", img: "icons/magic/fire/orb-vortex.webp", kind: "meld", data: {},
-    label: "Essences of one kind and level → one of the next level",
+    costs: [{ kind: `${NS}.melding`, ref: `${NS}.melding`, qty: 1, name: "Essences of one kind and level", img: "icons/magic/fire/orb-vortex.webp", data: { mode: "meld" } }],
+    label: "One essence of the next level",
     instruction: `<p>Essences of the same kind and level become one of the next level: three of a level (each level is worth three of the one before), ten of a bonus essence (+1 → +2 → +3: like a +N magic item, each step is worth ten of the one before; Might +1 → +2 seven, Honed +1 → +2 eight, Edge three as its damage is priced like a level). ${meldCheck}${noChecks}</p>`,
   },
   {
     name: "Fuse Essences", img: "icons/magic/holy/yin-yang-balance-symbol.webp", kind: "fuse",
-    label: "Might and two Edge of the same bonus → Honed; Spellstrike and Spellbind → Focus",
+    costs: [{ kind: `${NS}.melding`, ref: `${NS}.melding`, qty: 1, name: "A Might or Spellstrike essence", img: "icons/magic/holy/yin-yang-balance-symbol.webp", data: { mode: "fuse" } }],
+    label: "Honed or Focus of the same bonus",
     instruction: `<p>Bonus essences of the same step become one that does both, in one socket: one Might and two Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). ${meldCheck}${noChecks}</p>`,
   },
 ];

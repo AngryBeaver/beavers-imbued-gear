@@ -52,7 +52,8 @@ does both: one Might (to hit) and two Edge (damage) become Honed.
 ## The forge
 
 More sockets, or a stronger one, only at a **forge**: the Gamemaster places the Forge of the compendium (or any token
-called *forge*) where the party may improve its gear. A character next to it right-clicks the forge.
+called *forge*) where the party may improve its gear. A character next to it right-clicks the forge, or
+opens the crafting window there.
 
 ![Right-click the forge](pictures/forge-menu.png)
 
