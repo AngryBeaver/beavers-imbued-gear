@@ -41,6 +41,7 @@ listed are only those that fit the socket; the **result** is the item with the e
 
 ![Imbue Armor in the crafting window](pictures/crafting-imbue.png)
 
+
 ## Meld and fuse
 
 Three essences of a level meld into one of the next, ten bonus essences into the next bonus. Fusing makes one that
