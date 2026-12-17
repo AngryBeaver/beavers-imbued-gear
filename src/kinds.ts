@@ -25,6 +25,7 @@ import {
   addSocket, combine, freeSocketFor, imbue, restoreItem, socketsOf, uncombine, unimbue, unsocket, ununsocket, upgrade,
 } from "./sockets.ts";
 import { socketView } from "./pick.ts";
+import { maxSocketsOf } from "./worn.ts";
 
 type Ingredient = BeaversCrafting.Ingredient;
 type Entry = BeaversCrafting.Entry;
@@ -154,7 +155,7 @@ export function registerKinds(api: any) {
         if (!slotFits(item, ing.data?.itemKind) || essenceOf(item) || !focused(item)) continue;
         const sockets = socketsOf(item);
         if (want === "item") {
-          if ((sockets?.length ?? 0) < MAX_SOCKETS) out.push(candidate(ing, item.name, item.img, { item: item.uuid, want }));
+          if ((sockets?.length ?? 0) < maxSocketsOf(item)) out.push(candidate(ing, item.name, item.img, { item: item.uuid, want }));
           continue;
         }
         (sockets ?? []).forEach((s, index) => {

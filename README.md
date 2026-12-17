@@ -15,7 +15,9 @@ from level 1 can become your legendary blade at level 17.
 ![A Fighter's gear with sockets](pictures/inventory.png)
 
 For D&D 5e (2024 rules, dnd5e 6) on Foundry VTT 14, built on
-[Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.3.0 or newer). Plain dnd5e effects, rarity and
+[Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.3.2 or newer) and
+[Beaver's Looting](https://github.com/AngryBeaver/beavers-looting) (2.1.0 or newer): searched bodies drop the gear
+and the essences. Plain dnd5e effects, rarity and
 price by the DMG, with or without midi-qol. All numbers and tables: **[GAME-RULES.md](GAME-RULES.md)**.
 
 ## Lucky finds
@@ -25,6 +27,47 @@ have more, and a strong or even a mythic socket is a real find. The higher the l
 the character's level, or the Gamemaster's choice), the more and the stronger the sockets.
 
 The rings under an item's name and next to it in the inventory show its sockets: grey faint, blue strong, gold mythic.
+
+## Loot from the bodies
+
+With [Beaver's Looting](https://github.com/AngryBeaver/beavers-looting), a slain creature gives more than coins:
+- **Search the Body** finds gear now and then (35 %; the setting *Loot from bodies*: Low 25 %, Normal, High 50 % with
+  more and better sockets): only a creature of humanoid form carries it (humanoids, giants,
+  dragons, a creature with a weapon or armor, shape-shifters, and the names of the setting *Creatures that drop gear,
+  by name*: a Ghoul, a Medusa, a Sphinx …). A weapon of the kind it fought with, armor by its Armor Class, or a ring,
+  amulet, cloak … A creature with weapons or armor of its own drops one of those 60 % of the time. Its sockets are
+  rolled by the creature's CR.
+- **Draw Essence** gives essences, on any dead creature: part of what a body is worth comes as essences of what the
+  creature stands out for (a troll's Renewal, a red dragon's Fire Ward, a lich's Arcana), now and then a lucky find a
+  level higher. One try: a failed check loses them.
+- A body's loot is rolled once, by whichever of the two comes first: the essences come off its coins, and either order
+  gives the same. The gear's sockets are rolled with it: the chat card of the search shows them, the item gets those.
+
+![Search the Body on an Adult Copper Dragon: its coins and Plate Armor with three sockets](pictures/loot-search-card.png)
+
+| Kind | Chance of a drop | With weapons or armor of its own | Sockets at most |
+|---|---|---|---|
+| Weapon | 35 % | 60 % together: | 6 |
+| Armor or shield | 13 % | one of its own | 6 |
+| Ring | 14 % | 11 % | 6 |
+| Amulet | 9 % | 7 % | 2 |
+| Cloak | 7 % | 5 % | 2 |
+| Hat | 6 % | 5 % | 2 |
+| Boots | 5 % | 4 % | 2 |
+| Belt | 4 % | 3 % | 2 |
+| Gloves | 4 % | 3 % | 2 |
+| Robe | 3 % | 2 % | 2 |
+| Wand or rod (only from a spellcaster) | 11 % of a spellcaster's drops | 8 % of a spellcaster's drops | 6 |
+
+The kinds drop as often as the Dungeon Master's Guide has magic items of them; other worn items (eyes, trinkets) take
+no sockets. The plain worn items are in the compendium (folder Loot Items). Like any item that can take sockets, a
+Loot Item rolls its sockets when it first lands in an inventory, and it gets one of Foundry's pictures of its kind at
+random: a dropped one, and one dragged from the compendium alike. Both happen once; a trade keeps them, and a picture
+you set yourself stays. All rules and tables, and what each creature stands out for:
+[GAME-RULES.md](GAME-RULES.md#loot-gear-and-essences-from-a-body), also in the compendium journal **Rules**.
+
+![The Loot Items in the compendium](pictures/loot-items.png)
+![Gear found on a few bodies: a Bandit Captain, a Mage, a Knight, an Adult Red Dragon, a Lich, a Balor …](pictures/loot-drops.png)
 
 ## Imbue
 

@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.0
+Not released yet.
+- needs Beaver's Crafting 5.3.2 (a result with flags: looted gear keeps its loot level) and Beaver's Looting 2.1.0 or
+  newer: its hooks give a body's loot once (the first Search the Body or Draw
+  Essence): Search the Body the coins left and the gear (also offered on creatures that drop gear, e.g. a troll), Draw
+  Essence the essences (offered on any dead creature); the gear's sockets are rolled with the loot and shown in its
+  row of the search's chat card (Crafting 5.3.2 hook `beavers-crafting.chatCardResult`)
+- the rules as a journal in the compendium ("Rules": Beaver's Imbued Gear, a page per chapter of GAME-RULES.md and every
+  essence), made from the same files as the GitHub pages
+- loot from a body for Beaver's Looting (decided 2026-12-16, GAME-RULES.md "Loot"): which creatures drop gear (humanoid
+  form), the gear (the kinds weighted by the magic items of the DMG; wands and rods from spellcasters; a creature
+  with weapons or armor of its own drops one of those 60 % of the time), the
+  essences part of the coins come as (by what the creature stands out for, a lucky find that leaves 20 % of the coins,
+  now and then a stray one);
+  `api.loot` for modules; the setting "Creatures that drop gear, by name" for those humanoid in form with only claws
+  and bites
+- the setting "Loot from bodies" (Low / Normal / High, default Normal): how generous the gear of a body is, coins and
+  essences stay. Low 25 % gear, sockets by the CR; Normal 35 % (legendary 70 %), at least one socket, as of 2 CR
+  higher, strong and mythic twice as often; High 50 % (legendary always), at least one, as of 5 CR higher, three times
+  as often
+- plain worn items in the compendium (folder Loot Items: Ring, Amulet, Cloak, Robe, Hat, Gloves, Boots, Belt, Wand,
+  Rod); the first time one lands in an inventory (dropped by a body or dragged from the compendium) it gets a picture
+  of its kind at random, once: a trade keeps it, a picture set by hand stays
+- sockets by the kind of item: a weapon, armor, ring, wand or rod up to 6, other worn gear (amulet, cloak, robe, hat,
+  gloves, boots, belt) at most 2; worn gear the DMG makes no magic items of (eyes, a plain trinket) takes none
+- tool checks: Imbue is a Jeweler's Tools or an Arcana check, Meld and Fuse an Alchemist's Supplies or an Arcana check,
+  the crafter picks (the DCs stay); without the tool only Arcana
+
 ## 1.0.2
 Not released yet.
 - Meld and Fuse read like recipes (decided 2026-12-15): the cost is the essences that go in, picked like an AnyOf;

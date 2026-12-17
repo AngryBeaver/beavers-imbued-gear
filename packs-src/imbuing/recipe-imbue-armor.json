@@ -8,7 +8,7 @@
   "sort": 200,
   "system": {
     "description": {
-      "value": "<p>Put an armor essence into a free socket of armor or a shield. Arcana check, DC 10 + 2 per melding step of the essence's worth. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+      "value": "<p>Put an armor essence into a free socket of armor or a shield. A Jeweler's Tools or an Arcana check, DC 10 + 2 per melding step of the essence's worth. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
       "chat": ""
     },
     "identifier": "imbue-armor",
@@ -50,7 +50,7 @@
         "version": 5,
         "kind": "recipe",
         "folder": "Upgrade",
-        "instruction": "<p>Put an armor essence into a free socket of armor or a shield. Arcana check, DC 10 + 2 per melding step of the essence's worth. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+        "instruction": "<p>Put an armor essence into a free socket of armor or a shield. A Jeweler's Tools or an Arcana check, DC 10 + 2 per melding step of the essence's worth. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
         "activation": [
           "craftingWindow"
         ],

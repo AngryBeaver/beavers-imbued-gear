@@ -15,10 +15,12 @@ import { ESSENCE_TYPE, MODULE, essenceItemData } from "./dnd5e.ts";
 import { registerKinds } from "./kinds.ts";
 import { prepare } from "./recipes.ts";
 import { registerSocketsTab, renderInventory, renderSockets } from "./sheet.ts";
-import { chancesSetting, imbue, rollFor, rollOnCreate, socketsOf, unsocket } from "./sockets.ts";
+import { chancesSetting, imbue, rollFor, rollOnCreate, rollSocketsFor, socketsOf, unsocket } from "./sockets.ts";
 import { ATTACK_HOOK, registerAttackHook } from "./attack.ts";
 import { blurDialog, listenBlur, registerBlur } from "./blur.ts";
 import { registerSpecials } from "./specials.ts";
+import { DEFAULT_GEAR_NAMES, LOOT_MODES, lootMode, dropsGear, essenceItems, listenLooting, rollIconOnCreate, essencesFor, rollGear, specialtiesOf } from "./loot.ts";
+import { maxSocketsOf } from "./worn.ts";
 
 const g = () => globalThis as any;
 
@@ -49,6 +51,23 @@ Hooks.once("init", () => {
     config: true,
     type: Boolean,
     default: false,
+  });
+  g().game.settings.register(MODULE, "gearNames", {
+    name: "Creatures that drop gear, by name",
+    hint: "Loot: names of creatures of humanoid form whose stat block shows only claws and bites (a Ghoul, a Medusa), separated by commas, as whole words (\"hag\" finds a Green Hag). Humanoids, giants, dragons, shape-shifters and creatures with a weapon or armor drop gear anyway; beasts, oozes and plants never. A creature's flag dropsGear decides above all.",
+    scope: "world",
+    config: true,
+    type: String,
+    default: DEFAULT_GEAR_NAMES,
+  });
+  g().game.settings.register(MODULE, "lootMode", {
+    name: "Loot from bodies",
+    hint: "Loot: how generous the gear bodies drop is (coins and essences stay the same). Low: 25 % gear, sockets by the creature's CR, can have none. Normal: 35 % (legendary creatures 70 %), at least one socket, sockets as of 2 CR higher, strong and mythic twice as often. High: 50 % (legendary always), at least one socket, as of 5 CR higher, strong and mythic three times as often.",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: { low: "Low", normal: "Normal", high: "High" },
+    default: "normal",
   });
   g().game.settings.register(MODULE, "breakChance", {
     name: "Chance that an item breaks when unsocketed or given a new socket",
@@ -83,14 +102,25 @@ Hooks.once("init", () => {
     essenceName,
     worthOf,
     essenceItemData,
+    /** how many sockets an item can take (a ring, wand, rod, weapon or armor 6, other worn gear 2, else 0) */
+    maxSockets: maxSocketsOf,
+    /**
+     * loot from a body (GAME-RULES.md "Loot"; Beaver's Looting asks it): does it drop gear, the gear it drops (item
+     * data or undefined, 25 %), what it stands out for, and the essences part of its coins come as
+     */
+    // rollSockets(gear data, "low" | "normal" | "high" | undefined: the setting): the sockets of looted gear
+    loot: { dropsGear, rollGear, specialtiesOf, essencesFor, essenceItems, modes: LOOT_MODES,
+      rollSockets: (data: any, mode?: keyof typeof LOOT_MODES) => rollSocketsFor(data, mode ? LOOT_MODES[mode] : lootMode()) },
   };
 });
 
 Hooks.once("ready", () => listenBlur());
+listenLooting();
 
 Hooks.on("preCreateItem", (item: any, data: any) => {
   if (g().game.system.id !== "dnd5e") return;
   rollOnCreate(item, data);
+  rollIconOnCreate(item);
 });
 
 Hooks.once("setup", () => {

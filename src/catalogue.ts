@@ -477,10 +477,11 @@ export function socketOdds(chances: SocketChances, level: number) {
   return { count, strong, mythic, faint: 1 - strong - mythic };
 }
 
-export function rollSockets(chances: SocketChances, level: number, random: () => number = Math.random): Socket[] {
+/** max: the most the item takes (src/worn.ts: 2 for most worn gear) */
+export function rollSockets(chances: SocketChances, level: number, random: () => number = Math.random, max = MAX_SOCKETS): Socket[] {
   const { atLeast, strong, mythic } = chancesAt(chances, level);
   const r = random();
-  const count = Math.min(MAX_SOCKETS, atLeast.filter((p) => r < p).length);
+  const count = Math.min(max, MAX_SOCKETS, atLeast.filter((p) => r < p).length);
   return Array.from({ length: count }, () => {
     const t = random();
     const tier: Tier = t < mythic ? "mythic" : t < mythic + strong ? "strong" : "faint";

@@ -1,9 +1,9 @@
 // The hook "beavers-crafting.chosen" (src/main.ts) asks this for every chosen imbuing result:
 // the check and the price of a crafting are set when its result is chosen, by what was chosen. One step: the check.
-//   imbue                 Arcana, DC by the worth of the essence
+//   imbue                 Jeweler's Tools or Arcana, DC by the worth of the essence; without the tools only Arcana
 //   unsocket              no check; the item breaks with the chance of the setting breakChance (1%, a d100 in chat)
 //   addSocket             the tool check; on success the item may break too, the same chance and roll
-//   meld, fuse            Arcana DC 5 + 2 × the level of the result
+//   meld, fuse            Alchemist's Supplies or Arcana, DC 5 + 2 × the level of the result
 //   upgrade, addSocket    the check of the tool that fits the item, or without the tool a check of its ability at
 //                         DC +3; a fail keeps half the money
 // The setting noChecks: the step is one increment step instead (IncrementStep, no roll), everything just works.
@@ -70,6 +70,17 @@ const ADD_GP = 100;
 /** Add Socket: harder for each socket the item has */
 const addDc = (sockets: number) => 12 + 3 * sockets;
 const WITHOUT_TOOL = 3;
+
+/** decided 2026-12-12, built 1.0.3: the essences are handled with a tool or Arcana, the same DC; the crafter picks
+ *  (one step, two options); without the tool only Arcana */
+const JEWELER: Tool = { key: "jeweler", name: "Jeweler's Tools" };
+const ALCHEMIST: Tool = { key: "alchemist", name: "Alchemist's Supplies" };
+function toolOrArcana(ctx: Ctx, tool: Tool, dc: number): BeaversCrafting.CheckPlan {
+  const uuid = toolChoice(ctx.actor, tool);
+  const arcana: BeaversCrafting.CheckDef = { type: "SkillTest", data: { dc, skill: "arc" } };
+  const options = uuid ? [{ type: "ToolTest", data: { dc, tool: uuid } }, arcana] : [arcana];
+  return { steps: [{ hits: 1, options }], fails: 1, failsInARow: false };
+}
 
 export const setting = (key: string) => g().game.settings.get(MODULE, key);
 
@@ -142,7 +153,7 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
     if (e) showEffect(ctx, e);
     if (noChecks) return void (ctx.checks = NO_ROLL);
     const dc = e ? arcanaDc(worthOf(e.kind, e.level)) : 10;
-    ctx.checks = only({ type: "SkillTest", data: { dc, skill: "arc" } });
+    ctx.checks = toolOrArcana(ctx, JEWELER, dc);
     return;
   }
   if (op === "meld" || op === "fuse") {
@@ -153,7 +164,7 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
     showAsRecipe(ctx, ing, kind, data);
     if (noChecks) return;
     const worth = worthOf(kind, data.out.level);
-    ctx.checks = only({ type: "SkillTest", data: { dc: 5 + 2 * levelOf(worth), skill: "arc" } });
+    ctx.checks = toolOrArcana(ctx, ALCHEMIST, 5 + 2 * levelOf(worth));
     return;
   }
   if (op === "upgrade" || op === "addSocket") {

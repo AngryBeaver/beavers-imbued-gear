@@ -1,0 +1,53 @@
+{
+  "_id": "bime49384120a794",
+  "_key": "!items!bime49384120a794",
+  "name": "Hat",
+  "type": "equipment",
+  "img": "icons/equipment/head/cap-leather-brown.webp",
+  "folder": "bim3b04b6dd09c9a",
+  "sort": 500,
+  "system": {
+    "description": {
+      "value": "<p>A plain hat. It may have sockets: up to 2.</p>",
+      "chat": ""
+    },
+    "identifier": "hat",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 1,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "clothing",
+      "baseItem": ""
+    },
+    "properties": [],
+    "equipped": false,
+    "attunement": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "worn": "head"
+    }
+  }
+}

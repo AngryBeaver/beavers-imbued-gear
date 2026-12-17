@@ -1,0 +1,53 @@
+{
+  "_id": "bime912d39e77db7",
+  "_key": "!items!bime912d39e77db7",
+  "name": "Boots",
+  "type": "equipment",
+  "img": "icons/equipment/feet/boots-armored-banded-steel.webp",
+  "folder": "bim3b04b6dd09c9a",
+  "sort": 700,
+  "system": {
+    "description": {
+      "value": "<p>A plain pair of boots. It may have sockets: up to 2.</p>",
+      "chat": ""
+    },
+    "identifier": "boots",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 2,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "clothing",
+      "baseItem": ""
+    },
+    "properties": [],
+    "equipped": false,
+    "attunement": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "worn": "boots"
+    }
+  }
+}

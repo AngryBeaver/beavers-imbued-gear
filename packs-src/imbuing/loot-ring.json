@@ -1,0 +1,53 @@
+{
+  "_id": "bim440d6c3737898",
+  "_key": "!items!bim440d6c3737898",
+  "name": "Ring",
+  "type": "equipment",
+  "img": "icons/equipment/finger/ring-ball-gold-pink.webp",
+  "folder": "bim3b04b6dd09c9a",
+  "sort": 100,
+  "system": {
+    "description": {
+      "value": "<p>A plain ring. It may have sockets: up to 6.</p>",
+      "chat": ""
+    },
+    "identifier": "ring",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "ring",
+      "baseItem": ""
+    },
+    "properties": [],
+    "equipped": false,
+    "attunement": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "worn": "ring"
+    }
+  }
+}

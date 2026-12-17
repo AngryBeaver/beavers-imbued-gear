@@ -1,0 +1,53 @@
+{
+  "_id": "bim71a41abcf468c",
+  "_key": "!items!bim71a41abcf468c",
+  "name": "Wand",
+  "type": "equipment",
+  "img": "icons/weapons/wands/wand-gem-blue.webp",
+  "folder": "bim3b04b6dd09c9a",
+  "sort": 900,
+  "system": {
+    "description": {
+      "value": "<p>A plain wand of polished wood. It may have sockets: up to 6.</p>",
+      "chat": ""
+    },
+    "identifier": "wand",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 1,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "wand",
+      "baseItem": ""
+    },
+    "properties": [],
+    "equipped": false,
+    "attunement": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "worn": "wand"
+    }
+  }
+}

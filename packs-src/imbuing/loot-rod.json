@@ -1,0 +1,53 @@
+{
+  "_id": "bim239d0de39f618",
+  "_key": "!items!bim239d0de39f618",
+  "name": "Rod",
+  "type": "equipment",
+  "img": "icons/weapons/maces/shortmace-ornate-gold.webp",
+  "folder": "bim3b04b6dd09c9a",
+  "sort": 1000,
+  "system": {
+    "description": {
+      "value": "<p>A plain rod. It may have sockets: up to 6.</p>",
+      "chat": ""
+    },
+    "identifier": "rod",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 2,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "rod",
+      "baseItem": ""
+    },
+    "properties": [],
+    "equipped": false,
+    "attunement": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "worn": "rod"
+    }
+  }
+}

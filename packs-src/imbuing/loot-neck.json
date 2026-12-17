@@ -1,0 +1,53 @@
+{
+  "_id": "bimc3d0747cc458c",
+  "_key": "!items!bimc3d0747cc458c",
+  "name": "Amulet",
+  "type": "equipment",
+  "img": "icons/equipment/neck/amulet-carved-stone-bottle.webp",
+  "folder": "bim3b04b6dd09c9a",
+  "sort": 200,
+  "system": {
+    "description": {
+      "value": "<p>A plain amulet on a cord. It may have sockets: up to 2.</p>",
+      "chat": ""
+    },
+    "identifier": "amulet",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "properties": [],
+    "equipped": false,
+    "attunement": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "worn": "neck"
+    }
+  }
+}

@@ -2,6 +2,8 @@
 // Generates the compendium source (packs-src/imbuing) from src/catalogue.ts:
 //   Recipes                 the recipes of the crafting window (imbue, unsocket, upgrade / add a socket, meld, …)
 //   Essences / Weapon …     one item per essence kind and level
+//   Loot Items              the plain worn items a body drops (Ring, Amulet, Boots …; src/loot.ts gives them a picture)
+// and packs-src/rules: the journal "Beaver's Imbued Gear", one page per chapter of GAME-RULES.md and ESSENCES.md
 // Usage: node tools/generate.ts
 
 import { createHash } from "crypto";
@@ -12,6 +14,10 @@ import { FUSIONS, KINDS, essenceName, kindOf, levelOf, meldCount, priceBottom, p
 import type { Slot } from "../src/catalogue.ts";
 import { essenceItemData } from "../src/dnd5e.ts";
 import { iconFile } from "./icons.ts";
+import { LOOT_ICONS } from "../src/loot-icons.ts";
+import { WORN } from "../src/worn.ts";
+import type { Worn } from "../src/worn.ts";
+import { headingSlug, markdownToHtml } from "./markdown.mjs";
 
 type Doc = { _id: string; _key: string; name: string; img?: string; [key: string]: any };
 
@@ -196,8 +202,8 @@ function recipe(def: RecipeDef, sort: number): Doc {
   };
 }
 
-const arcana = "Arcana check, DC 10 + 2 per melding step of the essence's worth.";
-const meldCheck = "Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost.";
+const arcana = "A Jeweler's Tools or an Arcana check, DC 10 + 2 per melding step of the essence's worth.";
+const meldCheck = "An Alchemist's Supplies or an Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost.";
 const work = "A check with the tool that fits the item: Smith's Tools (metal weapons and armor), Leatherworker's Tools (leather, hide, clothing, whips, "
   + "slings), Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear). "
   + "Without the tool a check of its ability, DC +3. On a fail half the price is lost.";
@@ -265,4 +271,105 @@ const RECIPE_DEFS: RecipeDef[] = [
 
 RECIPE_DEFS.forEach((def, i) => write(`recipe-${slug(def.name)}.json`, recipe(def, (i + 1) * 100)));
 
-console.log(`${PACK}: ${RECIPE_DEFS.length} recipes, ${essences} essences; forges: 1`);
+/* ---------------------------------------------------------------- */
+/*  Loot Items: the plain worn items a body drops (GAME-RULES.md)    */
+/* ---------------------------------------------------------------- */
+
+const LOOT_FOLDER = folder("Loot Items", 300);
+/** the dnd5e equipment type and the plain price of each kind (PHB: a robe 1 gp, a wand or rod as a focus 10 gp) */
+const PLAIN: Record<Worn, { type: string; gp: number; weight: number; describe: string }> = {
+  ring: { type: "ring", gp: 10, weight: 0, describe: "A plain ring." },
+  neck: { type: "trinket", gp: 10, weight: 0, describe: "A plain amulet on a cord." },
+  cloak: { type: "clothing", gp: 1, weight: 1, describe: "A plain cloak." },
+  robe: { type: "clothing", gp: 1, weight: 4, describe: "A plain robe." },
+  head: { type: "clothing", gp: 1, weight: 1, describe: "A plain hat." },
+  hands: { type: "clothing", gp: 1, weight: 0.5, describe: "A plain pair of gloves." },
+  boots: { type: "clothing", gp: 2, weight: 2, describe: "A plain pair of boots." },
+  belt: { type: "clothing", gp: 1, weight: 0.5, describe: "A plain belt." },
+  wand: { type: "wand", gp: 10, weight: 1, describe: "A plain wand of polished wood." },
+  rod: { type: "rod", gp: 10, weight: 2, describe: "A plain rod." },
+};
+(Object.keys(PLAIN) as Worn[]).forEach((kind, i) => {
+  const p = PLAIN[kind];
+  const _id = id(`loot-${kind}`);
+  write(`loot-${kind}.json`, {
+    _id, _key: `!items!${_id}`, name: WORN[kind].name, type: "equipment", img: LOOT_ICONS[kind][0], folder: LOOT_FOLDER, sort: (i + 1) * 100,
+    system: {
+      description: { value: `<p>${p.describe} It may have sockets: up to ${WORN[kind].max}.</p>`, chat: "" },
+      identifier: slug(WORN[kind].name), source: SOURCE, quantity: 1, weight: { value: p.weight, units: "lb" },
+      price: { value: p.gp, denomination: "gp" }, rarity: "", identified: true, unidentified: { description: "" },
+      container: null, type: { value: p.type, baseItem: "" }, properties: [], equipped: false, attunement: "",
+    },
+    effects: [], ownership: { default: 0 },
+    flags: { [NS]: { worn: kind } },
+  });
+});
+
+/* ---------------------------------------------------------------- */
+/*  The rules journal: GAME-RULES.md and ESSENCES.md, a page each    */
+/* ---------------------------------------------------------------- */
+
+const RULES = "rules";
+const rulesDir = path.join(ROOT, "packs-src", RULES);
+fs.rmSync(rulesDir, { recursive: true, force: true });
+fs.mkdirSync(rulesDir, { recursive: true });
+const REPO = "https://github.com/AngryBeaver/beavers-imbued-gear";
+const ENTRY = id("journal-rules");
+const read = (file: string) => fs.readFileSync(path.join(ROOT, file), "utf8").replace(/\r\n/g, "\n");
+
+/** a Markdown file cut at its "## " headings: [title, markdown][]; the part before the first one is "intro" */
+function chapters(markdown: string, intro: string): [string, string][] {
+  const out: [string, string][] = [[intro, ""]];
+  let fence = false;
+  for (const line of markdown.split("\n")) {
+    if (/^\s*```/.test(line)) fence = !fence;
+    const h = !fence && line.match(/^## +(.*)$/);
+    if (h) out.push([h[1], ""]);
+    else if (!/^# /.test(line)) out[out.length - 1][1] += line + "\n";
+  }
+  return out.filter(([, md]) => md.trim());
+}
+const pages = [
+  ...chapters(read("GAME-RULES.md"), "Beaver's Imbued Gear"),
+  ["Every essence", chapters(read("ESSENCES.md"), "Every essence").map(([t, md]) => (t === "Every essence" ? md : `## ${t}\n${md}`)).join("\n")] as [string, string],
+].map(([name, md], i) => ({ name, md, _id: id(`journal-rules-${name}`), sort: (i + 1) * 100 }));
+
+/** which page a heading's anchor is on (the Markdown's own links, #sockets-by-loot-level) */
+const anchorPage = new Map<string, { _id: string; top: boolean }>();
+for (const p of pages) {
+  anchorPage.set(headingSlug(p.name), { _id: p._id, top: true });
+  for (const m of p.md.matchAll(/^#{2,6} +(.*)$/gm)) anchorPage.set(headingSlug(m[1]), { _id: p._id, top: false });
+}
+const uuid = (pageId: string) => `Compendium.${NS}.${RULES}.JournalEntry.${ENTRY}.JournalEntryPage.${pageId}`;
+const PAGE_LINK = "\u0001";
+for (const p of pages) {
+  const html = markdownToHtml(p.md, {
+    link(url: string) {
+      const anchor = url.startsWith("#") ? url.slice(1) : undefined;
+      if (anchor !== undefined) {
+        const at = anchorPage.get(anchor);
+        return at ? { url: PAGE_LINK + uuid(at._id) + (at.top ? "" : `#${anchor}`), external: false } : { url, external: false };
+      }
+      if (/^(\.\/)?ESSENCES\.md$/i.test(url)) return { url: PAGE_LINK + uuid(pages.at(-1)!._id), external: false };
+      if (/^[a-z]+:/i.test(url)) return { url, external: true };
+      return { url: `${REPO}/blob/main/${url.replace(/^\.\//, "")}`, external: true };
+    },
+    image: (src: string) => (/^[a-z]+:/i.test(src) ? src : /^(\.\/)?icons\//.test(src) ? `modules/${NS}/${src.replace(/^\.\//, "")}`
+      : `https://raw.githubusercontent.com/AngryBeaver/beavers-imbued-gear/main/${src.replace(/^\.\//, "")}`),
+    // the page shows its own title: "##" is the page, "###" its first heading level
+    heading: (level: number, text: string, hid: string) => (level <= 2 && headingSlug(p.name) === hid ? "" : `<h${Math.max(1, level - 1)} id="${hid}">${text}</h${Math.max(1, level - 1)}>`),
+    anchor: (label: string, url: string, external: boolean) => url.startsWith(PAGE_LINK)
+      ? `@UUID[${url.slice(1)}]{${label.replace(/<[^>]+>/g, "")}}`
+      : `<a href="${url}"${external ? ` target="_blank" rel="noopener"` : ""}>${label}</a>`,
+  });
+  (p as any).html = html;
+}
+fs.writeFileSync(path.join(rulesDir, "journal-rules.json"), JSON.stringify({
+  _id: ENTRY, _key: `!journal!${ENTRY}`, name: "Beaver's Imbued Gear", folder: null, sort: 0, ownership: { default: 0 }, flags: {},
+  pages: pages.map((p: any) => ({
+    _id: p._id, _key: `!journal.pages!${ENTRY}.${p._id}`, name: p.name, type: "text", sort: p.sort,
+    title: { show: true, level: 1 }, text: { format: 1, content: p.html }, ownership: { default: -1 }, flags: {},
+  })),
+}, null, 2) + "\n");
+
+console.log(`${PACK}: ${RECIPE_DEFS.length} recipes, ${essences} essences, ${Object.keys(PLAIN).length} loot items; forges: 1; rules: ${pages.length} pages`);

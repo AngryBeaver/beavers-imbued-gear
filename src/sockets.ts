@@ -2,10 +2,11 @@
 // meld). Each operation returns what undoes it: crafting reverts a result when the crafting fails after it was given.
 
 import {
-  DEFAULT_CHANCES, MAX_SOCKETS, TIERS, essenceName, fits, kindOf, lootLevelOf, nextTier, priceOfSockets, rollSockets, worthOf, worthOfSockets,
+  DEFAULT_CHANCES, MAX_SOCKETS, TIERS, chancesAt, essenceName, fits, kindOf, lootLevelOf, nextTier, priceOfSockets, rollSockets, worthOf, worthOfSockets,
 } from "./catalogue.ts";
 import type { EssenceKind, Filled, Socket, SocketChances, Tier } from "./catalogue.ts";
 import { MODULE, baseOf, effectData, essenceItemData, essenceOf, slotOf, valueUpdate } from "./dnd5e.ts";
+import { maxSocketsOf } from "./worn.ts";
 import type { Base } from "./dnd5e.ts";
 
 const g = () => globalThis as any;
@@ -51,13 +52,35 @@ export function rollOnCreate(item: any, data: any) {
   if (!item.parent || item.parent.documentName !== "Actor") return;
   if (!slotOf(item) || essenceOf(item)) return;
   if (socketsOf(data) || socketsOf(item)) return;
-  item.updateSource({ [`flags.${MODULE}.sockets`]: rollSockets(chancesSetting(), lootLevelFor(item, data)) });
+  const max = maxSocketsOf(item);
+  if (max <= 0) return;
+  item.updateSource({ [`flags.${MODULE}.sockets`]: rollSockets(chancesSetting(), lootLevelFor(item, data), Math.random, max) });
+}
+
+/** the sockets of item data not yet made (looted gear: rolled with the loot, shown on the chat card), by its loot level */
+export function rollSocketsFor(data: any, mode: { plus: number; min: number; tier: number } = { plus: 0, min: 0, tier: 1 }, random: () => number = Math.random): Socket[] | undefined {
+  if (!slotOf(data) || essenceOf(data)) return undefined;
+  const max = maxSocketsOf(data);
+  if (max <= 0) return undefined;
+  // the setting "Loot from bodies": a loot level higher, at least this many sockets, strong and mythic more often
+  const { atLeast, strong, mythic } = chancesAt(chancesSetting(), lootLevelFor(undefined, data) + mode.plus);
+  const r = random();
+  const count = Math.min(max, MAX_SOCKETS, Math.max(mode.min, atLeast.filter((p) => r < p).length));
+  const my = Math.min(1, mythic * mode.tier);
+  const st = Math.min(1 - my, strong * mode.tier);
+  return Array.from({ length: count }, () => {
+    const t = random();
+    const tier: Tier = t < my ? "mythic" : t < my + st ? "strong" : "faint";
+    return { tier, essence: null };
+  });
 }
 
 /** the GM's "Roll sockets" for an item without them */
 export async function rollFor(item: any) {
   if (socketsOf(item) || !slotOf(item)) return;
-  await item.update({ [`flags.${MODULE}.sockets`]: rollSockets(chancesSetting(), lootLevelFor(item)) });
+  const max = maxSocketsOf(item);
+  if (max <= 0) return;
+  await item.update({ [`flags.${MODULE}.sockets`]: rollSockets(chancesSetting(), lootLevelFor(item), Math.random, max) });
 }
 
 /* ---------------------------------------------------------------- */
@@ -295,7 +318,8 @@ export async function addSocket(itemUuid: string, breaks = false) {
   const item = await itemOf(itemUuid);
   if (item.parent && (breaks || (await rollsBreak(item)))) return breakItem(item);
   const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
-  if (sockets.length >= MAX_SOCKETS) throw new Error(`Beaver's Imbued Gear: ${item.name} has ${MAX_SOCKETS} sockets already`);
+  const max = maxSocketsOf(item);
+  if (sockets.length >= max) throw new Error(`Beaver's Imbued Gear: ${item.name} takes at most ${max} sockets`);
   const before = stateOf(item);
   sockets.push({ tier: "faint", essence: null });
   await writeSockets(item, sockets);

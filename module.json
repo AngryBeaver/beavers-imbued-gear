@@ -79,6 +79,16 @@
       }
     },
     {
+      "label": "Rules",
+      "name": "rules",
+      "path": "packs/rules",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
       "label": "Forges",
       "name": "forges",
       "path": "packs/forges",
@@ -95,6 +105,7 @@
       "name": "Beaver's Imbued Gear",
       "sorting": "m",
       "packs": [
+        "rules",
         "imbuing",
         "forges"
       ]
@@ -121,7 +132,15 @@
         "type": "module",
         "manifest": "https://github.com/AngryBeaver/beavers-crafting/releases/latest/download/module.json",
         "compatibility": {
-          "minimum": "5.3.0"
+          "minimum": "5.3.2"
+        }
+      },
+      {
+        "id": "beavers-looting",
+        "type": "module",
+        "manifest": "https://github.com/AngryBeaver/beavers-looting/releases/latest/download/module.json",
+        "compatibility": {
+          "minimum": "2.1.0"
         }
       }
     ]

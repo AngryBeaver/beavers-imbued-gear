@@ -6,6 +6,7 @@ The numbers behind [Beaver's Imbued Gear](README.md). The tables marked *generat
 - [Sockets](#sockets)
 - [Essences: level, worth, rarity](#essences-level-worth-rarity)
 - [Recipes](#recipes)
+- [Loot: gear and essences from a body](#loot-gear-and-essences-from-a-body)
 - [How some essences work in play](#how-some-essences-work-in-play)
 - [All essences](#all-essences)
 
@@ -111,11 +112,11 @@ In the compendium "Imbuing" (folder "Beaver's Imbued Gear").
 
 | Recipe | | Check | On a fail |
 |---|---|---|---|
-| Imbue Weapon / Armor / Gear | an essence into a free socket it fits | Arcana, DC 10 + 2 per melding step of its worth | nothing is lost |
+| Imbue Weapon / Armor / Gear | an essence into a free socket it fits | Jeweler's Tools or Arcana, DC 10 + 2 per melding step of its worth | nothing is lost |
 | Unsocket | choose an essence: it comes out, the socket stays empty | none | — (1%, a d100 in chat: the item breaks, every essence in it comes back) |
 | Upgrade Socket | **at a forge**: an empty socket one tier up (200 / 2000 gp) | the tool that fits the item, DC 15 / 20 | half the price is lost |
 | Add Socket | **at a forge**: a new faint socket (100 gp, at most 6); 1% (a d100 in chat, only after the check passed): the item breaks, every essence in it comes back | the tool, DC 12 + 3 per socket the item has | half the price is lost |
-| Meld Essences | 3 of a level → 1 of the next; 10 of a bonus → the next bonus (+1 → +2 → +3; Might +1 seven, Honed +1 eight) | Arcana, DC 5 + 2 × the level of the result | nothing is lost |
+| Meld Essences | 3 of a level → 1 of the next; 10 of a bonus → the next bonus (+1 → +2 → +3; Might +1 seven, Honed +1 eight) | Alchemist's Supplies or Arcana, DC 5 + 2 × the level of the result | nothing is lost |
 | Fuse Essences | one Might + two Edge → Honed, Spellstrike + Spellbind → Focus, of the same bonus | the same | nothing is lost |
 
 ### The forge
@@ -133,6 +134,148 @@ still paid.
 
 Tools: Smith's Tools (metal weapons and armor), Leatherworker's Tools (leather, hide, clothing, whips, slings),
 Woodcarver's Tools (bows, staffs, spears, rods, wands), Jeweler's Tools (rings, amulets, other gear).
+
+## Loot: gear and essences from a body
+
+With [Beaver's Looting](https://github.com/AngryBeaver/beavers-looting) (2.1.0 or newer) a slain creature gives gear
+and essences besides its coins. Looting runs the search and the harvests; the rules and the plain items are Imbued
+Gear's.
+
+- **Once per body**: the first **Search the Body** or **Draw Essence**, whichever comes first, rolls the body's loot:
+  what it is worth (the coins below), the essences part of that comes as, and its gear. The loot is kept on the token:
+  either order gives the same, and a Gamemaster's reset of the body rolls it anew.
+- **Search the Body** gives the coins left and the gear. A creature that carries no coins (a wolf, a troll) leaves
+  none: its worth only comes as essences. Search is offered on any creature that drops gear (a troll, a medusa), and
+  on those Looting searches anyway (humanoids, creatures with treasure).
+- **Draw Essence** gives the essences, besides Looting's motes and dusts; it is offered on any dead creature. Its check
+  (Arcana, Religion or Nature by the creature's type, the DC by its CR) has one try: failed, the essences are lost.
+
+### Coins
+
+The Random Individual Treasure of the DMG (2024), a little more for each challenge rating (CR) inside its band: the roll
+× 0.5 at the band's lowest CR up to × 1.5 at its highest, so the DMG's average is in the middle.
+
+| CR | DMG | CR at the bottom of the band | CR at the top |
+|---|---|---|---|
+| 0–4 | 3d6 gp (10 gp) | CR 0: about 5 gp | CR 4: about 16 gp |
+| 5–10 | 2d8 × 10 gp (90 gp) | CR 5: about 45 gp | CR 10: about 135 gp |
+| 11–16 | 2d10 × 10 pp (1,100 gp) | CR 11: about 550 gp | CR 16: about 1,650 gp |
+| 17+ | 2d8 × 100 pp (9,000 gp) | CR 17: about 4,500 gp | CR 24: about 13,500 gp |
+
+### Gear
+
+Only a creature of humanoid form drops gear:
+- its type is humanoid, giant or dragon (dragons take humanoid form);
+- it carries a real weapon or armor (a skeleton's shortsword, a hobgoblin's half plate), or an attack named like a
+  made weapon (a Balor's Flame Whip, a Solar's Flying Sword, a Merrow's Harpoon; not a construct, not a body part
+  like an Iron Golem's Bladed Arm); such a creature drops a weapon of that kind;
+- it changes its shape (Shape-Shift, a lycanthrope);
+- or its name is in the setting *Creatures that drop gear, by name*: those humanoid in form whose stat block shows only
+  claws and bites (a Ghoul, a Medusa, a Sphinx, a Dryad, a Harpy, a Drider …), as whole words.
+
+A beast, an ooze or a plant never drops gear (a Giant Centipede is no giant). The Gamemaster can say yes or no for any
+creature (its flag *dropsGear*).
+
+- The setting **Loot from bodies** decides how generous the gear is (coins and essences stay the same):
+
+  | | Low | Normal (default) | High |
+  |---|---|---|---|
+  | A searched body drops one piece of gear, on top of the coins | 25 % | 35 % | 50 % |
+  | A creature with legendary actions or resistance | 25 % | 70 % | always |
+  | Sockets at least | none | 1 | 1 |
+  | Sockets rolled as of loot level | the CR | CR + 2 | CR + 5 |
+  | Strong and mythic sockets | as the table | twice as often | three times as often |
+
+  A CR 14 ring: Low no socket 46 %, any strong 3 %, mythic 0.2 %; Normal strong 14 %, mythic 2 %; High strong 35 %,
+  mythic 6 %.
+- Which kind: as often as the Dungeon Master's Guide makes magic items of it (its 442 magic items counted, eyes left
+  out): only these kinds drop and only these take sockets. The chances are those of a creature that casts no spells;
+  a spellcaster can also drop a wand or a rod, the others a little less often.
+- A creature with weapons or armor of its own (in its stat block, or a made weapon) drops one of those **60 %** of
+  the time (a weapon or armor as 66 to 25 when it has both), else a worn kind by the same weights (column *Own
+  gear*). The column *Chance* is for the others (a Ghoul, a Sphinx, a Mage without a weapon).
+
+| Kind | DMG magic items | Chance | Own gear | Sockets at most |
+|---|---|---|---|---|
+| Weapon | 66 | 35 % | 60 % together: | 6 |
+| Armor or shield | 25 | 13 % | one of its own | 6 |
+| Ring | 26 | 14 % | 11 % | 6 |
+| Neck (amulet, necklace, periapt, brooch) | 17 | 9 % | 7 % | 2 |
+| Cloak (cloak, cape, mantle) | 13 | 7 % | 5 % | 2 |
+| Head (helm, hat, cap, circlet, headband, goggles) | 12 | 6 % | 5 % | 2 |
+| Boots | 10 | 5 % | 4 % | 2 |
+| Belt | 8 | 4 % | 3 % | 2 |
+| Hands (gloves, gauntlets, bracers) | 7 | 4 % | 3 % | 2 |
+| Robe | 6 | 3 % | 2 % | 2 |
+| Wand or rod (only a spellcaster) | 23 | 11 % of a spellcaster's drops | 8 % of a spellcaster's drops | 6 |
+
+- A weapon: of the kind the creature fights with (a scimitar → a plain Scimitar), else any weapon. A creature with
+  only spell attacks drops only simple weapons and light armor.
+- Armor: the higher the creature's Armor Class, the likelier armor is and the heavier it is.
+- Worn gear: a plain item of this module's compendium (Boots, Ring, Cloak …) with one of Foundry's pictures of its kind
+  at random. A Loot Item dragged from the compendium gets one too, the first time it lands in an inventory; after that
+  it keeps its picture (a trade, a picture set by hand).
+- Its sockets are rolled by the creature's CR as the loot level ([Sockets by loot level](#sockets-by-loot-level)), changed
+  by the setting above, when the body's loot is rolled: the chat card of the search shows them.
+
+### Essences
+
+Part of what a body is worth (in gp, Beaver's Looting) can come as essences: the more, the likelier.
+
+1. A lucky find first: the level just above what the coins pay for, with a chance of 15 % × coins / the cheapest
+   essence of that level. On a hit the essence drops and takes most of the coins: 20 % of them stay coins, and no
+   other essence drops.
+2. Then from the highest level whose cheapest essence the coins pay for: the chance is 15 % × how often that cheapest
+   essence fits into the coins. A hit: the essence drops, its price comes off the coins, start again from the top.
+   A miss: one level lower. Two misses in a row end it.
+3. What is left of the coins drops as coins.
+
+Cheapest essence of each level: I 50 gp, II 200, III 600, IV 1,800, V 5,400, VI 16,200, VII 48,600, VIII 145,800 gp.
+The worth of a body (Beaver's Looting 2.1.0) grows with each challenge rating up to 30, times its luck (nearly nothing
+to almost three times): a lucky CR 20 body (up to about 22,800 gp) can give level VII, from CR 24 on level VIII.
+
+| CR | Worth on average | Essences on average | A body with any | Coins left | Highest level (20,000 bodies) |
+|---|---|---|---|---|---|
+| 0 | 5 gp | 0.02 | 2 % | 5 gp | I |
+| 4 | 23 gp | 0.07 | 7 % | 21 gp | II |
+| 5 | 34 gp | 0.10 | 10 % | 30 gp | II |
+| 10 | 255 gp | 1.2 | 58 % | 128 gp | IV |
+| 11 | 388 gp | 1.5 | 65 % | 189 gp | IV |
+| 16 | 2,330 gp | 2.5 | 77 % | 1,072 gp | VI |
+| 17 | 3,146 gp | 2.6 | 81 % | 1,413 gp | VI |
+| 20 | 7,745 gp | 2.9 | 79 % | 3,298 gp | VII |
+| 24 | 19,653 gp | 2.8 | 81 % | 8,703 gp | VIII |
+| 30 | 74,970 gp | 2.7 | 73 % | 37,597 gp | VIII |
+
+**Which essence: what the creature stands out for.** The strongest first; several essences of one body are of
+different kinds where it can, the same kind again only when nothing else fits.
+
+| The creature | Essence |
+|---|---|
+| immune to a damage type / resists one | that Ward |
+| deals an element (attacks, breath) | that damage essence |
+| deals only one kind of physical damage (a wolf's bite) | Bludgeoning, Piercing or Slashing |
+| Multiattack with Strength or Dexterity 18 or more | Might |
+| Pounce, Charge, Trample, Siege Monster | Edge |
+| Parry, or a shield and Armor Class 18 or more | Missile Ward |
+| Regeneration | Renewal |
+| Legendary Resistance / Magic Resistance | Resolve / Spell Ward |
+| an ability score of 20 or more | that ability |
+| a skill of +10 or more; a trait that shows it (Keen Senses → Perception, Pack Tactics → Survival …) | that skill |
+| Armor Class 20 or more | Warding |
+| walks 40 ft or more / swims / climbs | Swiftness / Swimming / Climbing |
+| truesight, blindsight, tremorsense, darkvision 120 ft | that sense |
+| invisible, shape-shifting, incorporeal, ethereal (Etherealness, Ethereal Jaunt), Amorphous, Shadow Stealth, Nimble Escape | Blur |
+| casts spells | Spellstrike (Intelligence) or Spellbind (Wisdom, Charisma); many spells: Spell Slot |
+| hit points of 1.5 × the usual for its CR | Vitality |
+| Dexterity 18 or more | Alertness |
+| nothing of these | the Bane of its own creature type |
+
+One essence in ten is a **stray** one: any essence of its level, something a former victim of the creature carried
+(the DMG: individual treasure is "left behind by the monster's previous victims"). So every essence can drop.
+
+For example: a Troll Renewal and Constitution, a Fire Elemental Fire Ward and Fire, an Ochre Jelly Lightning Ward and
+Acid, an Adult Red Dragon Strength, Fire Ward and Fire, a Wolf Swiftness, a Bandit Humanoid Bane.
 
 ## How some essences work in play
 
