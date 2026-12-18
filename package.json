@@ -1,7 +1,7 @@
 {
   "name": "beavers-imbued-gear",
   "title": "Beaver's Imbued Gear",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "<p><strong>Sockets and essences for dnd5e: magic items that grow with you.</strong> Every weapon, armor and ring your party finds can come with up to 6 sockets: faint, strong or mythic. Fill them with essences (+2d6 fire damage, +2 to hit, a fire ward, darkvision, Blur, an extra spell slot …): 498 essences over 8 levels, melded from common to legendary. Built on Beaver's Crafting.</p>",
   "devDir": "c:/vtts/v14.368/Data/modules",
   "type": "module",
