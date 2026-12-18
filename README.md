@@ -20,6 +20,7 @@ For D&D 5e (2024 rules, dnd5e 6) on Foundry VTT 14, built on
 and the essences. Plain dnd5e effects, rarity and
 price by the DMG, with or without midi-qol. All numbers and tables: **[GAME-RULES.md](GAME-RULES.md)**.
 
+
 ## Lucky finds
 
 Any sword, armor or ring that lands in an inventory may come with sockets: most have none or one faint socket, a few
