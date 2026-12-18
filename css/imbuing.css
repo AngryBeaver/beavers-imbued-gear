@@ -26,6 +26,10 @@
   object-fit: cover;
 }
 
+/* a trophy in a socket: a square-ish frame inside the ring; a spent one-use trophy is dim */
+.beavers-imbued-gear-socket.trophy img { border-radius: 30%; }
+.beavers-imbued-gear-socket.dim img { filter: grayscale(1) brightness(0.55); }
+
 .beavers-imbued-gear-socket.faint { --beavers-imbued-gear-tier: #9a9a9a; }
 .beavers-imbued-gear-socket.strong { --beavers-imbued-gear-tier: #3c7fd1; }
 

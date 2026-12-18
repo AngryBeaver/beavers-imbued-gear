@@ -1,7 +1,24 @@
 # Changelog
 
+## 1.2.0
+- the trophies of Beaver's Looting go into sockets (decided 2026-12-18, GAME-RULES.md "Trophies"): all 111, each with
+  a power of its own. A trophy is unique (one per item, never melded) and fits the kind of item of its row (weapon,
+  armor and shields, worn gear). It is worth its price in Beaver's Looting: the price sets its level like an essence's
+  (I up to 100 gp …), and so its rarity, socket and imbue DC; its power is about that level (a fixed spell once a day
+  of at most its level, cantrips at will, a reaction once a day for one hit). It goes in with Imbue Weapon / Armor /
+  Gear (also by dragging it onto a socket) and comes out with Unsocket
+- a trophy's power is effects (an immunity, advantage, telepathy, reach) and activities on the item with their uses
+  (a spell, a breath, a gaze, a blow on a hit or a crit, a heal, a reaction); a spell's copy on the actor goes with it.
+  What needs the GM stays a sentence in its description
+- one-use trophies stay in their socket when used up: dim (a grey ring), also when taken out and put back. New
+  recipes rekindle them: Rekindle Trophy (Angel Tear: a 500 gp diamond and a Radiant Essence III or higher; Phoenix
+  Feather: a Fire Essence V or higher), Release a Soul (Jeweled Skull: a gem free again, after any trapped soul), Catch
+  a Wail (Wail in a Bottle: next to a dead banshee, also by right-clicking it)
+- the cost line of the Imbue recipes reads "A Weapon Essence or Trophy" (Armor, Gear the same)
+- `api.trophies`, `api.trophyOf(item)`, `api.trophyWorth(trophy)`, `api.isDim(item, socket)`, `api.isSpent(item, socket)`;
+  `api.imbue` and `api.unsocket` take trophies too
+
 ## 1.1.0
-Not released yet.
 - needs Beaver's Crafting 5.3.2 (a result with flags: looted gear keeps its loot level) and Beaver's Looting 2.1.0 or
   newer: its hooks give a body's loot once (the first Search the Body or Draw
   Essence): Search the Body the coins left and the gear (also offered on creatures that drop gear, e.g. a troll), Draw
@@ -29,7 +46,6 @@ Not released yet.
   the crafter picks (the DCs stay); without the tool only Arcana
 
 ## 1.0.2
-Not released yet.
 - Meld and Fuse read like recipes (decided 2026-12-15): the cost is the essences that go in, picked like an AnyOf;
   listed is every essence there is, also when there are too few (the line shows have / need and is not met). Fuse
   adds the other parts as a second cost line (2 × Edge, a Spellbind). The result is the essence that comes out, a
@@ -47,7 +63,6 @@ Not released yet.
   still need a forge next to you
 
 ## 1.0.1
-Not released yet.
 - the README: pictures first; the rules and tables in GAME-RULES.md, the essence lists there with bigger icons
 - new pictures: the Fighter with four weapons (three with sockets), Imbue Armor in the crafting window, the forge's
   right-click menu and its crafting window; the crafting window with only the Imbuing recipes open
@@ -83,7 +98,6 @@ Not released yet.
   its check passed), and the recipe shows it as a line: "1 %: the item breaks …"
 
 ## 1.0.0
-The first release:
 - the name: Beaver's Imbued Gear, id beavers-imbued-gear (decided 2026-12-13)
 - the images are under their own license (LICENSE-ASSETS.md): used in Foundry VTT with this module, not changed, not used for other images or AI training; the code stays MIT. The README carries the Wizards of the Coast Fan Content and SRD 5.2 notices
 - sockets on weapons, armor and worn gear (dnd5e 6, Foundry 14): rolled once when an item first lands in an

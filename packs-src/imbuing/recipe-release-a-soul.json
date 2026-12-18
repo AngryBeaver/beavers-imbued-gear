@@ -1,0 +1,104 @@
+{
+  "_id": "bimc958a3d93cfa8",
+  "_key": "!items!bimc958a3d93cfa8",
+  "name": "Release a Soul",
+  "type": "loot",
+  "img": "icons/magic/death/projectile-skull-fire-green.webp",
+  "folder": "bim0953f17c2b9fc",
+  "sort": 1000,
+  "system": {
+    "description": {
+      "value": "<p>The Jeweled Skull lets one trapped soul go: the creature can be raised again, a gem of the skull is free for the next one. No check.</p>",
+      "chat": ""
+    },
+    "identifier": "release-a-soul",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarities": [],
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "Recipe",
+      "recipe": {
+        "version": 5,
+        "kind": "recipe",
+        "folder": "Upgrade",
+        "instruction": "<p>The Jeweled Skull lets one trapped soul go: the creature can be raised again, a gem of the skull is free for the next one. No check.</p>",
+        "activation": [
+          "craftingWindow"
+        ],
+        "modules": [
+          "beavers-imbued-gear"
+        ],
+        "time": "instantly",
+        "requires": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.socket",
+                "ref": "beavers-imbued-gear.socket",
+                "qty": 1,
+                "name": "Select the Jeweled Skull",
+                "img": "icons/magic/death/projectile-skull-fire-green.webp",
+                "data": {
+                  "want": "spent",
+                  "recharge": "release"
+                }
+              }
+            ]
+          }
+        ],
+        "costs": [],
+        "results": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.rekindle",
+                "ref": "beavers-imbued-gear.rekindle",
+                "qty": 1,
+                "name": "A gem is free again",
+                "img": "icons/magic/death/projectile-skull-fire-green.webp",
+                "data": {}
+              }
+            ]
+          }
+        ],
+        "checks": {
+          "steps": [],
+          "fails": 0,
+          "failsInARow": false
+        },
+        "consumeOnFail": false
+      }
+    }
+  }
+}

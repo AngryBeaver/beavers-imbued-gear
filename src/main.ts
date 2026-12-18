@@ -11,11 +11,12 @@
 // Design and decisions: FEATURES.md.
 
 import { DEFAULT_CHANCES, KINDS, essenceName, socketOdds, worthOf } from "./catalogue.ts";
-import { ESSENCE_TYPE, MODULE, essenceItemData } from "./dnd5e.ts";
+import { ESSENCE_TYPE, MODULE, essenceItemData, trophyOf } from "./dnd5e.ts";
 import { registerKinds } from "./kinds.ts";
 import { prepare } from "./recipes.ts";
 import { registerSocketsTab, renderInventory, renderSockets } from "./sheet.ts";
-import { chancesSetting, imbue, rollFor, rollOnCreate, rollSocketsFor, socketsOf, unsocket } from "./sockets.ts";
+import { chancesSetting, imbue, isDim, isSpent, rollFor, rollOnCreate, rollSocketsFor, socketsOf, unsocket } from "./sockets.ts";
+import { TROPHIES, trophyWorth } from "./trophies.ts";
 import { ATTACK_HOOK, registerAttackHook } from "./attack.ts";
 import { blurDialog, listenBlur, registerBlur } from "./blur.ts";
 import { registerSpecials } from "./specials.ts";
@@ -96,9 +97,16 @@ Hooks.once("init", () => {
     /** puts an essence the actor holds (one of its stack) into a socket of an item, without a recipe or check;
      *  at: the socket's index, else the first free one it fits */
     imbue: (itemUuid: string, essenceUuid: string, at?: number) => imbue(itemUuid, essenceUuid, at),
-    /** takes the essence out of socket index of an item, back to its actor, without a recipe or check */
+    /** takes the essence (or trophy) out of socket index of an item, back to its actor, without a recipe or check */
     unsocket: (itemUuid: string, index: number) => unsocket(itemUuid, index, false),
     kinds: KINDS,
+    /** Beaver's Looting's trophies as socket pieces (src/trophies.ts): the table, the trophy an item is, its worth */
+    trophies: TROPHIES,
+    trophyOf,
+    trophyWorth,
+    /** a one-use trophy in socket index of an item: spent all its charges (dim), or any of them */
+    isDim: (item: any, index: number) => isDim(item, socketsOf(item)?.[index]?.essence),
+    isSpent: (item: any, index: number) => isSpent(item, socketsOf(item)?.[index]?.essence),
     essenceName,
     worthOf,
     essenceItemData,

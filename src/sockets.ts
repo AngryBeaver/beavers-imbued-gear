@@ -5,7 +5,9 @@ import {
   DEFAULT_CHANCES, MAX_SOCKETS, TIERS, chancesAt, essenceName, fits, kindOf, lootLevelOf, nextTier, priceOfSockets, rollSockets, worthOf, worthOfSockets,
 } from "./catalogue.ts";
 import type { EssenceKind, Filled, Socket, SocketChances, Tier } from "./catalogue.ts";
-import { MODULE, baseOf, effectData, essenceItemData, essenceOf, slotOf, valueUpdate } from "./dnd5e.ts";
+import { MODULE, baseOf, effectData, essenceItemData, essenceOf, slotOf, spellUuid, trophyActivityData, trophyEffectsData, trophyOf, valueUpdate } from "./dnd5e.ts";
+import { chargesOf, trophyById, trophyWorth } from "./trophies.ts";
+import type { Trophy } from "./trophies.ts";
 import { maxSocketsOf } from "./worn.ts";
 import type { Base } from "./dnd5e.ts";
 
@@ -190,10 +192,100 @@ export function freeSocketFor(sockets: Socket[], worth: number): number {
   return best;
 }
 
-/** at: the socket (the sheet's Sockets tab); none: the first free one that fits */
+/* ---------------------------------------------------------------- */
+/*  Trophies (src/trophies.ts): effects and activities                */
+/* ---------------------------------------------------------------- */
+
+/** the socket of an item that holds a trophy, or -1 (one trophy per item) */
+export function trophySocket(sockets: Socket[]): number {
+  return sockets.findIndex((s) => !!s.essence?.trophy);
+}
+
+/** a trophy's activities on its item: index in the trophy's list → uses spent (one-use trophies stay spent) */
+export function spentOf(item: any, filled: Filled): Record<number, number> {
+  const out: Record<number, number> = {};
+  (filled.activities ?? []).forEach((id, i) => {
+    const spent = item.system?.activities?.get?.(id)?.uses?.spent;
+    if (spent) out[i] = spent;
+  });
+  return out;
+}
+
+/** the charges of a one-use trophy in a socket: [spent, of][] (empty: none) */
+function charges(item: any, filled: Filled | null | undefined): [number, number][] {
+  const t = filled?.trophy ? trophyById(filled.trophy) : undefined;
+  if (!t) return [];
+  const out: [number, number][] = [];
+  t.activities.forEach((a, i) => {
+    const max = chargesOf(a.uses);
+    if (max === undefined) return;
+    const uses = item.system?.activities?.get?.(filled!.activities?.[i] ?? "")?.uses;
+    if (uses) out.push([uses.spent ?? 0, max]);
+  });
+  return out;
+}
+
+/** is a one-use trophy spent ("dim"): every use of its charges gone */
+export function isDim(item: any, filled: Filled | null | undefined): boolean {
+  return charges(item, filled).some(([spent, of]) => spent >= of);
+}
+
+/** has a one-use trophy used any of its charges (it can be rekindled) */
+export function isSpent(item: any, filled: Filled | null | undefined): boolean {
+  return charges(item, filled).some(([spent]) => spent > 0);
+}
+
+/** puts a trophy's effects and activities on the item; returns their ids */
+async function addTrophy(item: any, t: Trophy, index: number, img: string, spent: Record<number, number>) {
+  const spells = await Promise.all(t.activities.map((a) => (a.type === "cast" ? spellUuid(a.spell) : Promise.resolve(undefined))));
+  const effects = await item.createEmbeddedDocuments("ActiveEffect", trophyEffectsData(t, index, img));
+  const ids = t.activities.map(() => g().foundry.utils.randomID());
+  if (ids.length) {
+    await item.update({ "system.activities": Object.fromEntries(t.activities.map((a, i) => [ids[i], trophyActivityData(t, a, ids[i], spells[i], spent[i] ?? 0)])) });
+  }
+  return { effects: effects.map((e: any) => e.id) as string[], activities: ids };
+}
+
+/** takes a trophy's effects and activities off the item (dnd5e deletes the spells a cast activity cached) */
+async function removeTrophy(item: any, filled: { effects?: string[]; activities?: string[] }) {
+  const effects = (filled.effects ?? []).filter((id) => item.effects.get(id));
+  if (effects.length) await item.deleteEmbeddedDocuments("ActiveEffect", effects);
+  for (const id of filled.activities ?? []) if (item.system?.activities?.get(id)) await item.deleteActivity(id);
+}
+
+async function imbueTrophy(itemUuid: string, item: any, piece: any, t: Trophy, at?: number) {
+  if (t.slot !== slotOf(item)) throw new Error(`Beaver's Imbued Gear: ${piece.name} does not fit ${item.name}`);
+  const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
+  if (trophySocket(sockets) >= 0) throw new Error(`Beaver's Imbued Gear: ${item.name} already holds a trophy (one per item)`);
+  const worth = trophyWorth(t);
+  const index = at !== undefined && sockets[at] && !sockets[at].essence && fits(sockets[at].tier, worth) ? at : freeSocketFor(sockets, worth);
+  if (index < 0) throw new Error(`Beaver's Imbued Gear: ${item.name} has no free socket for ${piece.name}`);
+  const before = stateOf(item);
+  const spent: Record<number, number> = piece.flags?.[MODULE]?.spent ?? {};
+  const taken = await takeEssence(piece, 1);
+  // what the trophy keeps while it is in the socket: spent uses come back from the activities when it is taken out
+  delete taken.data.flags?.[MODULE]?.spent;
+  let added;
+  try {
+    added = await addTrophy(item, t, index, piece.img, spent);
+  } catch (err) {
+    await untakeEssence(taken);
+    throw err;
+  }
+  sockets[index] = {
+    tier: sockets[index].tier,
+    essence: { kind: "trophy", level: 0, trophy: t.id, effect: added.effects[0] ?? "", effects: added.effects, activities: added.activities, item: { ...taken.data, flags: { ...taken.data.flags, [MODULE]: { ...taken.data.flags?.[MODULE], spent } } } },
+  };
+  await writeSockets(item, sockets);
+  return { item: itemUuid, before, trophy: added, taken };
+}
+
+/** at: the socket (the sheet's Sockets tab); none: the first free one that fits. The piece: an essence or a trophy */
 export async function imbue(itemUuid: string, essenceUuid: string, at?: number) {
   const item = await itemOf(itemUuid);
   const essenceItem = await itemOf(essenceUuid);
+  const trophy = trophyOf(essenceItem);
+  if (trophy) return imbueTrophy(itemUuid, item, essenceItem, trophy, at);
   const e = essenceOf(essenceItem);
   if (!e) throw new Error(`Beaver's Imbued Gear: ${essenceItem.name} is no essence`);
   if (e.kind.slot !== slotOf(item)) throw new Error(`Beaver's Imbued Gear: ${essenceItem.name} does not fit ${item.name}`);
@@ -211,7 +303,8 @@ export async function imbue(itemUuid: string, essenceUuid: string, at?: number) 
 
 export async function unimbue(undo: any) {
   const item = await itemOf(undo.item);
-  await item.effects.get(undo.effect)?.delete();
+  if (undo.trophy) await removeTrophy(item, undo.trophy);
+  else await item.effects.get(undo.effect)?.delete();
   await restore(item, undo.before);
   await untakeEssence(undo.taken);
 }
@@ -234,6 +327,7 @@ export async function unsocket(itemUuid: string, index: number, breaks = false) 
   const actor = item.parent;
   if (actor && (breaks || (await rollsBreak(item)))) return breakItem(item);
   const before = stateOf(item);
+  if (filled.trophy) return unsocketTrophy(itemUuid, item, sockets, index, filled, before);
   const effect = item.effects.get(filled.effect);
   const effectSource = effect?.toObject();
   await effect?.delete();
@@ -243,6 +337,31 @@ export async function unsocket(itemUuid: string, index: number, breaks = false) 
   const data = essenceData(filled);
   if (actor && data) given = await giveEssence(actor, data, 1);
   return { item: itemUuid, before, effectSource, given };
+}
+
+/** a trophy out of its socket: its effects and activities go, the trophy comes back (spent uses stay spent) */
+async function unsocketTrophy(itemUuid: string, item: any, sockets: Socket[], index: number, filled: Filled, before: ItemState) {
+  const spent = spentOf(item, filled);
+  const effectSources = (filled.effects ?? []).map((id) => item.effects.get(id)?.toObject()).filter(Boolean);
+  const activitySources = (filled.activities ?? []).map((id) => item.system?.activities?.get(id)?.toObject?.()).filter(Boolean);
+  await removeTrophy(item, filled);
+  sockets[index] = { tier: sockets[index].tier, essence: null };
+  await writeSockets(item, sockets);
+  let given;
+  const data = trophyData(filled, spent);
+  if (item.parent && data) given = await giveEssence(item.parent, data, 1);
+  return { item: itemUuid, before, effectSources, activitySources, given };
+}
+
+/** the trophy item of a socket, with the uses it spent */
+function trophyData(filled: Filled, spent: Record<number, number>) {
+  if (!filled.item) return undefined;
+  const data = structuredClone(filled.item);
+  const own = { ...(data.flags?.[MODULE] ?? {}) };
+  if (Object.keys(spent).length) own.spent = spent;
+  else delete own.spent;
+  data.flags = { ...data.flags, [MODULE]: own };
+  return data;
 }
 
 /** the item breaks: it is gone, every essence in it comes back to its actor */
@@ -277,7 +396,7 @@ async function breakItem(item: any) {
   const actor = item.parent;
   const given: Awaited<ReturnType<typeof giveEssence>>[] = [];
   for (const s of socketsOf(item) ?? []) {
-    const data = s.essence ? essenceData(s.essence) : undefined;
+    const data = s.essence?.trophy ? trophyData(s.essence, spentOf(item, s.essence)) : s.essence ? essenceData(s.essence) : undefined;
     if (data) given.push(await giveEssence(actor, data, 1));
   }
   const source = item.toObject();
@@ -297,6 +416,10 @@ export async function ununsocket(undo: any) {
   const item = await itemOf(undo.item);
   if (undo.given && item.parent) await ungiveEssence(item.parent, undo.given);
   if (undo.effectSource) await item.createEmbeddedDocuments("ActiveEffect", [undo.effectSource], { keepId: true });
+  if (undo.effectSources?.length) await item.createEmbeddedDocuments("ActiveEffect", undo.effectSources, { keepId: true });
+  if (undo.activitySources?.length) {
+    await item.update({ "system.activities": Object.fromEntries(undo.activitySources.map((a: any) => [a._id, a])) });
+  }
   await restore(item, undo.before);
 }
 
@@ -324,6 +447,37 @@ export async function addSocket(itemUuid: string, breaks = false) {
   sockets.push({ tier: "faint", essence: null });
   await writeSockets(item, sockets);
   return { item: itemUuid, before };
+}
+
+/**
+ * a spent one-use trophy shines again (Rekindle Trophy, Release a Soul, Catch a Wail): its charges come back, all or
+ * restores of them; essence: an essence item the rekindling takes (one)
+ */
+export async function rekindle(itemUuid: string, index: number, restores?: number, essenceUuid?: string) {
+  const item = await itemOf(itemUuid);
+  const filled = socketsOf(item)?.[index]?.essence;
+  const t = filled?.trophy ? trophyById(filled.trophy) : undefined;
+  if (!t || !filled) throw new Error(`Beaver's Imbued Gear: socket ${index + 1} of ${item.name} holds no trophy`);
+  const before: Record<string, number> = {};
+  const update: Record<string, number> = {};
+  t.activities.forEach((a, i) => {
+    const id = filled.activities?.[i];
+    const activity = id ? item.system.activities.get(id) : undefined;
+    if (chargesOf(a.uses) === undefined || !activity) return;
+    const spent = activity.uses?.spent ?? 0;
+    before[id!] = spent;
+    update[`system.activities.${id}.uses.spent`] = restores ? Math.max(0, spent - restores) : 0;
+  });
+  if (!Object.keys(update).length) throw new Error(`Beaver's Imbued Gear: ${t.name} has nothing to rekindle`);
+  const taken = essenceUuid ? await takeEssence(await itemOf(essenceUuid), 1) : undefined;
+  await item.update(update);
+  return { item: itemUuid, spent: before, taken };
+}
+
+export async function unrekindle(undo: any) {
+  const item = await itemOf(undo.item);
+  await item.update(Object.fromEntries(Object.entries(undo.spent as Record<string, number>).map(([id, n]) => [`system.activities.${id}.uses.spent`, n])));
+  if (undo.taken) await untakeEssence(undo.taken);
 }
 
 export async function restoreItem(undo: any) {

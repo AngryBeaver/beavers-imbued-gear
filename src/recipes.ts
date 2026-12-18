@@ -10,8 +10,9 @@
 // Numbers: FEATURES.md 5.
 
 import { essenceName, kindOf, levelOf, worthOf } from "./catalogue.ts";
-import { MODULE, essenceIcon, essenceOf } from "./dnd5e.ts";
+import { MODULE, essenceIcon, essenceOf, pieceOf, trophyOf } from "./dnd5e.ts";
 import { breakPercent, socketsOf } from "./sockets.ts";
+import { describeTrophy, trophyWorth } from "./trophies.ts";
 
 const g = () => globalThis as any;
 
@@ -149,11 +150,24 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
     return;
   }
   if (op === "imbue") {
-    const e = data.essence ? essenceOf(await g().fromUuid(data.essence)) : undefined;
+    const piece = data.essence ? await g().fromUuid(data.essence) : undefined;
+    const e = essenceOf(piece);
+    const trophy = trophyOf(piece);
     if (e) showEffect(ctx, e);
+    if (trophy) ctx.results.add({ kind: `${MODULE}.shown`, ref: "", qty: 1, name: describeTrophy(trophy), img: piece.img });
     if (noChecks) return void (ctx.checks = NO_ROLL);
-    const dc = e ? arcanaDc(worthOf(e.kind, e.level)) : 10;
+    const dc = e ? arcanaDc(worthOf(e.kind, e.level)) : trophy ? arcanaDc(trophyWorth(trophy)) : 10;
     ctx.checks = toolOrArcana(ctx, JEWELER, dc);
+    return;
+  }
+  // a spent one-use trophy (decided 2026-12-18): Rekindle Trophy is a check like imbuing it and costs its gold;
+  // Release a Soul and Catch a Wail just work
+  if (op === "rekindle") {
+    const item = data.item ? await g().fromUuid(data.item) : undefined;
+    const trophy = pieceOf(item ? socketsOf(item)?.[data.socket]?.essence : undefined)?.trophy;
+    if (!trophy || trophy.recharge?.recipe !== "rekindle") return void (ctx.checks = NONE);
+    if (trophy.recharge.gp) ctx.costs.money("gp", trophy.recharge.gp);
+    ctx.checks = noChecks ? NO_ROLL : toolOrArcana(ctx, JEWELER, arcanaDc(trophyWorth(trophy)));
     return;
   }
   if (op === "meld" || op === "fuse") {

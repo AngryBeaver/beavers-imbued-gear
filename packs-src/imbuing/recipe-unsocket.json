@@ -8,7 +8,7 @@
   "sort": 400,
   "system": {
     "description": {
-      "value": "<p>Choose an essence in a socket and take it out; the socket stays, empty, and the item loses the effect. No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
+      "value": "<p>Choose an essence (or trophy) in a socket and take it out; the socket stays, empty, and the item loses the effect. No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
       "chat": ""
     },
     "identifier": "unsocket",
@@ -50,7 +50,7 @@
         "version": 5,
         "kind": "recipe",
         "folder": "Upgrade",
-        "instruction": "<p>Choose an essence in a socket and take it out; the socket stays, empty, and the item loses the effect. No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
+        "instruction": "<p>Choose an essence (or trophy) in a socket and take it out; the socket stays, empty, and the item loses the effect. No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
         "activation": [
           "craftingWindow"
         ],

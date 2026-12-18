@@ -1,0 +1,135 @@
+{
+  "_id": "bimdd76739160f5f",
+  "_key": "!items!bimdd76739160f5f",
+  "name": "Rekindle Trophy",
+  "type": "loot",
+  "img": "icons/magic/light/explosion-star-glow-silhouette.webp",
+  "folder": "bim0953f17c2b9fc",
+  "sort": 900,
+  "system": {
+    "description": {
+      "value": "<p>A one-use trophy whose power is spent stays in its socket, dim. Rekindled it can be used again: the Angel Tear takes a diamond worth 500 gp and a Radiant Essence III or higher, the Phoenix Feather a Fire Essence V or higher. A Jeweler's Tools or an Arcana check, DC 10 + 2 per melding step of the essence's worth. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+      "chat": ""
+    },
+    "identifier": "rekindle-trophy",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarities": [],
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "Recipe",
+      "recipe": {
+        "version": 5,
+        "kind": "recipe",
+        "folder": "Upgrade",
+        "instruction": "<p>A one-use trophy whose power is spent stays in its socket, dim. Rekindled it can be used again: the Angel Tear takes a diamond worth 500 gp and a Radiant Essence III or higher, the Phoenix Feather a Fire Essence V or higher. A Jeweler's Tools or an Arcana check, DC 10 + 2 per melding step of the essence's worth. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+        "activation": [
+          "craftingWindow"
+        ],
+        "modules": [
+          "beavers-imbued-gear"
+        ],
+        "time": "instantly",
+        "requires": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.socket",
+                "ref": "beavers-imbued-gear.socket",
+                "qty": 1,
+                "name": "Select a Dim Trophy",
+                "img": "icons/magic/light/explosion-star-glow-silhouette.webp",
+                "data": {
+                  "want": "spent",
+                  "recharge": "rekindle"
+                }
+              }
+            ]
+          }
+        ],
+        "costs": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.essence",
+                "ref": "beavers-imbued-gear.essence",
+                "qty": 1,
+                "name": "The Essence It Asks For",
+                "img": "icons/magic/fire/orb-vortex.webp",
+                "data": {
+                  "rekindle": true
+                }
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.rekindle",
+                "ref": "beavers-imbued-gear.rekindle",
+                "qty": 1,
+                "name": "The trophy shines again",
+                "img": "icons/magic/light/explosion-star-glow-silhouette.webp",
+                "data": {
+                  "withEssence": true
+                }
+              }
+            ]
+          }
+        ],
+        "checks": {
+          "steps": [
+            {
+              "hits": 1,
+              "options": [
+                {
+                  "type": "SkillTest",
+                  "data": {
+                    "dc": 10,
+                    "skill": "arc"
+                  }
+                }
+              ]
+            }
+          ],
+          "fails": 1,
+          "failsInARow": false
+        },
+        "consumeOnFail": false
+      }
+    }
+  }
+}

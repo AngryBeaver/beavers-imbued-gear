@@ -14,6 +14,7 @@ import {
   worthOf,
 } from "../src/catalogue.ts";
 import type { EssenceKind, Slot } from "../src/catalogue.ts";
+import { TROPHIES, trophyWorth } from "../src/trophies.ts";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RARITY: Record<string, string> = { common: "common", uncommon: "uncommon", rare: "rare", veryRare: "very rare", legendary: "legendary" };
@@ -92,6 +93,22 @@ function socketsBlock(): string {
   return out.join("\n");
 }
 
+/** every trophy of Beaver's Looting as a socket piece (src/trophies.ts), by the kind of item it fits */
+function trophiesBlock(): string {
+  const out: string[] = [];
+  for (const [slot, title] of SLOTS) {
+    const list = TROPHIES.filter((x) => x.slot === slot).sort((a, b) => trophyWorth(a) - trophyWorth(b) || a.name.localeCompare(b.name));
+    out.push(`<details><summary><b>${title}</b> (${list.length})</summary>`, "", "| Trophy | Monster (CR) | Level | Rarity | Socket | In a socket | The GM rules |", "|---|---|---|---|---|---|---|");
+    for (const x of list) {
+      const worth = trophyWorth(x);
+      const once = x.recharge ? ` <em>${x.recharge.text}</em>` : "";
+      out.push(`| ${x.name} | ${x.monster} (${x.cr < 1 && x.cr > 0 ? `1/${Math.round(1 / x.cr)}` : x.cr}${x.legendary ? ", legendary" : ""}) | ${ROMAN[levelOf(worth)]} | ${RARITY[rarityOf(worth)]} | ${tierFor(worth)} | ${x.does}${once} | ${x.gm ?? ""} |`);
+    }
+    out.push("", "</details>", "");
+  }
+  return out.join("\n");
+}
+
 /** replaces a generated block of the README: <!-- name:start --> … <!-- name:end --> */
 function fill(readme: string, name: string, content: string): string {
   const block = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
@@ -104,5 +121,6 @@ const rulesPath = path.join(ROOT, "GAME-RULES.md");
 let readme = fs.readFileSync(rulesPath, "utf8");
 readme = fill(readme, "essences", readmeBlock());
 readme = fill(readme, "sockets", socketsBlock());
+readme = fill(readme, "trophies", trophiesBlock());
 fs.writeFileSync(rulesPath, readme);
-console.log(`essences: ESSENCES.md, the essence and socket tables of GAME-RULES.md`);
+console.log(`essences: ESSENCES.md, the essence, socket and trophy tables of GAME-RULES.md`);

@@ -8,7 +8,7 @@
   "sort": 300,
   "system": {
     "description": {
-      "value": "<p>Put a gear essence into a free socket of a ring, an amulet, a cloak, boots or other worn gear. A Jeweler's Tools or an Arcana check, DC 10 + 2 per melding step of the essence's worth. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+      "value": "<p>Put a gear essence into a free socket of a ring, an amulet, a cloak, boots or other worn gear. A Jeweler's Tools or an Arcana check, DC 10 + 2 per melding step of the essence's worth. A trophy of Beaver's Looting goes in the same way (one per item; its monster sets the socket it fits). With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
       "chat": ""
     },
     "identifier": "imbue-gear",
@@ -50,7 +50,7 @@
         "version": 5,
         "kind": "recipe",
         "folder": "Upgrade",
-        "instruction": "<p>Put a gear essence into a free socket of a ring, an amulet, a cloak, boots or other worn gear. A Jeweler's Tools or an Arcana check, DC 10 + 2 per melding step of the essence's worth. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+        "instruction": "<p>Put a gear essence into a free socket of a ring, an amulet, a cloak, boots or other worn gear. A Jeweler's Tools or an Arcana check, DC 10 + 2 per melding step of the essence's worth. A trophy of Beaver's Looting goes in the same way (one per item; its monster sets the socket it fits). With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
         "activation": [
           "craftingWindow"
         ],
@@ -84,7 +84,7 @@
                 "kind": "beavers-imbued-gear.essence",
                 "ref": "beavers-imbued-gear.essence",
                 "qty": 1,
-                "name": "A Gear Essence",
+                "name": "A Gear Essence or Trophy",
                 "img": "icons/magic/fire/orb-vortex.webp",
                 "data": {
                   "itemKind": "gear"

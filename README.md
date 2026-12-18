@@ -117,6 +117,14 @@ Blurred: when you are hit, you roll the d100 to make the attack miss.
 
 ![The Blur popup](pictures/blur-popup.png)
 
+## 111 trophies
+
+The trophies Beaver's Looting takes from monsters go into sockets too, each with a power of its monster: a Hell Hound
+Tongue breathes fire once a day, a Gargoyle Heartstone shrugs off one blow, a Vampire Fang drains life on a hit. One
+trophy per item; it is worth its price, which sets the socket it fits. One-use trophies
+(Angel Tear, Phoenix Feather, Jeweled Skull, Wail in a Bottle) stay in their socket when used up and can be rekindled.
+The full list: [GAME-RULES.md](GAME-RULES.md#trophies).
+
 ## For module developers
 
 - `game.modules.get("beavers-imbued-gear").api`: `imbue(itemUuid, essenceUuid, at?)`, `unsocket(itemUuid, index)`,

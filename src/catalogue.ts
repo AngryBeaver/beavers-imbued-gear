@@ -11,6 +11,8 @@
 // uncommon 400, rare 4000, very rare 40000, legendary 200000), each level's effect priced by DMG items doing the same.
 // A melding recipe takes as many as the worth ratio of the two steps (3 for a level, 10 for a +N).
 
+import { trophyById, trophyWorth } from "./trophies.ts";
+
 export type Slot = "weapon" | "armor" | "gear";
 export type Ladder = "scaling" | "capped";
 export type Tier = "faint" | "strong" | "mythic";
@@ -384,12 +386,33 @@ export function essenceName(kind: EssenceKind, level: number): string {
 
 /** what a socket holds; the essence's own item data comes back when it is taken out */
 export interface Filled {
+  /** the essence kind; "trophy" for a trophy */
   kind: string;
   level: number;
-  /** id of the effect on the item */
+  /** id of the effect on the item (a trophy: its first one, or "") */
   effect: string;
-  /** the essence item as it went in (toObject without _id), to give it back */
+  /** the essence or trophy item as it went in (toObject without _id), to give it back */
   item?: Record<string, any>;
+  /** a trophy (src/trophies.ts): its id, and the ids of the effects and activities it put on the item */
+  trophy?: string;
+  effects?: string[];
+  activities?: string[];
+}
+
+/** gp of a price in any coin (dnd5e's coins) */
+const COIN_GP: Record<string, number> = { cp: 0.01, sp: 0.1, ep: 0.5, gp: 1, pp: 10 };
+export function gpOf(price: { value?: number; denomination?: string } | undefined): number {
+  return (Number(price?.value) || 0) * (COIN_GP[price?.denomination ?? "gp"] ?? 1);
+}
+
+/** worth and price of what fills a socket: an essence, or a trophy (its own price) */
+export function filledValue(f: Filled): { worth: number; gp: number } | undefined {
+  if (f.trophy) {
+    const t = trophyById(f.trophy);
+    return t ? { worth: trophyWorth(t), gp: gpOf(f.item?.system?.price) } : undefined;
+  }
+  const kind = kindOf(f.kind);
+  return kind ? { worth: worthOf(kind, f.level), gp: priceOf(kind, f.level) } : undefined;
 }
 
 export interface Socket {
@@ -400,19 +423,13 @@ export interface Socket {
 /** the price in gp of what the sockets hold */
 export function priceOfSockets(sockets: Socket[]): number {
   let gp = 0;
-  for (const s of sockets) {
-    const kind = s.essence ? kindOf(s.essence.kind) : undefined;
-    if (kind) gp += priceOf(kind, s.essence!.level);
-  }
+  for (const s of sockets) gp += (s.essence ? filledValue(s.essence)?.gp : 0) ?? 0;
   return gp;
 }
 
 export function worthOfSockets(sockets: Socket[]): number {
   let worth = 0;
-  for (const s of sockets) {
-    const kind = s.essence ? kindOf(s.essence.kind) : undefined;
-    if (kind) worth += worthOf(kind, s.essence!.level);
-  }
+  for (const s of sockets) worth += (s.essence ? filledValue(s.essence)?.worth : 0) ?? 0;
   return worth;
 }
 

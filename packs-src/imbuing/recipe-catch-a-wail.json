@@ -1,0 +1,133 @@
+{
+  "_id": "bim8782c4724c726",
+  "_key": "!items!bim8782c4724c726",
+  "name": "Catch a Wail",
+  "type": "loot",
+  "img": "icons/magic/death/skull-horned-worn-fire-blue.webp",
+  "folder": "bim0953f17c2b9fc",
+  "sort": 1100,
+  "system": {
+    "description": {
+      "value": "<p>A spent Wail in a Bottle catches the last wail of a dead banshee next to you (in the crafting window, or right-click the banshee). No check.</p>",
+      "chat": ""
+    },
+    "identifier": "catch-a-wail",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarities": [],
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "Recipe",
+      "recipe": {
+        "version": 5,
+        "kind": "recipe",
+        "folder": "Upgrade",
+        "instruction": "<p>A spent Wail in a Bottle catches the last wail of a dead banshee next to you (in the crafting window, or right-click the banshee). No check.</p>",
+        "activation": [
+          "craftingWindow",
+          "tokenContext"
+        ],
+        "modules": [
+          "beavers-imbued-gear"
+        ],
+        "time": "instantly",
+        "requires": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "anyOf",
+                "ref": "Compendium.beavers-imbued-gear.imbuing.Item.bim6d8864ef8b68e",
+                "qty": 1,
+                "name": "A dead banshee next to you",
+                "img": "icons/magic/death/skull-horned-worn-fire-blue.webp",
+                "data": {
+                  "component": {
+                    "id": "bim6d8864ef8b68e",
+                    "uuid": "Compendium.beavers-imbued-gear.imbuing.Item.bim6d8864ef8b68e",
+                    "img": "icons/magic/death/skull-horned-worn-fire-blue.webp",
+                    "name": "A dead banshee next to you",
+                    "type": "AnyOf",
+                    "quantity": 1,
+                    "itemType": "loot",
+                    "flags": {
+                      "beavers-crafting": {
+                        "anyOfTarget": "actors"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "2",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.socket",
+                "ref": "beavers-imbued-gear.socket",
+                "qty": 1,
+                "name": "Select the Spent Wail",
+                "img": "icons/magic/death/skull-horned-worn-fire-blue.webp",
+                "data": {
+                  "want": "spent",
+                  "recharge": "wail"
+                }
+              }
+            ]
+          }
+        ],
+        "costs": [],
+        "results": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "beavers-imbued-gear.rekindle",
+                "ref": "beavers-imbued-gear.rekindle",
+                "qty": 1,
+                "name": "The trophy holds a wail again",
+                "img": "icons/magic/death/skull-horned-worn-fire-blue.webp",
+                "data": {}
+              }
+            ]
+          }
+        ],
+        "checks": {
+          "steps": [],
+          "fails": 0,
+          "failsInARow": false
+        },
+        "consumeOnFail": false
+      }
+    }
+  }
+}

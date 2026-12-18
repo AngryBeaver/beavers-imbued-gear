@@ -5,11 +5,11 @@
 //   worth, and buttons that start this module's recipes for exactly that item or socket (kinds.ts: focus)
 // - E: small socket rings next to each item in the actor's inventory
 
-import { essenceName, kindOf, nextTier, priceOf, rarityOf, worthOf, worthOfSockets } from "./catalogue.ts";
-import type { EssenceKind, Socket, Tier } from "./catalogue.ts";
-import { MODULE, essenceIcon, essenceOf, slotOf } from "./dnd5e.ts";
+import { nextTier, rarityOf, worthOfSockets } from "./catalogue.ts";
+import type { Socket } from "./catalogue.ts";
+import { MODULE, essenceOf, pieceOf, slotOf, trophyOf } from "./dnd5e.ts";
 import { withFocus } from "./kinds.ts";
-import { rollFor, socketsOf } from "./sockets.ts";
+import { isDim, isSpent, rollFor, socketsOf } from "./sockets.ts";
 import { FITS, TIER_LABEL, escape, ring } from "./rings.ts";
 
 const g = () => globalThis as any;
@@ -39,7 +39,7 @@ export function renderSockets(app: any, html: any) {
   } else if (sockets.length === 0) {
     row.innerHTML = `<span class="${MODULE}-none">No sockets</span>`;
   } else {
-    row.innerHTML = sockets.map((s, i) => ring(s, "", i)).join("");
+    row.innerHTML = sockets.map((s, i) => ring(s, "", i, isDim(item, s.essence))).join("");
   }
   anchor.appendChild(row);
   if (sockets?.length && item.actor && item.isOwner) acceptEssences(row, item);
@@ -76,8 +76,16 @@ const imbueRecipe = (item: any) => ({ weapon: "Imbue Weapon", armor: "Imbue Armo
  * the recipes a socket offers, by name in this module's compendium. Adding and upgrading a socket happen only at a forge
  * (decided 2026-12-13): right-click a forge token, not here
  */
+/** the recipe that rekindles a spent one-use trophy (src/trophies.ts recharge) */
+export const REKINDLE_RECIPE: Record<string, string> = { rekindle: "Rekindle Trophy", release: "Release a Soul", wail: "Catch a Wail" };
+
 function actionsFor(item: any, s: Socket, index: number): Action[] {
-  if (s.essence) return [{ label: "Unsocket", recipe: "Unsocket", focus: { socket: index } }];
+  if (s.essence) {
+    const out: Action[] = [{ label: "Unsocket", recipe: "Unsocket", focus: { socket: index } }];
+    const recharge = pieceOf(s.essence)?.trophy?.recharge;
+    if (recharge && isSpent(item, s.essence)) out.unshift({ label: REKINDLE_RECIPE[recharge.recipe], recipe: REKINDLE_RECIPE[recharge.recipe], focus: { socket: index }, gold: true });
+    return out;
+  }
   return [{ label: "Imbue", recipe: imbueRecipe(item), focus: { socket: index }, gold: true }];
 }
 
@@ -87,25 +95,26 @@ function recipeEntry(name: string): any {
 }
 
 /** "worth 3 · 300 gp" (the level is in the name) */
-function worthLine(kind: EssenceKind, level: number): string {
-  return `worth ${worthOf(kind, level)} · ${priceOf(kind, level).toLocaleString()} gp`;
+function worthLine(piece: { worth: number; gp: number }): string {
+  return `worth ${piece.worth} · ${piece.gp.toLocaleString()} gp`;
 }
 
 function socketRow(item: any, s: Socket, index: number, canAct: boolean): string {
-  const kind = s.essence ? kindOf(s.essence.kind) : undefined;
-  const title = kind ? essenceName(kind, s.essence!.level) : "Empty";
-  const detail = kind
-    ? `${escape(kind.describe(s.essence!.level))} · ${worthLine(kind, s.essence!.level)}`
+  const piece = pieceOf(s.essence);
+  const dim = isDim(item, s.essence);
+  const title = piece ? `${piece.name}${dim ? " (dim)" : ""}` : "Empty";
+  const detail = piece
+    ? `${escape(piece.describe)} · ${worthLine(piece)}`
     : `${FITS[s.tier]}${nextTier(s.tier) ? ` · a forge can make it ${nextTier(s.tier)}` : ""}`;
   const buttons = canAct
     ? actionsFor(item, s, index).map((a, i) => `<button type="button" class="${MODULE}-act${a.gold ? " gold" : ""}" data-socket="${index}" data-act="${i}">`
       + `<img src="${escape(recipeEntry(a.recipe)?.img ?? "")}" alt=""> ${a.label}</button>`).join("")
     : "";
   return `<li class="${MODULE}-slot ${s.tier}" data-socket="${index}">
-      ${ring(s)}
+      ${ring(s, "", undefined, dim)}
       <div class="${MODULE}-slot-text">
         <div class="${MODULE}-tier">${TIER_LABEL[s.tier]}</div>
-        <div class="${MODULE}-slot-name${kind ? "" : " empty"}">${escape(title)}</div>
+        <div class="${MODULE}-slot-name${piece ? "" : " empty"}">${escape(title)}</div>
         <div class="${MODULE}-slot-detail">${detail}</div>
       </div>
       <div class="${MODULE}-slot-actions">${buttons}</div>
@@ -153,7 +162,7 @@ function acceptEssences(zone: HTMLElement, item: any) {
     event.stopPropagation();
     zone.querySelectorAll(".drop").forEach((el) => el.classList.remove("drop"));
     const dropped = await g().fromUuid(data.uuid);
-    if (!essenceOf(dropped)) return;
+    if (!essenceOf(dropped) && !trophyOf(dropped)) return;
     if (dropped.parent !== item.actor) {
       g().ui.notifications.warn(`${dropped.name}: put it into ${item.actor.name}'s inventory first`);
       return;
@@ -194,7 +203,7 @@ export function renderInventory(app: any, html: any) {
     if (!target) return;
     const dots = document.createElement("span");
     dots.className = `${MODULE}-dots`;
-    dots.innerHTML = sockets.map((s) => ring(s, "dot")).join("");
+    dots.innerHTML = sockets.map((s) => ring(s, "dot", undefined, isDim(item, s.essence))).join("");
     target.appendChild(dots);
   });
 }

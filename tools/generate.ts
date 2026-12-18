@@ -169,6 +169,10 @@ interface RecipeDef {
   /** only at a forge (a forge next to you is required): in the crafting window and by right-clicking the forge token
    *  (2026-12-15, the user: also in the crafting window; before only the right-click) */
   forge?: boolean;
+  /** another actor next to you that is required (an AnyOf), also by right-clicking its token: Catch a Wail */
+  next?: object;
+  /** no check (the hook sets none) */
+  noCheck?: boolean;
 }
 
 function recipe(def: RecipeDef, sort: number): Doc {
@@ -178,15 +182,15 @@ function recipe(def: RecipeDef, sort: number): Doc {
     kind: "recipe",
     folder: "Upgrade",
     instruction: def.instruction,
-    activation: def.forge ? ["craftingWindow", "tokenContext"] : ["craftingWindow"],
+    activation: def.forge || def.next ? ["craftingWindow", "tokenContext"] : ["craftingWindow"],
     modules: [NS],
     // one step: the check (with the setting noChecks one increment step), done at once
     time: "instantly",
-    requires: [...(def.forge ? [FORGE_OPTION] : []), ...(def.requires ?? [])].map((o, i) => ({ id: String(i + 1), options: [o] })),
+    requires: [...(def.forge ? [FORGE_OPTION] : []), ...(def.next ? [def.next] : []), ...(def.requires ?? [])].map((o, i) => ({ id: String(i + 1), options: [o] })),
     costs: (def.costs ?? []).map((c, i) => ({ id: String(i + 1), options: [c] })),
     results: [{ id: "1", options: [{ kind: `${NS}.${def.kind}`, ref: `${NS}.${def.kind}`, qty: 1, name: def.label, img: def.img, data: def.data ?? {} }] }],
     // the module's hook "beavers-crafting.chosen" sets the real check when the result is chosen; this one is a placeholder
-    checks: { steps: [{ hits: 1, options: [{ type: "SkillTest", data: { dc: 10, skill: "arc" } }] }], fails: 1, failsInARow: false },
+    checks: def.noCheck ? { steps: [], fails: 0, failsInARow: false } : { steps: [{ hits: 1, options: [{ type: "SkillTest", data: { dc: 10, skill: "arc" } }] }], fails: 1, failsInARow: false },
     // a fail loses nothing; the hook marks what is lost anyway (half the price of a socket)
     consumeOnFail: false,
   };
@@ -214,33 +218,60 @@ const socketOf = (want: string, name: string, img: string, data: Record<string, 
 /** the cost: an essence that fits the socket picked (kind "essence") */
 const essenceFor = (itemKind: string, name: string) =>
   ({ kind: `${NS}.essence`, ref: `${NS}.essence`, qty: 1, name, img: "icons/magic/fire/orb-vortex.webp", data: { itemKind } });
+const trophyNote = " A trophy of Beaver's Looting goes in the same way (one per item; its monster sets the socket it fits).";
+
+/* ---------------------------------------------------------------- */
+/*  Catch a Wail: a dead banshee next to you                          */
+/* ---------------------------------------------------------------- */
+
+const WAIL_IMG = "icons/magic/death/skull-horned-worn-fire-blue.webp";
+const WAIL_ANYOF_ID = id("anyof-banshee");
+const WAIL_ANYOF_NAME = "A dead banshee next to you";
+write("anyof-banshee.json", {
+  _id: WAIL_ANYOF_ID, _key: `!items!${WAIL_ANYOF_ID}`, name: WAIL_ANYOF_NAME, type: "loot", img: WAIL_IMG, folder: RECIPES, sort: 1100,
+  system: {
+    description: { value: "<p>A dead banshee next to you: the trophy catches its last wail.</p>", chat: "" },
+    identifier: "a-dead-banshee-next-to-you", source: SOURCE, quantity: 1, weight: { value: 0, units: "lb" }, price: { value: 0, denomination: "gp" },
+    rarities: [], identified: true, unidentified: { description: "" }, container: null, type: { value: "", subtype: "" }, properties: [],
+  },
+  effects: [], ownership: { default: 0 },
+  flags: { "beavers-crafting": { subtype: "AnyOf", anyOf: { macro: "return /banshee/i.test(token?.name ?? actor?.name ?? \"\") && (actor?.system?.attributes?.hp?.value ?? 1) <= 0;", target: "actors" } } },
+});
+const WAIL_UUID = `Compendium.${NS}.${PACK}.Item.${WAIL_ANYOF_ID}`;
+const WAIL_OPTION = {
+  kind: "anyOf", ref: WAIL_UUID, qty: 1, name: WAIL_ANYOF_NAME, img: WAIL_IMG,
+  data: { component: {
+    id: WAIL_ANYOF_ID, uuid: WAIL_UUID, img: WAIL_IMG, name: WAIL_ANYOF_NAME, type: "AnyOf", quantity: 1, itemType: "loot",
+    flags: { "beavers-crafting": { anyOfTarget: "actors" } },
+  } },
+};
 const RECIPE_DEFS: RecipeDef[] = [
   {
     name: "Imbue Weapon", img: "icons/weapons/daggers/dagger-magical-glowing-blue.webp", kind: "imbue", data: { itemKind: "weapon" },
     requires: [socketOf("empty", "Select a Weapon", "icons/weapons/daggers/dagger-magical-glowing-blue.webp", { itemKind: "weapon" })],
-    costs: [essenceFor("weapon", "A Weapon Essence")],
+    costs: [essenceFor("weapon", "A Weapon Essence or Trophy")],
     label: "Weapon + Essence",
-    instruction: `<p>Put a weapon essence into a free socket of a weapon that it fits. ${arcana} On a fail nothing is lost.${noChecks}</p>`,
+    instruction: `<p>Put a weapon essence into a free socket of a weapon that it fits. ${arcana} On a fail nothing is lost.${trophyNote}${noChecks}</p>`,
   },
   {
     name: "Imbue Armor", img: "icons/magic/defensive/shield-barrier-glowing-blue.webp", kind: "imbue", data: { itemKind: "armor" },
     requires: [socketOf("empty", "Select an Armor", "icons/magic/defensive/shield-barrier-glowing-blue.webp", { itemKind: "armor" })],
-    costs: [essenceFor("armor", "An Armor Essence")],
+    costs: [essenceFor("armor", "An Armor Essence or Trophy")],
     label: "Armor + Essence",
-    instruction: `<p>Put an armor essence into a free socket of armor or a shield. ${arcana}${noChecks}</p>`,
+    instruction: `<p>Put an armor essence into a free socket of armor or a shield. ${arcana}${trophyNote}${noChecks}</p>`,
   },
   {
     name: "Imbue Gear", img: "icons/equipment/neck/pendant-bronze-gem-blue.webp", kind: "imbue", data: { itemKind: "gear" },
     requires: [socketOf("empty", "Select a Gear", "icons/equipment/neck/pendant-bronze-gem-blue.webp", { itemKind: "gear" })],
-    costs: [essenceFor("gear", "A Gear Essence")],
+    costs: [essenceFor("gear", "A Gear Essence or Trophy")],
     label: "Gear + Essence",
-    instruction: `<p>Put a gear essence into a free socket of a ring, an amulet, a cloak, boots or other worn gear. ${arcana}${noChecks}</p>`,
+    instruction: `<p>Put a gear essence into a free socket of a ring, an amulet, a cloak, boots or other worn gear. ${arcana}${trophyNote}${noChecks}</p>`,
   },
   {
     name: "Unsocket", img: "icons/tools/hand/chisel-steel-brown.webp", kind: "unsocket",
     requires: [socketOf("filled", "Select an Imbued Item", "icons/tools/hand/chisel-steel-brown.webp")],
     label: "The essence comes back",
-    instruction: "<p>Choose an essence in a socket and take it out; the socket stays, empty, and the item loses the effect. "
+    instruction: "<p>Choose an essence (or trophy) in a socket and take it out; the socket stays, empty, and the item loses the effect. "
       + "No check, but there is a 1% chance the item breaks: it is gone, every essence in it comes back.</p>",
   },
   {
@@ -266,6 +297,25 @@ const RECIPE_DEFS: RecipeDef[] = [
     costs: [{ kind: `${NS}.melding`, ref: `${NS}.melding`, qty: 1, name: "A Might or Spellstrike essence", img: "icons/magic/holy/yin-yang-balance-symbol.webp", data: { mode: "fuse" } }],
     label: "Honed or Focus of the same bonus",
     instruction: `<p>Bonus essences of the same step become one that does both, in one socket: one Might and two Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). ${meldCheck}${noChecks}</p>`,
+  },
+  {
+    name: "Rekindle Trophy", img: "icons/magic/light/explosion-star-glow-silhouette.webp", kind: "rekindle", data: { withEssence: true },
+    requires: [socketOf("spent", "Select a Dim Trophy", "icons/magic/light/explosion-star-glow-silhouette.webp", { recharge: "rekindle" })],
+    costs: [{ kind: `${NS}.essence`, ref: `${NS}.essence`, qty: 1, name: "The Essence It Asks For", img: "icons/magic/fire/orb-vortex.webp", data: { rekindle: true } }],
+    label: "The trophy shines again",
+    instruction: `<p>A one-use trophy whose power is spent stays in its socket, dim. Rekindled it can be used again: the Angel Tear takes a diamond worth 500 gp and a Radiant Essence III or higher, the Phoenix Feather a Fire Essence V or higher. ${arcana}${noChecks}</p>`,
+  },
+  {
+    name: "Release a Soul", img: "icons/magic/death/projectile-skull-fire-green.webp", kind: "rekindle", noCheck: true,
+    requires: [socketOf("spent", "Select the Jeweled Skull", "icons/magic/death/projectile-skull-fire-green.webp", { recharge: "release" })],
+    label: "A gem is free again",
+    instruction: "<p>The Jeweled Skull lets one trapped soul go: the creature can be raised again, a gem of the skull is free for the next one. No check.</p>",
+  },
+  {
+    name: "Catch a Wail", img: WAIL_IMG, kind: "rekindle", noCheck: true, next: WAIL_OPTION,
+    requires: [socketOf("spent", "Select the Spent Wail", WAIL_IMG, { recharge: "wail" })],
+    label: "The trophy holds a wail again",
+    instruction: "<p>A spent Wail in a Bottle catches the last wail of a dead banshee next to you (in the crafting window, or right-click the banshee). No check.</p>",
   },
 ];
 

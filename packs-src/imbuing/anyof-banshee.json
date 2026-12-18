@@ -1,0 +1,55 @@
+{
+  "_id": "bim6d8864ef8b68e",
+  "_key": "!items!bim6d8864ef8b68e",
+  "name": "A dead banshee next to you",
+  "type": "loot",
+  "img": "icons/magic/death/skull-horned-worn-fire-blue.webp",
+  "folder": "bim0953f17c2b9fc",
+  "sort": 1100,
+  "system": {
+    "description": {
+      "value": "<p>A dead banshee next to you: the trophy catches its last wail.</p>",
+      "chat": ""
+    },
+    "identifier": "a-dead-banshee-next-to-you",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarities": [],
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "AnyOf",
+      "anyOf": {
+        "macro": "return /banshee/i.test(token?.name ?? actor?.name ?? \"\") && (actor?.system?.attributes?.hp?.value ?? 1) <= 0;",
+        "target": "actors"
+      }
+    }
+  }
+}

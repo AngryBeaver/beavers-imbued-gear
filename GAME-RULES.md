@@ -277,6 +277,163 @@ One essence in ten is a **stray** one: any essence of its level, something a for
 For example: a Troll Renewal and Constitution, a Fire Elemental Fire Ward and Fire, an Ochre Jelly Lightning Ward and
 Acid, an Adult Red Dragon Strength, Fire Ward and Fire, a Wolf Swiftness, a Bandit Humanoid Bane.
 
+## Trophies
+
+The trophies of Beaver's Looting (Take Trophies, 111 of them) go into sockets too. A trophy is **unique**: one per item,
+never melded. It fits the kind of item of its row (a weapon, armor or a shield, or worn gear). It goes in with the same
+recipes as an essence (Imbue Weapon, Armor, Gear; drag it onto a socket) and comes out with Unsocket.
+
+**What a trophy is worth** (decided 2026-12-18): a trophy drops on every passed Take Trophies check, so it is worth
+what Beaver's Looting sells it for (its price follows the CR, doubled for legendary monsters). That price sets its
+level the way an essence's price does (I up to 100 gp, II up to 300 gp, III up to 900 gp …), and with the level its
+rarity, the socket it fits (I–II faint, III–V strong, VI and up mythic) and the DC of imbuing it.
+
+**What a trophy does** is its own, never what an essence does, and about its level: cantrips at will; a fixed spell
+once a day of at most the trophy's level (a level I trophy a 1st-level spell, a level II trophy a 2nd-level spell …);
+breaths, gazes and blows once a day; a defense as a **reaction once a day** against one hit. The powers are
+**activities** on the item with their uses (they leave with the trophy). What needs the GM's ruling stays a sentence
+(the last column). A trigger such as "on a hit" or "on a critical hit" is the player's: use the activity then.
+
+**One-use trophies** stay in their socket when used up: their power is spent, the trophy **dim** (also when taken out
+and put back). They are rekindled: the Angel Tear with **Rekindle Trophy** (a diamond worth 500 gp and a Radiant
+Essence III or higher), the Phoenix Feather the same (a Fire Essence V or higher), the Jeweled Skull with **Release a
+Soul** (a gem is free again), the Wail in a Bottle with **Catch a Wail** next to a dead banshee (right-click it).
+
+<!-- trophies:start -->
+<details><summary><b>Weapons</b> (27)</summary>
+
+| Trophy | Monster (CR) | Level | Rarity | Socket | In a socket | The GM rules |
+|---|---|---|---|---|---|---|
+| Basilisk Eye | basilisk (3) | I | common | faint | Petrifying Gaze once a day after a critical hit: the target makes a Constitution save (DC 11). |  |
+| Cave Fisher Filament | cave fisher (3) | I | common | faint | Tether once a day on a thrown or ranged hit: Strength save (DC 11). |  |
+| Grell Beak | grell (3) | I | common | faint | Grell Poison once a day on a hit: Constitution save (DC 11). |  |
+| Griffon Feather | griffon (2) | I | common | faint | Fletching: the long range of this weapon is 30 feet longer. |  |
+| Horror Hook | hook horror (3) | I | common | faint | Hook once a day on a hit: you pull the target 10 feet toward you (Large or smaller). |  |
+| Manticore Tail Spike | manticore (3) | I | common | faint | Spike Volley once a day: three ranged attacks (100 feet) as one action, 1d6 piercing each. |  |
+| Mimic Adhesive | mimic (2) | I | common | faint | Sticky once a day on a hit: Strength save (DC 11). | You can't drop this weapon unwillingly. |
+| Paralytic Tentacle | carrion crawler (2) | I | common | faint | Paralytic Tentacle once a day on a hit: Constitution save (DC 11). |  |
+| Peryton Feather | peryton (2) | I | common | faint | Dive once a day: a ranged hit after you moved 20 feet in a straight line deals 2d6 extra piercing damage. |  |
+| Redcap's Cap | redcap (3) | I | common | faint | Bloodthirsty once a day: after a hit, make one more attack with this weapon. |  |
+| Rust Monster Antenna | rust monster (1/2) | I | common | faint | Corrode once a day on a hit: the target's nonmagical metal armor or shield gets −1 AC until it is mended. |  |
+| Stirge Proboscis | stirge (1/8) | I | common | faint | Blood Drain once a day on a hit: you regain 1d4 hit points. |  |
+| Winter Wolf Frost Fang | winter wolf (3) | I | common | faint | Frozen Ground once a day on a hit: Strength save (DC 11). |  |
+| Yeti Claw | yeti (3) | I | common | faint | Chilling Gaze once a day: a creature within 30 feet makes a Constitution save (DC 11), 2d6 cold damage. |  |
+| Annis Iron Claw | annis hag (6) | II | uncommon | faint | Crushing Hug once a day on a hit: Strength save (DC 13), 2d10 bludgeoning damage. |  |
+| Burrower Mandible | umber hulk (5) | II | uncommon | faint | Confusing Gaze once a day: a creature within 30 feet that sees you makes a Wisdom save (DC 13). |  |
+| Kyuss Worm | spawn of kyuss (5) | II | uncommon | faint | Kyuss Worm once a day on a hit: Constitution save (DC 13). |  |
+| Salamander Fire Gland | salamander (5) | II | uncommon | faint | Ignite once a day on a hit: the target burns, 2d6 fire damage at the start of each of its turns until it puts the fire out (an action). |  |
+| Wyvern Stinger | wyvern (6) | II | uncommon | faint | Wyvern Venom once a day on a hit: Constitution save (DC 13), 3d6 poison damage, half on a success. |  |
+| Death Kiss Tentacle | death kiss (10) | III | uncommon | strong | Its reach is at least 10 feet. Blood Drain once a day on a hit: 2d6 extra lightning damage, you regain half of it. |  |
+| Frost Gland | frost salamander (9) | III | uncommon | strong | Frost Bite once a day on a hit: 2d6 extra cold damage, and the target's speed is halved until the start of your next turn. |  |
+| Golem Rune Stone | stone golem (10) | III | uncommon | strong | Slow once a day on a hit: the target makes a Wisdom save (DC 15). |  |
+| Treant Heartwood | treant (9) | III | uncommon | strong | Animate Tree once a day: a tree within 60 feet fights for you for 1 minute. |  |
+| Purple Worm Stinger | purple worm (15) | IV | rare | strong | Tail Sting once a day on a hit: Constitution save (DC 15), 8d6 poison damage, half on a success. |  |
+| Vampire Fang | vampire (13, legendary) | IV | rare | strong | Life Drain once a day on a hit: 4d6 extra necrotic damage, and you regain that many hit points. |  |
+| Hellfire Ember | death knight (17) | V | rare | strong | Hellfire Orb once a day: a 20-foot sphere within 120 feet, Dexterity save (DC 17), 5d6 fire and 5d6 necrotic damage, half on a success. |  |
+| Pit Fiend Horn | pit fiend (20, legendary) | VI | very rare | mythic | Immune to the frightened condition. Infernal Strike once a day on a hit: 6d6 extra fire damage, and the target can't regain hit points until the start of your next turn. |  |
+
+</details>
+
+<details><summary><b>Armor and shields</b> (21)</summary>
+
+| Trophy | Monster (CR) | Level | Rarity | Socket | In a socket | The GM rules |
+|---|---|---|---|---|---|---|
+| Cube Jelly | gelatinous cube (2) | I | common | faint | Slippery once a day: as a reaction you escape a grapple or being engulfed. |  |
+| Flail Snail Shell | flail snail (3) | I | common | faint | Antimagic Shell once a day: as a reaction, a spell that targets only you fails on a 5 or 6 on a d6. |  |
+| Gargoyle Heartstone | gargoyle (2) | I | common | faint | Stone Skin once a day: as a reaction you have resistance to the bludgeoning, piercing or slashing damage of one hit. |  |
+| Giant Strider Fire Plume | giant strider (1) | I | common | faint | Fire Shrug once a day: as a reaction the fire damage you take is reduced by 1d10. |  |
+| Imp Stinger | imp (1) | I | common | faint | Vanish once a day: as a reaction when you are hit you turn invisible until the start of your next turn. |  |
+| Lycanthrope Pelt | werewolf (3) | I | common | faint | Wolf Hide once a day: as a reaction you halve the bludgeoning, piercing or slashing damage of a nonmagical, nonsilvered weapon. |  |
+| Phase Silk | phase spider (3) | I | common | faint | Ethereal Jaunt once a day: as a bonus action you step into the Ethereal Plane until the start of your next turn. |  |
+| Shadow Mastiff Hide | shadow mastiff (2) | I | common | faint | Shadow Blend once a day: in dim light or darkness you become invisible as a bonus action, until you move or attack. |  |
+| Shimmering Hide | displacer beast (3) | I | common | faint | Displacement once a day: as a reaction a critical hit against you becomes a normal hit. |  |
+| Bulette Back Plate | bulette (5) | II | uncommon | faint | Deadly Leap once a day: you jump onto creatures, Dexterity save (DC 13), 3d6 bludgeoning damage. |  |
+| Cloaker Wing Membrane | cloaker (8) | II | uncommon | faint | Shadow Cloak once a day: as a reaction, attacks against you have disadvantage until your next turn. |  |
+| Shadow Tar | banderhobb (5) | II | uncommon | faint | Shadow Stealth once a day: in dim light or darkness you hide as a bonus action, with advantage. |  |
+| Brass Ember | efreeti (11) | III | uncommon | strong | Brass Skin once a day: as a reaction you halve the fire damage you take. Heat Metal once a day. |  |
+| Living Clay | clay golem (9) | III | uncommon | strong | Clay Body once a day: as a reaction you halve the acid damage you take. | Damage can't reduce your hit point maximum. |
+| Remorhaz Heat Plate | remorhaz (11) | III | uncommon | strong | Heated Body once a day for 1 minute: a creature that hits you with a melee attack takes 2d6 fire damage. |  |
+| Iron Golem Core | iron golem (16) | IV | rare | strong | Fire Absorption once a day: as a reaction, fire damage that hits you heals you instead. |  |
+| Shadow Scale | shadow dragon (13) | IV | rare | strong | Living Shadow once a day for 1 minute: in dim light or darkness you have resistance to all damage but force, psychic and radiant. |  |
+| Phylactery Shard | dracolich (17, legendary) | V | rare | strong | Advantage on death saving throws. Undeath once a day: as a reaction you drop to 1 hit point instead of 0. |  |
+| Balor Ember | balor (19, legendary) | VI | very rare | mythic | Fire Aura once a day for 1 minute: a creature that ends its turn within 5 feet of you takes 3d6 fire damage. |  |
+| Zaratan Shell Fragment | zaratan (22, legendary) | VI | very rare | mythic | Shell Defense at will: you withdraw into the shell (AC +5, advantage on Strength and Constitution saves, speed 0) until you come out as a bonus action. |  |
+| Tarrasque Scale | tarrasque (30, legendary) | VII | very rare | mythic | Reflective Carapace once a day: as a reaction, a spell that targets only you is reflected at its caster on a 6 on a d6. Frightful Presence once a day: creatures within 120 feet make a Wisdom save (DC 18). |  |
+
+</details>
+
+<details><summary><b>Worn gear</b> (63)</summary>
+
+| Trophy | Monster (CR) | Level | Rarity | Socket | In a socket | The GM rules |
+|---|---|---|---|---|---|---|
+| Babbling Tongue | gibbering mouther (2) | I | common | faint | Gibbering once a day: creatures within 10 feet that hear you make a Wisdom save (DC 11). |  |
+| Blink Dog Tuft | blink dog (1/4) | I | common | faint | Blink once a day: as a bonus action you teleport up to 10 feet to a space you can see. |  |
+| Captured Wisp Light | will-o'-wisp (2) | I | common | faint | Light and Dancing Lights at will. |  |
+| Cockatrice Beak | cockatrice (1/2) | I | common | faint | Stone Peck once a day: a creature you touch makes a Constitution save (DC 11). |  |
+| Couatl Rainbow Feather | couatl (4) | I | common | faint | Truthful Mind once a day: as a reaction you have advantage on a save against being charmed. |  |
+| Cranium Rat Brain | cranium rat (0) | I | common | faint | Telepathy 30 feet. |  |
+| Darkness Sac | darkmantle (1/2) | I | common | faint | Darkness Aura once a day: magical darkness 10 feet around you until the start of your next turn. |  |
+| Devourer Brain | intellect devourer (2) | I | common | faint | Devour Intellect once a day: a creature within 10 feet makes an Intelligence save (DC 11), 2d10 psychic damage. |  |
+| Doppelganger Skin | doppelganger (3) | I | common | faint | Disguise Self once a day. |  |
+| Dryad Blossom | dryad (1) | I | common | faint | Druidcraft three times a day. |  |
+| Ever-Burning Skull | flameskull (4) | I | common | faint | Light at will. Flame Bolt: when you score a critical hit, a fire bolt hits a random enemy within 30 feet of the target, 1d10 fire damage. |  |
+| Faerie Dragon Scale | faerie dragon (1) | I | common | faint | Euphoria Breath once a day: a 5-foot cone, Wisdom save (DC 11). |  |
+| Glow Gland | fire beetle (0) | I | common | faint | Light at will: the gland glows, you can cover it. |  |
+| Hag's Gnarled Finger | green hag (3) | I | common | faint | Bane once a day (save DC 11); Minor Illusion at will. |  |
+| Harpy Song Feather | harpy (1) | I | common | faint | Charm Person once a day (save DC 11). |  |
+| Hell Hound Tongue | hell hound (3) | I | common | faint | Fire Breath once a day: a 15-foot cone, Dexterity save (DC 11), 3d6 fire damage, half on a success. |  |
+| Meenlock Fear Gland | meenlock (2) | I | common | faint | Fear Aura once a day: creatures within 10 feet make a Wisdom save (DC 11). |  |
+| Nothic's Weeping Eye | nothic (2) | I | common | faint | Detect Magic once a day; advantage on Insight checks. |  |
+| Owlbear Feather | owlbear (3) | I | common | faint | Advantage on Athletics checks (the owlbear's hug). |  |
+| Pegasus Feather | pegasus (2) | I | common | faint | Feather Fall once a day. |  |
+| Sea Hag's Eye | sea hag (2) | I | common | faint | Horrific Glare once a day: a creature within 30 feet makes a Wisdom save (DC 11). |  |
+| Shrieker Cap | shrieker (0) | I | common | faint | Alarm once a day: the cap shrieks. |  |
+| Slaad Tadpole Tongue | slaad (1/8) | I | common | faint | Chaos Reroll once a day: when you roll a 1 on a d20 Test, reroll it. |  |
+| Wail in a Bottle | banshee (4) | I | common | faint | Wail once: creatures within 30 feet that hear it make a Constitution save (DC 11); then the wail is spent. <em>Catch a Wail: next to a dead banshee the trophy catches its last wail (right-click it).</em> |  |
+| Bodak Eye | bodak (6) | II | uncommon | faint | Death Gaze once a day: a creature within 30 feet that sees you makes a Constitution save (DC 13), 3d10 psychic damage. |  |
+| Catoblepas Eye | catoblepas (5) | II | uncommon | faint | Death Ray once a day: a creature within 30 feet makes a Constitution save (DC 13), 3d8 necrotic damage, half on a success. |  |
+| Corpse Flower Bloom | corpse flower (8) | II | uncommon | faint | Raise Corpse once a day: a humanoid corpse within 10 feet rises as a zombie that fights for you for 1 minute. |  |
+| Cyclops Eye | cyclops (6) | II | uncommon | faint | Augury once a day. |  |
+| Galvanic Heart | flesh golem (5) | II | uncommon | faint | Galvanic once a day: as a reaction, lightning damage that hits you heals half of it instead. |  |
+| Gazer Eye | gazer (6) | II | uncommon | faint | Eye Ray once a day: a creature within 60 feet makes a save (DC 13); the ray dazes, frightens, freezes (2d8 cold) or pushes 30 feet. |  |
+| Gorgon Breath Sac | gorgon (5) | II | uncommon | faint | Petrifying Breath once a day: a 30-foot cone, Constitution save (DC 13). |  |
+| Graystaff Splinter | bheur hag (7) | II | uncommon | faint | Levitate once a day. |  |
+| Hag's Heartstone | night hag (5) | II | uncommon | faint | See Invisibility once a day. | Magic can't put you to sleep. |
+| Hydra Blood | hydra (8) | II | uncommon | faint | Regrow once a day: as a reaction you drop to 1 hit point instead of 0 (a new head grows). |  |
+| Korred Hair | korred (7) | II | uncommon | faint | Entangling Hair once a day: a creature within 20 feet makes a Strength save (DC 13). |  |
+| Medusa's Serpent Lock | medusa (6) | II | uncommon | faint | Immune to the petrified condition. |  |
+| Memory Gel | oblex (5) | II | uncommon | faint | Eat Memories once a day: a creature you hit makes an Intelligence save (DC 13). |  |
+| Troll's Regrowing Hand | troll (5) | II | uncommon | faint | Regenerate once a day: as a bonus action you regain hit points equal to your Constitution score. |  |
+| Unicorn Horn | unicorn (5, legendary) | II | uncommon | faint | Lay on Hands once a day: you heal 2d8 hit points and end the poisoned condition. |  |
+| Unseen Essence | invisible stalker (6) | II | uncommon | faint | Invisibility once a day. |  |
+| Xorn Gizzard | xorn (5) | II | uncommon | faint | Treasure Sense: Locate Object once a day (precious metals and stones). |  |
+| Angel Tear | deva (10) | III | uncommon | strong | Raise Dead once, without the diamond: then the tear is dim. <em>Rekindle Trophy: a diamond worth 500 gp and a Radiant Essence III or higher.</em> |  |
+| Behir Lightning Gland | behir (11) | III | uncommon | strong | Lightning Breath once a day: a 20-foot line, Dexterity save (DC 15), 5d10 lightning damage, half on a success. |  |
+| Bottled Breeze | djinni (11) | III | uncommon | strong | Whirlwind once a day: a creature within 30 feet makes a Strength save (DC 15). |  |
+| Froghemoth Tongue | froghemoth (10) | III | uncommon | strong | Tongue once a day: a creature within 20 feet makes a Strength save (DC 15). |  |
+| Mind Tentacle | mind flayer (9) | III | uncommon | strong | Mind Blast once a day: a 30-foot cone, Intelligence save (DC 15), 3d8 psychic damage. |  |
+| Roc Feather | roc (11) | III | uncommon | strong | Fly once a day. |  |
+| Seasonal Blossom | eladrin (10) | III | uncommon | strong | Fey Step once a day: Misty Step. | With the season's rider: spring charms, summer burns, autumn calms, winter frightens. |
+| Aboleth Mucus | aboleth (10, legendary) | IV | rare | strong | Charm Monster once a day. | You can breathe water. |
+| Antimagic Eye | beholder (13, legendary) | IV | rare | strong | Antimagic Gaze once a day: creatures in a 30-foot cone make an Intelligence save (DC 15). |  |
+| Ki-rin Horn | ki-rin (12, legendary) | IV | rare | strong | Immune to the charmed condition. Lesser Restoration once a day. |  |
+| Rakshasa's Reversed Hand | rakshasa (13) | IV | rare | strong | Remove Curse once a day. Reversed Ward once a day: as a reaction you have advantage on a save against a spell. |  |
+| Sphinx Riddle Plume | sphinx (11, legendary) | IV | rare | strong | Divination once a day; advantage on Initiative. |  |
+| Elder Brain Fragment | elder brain (14, legendary) | V | rare | strong | Telepathy 1 mile. Mind Blast once a day: a 60-foot cone, Intelligence save (DC 17), 5d10 psychic damage, half on a success. |  |
+| Embalmed Heart | mummy (15, legendary) | V | rare | strong | Immune to the frightened condition. Dreadful Glare once a day: a creature within 60 feet you see makes a Wisdom save (DC 17). |  |
+| Jeweled Skull | demilich (18, legendary) | V | rare | strong | Trap Soul, four gems: a creature you kill has its soul trapped in a gem; it can't be raised until you release it. <em>Release a Soul: a gem is free again (the creature can be raised).</em> |  |
+| Phoenix Feather | phoenix (16, legendary) | V | rare | strong | Fiery Rebirth once: when you die you burst into flame (20 feet, Dexterity save DC 17, 4d10 fire) and come back at the next dawn with all your hit points; then the feather is ash. <em>Rekindle Trophy: a Fire Essence V or higher grows the feather back from its ash.</em> |  |
+| Archfiend Essence | archfiend (20, legendary) | VI | very rare | mythic | Infernal Gift once a day: you cast a spell you know of 6th level or lower without a spell slot. | Your fiendish patron is listening. |
+| Empyrean Ichor | empyrean (23, legendary) | VI | very rare | mythic | Bolster once a day: allies within 120 feet add 1d4 to their d20 Tests for 1 minute. |  |
+| Kraken Ink | kraken (23, legendary) | VI | very rare | mythic | Lightning Storm once a day: up to three creatures within 120 feet make a Dexterity save (DC 18), 4d10 lightning damage, half on a success. | You can breathe water. |
+| Leviathan Pearl | leviathan (20, legendary) | VI | very rare | mythic | Great Wave once a day: a 60-foot line of water, Dexterity save (DC 18), 8d10 bludgeoning damage, half on a success. | You can breathe water. |
+| Lich Dust | lich (21, legendary) | VI | very rare | mythic | Advantage on death saving throws. Undying three times a day: as a reaction (so once a round) you drop to 1 hit point instead of 0. | Immune to death spells: magic that kills outright (Power Word Kill, a Disintegrate that would kill) leaves you at 1 hit point. Lich's Hunger: while you have 1 hit point, the damage you deal with an attack heals you as much. |
+| Storm Pearl | elder tempest (23, legendary) | VI | very rare | mythic | Chain Lightning once a day. |  |
+
+</details>
+
+<!-- trophies:end -->
+
 ## How some essences work in play
 
 Spell Slot adds its slot after dnd5e

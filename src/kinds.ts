@@ -20,10 +20,12 @@
 
 import { FUSIONS, MAX_SOCKETS, essenceName, fits, kindOf, meldCount, worthOf } from "./catalogue.ts";
 import type { EssenceKind, Slot, Socket, Tier } from "./catalogue.ts";
-import { MODULE, essenceIcon, essenceOf, slotOf } from "./dnd5e.ts";
+import { MODULE, essenceIcon, essenceOf, pieceOf, slotOf, trophyOf } from "./dnd5e.ts";
 import {
-  addSocket, combine, freeSocketFor, imbue, restoreItem, socketsOf, uncombine, unimbue, unsocket, ununsocket, upgrade,
+  addSocket, combine, freeSocketFor, imbue, isSpent, rekindle, restoreItem, socketsOf, trophySocket, uncombine, unimbue, unrekindle, unsocket, ununsocket, upgrade,
 } from "./sockets.ts";
+import { trophyWorth } from "./trophies.ts";
+import type { Trophy } from "./trophies.ts";
 import { socketView } from "./pick.ts";
 import { maxSocketsOf } from "./worn.ts";
 
@@ -96,6 +98,20 @@ function essencesOf(actor: any) {
   return [...out.values()];
 }
 
+/** the trophies of an actor that go into sockets (src/trophies.ts), summed per trophy */
+function trophiesOf(actor: any) {
+  const out = new Map<string, { trophy: Trophy; items: any[]; qty: number }>();
+  for (const item of actor.items) {
+    const t = trophyOf(item);
+    if (!t) continue;
+    const entry = out.get(t.id) ?? { trophy: t, items: [], qty: 0 };
+    entry.items.push(item);
+    entry.qty += item.system?.quantity ?? 1;
+    out.set(t.id, entry);
+  }
+  return [...out.values()];
+}
+
 /** takes qty from the stacks of one essence: item uuid → qty */
 function fromStacks(items: any[], qty: number) {
   const out: { uuid: string; qty: number }[] = [];
@@ -109,9 +125,11 @@ function fromStacks(items: any[], qty: number) {
 }
 
 /** what the socket requirement asks for (data.want) */
-export type Want = "empty" | "filled" | "upgradable" | "item";
+export type Want = "empty" | "filled" | "upgradable" | "item" | "spent";
 
-function wanted(want: Want, s: Socket, fromTier?: string): boolean {
+/** spent: a one-use trophy whose power is spent and that this recipe rekindles (data.recharge: its recipe) */
+function wanted(want: Want, s: Socket, fromTier?: string, item?: any, recharge?: string): boolean {
+  if (want === "spent") return !!item && isSpent(item, s.essence) && (!recharge || pieceOf(s.essence)?.trophy?.recharge?.recipe === recharge);
   if (want === "empty") return !s.essence;
   if (want === "filled") return !!s.essence;
   if (want === "upgradable") return !s.essence && s.tier !== "mythic" && (!fromTier || s.tier === fromTier);
@@ -123,12 +141,20 @@ const NOTHING: Record<Want, string> = {
   filled: "no item with an imbued socket",
   upgradable: "no item with an empty socket to upgrade",
   item: "no weapon, armor or gear that can take another socket",
+  spent: "no spent trophy to rekindle",
 };
 
 /** what the requirement picked (crafting 5.3.0 hands it over as context): the item and its socket */
 function pickedSocket(context: any): { item: string; socket?: number; tier?: Tier } | undefined {
   const r = context?.requires?.find((i: Ingredient) => i.kind === ID("socket"));
   return r?.data?.item ? { item: r.data.item, socket: r.data.socket, tier: r.data.tier } : undefined;
+}
+
+/** the recharge of the trophy in the socket picked */
+async function rechargeOf(socket: ReturnType<typeof pickedSocket>) {
+  if (!socket || socket.socket === undefined) return undefined;
+  const item = await g().fromUuid(socket.item);
+  return pieceOf(socketsOf(item)?.[socket.socket]?.essence)?.trophy?.recharge;
 }
 
 /** the essence the cost picked */
@@ -159,7 +185,7 @@ export function registerKinds(api: any) {
           continue;
         }
         (sockets ?? []).forEach((s, index) => {
-          if (!focused(item, index) || !wanted(want, s, ing.data?.fromTier)) return;
+          if (!focused(item, index) || !wanted(want, s, ing.data?.fromTier, item, ing.data?.recharge)) return;
           out.push(candidate(ing, `${item.name} · socket ${index + 1} (${s.tier})`, item.img, { item: item.uuid, socket: index, tier: s.tier, want }));
         });
       }
@@ -177,7 +203,7 @@ export function registerKinds(api: any) {
         }
         const item = await g().fromUuid(ing.data.item);
         const s = item ? socketsOf(item)?.[ing.data!.socket] : undefined;
-        const ok = !!item && (ing.data?.want === "item" || (!!s && wanted(ing.data?.want ?? "empty", s)));
+        const ok = !!item && (ing.data?.want === "item" || (!!s && wanted(ing.data?.want ?? "empty", s, undefined, item, ing.data?.recharge)));
         out.push({ ok, have: ok ? 1 : 0, ...(ok ? {} : { reason: "the socket is not there any more" }) });
       }
       return out;
@@ -194,9 +220,13 @@ export function registerKinds(api: any) {
       const socket = pickedSocket(context);
       const slot: Slot | undefined = ing.data?.itemKind;
       const out: Ingredient[] = [];
+      // Rekindle Trophy: the essence the picked trophy asks for, of its level or higher
+      const need = ing.data?.rekindle ? await rechargeOf(socket) : undefined;
+      if (ing.data?.rekindle && !need?.essence) return { problem: `${ing.name}: choose a spent trophy first` };
       for (const e of essencesOf(actor)) {
+        if (need?.essence && (e.kind.id !== need.essence.kind || e.level < need.essence.level)) continue;
         if (slot && e.kind.slot !== slot) continue;
-        if (socket?.tier && !fits(socket.tier, worthOf(e.kind, e.level))) continue;
+        if (socket?.tier && !need && !fits(socket.tier, worthOf(e.kind, e.level))) continue;
         const chosen = focus?.essence ? e.items.find((i) => i.uuid === focus!.essence) : e.items[0];
         if (!chosen) continue;
         out.push({
@@ -204,17 +234,33 @@ export function registerKinds(api: any) {
           data: { ...ing.data, essence: chosen.uuid, have: e.qty },
         });
       }
+      // a trophy: one per item (decided 2026-12-18), the item picked holds none yet
+      const item = socket?.item ? await g().fromUuid(socket.item) : undefined;
+      if (!ing.data?.rekindle && !(item && trophySocket(socketsOf(item) ?? []) >= 0)) {
+        for (const t of trophiesOf(actor)) {
+          if (slot && t.trophy.slot !== slot) continue;
+          if (socket?.tier && !fits(socket.tier, trophyWorth(t.trophy))) continue;
+          const chosen = focus?.essence ? t.items.find((i) => i.uuid === focus!.essence) : t.items[0];
+          if (!chosen) continue;
+          out.push({ kind: ing.kind, ref: `trophy:${t.trophy.id}`, qty: ing.qty, name: t.trophy.name, img: chosen.img, data: { ...ing.data, essence: chosen.uuid, have: t.qty, trophy: t.trophy.id } });
+        }
+      }
       out.sort((a, b) => a.name.localeCompare(b.name));
+      if (need?.essence) return resolved(out, `${ing.name}: no ${kindOf(need.essence.kind)?.name ?? need.essence.kind} essence of level ${need.essence.level} or higher`);
       const where = socket?.tier ? ` that fits a ${socket.tier} socket` : "";
       return resolved(out, `${ing.name}: no ${slot ?? ""} essence${where}`.replace("  ", " "));
     },
     async evaluate(ings: Ingredient[], actorUuid: string) {
-      const stacks = essencesOf(await actorOf(actorUuid));
+      const actor = await actorOf(actorUuid);
+      const stacks = essencesOf(actor);
+      const trophies = trophiesOf(actor);
       return ings.map((ing) => {
-        // not picked yet (the recipe list, an open choice): the essences of the item kind there are
+        // not picked yet (the recipe list, an open choice): the essences (and trophies) of the item kind there are
+        const fitsKind = (slot: Slot) => !ing.data?.itemKind || slot === ing.data.itemKind;
         const have = ing.data?.essence
-          ? stacks.find((e) => `${e.kind.id}:${e.level}` === ing.ref)?.qty ?? 0
-          : stacks.filter((e) => !ing.data?.itemKind || e.kind.slot === ing.data.itemKind).reduce((sum, e) => sum + e.qty, 0);
+          ? (ing.data?.trophy ? trophies.find((t) => t.trophy.id === ing.data!.trophy)?.qty : stacks.find((e) => `${e.kind.id}:${e.level}` === ing.ref)?.qty) ?? 0
+          : stacks.filter((e) => fitsKind(e.kind.slot)).reduce((sum, e) => sum + e.qty, 0)
+            + (ing.data?.rekindle ? 0 : trophies.filter((t) => fitsKind(t.trophy.slot)).reduce((sum, t) => sum + t.qty, 0));
         return { ok: have >= ing.qty, have };
       });
     },
@@ -242,10 +288,9 @@ export function registerKinds(api: any) {
       const socket = pickedSocket(context);
       if (!socket) return waiting(ing, preview, "the item and the socket");
       const item = await g().fromUuid(socket.item);
-      const filled = socketsOf(item)?.[socket.socket!]?.essence;
-      const kind = filled ? kindOf(filled.kind) : undefined;
-      if (!kind) return waiting(ing, preview, "an imbued socket");
-      return { ingredients: [{ ...ing, ref: socket.item, name: essenceName(kind, filled!.level), img: essenceIcon(kind, filled!.level),
+      const piece = pieceOf(socketsOf(item)?.[socket.socket!]?.essence);
+      if (!piece) return waiting(ing, preview, "an imbued socket");
+      return { ingredients: [{ ...ing, ref: socket.item, name: piece.name, img: piece.img,
         data: { ...ing.data, item: socket.item, socket: socket.socket } }] };
     },
     apply: each((e) => unsocket(e.data!.item, e.data!.socket, !!e.data!.breaks)),
@@ -279,6 +324,26 @@ export function registerKinds(api: any) {
     },
     apply: each((e) => addSocket(e.data!.item, !!e.data!.breaks)),
     revert: each((e) => restoreItem(e.undo)),
+  });
+
+  // result: a spent one-use trophy shines again (Rekindle Trophy, Release a Soul, Catch a Wail); a Rekindle Trophy
+  // takes the essence picked as its cost
+  api.registerKind({
+    id: ID("rekindle"),
+    async resolve(ing: Ingredient, _actor: string, preview: boolean, _section: string, context: any) {
+      const socket = pickedSocket(context);
+      if (!socket) return waiting(ing, preview, "the spent trophy");
+      const item = await g().fromUuid(socket.item);
+      const piece = pieceOf(socketsOf(item)?.[socket.socket!]?.essence);
+      if (!piece?.trophy) return waiting(ing, preview, "the spent trophy");
+      const essence = ing.data?.withEssence ? pickedEssence(context) : undefined;
+      if (ing.data?.withEssence && !essence) return waiting(ing, preview, "the essence");
+      const restores = piece.trophy.recharge?.restores;
+      return { ingredients: [{ ...ing, ref: socket.item, name: `${piece.name} shines again${restores ? ` (${restores} use)` : ""}`, img: piece.img,
+        data: { ...ing.data, item: socket.item, socket: socket.socket, restores, essence: essence?.data?.essence } }] };
+    },
+    apply: each((e) => rekindle(e.data!.item, e.data!.socket, e.data!.restores, e.data!.essence)),
+    revert: each((e) => unrekindle(e.undo)),
   });
 
   // cost of Meld / Fuse (decided 2026-12-15, the user: "a cost that I can not pay"): the essences that go in, picked
