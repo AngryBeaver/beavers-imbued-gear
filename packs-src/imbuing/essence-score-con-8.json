@@ -1,0 +1,49 @@
+{
+  "_id": "bim6aad51f4b7f07",
+  "_key": "!items!bim6aad51f4b7f07",
+  "folder": "bimd420dd34a1be5",
+  "sort": 9608,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Constitution Score Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/score-con-8.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your Constitution score is at least 27.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 194400,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "constitution-score-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "score-con",
+        "level": 8
+      }
+    }
+  }
+}

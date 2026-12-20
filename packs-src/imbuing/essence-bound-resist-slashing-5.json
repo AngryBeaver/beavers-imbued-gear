@@ -1,0 +1,49 @@
+{
+  "_id": "bimedfd6dfe93422",
+  "_key": "!items!bimedfd6dfe93422",
+  "folder": "bimd420dd34a1be5",
+  "sort": 11205,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Bound Slashing Resistance Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bound-resist-slashing-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have resistance to slashing damage.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 8100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "bound-slashing-resistance-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bound-resist-slashing",
+        "level": 5
+      }
+    }
+  }
+}

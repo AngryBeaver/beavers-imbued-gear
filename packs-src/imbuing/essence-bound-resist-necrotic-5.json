@@ -1,0 +1,49 @@
+{
+  "_id": "bim743c739d95f88",
+  "_key": "!items!bim743c739d95f88",
+  "folder": "bimd420dd34a1be5",
+  "sort": 10705,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Bound Necrotic Resistance Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bound-resist-necrotic-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have resistance to necrotic damage.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 8100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "bound-necrotic-resistance-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bound-resist-necrotic",
+        "level": 5
+      }
+    }
+  }
+}

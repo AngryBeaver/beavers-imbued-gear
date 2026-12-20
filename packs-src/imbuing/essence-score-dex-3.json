@@ -1,0 +1,49 @@
+{
+  "_id": "bim5b4f01d085497",
+  "_key": "!items!bim5b4f01d085497",
+  "folder": "bimd420dd34a1be5",
+  "sort": 9503,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Dexterity Score Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/score-dex-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your Dexterity score is at least 19.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 780,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "dexterity-score-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "score-dex",
+        "level": 3
+      }
+    }
+  }
+}

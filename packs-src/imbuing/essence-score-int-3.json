@@ -1,0 +1,49 @@
+{
+  "_id": "bimbf6b8974d86a9",
+  "_key": "!items!bimbf6b8974d86a9",
+  "folder": "bimd420dd34a1be5",
+  "sort": 9703,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Intelligence Score Essence III",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/score-int-3.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your Intelligence score is at least 19.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 780,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "uncommon"
+    ],
+    "identifier": "intelligence-score-essence-iii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "score-int",
+        "level": 3
+      }
+    }
+  }
+}

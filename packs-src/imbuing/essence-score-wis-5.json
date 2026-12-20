@@ -1,0 +1,49 @@
+{
+  "_id": "bim47c61b031f275",
+  "_key": "!items!bim47c61b031f275",
+  "folder": "bimd420dd34a1be5",
+  "sort": 9805,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Wisdom Score Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/score-wis-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your Wisdom score is at least 22.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 7200,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "wisdom-score-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "score-wis",
+        "level": 5
+      }
+    }
+  }
+}

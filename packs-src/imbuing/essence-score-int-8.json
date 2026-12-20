@@ -1,0 +1,49 @@
+{
+  "_id": "bim0cac644db5f2e",
+  "_key": "!items!bim0cac644db5f2e",
+  "folder": "bimd420dd34a1be5",
+  "sort": 9708,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Intelligence Score Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/score-int-8.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your Intelligence score is at least 27.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 194400,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "intelligence-score-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "score-int",
+        "level": 8
+      }
+    }
+  }
+}

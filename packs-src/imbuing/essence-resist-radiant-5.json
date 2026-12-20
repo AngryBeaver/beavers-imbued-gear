@@ -1,0 +1,49 @@
+{
+  "_id": "bim203599248236c",
+  "_key": "!items!bim203599248236c",
+  "folder": "bim879ca0ff7e143",
+  "sort": 5405,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Radiant Resistance Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/resist-radiant-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have resistance to radiant damage.</p><p><em>Fits armor and shields; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 7100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "radiant-resistance-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "resist-radiant",
+        "level": 5
+      }
+    }
+  }
+}

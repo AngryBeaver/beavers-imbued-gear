@@ -1,0 +1,49 @@
+{
+  "_id": "bimbe945d59db511",
+  "_key": "!items!bimbe945d59db511",
+  "folder": "bimd420dd34a1be5",
+  "sort": 9407,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Strength Score Essence VII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/score-str-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your Strength score is at least 25.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 64800,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "strength-score-essence-vii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "score-str",
+        "level": 7
+      }
+    }
+  }
+}

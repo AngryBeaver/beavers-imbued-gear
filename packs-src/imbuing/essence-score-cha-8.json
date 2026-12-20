@@ -1,0 +1,49 @@
+{
+  "_id": "bim21ffde18962dc",
+  "_key": "!items!bim21ffde18962dc",
+  "folder": "bimd420dd34a1be5",
+  "sort": 9908,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Charisma Score Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/score-cha-8.webp",
+  "system": {
+    "description": {
+      "value": "<p>Your Charisma score is at least 27.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 194400,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "charisma-score-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "score-cha",
+        "level": 8
+      }
+    }
+  }
+}
