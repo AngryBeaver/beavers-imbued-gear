@@ -62,9 +62,15 @@ const OTHER: Record<string, Palette> = {
 
 export function colorOf(kind: EssenceKind): Palette {
   const id = kind.id;
+  // Deflection is Warding for worn gear: the same colour, the ring mark tells them apart
+  if (id === "deflection") return OTHER.warding;
   if (OTHER[id]) return OTHER[id];
   if (DAMAGE[id]) return DAMAGE[id];
   if (id.startsWith("ward-")) return DAMAGE[id.slice(5)] ?? "#888888";
+  // 1.3.0: a resistance in the colour of its type, an ability score in its ability's
+  if (id.startsWith("resist-")) return DAMAGE[id.slice(7)] ?? "#888888";
+  if (id.startsWith("bound-resist-")) return DAMAGE[id.slice(13)] ?? "#888888";
+  if (id.startsWith("score-")) return ABILITY[id.slice(6)] ?? "#888888";
   if (id.startsWith("bane-")) return OTHER.bane;
   if (id.startsWith("ability-")) return ABILITY[id.slice(8)] ?? "#888888";
   if (id.startsWith("skill-")) return ABILITY[SKILL_ABILITY[id.slice(6)]] ?? "#888888";

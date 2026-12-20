@@ -9,7 +9,7 @@
 
 Make loot exciting again. Every weapon, armor and ring your party finds can come with up to 6 sockets: faint, strong
 or mythic. Fill them with essences: +2d6 fire damage, +2 to hit, a fire ward, darkvision, Blur, an extra spell slot …
-498 essences over 8 levels, melded from common to legendary. Your gear grows with your character: the plain longsword
+563 essences over 8 levels, melded from common to legendary. Your gear grows with your character: the plain longsword
 from level 1 can become your legendary blade at level 17.
 
 ![A Fighter's gear with sockets](pictures/inventory.png)
@@ -89,7 +89,9 @@ listed are only those that fit the socket; the **result** is the item with the e
 ## Meld and fuse
 
 Three essences of a level meld into one of the next, ten bonus essences into the next bonus. Fusing makes one that
-does both: one Might (to hit) and two Edge (damage) become Honed.
+does both: one Might (to hit) and two Edge (damage) become Honed. Some essences branch: three Fire Ward IV meld into a
+Fire Resistance instead, three Strength II into a Strength Score; Resolve binds armor magic to worn gear (Warding →
+Deflection, a ring's Armor Class).
 
 ![Meld Essences](pictures/crafting-meld.png)
 ![Fuse Essences](pictures/crafting-fuse.png)
@@ -106,11 +108,11 @@ It opens the crafting window with the forge filled in: choose the item and start
 
 ![Add Socket at the forge](pictures/forge-window.png)
 
-## 498 essences
+## 563 essences
 
-Extra damage of every type, Bane against every creature type, to hit and damage, Armor Class, wards against every
+Extra damage of every type, Bane against every creature type, to hit and damage, Armor Class, wards and resistance against every
 damage type, Blur, saving throws, spell attack and DC, hit points, regeneration, speed, swimming, climbing,
-initiative, every skill and ability, spell slots, darkvision up to truesight. The full list: [GAME-RULES.md](GAME-RULES.md#all-essences).
+initiative, every skill and ability, ability scores (Belt of Giant Strength), Armor Class from a ring or cloak, spell slots, darkvision up to truesight. The full list: [GAME-RULES.md](GAME-RULES.md#all-essences).
 
 ![The essences in the compendium](pictures/essences-compendium.png)
 

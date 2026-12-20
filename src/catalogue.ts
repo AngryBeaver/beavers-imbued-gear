@@ -224,6 +224,9 @@ const BLINDSIGHT = [0, 0, 0, 5, 10, 15, 20, 30, 60];
 const TRUESIGHT = [0, 0, 0, 0, 0, 10, 20, 30, 60];
 /** Renewal: temporary hit points at I–IV, regeneration at V–VIII (Ring of Regeneration very rare) */
 const RENEWAL = [0, 1, 2, 3, 4, 1, 2, 3, 5];
+/** an ability score at least, III–VIII (1.3.0): Gauntlets of Ogre Power 19 uncommon, Belt of Hill Giant Strength 21
+ *  rare, Frost / Stone 23 and Fire 25 very rare, Cloud 27 legendary */
+const SCORE = [0, 0, 0, 19, 21, 22, 23, 25, 27];
 
 export const CREATURE_TYPES: Record<string, string> = {
   aberration: "Aberration", beast: "Beast", celestial: "Celestial", construct: "Construct", dragon: "Dragon",
@@ -281,6 +284,12 @@ function buildKinds(): EssenceKind[] {
       (l) => `${d.name} damage you take is reduced by ${WARD[l]}.`,
       (l) => [{ on: "actor", key: `system.traits.dm.amount.${type}`, type: "add", value: `-${WARD[l]}` }]));
   }
+  // 1.3.0: resistance, one level (V, worth 81): a branch of melding three Ward IV (BRANCHES); Armor of Resistance rare
+  for (const [type, d] of Object.entries(DAMAGE_TYPES)) {
+    kinds.push(scaling(`resist-${type}`, `${d.name} Resistance`, "armor", d.img, [5],
+      () => `You have resistance to ${type} damage.`,
+      () => [{ on: "actor", key: "system.traits.dr.value", type: "add", value: type }]));
+  }
   kinds.push(scaling("blur", "Blur", "armor", "icons/magic/air/air-smoke-casting.webp", ALL,
     (l) => `A hit against you misses on a ${BLUR[l]} % chance.`, undefined, "blur"));
   // worth × 3 (2026-12-13): +2 against ranged stays below Warding +1 against everything
@@ -326,6 +335,22 @@ function buildKinds(): EssenceKind[] {
       (l) => `${name} checks, and so every skill of ${name}, ${sign(ABILITY[l])}.`,
       (l) => [{ on: "actor", key: `system.abilities.${id}.check.roll.bonus`, type: "add", value: `+${ABILITY[l]}` }]));
   }
+  // 1.3.0: an ability score at least, III–VIII: a branch of melding three of the ability's checks II (BRANCHES)
+  for (const [id, name] of Object.entries(ABILITIES)) {
+    kinds.push(scaling(`score-${id}`, `${name} Score`, "gear", "icons/sundries/books/book-symbol-canterbury-cross.webp", range(3, 8),
+      (l) => `Your ${name} score is at least ${SCORE[l]}.`,
+      (l) => [{ on: "actor", key: `system.abilities.${id}.value`, type: "upgrade", value: SCORE[l] }]));
+  }
+  // 1.3.0: Resolve binds armor magic to the body (FUSIONS): Warding + Resolve of the same bonus → Deflection (Ring and
+  // Cloak of Protection, Bracers of Defense); worth what goes in
+  kinds.push(capped("deflection", "Deflection", "gear", "icons/magic/defensive/shield-barrier-deflect-gold.webp", "Armor Class",
+    (n) => [{ on: "actor", key: "system.attributes.ac.bonus", type: "add", value: `+${n}` }], { 1: 6, 2: 60, 3: 600 }));
+  // Resistance + Resolve +1 → the same resistance in worn gear (Ring of Resistance), worth 81: the top of level V's prices
+  for (const [type, d] of Object.entries(DAMAGE_TYPES)) {
+    kinds.push(scaling(`bound-resist-${type}`, `Bound ${d.name} Resistance`, "gear", d.img, [5],
+      () => `You have resistance to ${type} damage.`,
+      () => [{ on: "actor", key: "system.traits.dr.value", type: "add", value: type }]));
+  }
   // levels 1–8 are spell levels 1–8 (a 9th would need a 9th orb); the slot is added after dnd5e computed the slots
   kinds.push(scaling("spellslot", "Spell Slot", "gear", "icons/magic/symbols/rune-sigil-black-pink.webp", ALL,
     (l) => `You have one extra spell slot of level ${l}. A new slot starts expended and returns on a long rest.`,
@@ -356,7 +381,8 @@ function damagePart(formula: string, type: string) {
 function pricePositionOf(kind: EssenceKind): number | undefined {
   if (kind.ladder !== "scaling" || kind.worthFactor !== undefined) return undefined;
   const id = kind.id;
-  if (["blur", "spellslot", "force", "radiant"].includes(id)) return undefined;
+  // a bound resistance costs what is fused into it and more: the top of its band (1.3.0)
+  if (["blur", "spellslot", "force", "radiant"].includes(id) || id.startsWith("bound-resist-")) return undefined;
   if (id === "vitality" || id.startsWith("skill-")) return 0.5;
   // decided 2026-12-15: Ward I reduces by 2 and costs 75 gp; the higher levels follow a little cheaper too
   if (id.startsWith("ward-")) return 0.75;
@@ -506,8 +532,38 @@ export function rollSockets(chances: SocketChances, level: number, random: () =>
   });
 }
 
-/** capped essences of the same step that fuse into one that does both: [kind, how many][] → kind (worth at least what goes in) */
-export const FUSIONS: { from: [string, number][]; to: string }[] = [
-  { from: [["might", 1], ["edge", 2]], to: "honed" },
-  { from: [["spellstrike", 1], ["spellbind", 1]], to: "focus" },
+/** an essence of a kind and level, how many */
+export interface EssencePart { kind: string; level: number; qty: number }
+
+/**
+ * Fuse Essences: essences of different kinds that become one (worth at least what goes in, checked by tools/generate.ts).
+ * The first part is what the crafter picks; it is in one fusion only. 1.3.0: Resolve binds armor magic to the body
+ * (Deflection, Bound Resistance), so a fusion may also take parts of other levels than its result.
+ */
+export interface Fusion { from: EssencePart[]; to: { kind: string; level: number } }
+
+/** capped essences of the same step that fuse into one that does both: [kind, how many][] → kind, for +1, +2, +3 */
+const sameStep = (to: string, from: [string, number][]): Fusion[] =>
+  CAPPED.map((level) => ({ from: from.map(([kind, qty]) => ({ kind, level, qty })), to: { kind: to, level } }));
+
+export const FUSIONS: Fusion[] = [
+  ...sameStep("honed", [["might", 1], ["edge", 2]]),
+  ...sameStep("focus", [["spellstrike", 1], ["spellbind", 1]]),
+  ...sameStep("deflection", [["warding", 1], ["resolve", 1]]),
+  ...Object.keys(DAMAGE_TYPES).map((t) => ({
+    from: [{ kind: `resist-${t}`, level: 5, qty: 1 }, { kind: "resolve", level: 1, qty: 1 }], to: { kind: `bound-resist-${t}`, level: 5 },
+  })),
+];
+
+/** the id of a fusion or branch: its result */
+export const stepKey = (to: { kind: string; level: number }) => `${to.kind}:${to.level}`;
+
+/**
+ * Meld Essences, a branch (1.3.0): three of a level become another kind instead of the next level of their own (three
+ * Fire Ward IV: a Fire Ward V, or a Fire Resistance; three Strength II: a Strength III, or a Strength Score III).
+ */
+export interface Branch { from: EssencePart; to: { kind: string; level: number } }
+export const BRANCHES: Branch[] = [
+  ...Object.keys(DAMAGE_TYPES).map((t) => ({ from: { kind: `ward-${t}`, level: 4, qty: 3 }, to: { kind: `resist-${t}`, level: 5 } })),
+  ...Object.keys(ABILITIES).map((a) => ({ from: { kind: `ability-${a}`, level: 2, qty: 3 }, to: { kind: `score-${a}`, level: 3 } })),
 ];

@@ -82,6 +82,7 @@ The bonus essences (+1 / +2 / +3) by their level and worth (Missile Ward: +1 …
 | Might (to hit) | II · 3 | IV · 22 | VI · 220 |
 | Honed (one Might + two Edge) | III · 5 | V · 42 | VII · 420 |
 | Focus, Warding | III · 4 | V · 40 | VII · 400 |
+| Deflection (Warding + Resolve, worn gear) | III · 6 | V · 60 | VII · 600 |
 
 **Prices.** Each level has its own price band, so the price tells the level. Inside its band an essence sits by how
 strong it is for its level: Blur, Spell Slot, Force and Radiant at the top; skills and Vitality cheapest. Three melded
@@ -95,11 +96,11 @@ A step over several levels takes at least 3 essences per level (10 Might II → 
 
 | Essences | Place in the band | I | II | III |
 |---|---|---|---|---|
-| Blur, Spell Slot, Force, Radiant | top | 100 | 300 | 900 |
-| other damage, elemental wards, Renewal, Swiftness, Alertness, Spell Ward, the senses | 80 % | 80 | 260 | 780 |
+| Blur, Spell Slot, Force, Radiant, Bound Resistance | top | 100 | 300 | 900 |
+| other damage, elemental wards, Resistance, Ability Scores, Renewal, Swiftness, Alertness, Spell Ward, the senses | 80 % | 80 | 260 | 780 |
 | Poison (damage), Banes, Abilities, Swimming, Climbing, Darkvision | 60 % | 60 | 220 | 660 |
 | Skills, Vitality | 50 % | 50 | 200 | 600 |
-| the bonus essences (+1 / +2 / +3) and Missile Ward | 100 gp per worth, like the DMG's +N items | | | |
+| the bonus essences (+1 / +2 / +3, Deflection) and Missile Ward | 100 gp per worth, like the DMG's +N items | | | |
 
 - An imbued item's rarity follows the worth of its essences, its price adds their prices.
 - **Magic:** an item counts as magical (past resistance to nonmagical attacks) once what is imbued in it reaches
@@ -116,8 +117,8 @@ In the compendium "Imbuing" (folder "Beaver's Imbued Gear").
 | Unsocket | choose an essence: it comes out, the socket stays empty | none | — (1%, a d100 in chat: the item breaks, every essence in it comes back) |
 | Upgrade Socket | **at a forge**: an empty socket one tier up (200 / 2000 gp) | the tool that fits the item, DC 15 / 20 | half the price is lost |
 | Add Socket | **at a forge**: a new faint socket (100 gp, at most 6); 1% (a d100 in chat, only after the check passed): the item breaks, every essence in it comes back | the tool, DC 12 + 3 per socket the item has | half the price is lost |
-| Meld Essences | 3 of a level → 1 of the next; 10 of a bonus → the next bonus (+1 → +2 → +3; Might +1 seven, Honed +1 eight) | Alchemist's Supplies or Arcana, DC 5 + 2 × the level of the result | nothing is lost |
-| Fuse Essences | one Might + two Edge → Honed, Spellstrike + Spellbind → Focus, of the same bonus | the same | nothing is lost |
+| Meld Essences | 3 of a level → 1 of the next; 10 of a bonus → the next bonus (+1 → +2 → +3; Might +1 seven, Honed +1 eight); or a branch: 3 Ward IV → that Resistance, 3 of an ability's checks II → that ability's Score III | Alchemist's Supplies or Arcana, DC 5 + 2 × the level of the result | nothing is lost |
+| Fuse Essences | one Might + two Edge → Honed, Spellstrike + Spellbind → Focus, Warding + Resolve → Deflection, of the same bonus; a Resistance + Resolve +1 → its Bound Resistance (worn gear) | the same | nothing is lost |
 
 ### The forge
 
@@ -174,7 +175,9 @@ Only a creature of humanoid form drops gear:
   claws and bites (a Ghoul, a Medusa, a Sphinx, a Dryad, a Harpy, a Drider …), as whole words.
 
 A beast, an ooze or a plant never drops gear (a Giant Centipede is no giant). The Gamemaster can say yes or no for any
-creature (its flag *dropsGear*).
+creature (its flag *dropsGear*). With Beaver's Looting 2.2.0, Search the Body set to *always* in the Loot section of its
+sheet makes it drop gear too; items dropped onto that section are found by the search and roll their sockets by the
+creature's challenge rating (unless they have sockets already).
 
 - The setting **Loot from bodies** decides how generous the gear is (coins and essences stay the same):
 
@@ -252,7 +255,8 @@ different kinds where it can, the same kind again only when nothing else fits.
 
 | The creature | Essence |
 |---|---|
-| immune to a damage type / resists one | that Ward |
+| immune to a damage type | that Resistance (it is level V only), else that Ward |
+| resists a damage type | that Ward |
 | deals an element (attacks, breath) | that damage essence |
 | deals only one kind of physical damage (a wolf's bite) | Bludgeoning, Piercing or Slashing |
 | Multiattack with Strength or Dexterity 18 or more | Might |
@@ -260,8 +264,10 @@ different kinds where it can, the same kind again only when nothing else fits.
 | Parry, or a shield and Armor Class 18 or more | Missile Ward |
 | Regeneration | Renewal |
 | Legendary Resistance / Magic Resistance | Resolve / Spell Ward |
+| an ability score of 24 or more | that ability's Score (level III and up), else that ability |
 | an ability score of 20 or more | that ability |
 | a skill of +10 or more; a trait that shows it (Keen Senses → Perception, Pack Tactics → Survival …) | that skill |
+| Armor Class 20 or more without armor or shield (a deva, a monk) | Deflection, then Warding |
 | Armor Class 20 or more | Warding |
 | walks 40 ft or more / swims / climbs | Swiftness / Swimming / Climbing |
 | truesight, blindsight, tremorsense, darkvision 120 ft | that sense |
@@ -274,8 +280,8 @@ different kinds where it can, the same kind again only when nothing else fits.
 One essence in ten is a **stray** one: any essence of its level, something a former victim of the creature carried
 (the DMG: individual treasure is "left behind by the monster's previous victims"). So every essence can drop.
 
-For example: a Troll Renewal and Constitution, a Fire Elemental Fire Ward and Fire, an Ochre Jelly Lightning Ward and
-Acid, an Adult Red Dragon Strength, Fire Ward and Fire, a Wolf Swiftness, a Bandit Humanoid Bane.
+For example: a Troll Renewal and Constitution, a Fire Elemental Fire Resistance (level V) or Fire Ward and Fire, an Ochre Jelly Lightning Ward and
+Acid, an Adult Red Dragon Strength Score, Fire Resistance or Fire Ward and Fire, a Wolf Swiftness, a Bandit Humanoid Bane.
 
 ## Trophies
 
@@ -508,6 +514,8 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/ward-fire-6.webp" width="64" alt=""> | Fire Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Fire damage you take is reduced by 20. |
 | <img src="icons/essences/ward-fire-7.webp" width="64" alt=""> | Fire Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Fire damage you take is reduced by 25. |
 | <img src="icons/essences/ward-fire-8.webp" width="64" alt=""> | Fire Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Fire damage you take is reduced by 30. |
+| | **Fire Resistance**: the same for each of the 13 damage types (three Ward IV melded) | | | | | |
+| <img src="icons/essences/resist-fire-5.webp" width="64" alt=""> | Fire Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to fire damage. |
 | <img src="icons/essences/blur-1.webp" width="64" alt=""> | Blur Essence I | I | 100 gp (1) | common | faint | A hit against you misses on a 5 % chance. |
 | <img src="icons/essences/blur-2.webp" width="64" alt=""> | Blur Essence II | II | 300 gp (3) | uncommon | faint | A hit against you misses on a 10 % chance. |
 | <img src="icons/essences/blur-3.webp" width="64" alt=""> | Blur Essence III | III | 900 gp (9) | uncommon | strong | A hit against you misses on a 15 % chance. |
@@ -594,6 +602,18 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/ability-str-2.webp" width="64" alt=""> | Strength Essence II | II | 220 gp (3) | uncommon | faint | Strength checks, and so every skill of Strength, +3. |
 | <img src="icons/essences/ability-str-3.webp" width="64" alt=""> | Strength Essence III | III | 660 gp (9) | uncommon | strong | Strength checks, and so every skill of Strength, +5. |
 | <img src="icons/essences/ability-str-4.webp" width="64" alt=""> | Strength Essence IV | IV | 2,000 gp (27) | rare | strong | Strength checks, and so every skill of Strength, +7. |
+| | **Strength Score**: the same for each ability (three of its checks II melded) | | | | | |
+| <img src="icons/essences/score-str-3.webp" width="64" alt=""> | Strength Score Essence III | III | 780 gp (9) | uncommon | strong | Your Strength score is at least 19. |
+| <img src="icons/essences/score-str-4.webp" width="64" alt=""> | Strength Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Strength score is at least 21. |
+| <img src="icons/essences/score-str-5.webp" width="64" alt=""> | Strength Score Essence V | V | 7,200 gp (81) | rare | strong | Your Strength score is at least 22. |
+| <img src="icons/essences/score-str-6.webp" width="64" alt=""> | Strength Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Strength score is at least 23. |
+| <img src="icons/essences/score-str-7.webp" width="64" alt=""> | Strength Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Strength score is at least 25. |
+| <img src="icons/essences/score-str-8.webp" width="64" alt=""> | Strength Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Strength score is at least 27. |
+| <img src="icons/essences/deflection-1.webp" width="64" alt=""> | Deflection Essence III | III | 600 gp (6) | uncommon | strong | Armor Class +1. |
+| <img src="icons/essences/deflection-2.webp" width="64" alt=""> | Deflection Essence V | V | 6,000 gp (60) | rare | strong | Armor Class +2. |
+| <img src="icons/essences/deflection-3.webp" width="64" alt=""> | Deflection Essence VII | VII | 60,000 gp (600) | very rare | mythic | Armor Class +3. |
+| | **Bound Fire Resistance**: the same for each of the 13 damage types (a Resistance + Resolve +1 fused) | | | | | |
+| <img src="icons/essences/bound-resist-fire-5.webp" width="64" alt=""> | Bound Fire Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to fire damage. |
 | <img src="icons/essences/spellslot-1.webp" width="64" alt=""> | Spell Slot Essence I | I | 100 gp (1) | common | faint | You have one extra spell slot of level 1. A new slot starts expended and returns on a long rest. |
 | <img src="icons/essences/spellslot-2.webp" width="64" alt=""> | Spell Slot Essence II | II | 300 gp (3) | uncommon | faint | You have one extra spell slot of level 2. A new slot starts expended and returns on a long rest. |
 | <img src="icons/essences/spellslot-3.webp" width="64" alt=""> | Spell Slot Essence III | III | 900 gp (9) | uncommon | strong | You have one extra spell slot of level 3. A new slot starts expended and returns on a long rest. |

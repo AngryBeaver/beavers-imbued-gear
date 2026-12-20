@@ -3,7 +3,7 @@
 //   - GAME-RULES.md, between <!-- sockets:start --> and <!-- sockets:end -->: the socket roll by loot level
 //   - ESSENCES.md: every essence (icon, name, level, price, rarity, socket, effect), one section per kind
 //   - GAME-RULES.md, between <!-- essences:start --> and <!-- essences:end -->: the same per kind, a family of kinds
-//     that differ only by type (13 damage types, 13 wards, 14 banes, 18 skills, 6 abilities) by one of them
+//     that differ only by type (13 damage types, 13 wards, 13 resistances (armor, worn), 14 banes, 18 skills, 6 abilities, 6 scores) by one of them
 // Usage: node tools/essences.ts (pnpm essences); pnpm generate runs it too.
 
 import fs from "fs";
@@ -25,6 +25,9 @@ const FAMILIES: { match: (k: EssenceKind) => boolean; show: string; others: stri
   { match: (k) => k.id in DAMAGE_TYPES, show: "fire", others: `the same for each of the ${Object.keys(DAMAGE_TYPES).length} damage types` },
   { match: (k) => k.id.startsWith("bane-"), show: "bane-undead", others: `the same against each of the ${Object.keys(CREATURE_TYPES).length} creature types` },
   { match: (k) => k.id.startsWith("ward-"), show: "ward-fire", others: `the same for each of the ${Object.keys(DAMAGE_TYPES).length} damage types` },
+  { match: (k) => k.id.startsWith("resist-"), show: "resist-fire", others: `the same for each of the ${Object.keys(DAMAGE_TYPES).length} damage types (three Ward IV melded)` },
+  { match: (k) => k.id.startsWith("bound-resist-"), show: "bound-resist-fire", others: `the same for each of the ${Object.keys(DAMAGE_TYPES).length} damage types (a Resistance + Resolve +1 fused)` },
+  { match: (k) => k.id.startsWith("score-"), show: "score-str", others: "the same for each ability (three of its checks II melded)" },
   { match: (k) => k.id.startsWith("skill-"), show: "skill-ste", others: "the same for each skill" },
   { match: (k) => k.id.startsWith("ability-"), show: "ability-str", others: "the same for each ability" },
 ];

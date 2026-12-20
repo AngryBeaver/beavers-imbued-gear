@@ -110,6 +110,8 @@ const hasFeat = (p: Profile, re: RegExp) => p.feats.some((f) => re.test(f));
 export function dropsGear(actor: any): boolean {
   const flag = actor?.flags?.[MODULE]?.dropsGear;
   if (flag === true || flag === false) return flag;
+  // Beaver's Looting 2.2: the Gamemaster set Search the Body to "always" on the NPC sheet
+  if (actor?.flags?.["beavers-looting"]?.search === "always") return true;
   const p = profileOf(actor);
   if (NO_GEAR_TYPES.includes(p.type)) return false;
   if (["humanoid", "giant", "dragon"].includes(p.type)) return true;
@@ -287,7 +289,11 @@ export function specialtiesOf(actor: any): { kind: string; why: string }[] {
   const p = profileOf(actor);
   const out: { kind: string; score: number; why: string }[] = [];
   const add = (kind: string, score: number, why: string) => { if (kindOf(kind)) out.push({ kind, score, why }); };
-  for (const t of p.immune) if (ELEMENTS.includes(t) || PHYSICAL.includes(t)) add(`ward-${t}`, 6, `immune to ${t}`);
+  // 1.3.0: immune to a type gives its Resistance (it exists at level V only; below the Ward)
+  for (const t of p.immune) if (ELEMENTS.includes(t) || PHYSICAL.includes(t)) {
+    add(`resist-${t}`, 6.5, `immune to ${t}`);
+    add(`ward-${t}`, 6, `immune to ${t}`);
+  }
   for (const t of p.resists) add(`ward-${t}`, ELEMENTS.includes(t) ? 4 : 3, `resists ${t}`);
   for (const t of p.damage) if (ELEMENTS.includes(t)) add(t, hasFeat(p, new RegExp(t, "i")) ? 6 : 5, `deals ${t}`);
   const physical = p.damage.filter((t) => PHYSICAL.includes(t));
@@ -296,8 +302,12 @@ export function specialtiesOf(actor: any): { kind: string; why: string }[] {
   if (hasFeat(p, /^Legendary Resistance/i)) add("resolve", 4, "legendary resistance");
   if (hasFeat(p, /^Magic Resistance/i)) add("spellward", 4, "magic resistance");
   for (const [a, v] of Object.entries(p.abilities)) if (v >= 20) add(`ability-${a}`, 3 + (v - 20) / 2, `${a} ${v}`);
+  // 1.3.0: a score of 24 or more gives that ability's Score (levels III–VIII; below, the ability's checks)
+  for (const [a, v] of Object.entries(p.abilities)) if (v >= 24) add(`score-${a}`, 3.5 + (v - 20) / 2, `${a} ${v}`);
   for (const [s, v] of Object.entries(p.skills)) if (v >= 10) add(`skill-${s}`, 3 + (v - 10) / 2, `${s} +${v}`);
   for (const [re, kind] of SKILL_FEATS) if (hasFeat(p, re)) add(kind, 2, "a trait");
+  // 1.3.0: AC 20 or more without armor or shield (a deva, a monk): Deflection, the AC of worn gear
+  if (p.ac >= 20 && !p.armor.length) add("deflection", 4.5 + (p.ac - 20), `AC ${p.ac} without armor`);
   if (p.ac >= 20) add("warding", 4 + (p.ac - 20), `AC ${p.ac}`);
   if (hasFeat(p, /^Parry|Deflect|Arrow/i) || (p.ac >= 18 && p.armor.some((a) => a.system?.type?.value === "shield"))) add("missileward", 3, "turns missiles aside");
   if (hasFeat(p, /^Multiattack/i) && Math.max(p.abilities.str ?? 0, p.abilities.dex ?? 0) >= 18) add("might", 3, "a strong fighter");
@@ -414,6 +424,14 @@ export function essenceItems(essences: { kind: string; level: number }[]) {
  * form drops gear (the search gives it).
  */
 export async function fillLoot(actor: any, loot: { worth: number; items: any[]; essences: any[] }) {
+  // items the Gamemaster dropped on the NPC sheet (Looting 2.2): without sockets of their own they roll them by its CR
+  const cr = Math.max(1, Math.round(Number(actor?.system?.details?.cr) || 0));
+  // (item data, or a reference { uuid, flags } of the search's results)
+  for (const d of loot.items) {
+    const f = d?.flags?.[MODULE];
+    if (!d || f?.sockets || (f?.lootLevel !== undefined && f?.lootLevel !== null)) continue;
+    d.flags = { ...d.flags, [MODULE]: { ...f, lootLevel: cr } };
+  }
   // the worth in gp (Looting 2.1.0); what is left of it becomes the coins of the search
   const { essences, coins } = essencesFor(actor, Number(loot.worth) || 0);
   loot.essences.push(...(await essenceRefs(essences)));

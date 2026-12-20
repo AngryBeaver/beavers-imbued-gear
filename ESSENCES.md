@@ -1,6 +1,6 @@
 # Essences
 
-Every essence of Beaver's Imbued Gear (498), written by `pnpm essences` from
+Every essence of Beaver's Imbued Gear (563), written by `pnpm essences` from
 src/catalogue.ts. The level is a band of worth (I 1, II up to 3, III up to 9, … VII up to 729, VIII above), the orb
 the essence shows and its rarity. Price: inside its level's band (I up to 100 gp, II 101–300, III 301–900, … × 3 a level), strong kinds at the top. Socket: the smallest one it fits (faint up to worth 3, strong up to 81, mythic any).
 
@@ -532,6 +532,84 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ward-thunder-7.webp" width="64" alt=""> | Thunder Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Thunder damage you take is reduced by 25. |
 | <img src="icons/essences/ward-thunder-8.webp" width="64" alt=""> | Thunder Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Thunder damage you take is reduced by 30. |
 
+### Acid Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-acid-5.webp" width="64" alt=""> | Acid Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to acid damage. |
+
+### Bludgeoning Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-bludgeoning-5.webp" width="64" alt=""> | Bludgeoning Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to bludgeoning damage. |
+
+### Cold Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-cold-5.webp" width="64" alt=""> | Cold Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to cold damage. |
+
+### Fire Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-fire-5.webp" width="64" alt=""> | Fire Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to fire damage. |
+
+### Force Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-force-5.webp" width="64" alt=""> | Force Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to force damage. |
+
+### Lightning Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-lightning-5.webp" width="64" alt=""> | Lightning Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to lightning damage. |
+
+### Necrotic Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-necrotic-5.webp" width="64" alt=""> | Necrotic Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to necrotic damage. |
+
+### Piercing Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-piercing-5.webp" width="64" alt=""> | Piercing Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to piercing damage. |
+
+### Poison Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-poison-5.webp" width="64" alt=""> | Poison Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to poison damage. |
+
+### Psychic Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-psychic-5.webp" width="64" alt=""> | Psychic Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to psychic damage. |
+
+### Radiant Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-radiant-5.webp" width="64" alt=""> | Radiant Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to radiant damage. |
+
+### Slashing Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-slashing-5.webp" width="64" alt=""> | Slashing Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to slashing damage. |
+
+### Thunder Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/resist-thunder-5.webp" width="64" alt=""> | Thunder Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to thunder damage. |
+
 ### Blur
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
@@ -883,6 +961,158 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ability-cha-2.webp" width="64" alt=""> | Charisma Essence II | II | 220 gp (3) | uncommon | faint | Charisma checks, and so every skill of Charisma, +3. |
 | <img src="icons/essences/ability-cha-3.webp" width="64" alt=""> | Charisma Essence III | III | 660 gp (9) | uncommon | strong | Charisma checks, and so every skill of Charisma, +5. |
 | <img src="icons/essences/ability-cha-4.webp" width="64" alt=""> | Charisma Essence IV | IV | 2,000 gp (27) | rare | strong | Charisma checks, and so every skill of Charisma, +7. |
+
+### Strength Score
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/score-str-3.webp" width="64" alt=""> | Strength Score Essence III | III | 780 gp (9) | uncommon | strong | Your Strength score is at least 19. |
+| <img src="icons/essences/score-str-4.webp" width="64" alt=""> | Strength Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Strength score is at least 21. |
+| <img src="icons/essences/score-str-5.webp" width="64" alt=""> | Strength Score Essence V | V | 7,200 gp (81) | rare | strong | Your Strength score is at least 22. |
+| <img src="icons/essences/score-str-6.webp" width="64" alt=""> | Strength Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Strength score is at least 23. |
+| <img src="icons/essences/score-str-7.webp" width="64" alt=""> | Strength Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Strength score is at least 25. |
+| <img src="icons/essences/score-str-8.webp" width="64" alt=""> | Strength Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Strength score is at least 27. |
+
+### Dexterity Score
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/score-dex-3.webp" width="64" alt=""> | Dexterity Score Essence III | III | 780 gp (9) | uncommon | strong | Your Dexterity score is at least 19. |
+| <img src="icons/essences/score-dex-4.webp" width="64" alt=""> | Dexterity Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Dexterity score is at least 21. |
+| <img src="icons/essences/score-dex-5.webp" width="64" alt=""> | Dexterity Score Essence V | V | 7,200 gp (81) | rare | strong | Your Dexterity score is at least 22. |
+| <img src="icons/essences/score-dex-6.webp" width="64" alt=""> | Dexterity Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Dexterity score is at least 23. |
+| <img src="icons/essences/score-dex-7.webp" width="64" alt=""> | Dexterity Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Dexterity score is at least 25. |
+| <img src="icons/essences/score-dex-8.webp" width="64" alt=""> | Dexterity Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Dexterity score is at least 27. |
+
+### Constitution Score
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/score-con-3.webp" width="64" alt=""> | Constitution Score Essence III | III | 780 gp (9) | uncommon | strong | Your Constitution score is at least 19. |
+| <img src="icons/essences/score-con-4.webp" width="64" alt=""> | Constitution Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Constitution score is at least 21. |
+| <img src="icons/essences/score-con-5.webp" width="64" alt=""> | Constitution Score Essence V | V | 7,200 gp (81) | rare | strong | Your Constitution score is at least 22. |
+| <img src="icons/essences/score-con-6.webp" width="64" alt=""> | Constitution Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Constitution score is at least 23. |
+| <img src="icons/essences/score-con-7.webp" width="64" alt=""> | Constitution Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Constitution score is at least 25. |
+| <img src="icons/essences/score-con-8.webp" width="64" alt=""> | Constitution Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Constitution score is at least 27. |
+
+### Intelligence Score
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/score-int-3.webp" width="64" alt=""> | Intelligence Score Essence III | III | 780 gp (9) | uncommon | strong | Your Intelligence score is at least 19. |
+| <img src="icons/essences/score-int-4.webp" width="64" alt=""> | Intelligence Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Intelligence score is at least 21. |
+| <img src="icons/essences/score-int-5.webp" width="64" alt=""> | Intelligence Score Essence V | V | 7,200 gp (81) | rare | strong | Your Intelligence score is at least 22. |
+| <img src="icons/essences/score-int-6.webp" width="64" alt=""> | Intelligence Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Intelligence score is at least 23. |
+| <img src="icons/essences/score-int-7.webp" width="64" alt=""> | Intelligence Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Intelligence score is at least 25. |
+| <img src="icons/essences/score-int-8.webp" width="64" alt=""> | Intelligence Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Intelligence score is at least 27. |
+
+### Wisdom Score
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/score-wis-3.webp" width="64" alt=""> | Wisdom Score Essence III | III | 780 gp (9) | uncommon | strong | Your Wisdom score is at least 19. |
+| <img src="icons/essences/score-wis-4.webp" width="64" alt=""> | Wisdom Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Wisdom score is at least 21. |
+| <img src="icons/essences/score-wis-5.webp" width="64" alt=""> | Wisdom Score Essence V | V | 7,200 gp (81) | rare | strong | Your Wisdom score is at least 22. |
+| <img src="icons/essences/score-wis-6.webp" width="64" alt=""> | Wisdom Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Wisdom score is at least 23. |
+| <img src="icons/essences/score-wis-7.webp" width="64" alt=""> | Wisdom Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Wisdom score is at least 25. |
+| <img src="icons/essences/score-wis-8.webp" width="64" alt=""> | Wisdom Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Wisdom score is at least 27. |
+
+### Charisma Score
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/score-cha-3.webp" width="64" alt=""> | Charisma Score Essence III | III | 780 gp (9) | uncommon | strong | Your Charisma score is at least 19. |
+| <img src="icons/essences/score-cha-4.webp" width="64" alt=""> | Charisma Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Charisma score is at least 21. |
+| <img src="icons/essences/score-cha-5.webp" width="64" alt=""> | Charisma Score Essence V | V | 7,200 gp (81) | rare | strong | Your Charisma score is at least 22. |
+| <img src="icons/essences/score-cha-6.webp" width="64" alt=""> | Charisma Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Charisma score is at least 23. |
+| <img src="icons/essences/score-cha-7.webp" width="64" alt=""> | Charisma Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Charisma score is at least 25. |
+| <img src="icons/essences/score-cha-8.webp" width="64" alt=""> | Charisma Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Charisma score is at least 27. |
+
+### Deflection
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/deflection-1.webp" width="64" alt=""> | Deflection Essence III | III | 600 gp (6) | uncommon | strong | Armor Class +1. |
+| <img src="icons/essences/deflection-2.webp" width="64" alt=""> | Deflection Essence V | V | 6,000 gp (60) | rare | strong | Armor Class +2. |
+| <img src="icons/essences/deflection-3.webp" width="64" alt=""> | Deflection Essence VII | VII | 60,000 gp (600) | very rare | mythic | Armor Class +3. |
+
+### Bound Acid Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-acid-5.webp" width="64" alt=""> | Bound Acid Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to acid damage. |
+
+### Bound Bludgeoning Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-bludgeoning-5.webp" width="64" alt=""> | Bound Bludgeoning Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to bludgeoning damage. |
+
+### Bound Cold Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-cold-5.webp" width="64" alt=""> | Bound Cold Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to cold damage. |
+
+### Bound Fire Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-fire-5.webp" width="64" alt=""> | Bound Fire Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to fire damage. |
+
+### Bound Force Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-force-5.webp" width="64" alt=""> | Bound Force Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to force damage. |
+
+### Bound Lightning Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-lightning-5.webp" width="64" alt=""> | Bound Lightning Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to lightning damage. |
+
+### Bound Necrotic Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-necrotic-5.webp" width="64" alt=""> | Bound Necrotic Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to necrotic damage. |
+
+### Bound Piercing Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-piercing-5.webp" width="64" alt=""> | Bound Piercing Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to piercing damage. |
+
+### Bound Poison Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-poison-5.webp" width="64" alt=""> | Bound Poison Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to poison damage. |
+
+### Bound Psychic Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-psychic-5.webp" width="64" alt=""> | Bound Psychic Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to psychic damage. |
+
+### Bound Radiant Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-radiant-5.webp" width="64" alt=""> | Bound Radiant Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to radiant damage. |
+
+### Bound Slashing Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-slashing-5.webp" width="64" alt=""> | Bound Slashing Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to slashing damage. |
+
+### Bound Thunder Resistance
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-resist-thunder-5.webp" width="64" alt=""> | Bound Thunder Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to thunder damage. |
 
 ### Spell Slot
 

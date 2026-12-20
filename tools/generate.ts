@@ -10,7 +10,7 @@ import { createHash } from "crypto";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { FUSIONS, KINDS, essenceName, kindOf, levelOf, meldCount, priceBottom, priceOf, priceTop, worthOf } from "../src/catalogue.ts";
+import { BRANCHES, FUSIONS, KINDS, essenceName, kindOf, levelOf, meldCount, priceBottom, priceOf, priceTop, worthOf } from "../src/catalogue.ts";
 import type { Slot } from "../src/catalogue.ts";
 import { essenceItemData } from "../src/dnd5e.ts";
 import { iconFile } from "./icons.ts";
@@ -44,13 +44,30 @@ for (const kind of KINDS) {
   });
 }
 
-// a fuse never loses gold either: the fused essence costs at least what goes in
+// a fuse or a branch never loses gold either: the essence costs at least what goes in; every part exists, and a
+// fusion's first part (what the crafter picks) is in one fusion only
+const part = (p: { kind: string; level: number }, what: string) => {
+  const kind = kindOf(p.kind);
+  if (!kind || !kind.levels.includes(p.level)) throw new Error(`${what}: no essence ${p.kind} at level ${p.level}`);
+  return kind;
+};
+const firsts = new Set<string>();
 for (const fusion of FUSIONS) {
-  const to = kindOf(fusion.to)!;
-  for (const level of to.levels) {
-    const gpIn = fusion.from.reduce((sum, [id, qty]) => sum + qty * priceOf(kindOf(id)!, level), 0);
-    if (priceOf(to, level) < gpIn) throw new Error(`${essenceName(to, level)}: ${priceOf(to, level)} gp, less than the ${gpIn} gp fused into it`);
-  }
+  const to = part(fusion.to, "fusion");
+  const first = `${fusion.from[0].kind}:${fusion.from[0].level}`;
+  if (firsts.has(first)) throw new Error(`${first} starts two fusions`);
+  firsts.add(first);
+  const gpIn = fusion.from.reduce((sum, p) => sum + p.qty * priceOf(part(p, essenceName(to, fusion.to.level)), p.level), 0);
+  if (priceOf(to, fusion.to.level) < gpIn) throw new Error(`${essenceName(to, fusion.to.level)}: ${priceOf(to, fusion.to.level)} gp, less than the ${gpIn} gp fused into it`);
+}
+for (const branch of BRANCHES) {
+  const to = part(branch.to, "branch");
+  const from = part(branch.from, essenceName(to, branch.to.level));
+  const gpIn = branch.from.qty * priceOf(from, branch.from.level);
+  if (priceOf(to, branch.to.level) < gpIn) throw new Error(`${essenceName(to, branch.to.level)}: ${priceOf(to, branch.to.level)} gp, less than the ${gpIn} gp melded into it`);
+  // like any melding step: a higher level, at least 3 essences a level gained
+  const [l0, l1] = [levelOf(worthOf(from, branch.from.level)), levelOf(worthOf(to, branch.to.level))];
+  if (l1 <= l0 || branch.from.qty < 3 * (l1 - l0)) throw new Error(`${essenceName(from, branch.from.level)} → ${essenceName(to, branch.to.level)}: not a melding step`);
 }
 
 // every price lies in its level's band (decided 2026-12-13): the price tells the level
@@ -290,13 +307,13 @@ const RECIPE_DEFS: RecipeDef[] = [
     name: "Meld Essences", img: "icons/magic/fire/orb-vortex.webp", kind: "meld", data: {},
     costs: [{ kind: `${NS}.melding`, ref: `${NS}.melding`, qty: 1, name: "Essences of one kind and level", img: "icons/magic/fire/orb-vortex.webp", data: { mode: "meld" } }],
     label: "One essence of the next level",
-    instruction: `<p>Essences of the same kind and level become one of the next level: three of a level (each level is worth three of the one before), ten of a bonus essence (+1 → +2 → +3: like a +N magic item, each step is worth ten of the one before; Might +1 → +2 seven, Honed +1 → +2 eight, Edge three as its damage is priced like a level). ${meldCheck}${noChecks}</p>`,
+    instruction: `<p>Essences of the same kind and level become one of the next level: three of a level (each level is worth three of the one before), ten of a bonus essence (+1 → +2 → +3: like a +N magic item, each step is worth ten of the one before; Might +1 → +2 seven, Honed +1 → +2 eight, Edge three as its damage is priced like a level). Some can branch instead: three Ward IV of a damage type become a Resistance to it (armor), three of an ability's checks II a Score III of that ability (its score at least 19; worn gear); the list shows them with an arrow. ${meldCheck}${noChecks}</p>`,
   },
   {
     name: "Fuse Essences", img: "icons/magic/holy/yin-yang-balance-symbol.webp", kind: "fuse",
-    costs: [{ kind: `${NS}.melding`, ref: `${NS}.melding`, qty: 1, name: "A Might or Spellstrike essence", img: "icons/magic/holy/yin-yang-balance-symbol.webp", data: { mode: "fuse" } }],
-    label: "Honed or Focus of the same bonus",
-    instruction: `<p>Bonus essences of the same step become one that does both, in one socket: one Might and two Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). ${meldCheck}${noChecks}</p>`,
+    costs: [{ kind: `${NS}.melding`, ref: `${NS}.melding`, qty: 1, name: "A Might, Spellstrike, Warding or Resistance essence", img: "icons/magic/holy/yin-yang-balance-symbol.webp", data: { mode: "fuse" } }],
+    label: "One essence that does both",
+    instruction: `<p>Bonus essences of the same step become one that does both, in one socket: one Might and two Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Resolve binds armor magic to the body, for worn gear: Warding and Resolve of the same bonus become Deflection (Armor Class), a Resistance and a Resolve +1 a Bound Resistance. ${meldCheck}${noChecks}</p>`,
   },
   {
     name: "Rekindle Trophy", img: "icons/magic/light/explosion-star-glow-silhouette.webp", kind: "rekindle", data: { withEssence: true },

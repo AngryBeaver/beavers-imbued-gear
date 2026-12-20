@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.3.0
+- three new essences (decided 2026-12-20), 563 essences now:
+  - **Resistance** (armor and shields): resistance to one damage type, level V (7,100 gp, Armor of Resistance). Meld
+    Essences branches: three Ward IV of a type become that Ward V, or that Resistance instead
+  - **Ability Score** (worn gear): an ability score at least 19 / 21 / 22 / 23 / 25 / 27 at levels III–VIII (Gauntlets of
+    Ogre Power, the Belts of Giant Strength). Meld Essences branches: three of an ability's checks II become its III, or
+    its Score III instead; a Score melds up its own levels
+  - **Deflection** (worn gear): Armor Class +1 / +2 / +3 (Ring and Cloak of Protection, Bracers of Defense). Resolve
+    binds armor magic to the body: Fuse Essences makes Warding and Resolve of the same bonus a Deflection, a Resistance
+    and a Resolve +1 a **Bound Resistance** (the same resistance in a ring or cloak, 8,100 gp)
+- the list of Meld Essences shows a branch with an arrow ("Fire Ward Essence IV → Fire Resistance"); a melding or fusing
+  never loses gold and a branch is a melding step (at least three essences a level), checked when the compendium is built
+- which essence a body gives: a creature immune to a damage type gives that Resistance (level V), else that Ward; an
+  ability score of 24 or more gives that ability's Score (level III and up); Armor Class 20 or more without armor or
+  shield (a deva, a monk) gives Deflection before Warding. How many essences a body gives and their worth stay as they
+  were (checked by a simulation of 20,000 bodies per CR)
+- with Beaver's Looting 2.2.0: Search the Body set to "always" on the NPC sheet makes the creature drop gear (its own
+  flag `dropsGear` still decides above all); items the Gamemaster drops onto the sheet's Loot section roll their
+  sockets by the creature's challenge rating when found (unless they have sockets already)
+
 ## 1.2.0
 - the trophies of Beaver's Looting go into sockets (decided 2026-12-18, GAME-RULES.md "Trophies"): all 111, each with
   a power of its own. A trophy is unique (one per item, never melded) and fits the kind of item of its row (weapon,
