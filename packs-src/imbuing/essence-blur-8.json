@@ -2,17 +2,17 @@
   "_id": "bimc9e14eb9178e0",
   "_key": "!items!bimc9e14eb9178e0",
   "folder": "bim879ca0ff7e143",
-  "sort": 5708,
+  "sort": 5408,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Blur Essence VIII",
+  "name": "Blur Essence IX",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/blur-8.webp",
   "system": {
     "description": {
-      "value": "<p>A hit against you misses on a 40 % chance.</p><p><em>Fits armor and shields; level VIII, worth 2187.</em></p>"
+      "value": "<p>A hit against you misses on a 40 % chance.</p><p><i class=\"fa-solid fa-link\"></i> <strong>Attuned: it works only while its item is attuned; the item needs attunement.</strong></p><p><em>Fits armor and shields; level VIII (its flaws: counts as level VIII), worth 2187.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -30,7 +30,7 @@
     "rarities": [
       "legendary"
     ],
-    "identifier": "blur-essence-viii",
+    "identifier": "blur-essence-ix",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",
@@ -42,7 +42,10 @@
     "beavers-imbued-gear": {
       "essence": {
         "kind": "blur",
-        "level": 8
+        "level": 8,
+        "flaws": [
+          "attuned"
+        ]
       }
     }
   }

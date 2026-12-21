@@ -2,17 +2,17 @@
   "_id": "bime5d4a6808c955",
   "_key": "!items!bime5d4a6808c955",
   "folder": "bimd420dd34a1be5",
-  "sort": 6507,
+  "sort": 6207,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Renewal Essence VII",
+  "name": "Renewal Essence VIII",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/renewal-7.webp",
   "system": {
     "description": {
-      "value": "<p>At the start of your turn in combat you regain 3 hit points, unless you took fire or acid damage since your last turn.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
+      "value": "<p>At the start of your turn in combat you regain 3 hit points, unless you took fire or acid damage since your last turn.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 64800,
+      "value": 194400,
       "denomination": "gp"
     },
     "rarities": [
-      "veryRare"
+      "legendary"
     ],
-    "identifier": "renewal-essence-vii",
+    "identifier": "renewal-essence-viii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

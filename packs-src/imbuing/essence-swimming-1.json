@@ -2,7 +2,7 @@
   "_id": "bim81ffb40009a4a",
   "_key": "!items!bim81ffb40009a4a",
   "folder": "bimd420dd34a1be5",
-  "sort": 6701,
+  "sort": 6401,
   "effects": [],
   "ownership": {
     "default": 0
@@ -12,7 +12,7 @@
   "img": "modules/beavers-imbued-gear/icons/essences/swimming-1.webp",
   "system": {
     "description": {
-      "value": "<p>You have a swimming speed of 10 feet.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
+      "value": "<p>You have a swimming speed of 20 feet.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
     },
     "type": {
       "value": "essence",

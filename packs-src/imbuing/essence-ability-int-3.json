@@ -2,17 +2,17 @@
   "_id": "bim714b4c146c337",
   "_key": "!items!bim714b4c146c337",
   "folder": "bimd420dd34a1be5",
-  "sort": 9103,
+  "sort": 8803,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Intelligence Essence III",
+  "name": "Intelligence Essence IV",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/ability-int-3.webp",
   "system": {
     "description": {
-      "value": "<p>Intelligence checks, and so every skill of Intelligence, +5.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+      "value": "<p>Intelligence checks, and so every skill of Intelligence, +5.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 660,
+      "value": 2000,
       "denomination": "gp"
     },
     "rarities": [
-      "uncommon"
+      "rare"
     ],
-    "identifier": "intelligence-essence-iii",
+    "identifier": "intelligence-essence-iv",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

@@ -2,17 +2,17 @@
   "_id": "bim9c77dd68b02fc",
   "_key": "!items!bim9c77dd68b02fc",
   "folder": "bimd420dd34a1be5",
-  "sort": 11807,
+  "sort": 12507,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Truesight Essence VII",
+  "name": "Truesight Essence VIII",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/truesight-7.webp",
   "system": {
     "description": {
-      "value": "<p>You have truesight out to 30 feet.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
+      "value": "<p>You have truesight out to 30 feet.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 63900,
+      "value": 189900,
       "denomination": "gp"
     },
     "rarities": [
-      "veryRare"
+      "legendary"
     ],
-    "identifier": "truesight-essence-vii",
+    "identifier": "truesight-essence-viii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

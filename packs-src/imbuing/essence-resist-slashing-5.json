@@ -2,17 +2,17 @@
   "_id": "bim328027e738ef2",
   "_key": "!items!bim328027e738ef2",
   "folder": "bim879ca0ff7e143",
-  "sort": 5505,
+  "sort": 4205,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Slashing Resistance Essence V",
+  "name": "Slashing Resistance Essence VI",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/resist-slashing-5.webp",
   "system": {
     "description": {
-      "value": "<p>You have resistance to slashing damage.</p><p><em>Fits armor and shields; level V, worth 81.</em></p>"
+      "value": "<p>You have resistance to slashing damage.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 7100,
+      "value": 21100,
       "denomination": "gp"
     },
     "rarities": [
-      "rare"
+      "veryRare"
     ],
-    "identifier": "slashing-resistance-essence-v",
+    "identifier": "slashing-resistance-essence-vi",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

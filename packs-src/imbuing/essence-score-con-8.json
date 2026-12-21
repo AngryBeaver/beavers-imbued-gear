@@ -2,17 +2,17 @@
   "_id": "bim6aad51f4b7f07",
   "_key": "!items!bim6aad51f4b7f07",
   "folder": "bimd420dd34a1be5",
-  "sort": 9608,
+  "sort": 9308,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Constitution Score Essence VIII",
+  "name": "Constitution Score Essence IX",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/score-con-8.webp",
   "system": {
     "description": {
-      "value": "<p>Your Constitution score is at least 27.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+      "value": "<p>Your Constitution score is at least 27.</p><p><i class=\"fa-solid fa-link\"></i> <strong>Attuned: it works only while its item is attuned; the item needs attunement.</strong></p><p><em>Fits worn gear; level VIII (its flaws: counts as level VIII), worth 2187.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -30,7 +30,7 @@
     "rarities": [
       "legendary"
     ],
-    "identifier": "constitution-score-essence-viii",
+    "identifier": "constitution-score-essence-ix",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",
@@ -42,7 +42,10 @@
     "beavers-imbued-gear": {
       "essence": {
         "kind": "score-con",
-        "level": 8
+        "level": 8,
+        "flaws": [
+          "attuned"
+        ]
       }
     }
   }

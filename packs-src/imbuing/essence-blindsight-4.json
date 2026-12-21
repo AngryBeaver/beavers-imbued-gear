@@ -2,17 +2,17 @@
   "_id": "bimf43feb8524ec8",
   "_key": "!items!bimf43feb8524ec8",
   "folder": "bimd420dd34a1be5",
-  "sort": 11704,
+  "sort": 12404,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Blindsight Essence IV",
+  "name": "Blindsight Essence V",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/blindsight-4.webp",
   "system": {
     "description": {
-      "value": "<p>You have blindsight out to 10 feet.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+      "value": "<p>You have blindsight out to 10 feet.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 2400,
+      "value": 7200,
       "denomination": "gp"
     },
     "rarities": [
       "rare"
     ],
-    "identifier": "blindsight-essence-iv",
+    "identifier": "blindsight-essence-v",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

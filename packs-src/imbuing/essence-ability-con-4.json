@@ -2,17 +2,17 @@
   "_id": "bim3434ab72f6761",
   "_key": "!items!bim3434ab72f6761",
   "folder": "bimd420dd34a1be5",
-  "sort": 9004,
+  "sort": 8704,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Constitution Essence IV",
+  "name": "Constitution Essence V",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/ability-con-4.webp",
   "system": {
     "description": {
-      "value": "<p>Constitution checks, and so every skill of Constitution, +7.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+      "value": "<p>Constitution checks, and so every skill of Constitution, +7.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 2000,
+      "value": 6000,
       "denomination": "gp"
     },
     "rarities": [
       "rare"
     ],
-    "identifier": "constitution-essence-iv",
+    "identifier": "constitution-essence-v",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

@@ -2,17 +2,17 @@
   "_id": "bimd346bd0ab6b09",
   "_key": "!items!bimd346bd0ab6b09",
   "folder": "bimd420dd34a1be5",
-  "sort": 11808,
+  "sort": 12508,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Truesight Essence VIII",
+  "name": "Truesight Essence IX",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/truesight-8.webp",
   "system": {
     "description": {
-      "value": "<p>You have truesight out to 60 feet.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+      "value": "<p>You have truesight out to 60 feet.</p><p><i class=\"fa-solid fa-link\"></i> <strong>Attuned: it works only while its item is attuned; the item needs attunement.</strong></p><p><em>Fits worn gear; level VIII (its flaws: counts as level VIII), worth 2187.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -30,7 +30,7 @@
     "rarities": [
       "legendary"
     ],
-    "identifier": "truesight-essence-viii",
+    "identifier": "truesight-essence-ix",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",
@@ -42,7 +42,10 @@
     "beavers-imbued-gear": {
       "essence": {
         "kind": "truesight",
-        "level": 8
+        "level": 8,
+        "flaws": [
+          "attuned"
+        ]
       }
     }
   }

@@ -7,7 +7,9 @@
 
 import { nextTier, rarityOf, worthOfSockets } from "./catalogue.ts";
 import type { Socket } from "./catalogue.ts";
-import { MODULE, essenceOf, pieceOf, slotOf, trophyOf } from "./dnd5e.ts";
+import { flawOf, flawsOf } from "./catalogue.ts";
+import type { FlawDef } from "./catalogue.ts";
+import { MODULE, essenceOf, flawBadges, pieceOf, slotOf, trophyFlawsOf, trophyOf } from "./dnd5e.ts";
 import { withFocus } from "./kinds.ts";
 import { isDim, isSpent, rollFor, socketsOf } from "./sockets.ts";
 import { FITS, TIER_LABEL, escape, ring } from "./rings.ts";
@@ -114,7 +116,7 @@ function socketRow(item: any, s: Socket, index: number, canAct: boolean): string
       ${ring(s, "", undefined, dim)}
       <div class="${MODULE}-slot-text">
         <div class="${MODULE}-tier">${TIER_LABEL[s.tier]}</div>
-        <div class="${MODULE}-slot-name${piece ? "" : " empty"}">${escape(title)}</div>
+        <div class="${MODULE}-slot-name${piece ? "" : " empty"}">${escape(title)}${piece ? flawBadges(piece.flaws, "in-name") : ""}</div>
         <div class="${MODULE}-slot-detail">${detail}</div>
       </div>
       <div class="${MODULE}-slot-actions">${buttons}</div>
@@ -196,7 +198,14 @@ export function renderInventory(app: any, html: any) {
   if (!actor?.items || !element) return;
   element.querySelectorAll<HTMLElement>("li.item[data-item-id]").forEach((li) => {
     li.querySelector(`.${MODULE}-dots`)?.remove();
+    li.querySelector(`.${MODULE}-flaws`)?.remove();
     const item = actor.items.get(li.dataset.itemId);
+    // 1.4.0: a flawed essence or trophy shows its flaws small next to its name
+    const flaws = item ? (essenceOf(item)?.flaws ?? (trophyOf(item) ? trophyFlawsOf(item) : [])) : [];
+    if (flaws.length) {
+      const name = li.querySelector(".item-name .title, .item-name h4, .item-name") as HTMLElement | null;
+      name?.insertAdjacentHTML("beforeend", flawBadges(flawsOf(flaws).map(flawOf).filter((d): d is FlawDef => !!d), "in-list"));
+    }
     const sockets = item ? socketsOf(item) : undefined;
     if (!sockets?.length) return;
     const target = li.querySelector(".item-name .tags") ?? li.querySelector(".item-name");

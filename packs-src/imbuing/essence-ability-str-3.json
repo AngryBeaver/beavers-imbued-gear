@@ -2,17 +2,17 @@
   "_id": "bim30432bfe6d1ca",
   "_key": "!items!bim30432bfe6d1ca",
   "folder": "bimd420dd34a1be5",
-  "sort": 8803,
+  "sort": 8503,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Strength Essence III",
+  "name": "Strength Essence IV",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/ability-str-3.webp",
   "system": {
     "description": {
-      "value": "<p>Strength checks, and so every skill of Strength, +5.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+      "value": "<p>Strength checks, and so every skill of Strength, +5.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 660,
+      "value": 2000,
       "denomination": "gp"
     },
     "rarities": [
-      "uncommon"
+      "rare"
     ],
-    "identifier": "strength-essence-iii",
+    "identifier": "strength-essence-iv",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

@@ -2,17 +2,17 @@
   "_id": "bimdeb1331f4ccb8",
   "_key": "!items!bimdeb1331f4ccb8",
   "folder": "bimd420dd34a1be5",
-  "sort": 9203,
+  "sort": 8903,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Wisdom Essence III",
+  "name": "Wisdom Essence IV",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/ability-wis-3.webp",
   "system": {
     "description": {
-      "value": "<p>Wisdom checks, and so every skill of Wisdom, +5.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+      "value": "<p>Wisdom checks, and so every skill of Wisdom, +5.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 660,
+      "value": 2000,
       "denomination": "gp"
     },
     "rarities": [
-      "uncommon"
+      "rare"
     ],
-    "identifier": "wisdom-essence-iii",
+    "identifier": "wisdom-essence-iv",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

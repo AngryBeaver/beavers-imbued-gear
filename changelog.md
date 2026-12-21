@@ -1,5 +1,58 @@
 # Changelog
 
+## 1.4.0
+- **flawed essences and trophies** (decided 2026-12-21, GAME-RULES.md "Flaws"): a flaw is a condition on an essence or a
+  trophy, never an essence of its own. The piece keeps its name and its effect, a small icon on it shows the flaw (on
+  its ring, in the Sockets tab, in the inventory); it counts as fewer levels for its worth, price, rarity, the socket it
+  fits and its checks. A flaw is a drawback that stays (a curse is none: Remove Curse ends it)
+  - **attuned** (−1 level): the item needs attunement while an attuned piece is in it; not attuned, its effects are
+    off, this module's enchantments too (Fire, Honed), and it counts as magical
+  - **vulnerable to a damage type** (−1; bludgeoning, piercing, slashing −2): the vulnerability while it works
+  - **exposed to a creature type** (−1): creatures of that type have advantage on attack rolls against you
+  - **only against a creature type** (−1; the extra damage, Vicious, Might, Edge, Honed): it joins the attack and
+    damage rolls only when every target is of that type, the extra damage as a roll of its own type
+  - **disadvantage against a creature type** (−1): your attack rolls against it
+  - **disadvantage on an ability's checks** (−1, so on all its skills), **on Perception or Stealth** (−1; Perception's
+    passive −5), **on a save** (−1 Strength, Intelligence, Charisma; −2 Dexterity, Constitution, Wisdom): dnd5e's own
+    roll modes
+  - they work with and without midi-qol (dnd5e's roll hooks, which midi fires too; a "no advantage" of midi's stays)
+  - several add up, at most 4 levels; a flawed essence exists from twice its flaws' levels, so the same flaws always
+    meld; a flaw stays in its piece (unsocketed, sold, socketed again); a flawed essence is no stack of the plain one
+  - flaws are found, never crafted; one comes out again: **Meld Essences** takes three of the same flawed essence per
+    level the flaw takes off and gives one of the same level without it, **Fuse Essences** a flawed essence and any
+    trophy worth at least what the flaw takes off
+  - drops: an essence found is flawed on a chance of 20 %: one of a higher level that counts as the level found
+    (attuned 40 %, vulnerable 20 %, exposed, disadvantage against, checks, a save 10 % each; an essence aimed at a
+    target can also be only against a type), never a drawback of its own power
+  - `api.setFlaws(item, flaws)` (the Gamemaster, an essence or trophy item), `api.flawOf(id)`, `api.flawChance`
+- **prices checked against the DMG with and without attunement**: the DMG gives an attuned item the rarity of a plain
+  one with a little less power (Vicious Weapon and Flame Tongue, Ring and Armor of Resistance), so attunement is one
+  level, and an essence is priced by the DMG item without attunement where there is one
+  - the extra damage stays priced by the Vicious Weapon (2d6 rare, level V)
+  - priced only by items that need attunement, a level more plain, as before attuned: Blur, Spell Ward, Renewal,
+    Tremorsense, Blindsight, Truesight, the abilities' checks and Scores, Resolve, Spellstrike, Spellbind, Focus. Their
+    names follow their worth (Blur Essence I is Blur Essence II now, its icon too); their top step (IX) exists only
+    attuned
+  - **Vicious** replaces Bane: the extra damage of the weapon's own type (I–VIII, like Fire); a Bane is Vicious only
+    against a creature type (Dragon Slayer: 3d6 is Vicious VI only against dragons, V, rare). A creature drops Vicious
+    only against its own type where it dropped its Bane
+  - **Swimming** a level less: 20 / 30 / 40 / 60 / 80 feet at I–V (Ring of Swimming, 40 feet, uncommon: III)
+  - a power in a slot it does not belong to costs more: Deflection (AC in worn gear) worth 36 / 360 / 3,600
+  - Resistance is priced by the Ring of Resistance: IV in armor (melded from three Ward III), V bound in worn gear;
+    bludgeoning, piercing and slashing two levels more (VI from three Ward V, bound VII)
+- **the defence branch** (FEATURES.md 14): an element's Ward ends at V; **Immunity** VI to an element (armor), melded
+  from three Ward V or nine Resistances; **Bound Immunity** VII (worn gear) fused from an Immunity and a Resolve +3. A
+  creature immune to an element drops its Immunity first. No immunity to bludgeoning, piercing, slashing
+- **no recipe makes worth** (checked by the generator for every meld, branch, fusion and flaw out): Might +1 → +2 takes
+  eight, Honed +1 → +2 nine; Honed is fused only at +1 (Honed +2, +3 by melding); Deflection takes Warding and Resolve
+  +2 (+2: Resolve +3; +3: six Resolve +3), a Bound Resistance Resolve +2 (bludgeoning, piercing, slashing +3)
+- 477 essences now (563: −84 Bane, +8 Vicious, −30 Ward VI–VIII of the elements, +20 Immunity); README numbers
+  recounted (588 powers, 63,000+ magic items, 93 % automated)
+- essences from before get their new names and prices once, when the Gamemaster opens the world; those whose plain
+  price went up become attuned ones (their price stays nearer the old one, the items they are in need attunement); a
+  Bane becomes Vicious only against its type, an elemental Ward VI / VII / VIII one / three / nine Immunity VI
+- README: badges for the magic items, powers, automation and the forge
+
 ## 1.3.0
 - three new essences (decided 2026-12-20), 563 essences now:
   - **Resistance** (armor and shields): resistance to one damage type, level V (7,100 gp, Armor of Resistance). Meld

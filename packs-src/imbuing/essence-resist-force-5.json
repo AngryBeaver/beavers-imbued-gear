@@ -2,17 +2,17 @@
   "_id": "bime8ca0cc5e61ad",
   "_key": "!items!bime8ca0cc5e61ad",
   "folder": "bim879ca0ff7e143",
-  "sort": 4805,
+  "sort": 3505,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Force Resistance Essence V",
+  "name": "Force Resistance Essence IV",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/resist-force-5.webp",
   "system": {
     "description": {
-      "value": "<p>You have resistance to force damage.</p><p><em>Fits armor and shields; level V, worth 81.</em></p>"
+      "value": "<p>You have resistance to force damage.</p><p><em>Fits armor and shields; level IV, worth 27.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 7100,
+      "value": 2400,
       "denomination": "gp"
     },
     "rarities": [
       "rare"
     ],
-    "identifier": "force-resistance-essence-v",
+    "identifier": "force-resistance-essence-iv",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

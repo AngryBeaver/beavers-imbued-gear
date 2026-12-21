@@ -2,17 +2,17 @@
   "_id": "bim44163084b0b0c",
   "_key": "!items!bim44163084b0b0c",
   "folder": "bim879ca0ff7e143",
-  "sort": 5702,
+  "sort": 5402,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Blur Essence II",
+  "name": "Blur Essence III",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/blur-2.webp",
   "system": {
     "description": {
-      "value": "<p>A hit against you misses on a 10 % chance.</p><p><em>Fits armor and shields; level II, worth 3.</em></p>"
+      "value": "<p>A hit against you misses on a 10 % chance.</p><p><em>Fits armor and shields; level III, worth 9.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 300,
+      "value": 900,
       "denomination": "gp"
     },
     "rarities": [
       "uncommon"
     ],
-    "identifier": "blur-essence-ii",
+    "identifier": "blur-essence-iii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

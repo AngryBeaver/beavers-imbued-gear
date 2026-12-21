@@ -2,17 +2,17 @@
   "_id": "bim565c09f75b32f",
   "_key": "!items!bim565c09f75b32f",
   "folder": "bimd420dd34a1be5",
-  "sort": 9704,
+  "sort": 9404,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Intelligence Score Essence IV",
+  "name": "Intelligence Score Essence V",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/score-int-4.webp",
   "system": {
     "description": {
-      "value": "<p>Your Intelligence score is at least 21.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+      "value": "<p>Your Intelligence score is at least 21.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 2400,
+      "value": 7200,
       "denomination": "gp"
     },
     "rarities": [
       "rare"
     ],
-    "identifier": "intelligence-score-essence-iv",
+    "identifier": "intelligence-score-essence-v",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

@@ -7,7 +7,7 @@
 // - src/dnd5e.ts: which items take sockets, the effects, price and rarity
 // - src/sockets.ts: the socket flag, the initial roll, the operations and their undo
 // - src/sheet.ts: the socket row on the item sheet
-// - src/specials.ts, src/blur.ts, src/attack.ts: the essences dnd5e can't do by itself (Bane, wards, Renewal, Blur)
+// - src/specials.ts, src/blur.ts, src/attack.ts: the essences dnd5e can't do by itself (Vicious, flaws, wards, Renewal, Blur)
 // Design and decisions: FEATURES.md.
 
 import { DEFAULT_CHANCES, KINDS, essenceName, socketOdds, worthOf } from "./catalogue.ts";
@@ -22,6 +22,9 @@ import { blurDialog, listenBlur, registerBlur } from "./blur.ts";
 import { registerSpecials } from "./specials.ts";
 import { DEFAULT_GEAR_NAMES, LOOT_MODES, lootMode, dropsGear, essenceItems, listenLooting, rollIconOnCreate, essencesFor, rollGear, specialtiesOf } from "./loot.ts";
 import { maxSocketsOf } from "./worn.ts";
+import { convertWorld, flawOnCreate, registerFlawHooks, setFlaws } from "./flaws.ts";
+import { FLAW_CHANCE } from "./loot.ts";
+import { flawOf } from "./catalogue.ts";
 
 const g = () => globalThis as any;
 
@@ -70,6 +73,8 @@ Hooks.once("init", () => {
     choices: { low: "Low", normal: "Normal", high: "High" },
     default: "normal",
   });
+  // 1.4.0: the essences from before converted to attuned ones (src/flaws.ts), once
+  g().game.settings.register(MODULE, "flawsVersion", { scope: "world", config: false, type: Number, default: 0 });
   g().game.settings.register(MODULE, "breakChance", {
     name: "Chance that an item breaks when unsocketed or given a new socket",
     scope: "world",
@@ -80,6 +85,7 @@ Hooks.once("init", () => {
   registerBlur();
   registerSpecials();
   registerAttackHook();
+  registerFlawHooks();
   g().game.modules.get(MODULE).api = {
     attackRollComplete: ATTACK_HOOK,
     /** the Blur popup (actor, how to name the attacker e.g. "an Ogre", level, chance) → the d100 or undefined */
@@ -110,6 +116,12 @@ Hooks.once("init", () => {
     essenceName,
     worthOf,
     essenceItemData,
+    /** 1.4.0: a flaw by its id ("attuned", "vulnerable-fire", "exposed-undead", "narrow-dragon"), the chance an essence
+     *  drops flawed */
+    flawOf,
+    flawChance: FLAW_CHANCE,
+    /** the Gamemaster's flaws on an essence or trophy item (not in a socket): its price and description follow */
+    setFlaws,
     /** how many sockets an item can take (a ring, wand, rod, weapon or armor 6, other worn gear 2, else 0) */
     maxSockets: maxSocketsOf,
     /**
@@ -122,13 +134,17 @@ Hooks.once("init", () => {
   };
 });
 
-Hooks.once("ready", () => listenBlur());
+Hooks.once("ready", () => {
+  listenBlur();
+  if (g().game.system.id === "dnd5e") void convertWorld();
+});
 listenLooting();
 
 Hooks.on("preCreateItem", (item: any, data: any) => {
   if (g().game.system.id !== "dnd5e") return;
   rollOnCreate(item, data);
   rollIconOnCreate(item);
+  flawOnCreate(item);
 });
 
 Hooks.once("setup", () => {

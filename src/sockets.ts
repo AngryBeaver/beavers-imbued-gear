@@ -2,10 +2,14 @@
 // meld). Each operation returns what undoes it: crafting reverts a result when the crafting fails after it was given.
 
 import {
-  DEFAULT_CHANCES, MAX_SOCKETS, TIERS, chancesAt, essenceName, fits, kindOf, lootLevelOf, nextTier, priceOfSockets, rollSockets, worthOf, worthOfSockets,
+  DEFAULT_CHANCES, MAX_SOCKETS, TIERS, chancesAt, essenceName, essenceWorth, fits, flawedWorth, flawsOf, kindOf, lootLevelOf, nextTier, priceOfSockets,
+  rollSockets, worthOfSockets,
 } from "./catalogue.ts";
-import type { EssenceKind, Filled, Socket, SocketChances, Tier } from "./catalogue.ts";
-import { MODULE, baseOf, effectData, essenceItemData, essenceOf, slotOf, spellUuid, trophyActivityData, trophyEffectsData, trophyOf, valueUpdate } from "./dnd5e.ts";
+import type { EssenceKind, Filled, Flaw, Socket, SocketChances, Tier } from "./catalogue.ts";
+import {
+  MODULE, attunementUpdate, baseOf, effectData, essenceItemData, essenceOf, flawEffectsData, slotOf, spellUuid, trophyActivityData, trophyEffectsData,
+  trophyFlawsOf, trophyOf, valueUpdate,
+} from "./dnd5e.ts";
 import { chargesOf, trophyById, trophyWorth } from "./trophies.ts";
 import type { Trophy } from "./trophies.ts";
 import { maxSocketsOf } from "./worn.ts";
@@ -95,6 +99,7 @@ interface ItemState {
   rarities: string[];
   price: number;
   denomination: string;
+  attunement: string;
 }
 
 function stateOf(item: any): ItemState {
@@ -104,6 +109,7 @@ function stateOf(item: any): ItemState {
     rarities: [...(item.system?.rarities ?? [])],
     price: item.system?.price?.value ?? 0,
     denomination: item.system?.price?.denomination ?? "gp",
+    attunement: item.system?.attunement ?? "",
   };
 }
 
@@ -114,18 +120,43 @@ async function restore(item: any, s: ItemState) {
     "system.rarities": s.rarities,
     "system.price.value": s.price,
     "system.price.denomination": s.denomination,
+    "system.attunement": s.attunement,
   });
+  await syncAttunement(item);
 }
 
-/** writes the sockets and the value that follows from them */
-async function writeSockets(item: any, sockets: Socket[]) {
+/** does a socket hold a piece with this flaw */
+export function holdsFlaw(sockets: Socket[] | undefined, flaw: Flaw): boolean {
+  return (sockets ?? []).some((s) => flawsOf(s.essence?.flaws).includes(flaw));
+}
+
+/** writes the sockets and the value that follows from them; an attuned piece makes the item need attunement (1.4.0) */
+export async function writeSockets(item: any, sockets: Socket[]) {
   const base: Base = item.flags?.[MODULE]?.base ?? baseOf(item);
+  // items imbued before 1.4.0 kept no attunement: theirs is their own (they held no attuned piece yet)
+  base.attunement ??= item.system?.attunement ?? "";
   const worth = worthOfSockets(sockets);
+  const attuned = holdsFlaw(sockets, "attuned");
   await item.update({
     [`flags.${MODULE}.sockets`]: sockets,
-    [`flags.${MODULE}.base`]: worth > 0 ? base : null,
-    ...valueUpdate(item, worth, priceOfSockets(sockets), base),
+    [`flags.${MODULE}.base`]: worth > 0 || attuned ? base : null,
+    ...valueUpdate(item, worth, priceOfSockets(sockets), base, attuned),
+    ...attunementUpdate(item, attuned, base),
   });
+  await syncAttunement(item);
+}
+
+/**
+ * dnd5e switches off the effects of an item that needs attunement and is not attuned, but never an enchantment (an
+ * essence of a weapon: Fire, Honed): this module switches off its own enchantments then (option A, decided 2026-12-21:
+ * an attuned piece binds the whole item)
+ */
+export async function syncAttunement(item: any) {
+  const off = item.system?.attunement === "required" && !item.system?.attuned;
+  const update = [...(item.effects ?? [])]
+    .filter((e: any) => e.type === "enchantment" && e.flags?.[MODULE]?.socket !== undefined && !!e.disabled !== off)
+    .map((e: any) => ({ _id: e.id, disabled: off }));
+  if (update.length) await item.updateEmbeddedDocuments("ActiveEffect", update);
 }
 
 async function itemOf(uuid: string): Promise<any> {
@@ -153,9 +184,11 @@ async function takeEssence(essence: any, qty: number): Promise<{ data: any; qty:
 /** gives qty of an essence to an actor: onto a stack of the same essence, or a new item */
 async function giveEssence(actor: any, data: any, qty: number): Promise<{ id: string; created: boolean; qty: number }> {
   const e = data.flags?.[MODULE]?.essence;
+  // the same essence with the same flaws (1.4.0: a flawed one is no stack of the plain one)
+  const same = (a: unknown, b: unknown) => flawsOf(a).join() === flawsOf(b).join();
   const stack = actor.items.find((i: any) => {
     const f = i.flags?.[MODULE]?.essence;
-    return f && e && f.kind === e.kind && f.level === e.level;
+    return f && e && f.kind === e.kind && f.level === e.level && same(f.flaws, e.flaws);
   });
   if (stack) {
     await stack.update({ "system.quantity": (stack.system.quantity ?? 1) + qty });
@@ -257,7 +290,8 @@ async function imbueTrophy(itemUuid: string, item: any, piece: any, t: Trophy, a
   if (t.slot !== slotOf(item)) throw new Error(`Beaver's Imbued Gear: ${piece.name} does not fit ${item.name}`);
   const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
   if (trophySocket(sockets) >= 0) throw new Error(`Beaver's Imbued Gear: ${item.name} already holds a trophy (one per item)`);
-  const worth = trophyWorth(t);
+  const flaws = trophyFlawsOf(piece);
+  const worth = flawedWorth(trophyWorth(t), flaws);
   const index = at !== undefined && sockets[at] && !sockets[at].essence && fits(sockets[at].tier, worth) ? at : freeSocketFor(sockets, worth);
   if (index < 0) throw new Error(`Beaver's Imbued Gear: ${item.name} has no free socket for ${piece.name}`);
   const before = stateOf(item);
@@ -268,13 +302,16 @@ async function imbueTrophy(itemUuid: string, item: any, piece: any, t: Trophy, a
   let added;
   try {
     added = await addTrophy(item, t, index, piece.img, spent);
+    const flawed = await item.createEmbeddedDocuments("ActiveEffect", flawEffectsData(flaws, index, t.name, piece.img));
+    added.effects.push(...flawed.map((e: any) => e.id));
   } catch (err) {
     await untakeEssence(taken);
     throw err;
   }
   sockets[index] = {
     tier: sockets[index].tier,
-    essence: { kind: "trophy", level: 0, trophy: t.id, effect: added.effects[0] ?? "", effects: added.effects, activities: added.activities, item: { ...taken.data, flags: { ...taken.data.flags, [MODULE]: { ...taken.data.flags?.[MODULE], spent } } } },
+    essence: { kind: "trophy", level: 0, trophy: t.id, effect: added.effects[0] ?? "", effects: added.effects, activities: added.activities,
+      ...(flaws.length ? { flaws } : {}), item: { ...taken.data, flags: { ...taken.data.flags, [MODULE]: { ...taken.data.flags?.[MODULE], spent } } } },
   };
   await writeSockets(item, sockets);
   return { item: itemUuid, before, trophy: added, taken };
@@ -290,29 +327,35 @@ export async function imbue(itemUuid: string, essenceUuid: string, at?: number) 
   if (!e) throw new Error(`Beaver's Imbued Gear: ${essenceItem.name} is no essence`);
   if (e.kind.slot !== slotOf(item)) throw new Error(`Beaver's Imbued Gear: ${essenceItem.name} does not fit ${item.name}`);
   const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
-  const worth = worthOf(e.kind, e.level);
+  const worth = essenceWorth(e.kind, e.level, e.flaws);
   const index = at !== undefined && sockets[at] && !sockets[at].essence && fits(sockets[at].tier, worth) ? at : freeSocketFor(sockets, worth);
   if (index < 0) throw new Error(`Beaver's Imbued Gear: ${item.name} has no free socket for ${essenceItem.name}`);
   const before = stateOf(item);
   const taken = await takeEssence(essenceItem, 1);
-  const [effect] = await item.createEmbeddedDocuments("ActiveEffect", [effectData(e.kind, e.level, index)]);
-  sockets[index] = { tier: sockets[index].tier, essence: { kind: e.kind.id, level: e.level, effect: effect.id, item: taken.data } };
+  const created = await item.createEmbeddedDocuments("ActiveEffect",
+    [effectData(e.kind, e.level, index, e.flaws), ...flawEffectsData(e.flaws, index, essenceName(e.kind, e.level), essenceItem.img)]);
+  const effects = created.map((x: any) => x.id) as string[];
+  sockets[index] = { tier: sockets[index].tier, essence: { kind: e.kind.id, level: e.level, effect: effects[0],
+    ...(effects.length > 1 ? { effects } : {}), ...(e.flaws.length ? { flaws: e.flaws } : {}), item: taken.data } };
   await writeSockets(item, sockets);
-  return { item: itemUuid, before, effect: effect.id, taken };
+  return { item: itemUuid, before, effect: effects[0], effects, taken };
 }
 
 export async function unimbue(undo: any) {
   const item = await itemOf(undo.item);
   if (undo.trophy) await removeTrophy(item, undo.trophy);
-  else await item.effects.get(undo.effect)?.delete();
+  else {
+    const ids = ((undo.effects ?? [undo.effect]) as string[]).filter((id) => item.effects.get(id));
+    if (ids.length) await item.deleteEmbeddedDocuments("ActiveEffect", ids);
+  }
   await restore(item, undo.before);
   await untakeEssence(undo.taken);
 }
 
-/** the essence of a filled socket as item data (the item it was made from, or a new one) */
+/** the essence of a filled socket as item data (the item it was made from, or a new one), with its flaws */
 function essenceData(filled: Filled) {
   const kind = kindOf(filled.kind);
-  return filled.item ?? (kind ? essenceItemData(kind, filled.level) : undefined);
+  return filled.item ?? (kind ? essenceItemData(kind, filled.level, flawsOf(filled.flaws)) : undefined);
 }
 
 /**
@@ -328,15 +371,16 @@ export async function unsocket(itemUuid: string, index: number, breaks = false) 
   if (actor && (breaks || (await rollsBreak(item)))) return breakItem(item);
   const before = stateOf(item);
   if (filled.trophy) return unsocketTrophy(itemUuid, item, sockets, index, filled, before);
-  const effect = item.effects.get(filled.effect);
-  const effectSource = effect?.toObject();
-  await effect?.delete();
+  // its effect, and those of its flaws (1.4.0)
+  const ids = [...new Set([filled.effect, ...(filled.effects ?? [])])].filter((id) => id && item.effects.get(id));
+  const effectSources = ids.map((id) => item.effects.get(id).toObject());
+  if (ids.length) await item.deleteEmbeddedDocuments("ActiveEffect", ids);
   sockets[index] = { tier: sockets[index].tier, essence: null };
   await writeSockets(item, sockets);
   let given;
   const data = essenceData(filled);
   if (actor && data) given = await giveEssence(actor, data, 1);
-  return { item: itemUuid, before, effectSource, given };
+  return { item: itemUuid, before, effectSources, given };
 }
 
 /** a trophy out of its socket: its effects and activities go, the trophy comes back (spent uses stay spent) */
@@ -489,7 +533,7 @@ export async function restoreItem(undo: any) {
  * meld / empower / fuse: takes the inputs (essence item uuid → qty) and gives one essence of kind / level.
  * The inputs are whole stacks of one actor.
  */
-export async function combine(actorUuid: string, inputs: { uuid: string; qty: number }[], out: { kind: EssenceKind; level: number }) {
+export async function combine(actorUuid: string, inputs: { uuid: string; qty: number }[], out: { kind: EssenceKind; level: number; flaws?: Flaw[] }) {
   const actor = await itemOf(actorUuid);
   const taken: { data: any; qty: number; actor: string }[] = [];
   try {
@@ -498,7 +542,8 @@ export async function combine(actorUuid: string, inputs: { uuid: string; qty: nu
     for (const t of taken) await untakeEssence(t);
     throw err;
   }
-  const given = await giveEssence(actor, essenceItemData(out.kind, out.level), 1);
+  // 1.4.0: melding keeps the flaws (only the same flaws meld)
+  const given = await giveEssence(actor, essenceItemData(out.kind, out.level, out.flaws ?? []), 1);
   return { actor: actorUuid, taken, given };
 }
 

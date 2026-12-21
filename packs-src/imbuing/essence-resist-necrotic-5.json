@@ -2,17 +2,17 @@
   "_id": "bime906dfdc35a37",
   "_key": "!items!bime906dfdc35a37",
   "folder": "bim879ca0ff7e143",
-  "sort": 5005,
+  "sort": 3705,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Necrotic Resistance Essence V",
+  "name": "Necrotic Resistance Essence IV",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/resist-necrotic-5.webp",
   "system": {
     "description": {
-      "value": "<p>You have resistance to necrotic damage.</p><p><em>Fits armor and shields; level V, worth 81.</em></p>"
+      "value": "<p>You have resistance to necrotic damage.</p><p><em>Fits armor and shields; level IV, worth 27.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 7100,
+      "value": 2400,
       "denomination": "gp"
     },
     "rarities": [
       "rare"
     ],
-    "identifier": "necrotic-resistance-essence-v",
+    "identifier": "necrotic-resistance-essence-iv",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

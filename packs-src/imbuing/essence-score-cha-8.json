@@ -2,17 +2,17 @@
   "_id": "bim21ffde18962dc",
   "_key": "!items!bim21ffde18962dc",
   "folder": "bimd420dd34a1be5",
-  "sort": 9908,
+  "sort": 9608,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Charisma Score Essence VIII",
+  "name": "Charisma Score Essence IX",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/score-cha-8.webp",
   "system": {
     "description": {
-      "value": "<p>Your Charisma score is at least 27.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+      "value": "<p>Your Charisma score is at least 27.</p><p><i class=\"fa-solid fa-link\"></i> <strong>Attuned: it works only while its item is attuned; the item needs attunement.</strong></p><p><em>Fits worn gear; level VIII (its flaws: counts as level VIII), worth 2187.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -30,7 +30,7 @@
     "rarities": [
       "legendary"
     ],
-    "identifier": "charisma-score-essence-viii",
+    "identifier": "charisma-score-essence-ix",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",
@@ -42,7 +42,10 @@
     "beavers-imbued-gear": {
       "essence": {
         "kind": "score-cha",
-        "level": 8
+        "level": 8,
+        "flaws": [
+          "attuned"
+        ]
       }
     }
   }

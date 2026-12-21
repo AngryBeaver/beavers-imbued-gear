@@ -2,17 +2,17 @@
   "_id": "bim116d3df0c0f4e",
   "_key": "!items!bim116d3df0c0f4e",
   "folder": "bimd420dd34a1be5",
-  "sort": 9905,
+  "sort": 9605,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Charisma Score Essence V",
+  "name": "Charisma Score Essence VI",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/score-cha-5.webp",
   "system": {
     "description": {
-      "value": "<p>Your Charisma score is at least 22.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
+      "value": "<p>Your Charisma score is at least 22.</p><p><em>Fits worn gear; level VI, worth 243.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 7200,
+      "value": 21600,
       "denomination": "gp"
     },
     "rarities": [
-      "rare"
+      "veryRare"
     ],
-    "identifier": "charisma-score-essence-v",
+    "identifier": "charisma-score-essence-vi",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

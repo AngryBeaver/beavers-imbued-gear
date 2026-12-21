@@ -2,17 +2,17 @@
   "_id": "bim2ef23a87a6d1b",
   "_key": "!items!bim2ef23a87a6d1b",
   "folder": "bimd420dd34a1be5",
-  "sort": 11606,
+  "sort": 12306,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Tremorsense Essence VI",
+  "name": "Tremorsense Essence VII",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/tremorsense-6.webp",
   "system": {
     "description": {
-      "value": "<p>You have tremorsense out to 30 feet.</p><p><em>Fits worn gear; level VI, worth 243.</em></p>"
+      "value": "<p>You have tremorsense out to 30 feet.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 21600,
+      "value": 64800,
       "denomination": "gp"
     },
     "rarities": [
       "veryRare"
     ],
-    "identifier": "tremorsense-essence-vi",
+    "identifier": "tremorsense-essence-vii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

@@ -53,7 +53,7 @@ A world can set its own in the setting `socketChances`.
 Each essence does one thing and fits one kind of item (weapons; armor and shields; worn gear).
 
 - **Levels I–VIII**, a kind may start later or end earlier; **three of a level meld into one of the next**. The
-  bonuses **+1/+2/+3** need **ten** of the step before (Might +1 → +2 seven, Honed +1 → +2 eight; Edge three: its +1/+2/+3
+  bonuses **+1/+2/+3** need **ten** of the step before (Might +1 → +2 eight, Honed +1 → +2 nine: a meld never makes worth, so its count rounds up; Edge three: its +1/+2/+3
   damage is priced like the extra damage dice, levels I/II/III). A step over several
   levels always takes at least 3 per level.
 - **Every essence is named by its level**: Might +1 is worth 3, so it is *Might Essence II*; its description says
@@ -61,7 +61,7 @@ Each essence does one thing and fits one kind of item (weapons; armor and shield
 - **Worth**, counted in level I essences, decides the level, the rarity and the socket it fits.
   The numbers follow the DMG: each rarity is about ten times the price of the one before, so two levels make one
   rarity, and a +N essence is priced like a +N magic item. Each level's effect is priced by DMG items that do the
-  same (Flame Tongue, Goggles of Night, Gloves of Thievery, Ring of Swimming, …).
+  same (Vicious Weapon, Dragon Slayer, Goggles of Night, Gloves of Thievery, Ring of Swimming, …).
 
 **A level is a band of worth.** It holds up to the worth of a plain essence of that level, so every melding step
 ends in a higher level; the level is the orb an essence shows, its rarity and its recipe DCs.
@@ -72,17 +72,41 @@ ends in a higher level; the level is the orb an essence shows, its rarity and it
 | rarity | common | uncommon | uncommon | rare | rare | very rare | very rare | legendary |
 | smallest socket | faint | faint | strong | strong | strong | mythic | mythic | mythic |
 
-The bonus essences (+1 / +2 / +3) by their level and worth (Missile Ward: +1 … +5 worth 3 … 243, so +2 against ranged attacks stays below Warding
-+1 against all):
+The bonus essences (+1 / +2 / +3) by their level and worth (Missile Ward: +1 … +5 worth 3 … 243):
 
 | | +1 | +2 | +3 |
 |---|---|---|---|
-| Edge (damage, priced like Fire I / II / III) | I · worth 1 | II · 3 | III · 9 |
-| Resolve, Spellstrike, Spellbind | II · 2 | IV · 20 | VI · 200 |
+| Edge (damage, priced like the first steps of Fire) | I · worth 1 | II · 3 | III · 9 |
 | Might (to hit) | II · 3 | IV · 22 | VI · 220 |
 | Honed (one Might + two Edge) | III · 5 | V · 42 | VII · 420 |
-| Focus, Warding | III · 4 | V · 40 | VII · 400 |
-| Deflection (Warding + Resolve, worn gear) | III · 6 | V · 60 | VII · 600 |
+| Warding | III · 4 | V · 40 | VII · 400 |
+| Resolve, Spellstrike, Spellbind | III · 6 | V · 60 | VII · 600 |
+| Focus | IV · 12 | VI · 120 | VIII · 1,200 |
+| Deflection (Warding + Resolve, worn gear) | V · 36 | VII · 360 | VIII · 3,600 |
+
+**Priced by the DMG without attunement (1.4.0).** The DMG gives the same rarity to an item with and without
+attunement (Vicious Weapon and Flame Tongue, Ring and Armor of Resistance, Boots and Cloak of Elvenkind), the attuned
+one with a little more power: so attunement is a flaw of one level (see [Flaws](#flaws)), and an essence is priced by
+the DMG item without attunement where there is one (the extra damage: the Vicious Weapon, 2d6 rare). Where the DMG has
+only items that need attunement, the plain essence is a level more and the attuned one costs what the item does:
+Blur, Spell Ward, Renewal, Tremorsense, Blindsight, Truesight, the abilities' checks and Scores, Resolve, Spellstrike,
+Spellbind and Focus (Rod of the Pact Keeper +1: Focus +1 attuned, uncommon). Their steps beyond VIII exist only
+attuned (legendary magic comes with attunement, as in the DMG). **Vicious** is the extra damage of the weapon's own
+type, priced like the other extra damage; against one creature type it is Vicious with the flaw "only against" (Dragon
+Slayer: +1 and 3d6 against dragons, rare: Vicious VI only against dragons is V).
+**Swimming** follows the Ring of Swimming (40 feet, uncommon): level III. A power in a slot it does not belong to costs
+more: two levels for a combat power (Deflection: Armor Class in worn gear), one for the rest (Bound Resistance).
+Resistance is priced by the Ring of Resistance (rare, no attunement): IV in armor, V bound in worn gear; bludgeoning,
+piercing and slashing two levels more (VI, VII), as most attacks deal one of them.
+
+**Ward, Resistance, Immunity (1.4.0).** A Ward takes a flat amount off each hit, a Resistance halves it, an Immunity
+takes all. Against a typical fire hit of each tier (about 10 / 20 / 35 / 55) Ward and Resistance are a fair choice (Ward
+IV is better below 24 a hit, Resistance above, and it grows with the monsters), and an Immunity is better than every
+Ward. So an element's Ward ends at V, and its **Immunity** is VI (armor), melded from three Ward V or nine Resistances
+(Periapt of Proof against Poison: rare, attuned); **Bound Immunity** VII in worn gear. Bludgeoning, piercing and
+slashing keep Ward I–VIII and have no immunity: their hits are smaller, and with flaws a slashing immunity would be
+rare. Binding to the body pays the wrong slot with Resolve (Deflection, Bound Resistance and Bound Immunity take a
+higher Resolve), so **no recipe makes worth**: a meld, branch, fusion or flaw out gives at most what goes in.
 
 **Prices.** Each level has its own price band, so the price tells the level. Inside its band an essence sits by how
 strong it is for its level: Blur, Spell Slot, Force and Radiant at the top; skills and Vitality cheapest. Three melded
@@ -98,7 +122,7 @@ A step over several levels takes at least 3 essences per level (10 Might II → 
 |---|---|---|---|---|
 | Blur, Spell Slot, Force, Radiant, Bound Resistance | top | 100 | 300 | 900 |
 | other damage, elemental wards, Resistance, Ability Scores, Renewal, Swiftness, Alertness, Spell Ward, the senses | 80 % | 80 | 260 | 780 |
-| Poison (damage), Banes, Abilities, Swimming, Climbing, Darkvision | 60 % | 60 | 220 | 660 |
+| Poison (damage), Abilities, Swimming, Climbing, Darkvision | 60 % | 60 | 220 | 660 |
 | Skills, Vitality | 50 % | 50 | 200 | 600 |
 | the bonus essences (+1 / +2 / +3, Deflection) and Missile Ward | 100 gp per worth, like the DMG's +N items | | | |
 
@@ -106,6 +130,60 @@ A step over several levels takes at least 3 essences per level (10 Might II → 
 - **Magic:** an item counts as magical (past resistance to nonmagical attacks) once what is imbued in it reaches
   level III, worth 4: a Fire Essence I alone does not make a sword magical, Fire I and Might II together do. A magical
   item stays magical.
+
+## Flaws
+
+A **flaw** is a condition on an essence or a trophy, never an essence of its own. The piece keeps its name and does
+what it always does; a small icon on it shows the flaw. It counts as fewer levels: for its worth, its price, its rarity
+and the socket it fits. So a flawed essence of a higher level can be found early, and a strong one fits a weaker
+socket. A flaw is a drawback that stays: a curse is none, Remove Curse ends it.
+
+| Flaw | Icon | Levels off | What it does |
+|---|---|---|---|
+| Attuned | <i class="fa-solid fa-link"></i> | 1 | It works only while its item is attuned: the item needs attunement as long as an attuned piece is in it |
+| Vulnerable to an element | <i class="fa-solid fa-heart-crack"></i> | 1 | While it works you have vulnerability to that damage type (acid, cold, fire, force, lightning, necrotic, poison, psychic, radiant, thunder; never its own) |
+| Vulnerable to a weapon type | <i class="fa-solid fa-heart-crack"></i> | 2 | The same for bludgeoning, piercing or slashing: monsters deal them three to four times as often (24–45 % of the SRD's monsters, an element 3–12 %) |
+| Exposed to a creature type | <i class="fa-solid fa-crosshairs"></i> | 1 | While it works creatures of that type have advantage on attack rolls against you |
+| Only against a creature type | <i class="fa-solid fa-bullseye"></i> | 1 | It works only against creatures of that type: the extra damage, Vicious, Might, Edge, Honed (Dragon Slayer's 3d6 against dragons costs like the Vicious Weapon's 2d6 against all) |
+| Disadvantage against a creature type | <i class="fa-solid fa-hand"></i> | 1 | While it works your attack rolls against creatures of that type have disadvantage (Demon Armor) |
+| Disadvantage on an ability's checks | <i class="fa-solid fa-circle-down"></i> | 1 | While it works that ability's checks, and so all its skills, have disadvantage |
+| Disadvantage on Perception or Stealth | <i class="fa-solid fa-circle-down"></i> | 1 | While it works that skill has disadvantage (Perception: your passive −5); other single skills are too small to be a flaw |
+| Disadvantage on a save | <i class="fa-solid fa-shield-halved"></i> | 1 (Strength, Intelligence, Charisma), 2 (Dexterity, Constitution, Wisdom) | While it works those saving throws have disadvantage |
+
+Exposed, disadvantage against and only against: aberrations, beasts, celestials, constructs, dragons, elementals, fey, fiends, giants,
+humanoids, monstrosities, undead (the types of 3 % or more of the SRD's monsters).
+
+- **The flaw stays in the piece.** Unsocketed, sold, bought or socketed again, it keeps its flaws and its flawed
+  price.
+- **Flaws are found**, never added by a recipe. A Gamemaster can set them on an essence or a trophy
+  (`game.modules.get("beavers-imbued-gear").api.setFlaws(item, ["attuned", "exposed-undead"])`).
+- **Several flaws add up**, at most 4 levels. A flaw always takes its full levels off: a flawed essence exists from
+  twice its flaws' levels (attuned from II, a weapon-type vulnerability from IV, 4 levels from VIII).
+- **Attunement binds the whole item.** dnd5e switches off the effects of an item that needs attunement while it is not
+  attuned, and this module its enchantments too (Fire, Honed): an attuned essence switches off its neighbours with it.
+  Several attuned pieces share the item's one attunement. When the last one comes out, the item needs attunement only
+  if it did before.
+- **Melding** takes essences of exactly the same flaws and keeps them (three attuned Fire V: one attuned Fire VI);
+  different flaws never meld together.
+- **A flaw out.** Meld Essences: three of the same flawed essence for each level the flaw takes off give one of the same
+  level without it (three attuned Fire V: one Fire V; nine for a weapon-type vulnerability). Fuse Essences: a flawed
+  essence and any trophy worth at least what the flaw takes off (attuned Fire V: worth 81 plain, 27 attuned, a trophy
+  of 54 or more); the trophy is gone. An attuned-only step (IX) keeps its attunement.
+- **In play, with and without midi-qol:** an essence only against a creature type joins the attack and damage rolls when
+  every target is of that type (its extra damage a roll of its own type, Vicious the weapon's); exposed gives the
+  attacker advantage when every target is exposed to its type, unless something says no advantage; disadvantage
+  against a type gives your attack disadvantage when every target is of it; the checks, skills and saves are dnd5e's
+  own disadvantage.
+- **Found:** about one essence in six that drops from a body is flawed (one in five, where its kind has one): one of a
+  higher level that counts as the level found. Attuned 40 %, vulnerable 20 % (an element twice as often as a weapon
+  type), exposed, disadvantage against a type, on checks (an ability's, or Perception, Stealth) and on a save 10 % each;
+  an essence aimed at a target (the extra damage, Vicious, Might, Edge, Honed): attuned 35 %, vulnerable 15 %, exposed
+  and disadvantage against 10 % each, checks and a save 5 % each, only against 20 %. Never a drawback of its own power. Where a Fire V would drop, an attuned Fire VI can.
+- **Essences from before 1.4.0** get their new names and prices once, when the Gamemaster opens the world; those whose
+  plain price went up (the kinds a level more, Deflection, the physical resistances) become attuned ones, nearer
+  the price they had, and the items they are in now need attunement. A Bane becomes Vicious of the same dice, only
+  against its creature type (attuned where it can be; Bane VI's 6d6 becomes Vicious VIII's 5d6); an elemental Ward VI,
+  VII or VIII becomes one, three or nine Immunity VI (the same worth; beyond the one a socket holds, to the owner).
 
 ## Recipes
 
@@ -117,8 +195,8 @@ In the compendium "Imbuing" (folder "Beaver's Imbued Gear").
 | Unsocket | choose an essence: it comes out, the socket stays empty | none | — (1%, a d100 in chat: the item breaks, every essence in it comes back) |
 | Upgrade Socket | **at a forge**: an empty socket one tier up (200 / 2000 gp) | the tool that fits the item, DC 15 / 20 | half the price is lost |
 | Add Socket | **at a forge**: a new faint socket (100 gp, at most 6); 1% (a d100 in chat, only after the check passed): the item breaks, every essence in it comes back | the tool, DC 12 + 3 per socket the item has | half the price is lost |
-| Meld Essences | 3 of a level → 1 of the next; 10 of a bonus → the next bonus (+1 → +2 → +3; Might +1 seven, Honed +1 eight); or a branch: 3 Ward IV → that Resistance, 3 of an ability's checks II → that ability's Score III | Alchemist's Supplies or Arcana, DC 5 + 2 × the level of the result | nothing is lost |
-| Fuse Essences | one Might + two Edge → Honed, Spellstrike + Spellbind → Focus, Warding + Resolve → Deflection, of the same bonus; a Resistance + Resolve +1 → its Bound Resistance (worn gear) | the same | nothing is lost |
+| Meld Essences | 3 of a level → 1 of the next; 10 of a bonus → the next bonus (+1 → +2 → +3; Might +1 eight, Honed +1 nine); or a branch: 3 Ward III → that Resistance (bludgeoning, piercing, slashing: 3 Ward V), 3 Ward V of an element or 9 of its Resistance → that Immunity VI, 3 of an ability's checks II → that ability's Score III; or a flaw out: 3 of the same flawed essence per level the flaw takes off → 1 of the same level without it | Alchemist's Supplies or Arcana, DC 5 + 2 × the level of the result | nothing is lost |
+| Fuse Essences | one Might +1 + two Edge +1 → Honed +1, Spellstrike + Spellbind → Focus of the same bonus; Warding + Resolve → Deflection (+1: Resolve +2; +2: Resolve +3; +3: six Resolve +3); a Resistance + Resolve +2 → its Bound Resistance (bludgeoning, piercing, slashing Resolve +3), an Immunity + Resolve +3 → its Bound Immunity (worn gear); a flawed essence + any trophy worth what the flaw takes off → the essence without it | the same | nothing is lost |
 
 ### The forge
 
@@ -255,7 +333,7 @@ different kinds where it can, the same kind again only when nothing else fits.
 
 | The creature | Essence |
 |---|---|
-| immune to a damage type | that Resistance (it is level V only), else that Ward |
+| immune to a damage type | an element's Immunity (VI), then that Resistance (IV; bludgeoning, piercing and slashing VI), else that Ward |
 | resists a damage type | that Ward |
 | deals an element (attacks, breath) | that damage essence |
 | deals only one kind of physical damage (a wolf's bite) | Bludgeoning, Piercing or Slashing |
@@ -275,13 +353,15 @@ different kinds where it can, the same kind again only when nothing else fits.
 | casts spells | Spellstrike (Intelligence) or Spellbind (Wisdom, Charisma); many spells: Spell Slot |
 | hit points of 1.5 × the usual for its CR | Vitality |
 | Dexterity 18 or more | Alertness |
-| nothing of these | the Bane of its own creature type |
+| nothing of these | Vicious only against its own creature type (not an ooze or plant) |
 
 One essence in ten is a **stray** one: any essence of its level, something a former victim of the creature carried
 (the DMG: individual treasure is "left behind by the monster's previous victims"). So every essence can drop.
+On a chance of one in five (where the kind has one) it is **flawed**: one of a higher level that counts as the level
+found ([Flaws](#flaws)); about one essence in six that drops.
 
-For example: a Troll Renewal and Constitution, a Fire Elemental Fire Resistance (level V) or Fire Ward and Fire, an Ochre Jelly Lightning Ward and
-Acid, an Adult Red Dragon Strength Score, Fire Resistance or Fire Ward and Fire, a Wolf Swiftness, a Bandit Humanoid Bane.
+For example: a Troll Renewal and Constitution, a Fire Elemental Fire Resistance (level IV) or Fire Ward and Fire, an Ochre Jelly Lightning Ward and
+Acid, an Adult Red Dragon Strength Score, Fire Resistance or Fire Ward and Fire, a Wolf Swiftness, a Bandit Vicious only against humanoids.
 
 ## Trophies
 
@@ -448,7 +528,7 @@ worked out the slots (Foundry 14's final phase); a new slot starts expended, and
 
 | Essence | What happens | With midi-qol |
 |---|---|---|
-| Bane | a weapon attack's damage gets the bane dice, in the weapon's damage type (doubled on a crit), when every target is of the creature type | the same |
+| Vicious | a weapon attack's damage gets the Vicious dice, in the weapon's damage type (doubled on a crit); only against a creature type: when every target is of it | the same |
 | Missile Ward | a ranged attack (weapon or spell) against the wearer takes the ward as a malus | the same |
 | Spell Ward | a save against a spell (rolled from the spell's card) gets the ward as a bonus; a save rolled by hand does not | from midi's save request |
 | Renewal | at the start of the wearer's turn in combat: temporary hit points (I–IV) or hit points (V–VIII, not after fire or acid damage since the last turn), shown in dnd5e's turn card | the same |
@@ -488,13 +568,14 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/fire-6.webp" width="64" alt=""> | Fire Essence VI | VI | 21,600 gp (243) | very rare | mythic | A hit with this weapon deals 3d6 extra fire damage. |
 | <img src="icons/essences/fire-7.webp" width="64" alt=""> | Fire Essence VII | VII | 64,800 gp (729) | very rare | mythic | A hit with this weapon deals 4d6 extra fire damage. |
 | <img src="icons/essences/fire-8.webp" width="64" alt=""> | Fire Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | A hit with this weapon deals 5d6 extra fire damage. |
-| | **Undead Bane**: the same against each of the 14 creature types | | | | | |
-| <img src="icons/essences/bane-undead-1.webp" width="64" alt=""> | Undead Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against an undead deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-undead-2.webp" width="64" alt=""> | Undead Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against an undead deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-undead-3.webp" width="64" alt=""> | Undead Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against an undead deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-undead-4.webp" width="64" alt=""> | Undead Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against an undead deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-undead-5.webp" width="64" alt=""> | Undead Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against an undead deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-undead-6.webp" width="64" alt=""> | Undead Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against an undead deals 6d6 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-1.webp" width="64" alt=""> | Vicious Essence I | I | 80 gp (1) | common | faint | A hit with this weapon deals 1 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-2.webp" width="64" alt=""> | Vicious Essence II | II | 260 gp (3) | uncommon | faint | A hit with this weapon deals 1d4 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-3.webp" width="64" alt=""> | Vicious Essence III | III | 780 gp (9) | uncommon | strong | A hit with this weapon deals 1d6 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-4.webp" width="64" alt=""> | Vicious Essence IV | IV | 2,400 gp (27) | rare | strong | A hit with this weapon deals 2d4 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-5.webp" width="64" alt=""> | Vicious Essence V | V | 7,200 gp (81) | rare | strong | A hit with this weapon deals 2d6 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-6.webp" width="64" alt=""> | Vicious Essence VI | VI | 21,600 gp (243) | very rare | mythic | A hit with this weapon deals 3d6 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-7.webp" width="64" alt=""> | Vicious Essence VII | VII | 64,800 gp (729) | very rare | mythic | A hit with this weapon deals 4d6 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-8.webp" width="64" alt=""> | Vicious Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | A hit with this weapon deals 5d6 extra damage of the weapon's type. |
 
 </details>
 
@@ -511,29 +592,28 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/ward-fire-3.webp" width="64" alt=""> | Fire Ward Essence III | III | 750 gp (9) | uncommon | strong | Fire damage you take is reduced by 9. |
 | <img src="icons/essences/ward-fire-4.webp" width="64" alt=""> | Fire Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Fire damage you take is reduced by 12. |
 | <img src="icons/essences/ward-fire-5.webp" width="64" alt=""> | Fire Ward Essence V | V | 6,900 gp (81) | rare | strong | Fire damage you take is reduced by 15. |
-| <img src="icons/essences/ward-fire-6.webp" width="64" alt=""> | Fire Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Fire damage you take is reduced by 20. |
-| <img src="icons/essences/ward-fire-7.webp" width="64" alt=""> | Fire Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Fire damage you take is reduced by 25. |
-| <img src="icons/essences/ward-fire-8.webp" width="64" alt=""> | Fire Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Fire damage you take is reduced by 30. |
-| | **Fire Resistance**: the same for each of the 13 damage types (three Ward IV melded) | | | | | |
-| <img src="icons/essences/resist-fire-5.webp" width="64" alt=""> | Fire Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to fire damage. |
-| <img src="icons/essences/blur-1.webp" width="64" alt=""> | Blur Essence I | I | 100 gp (1) | common | faint | A hit against you misses on a 5 % chance. |
-| <img src="icons/essences/blur-2.webp" width="64" alt=""> | Blur Essence II | II | 300 gp (3) | uncommon | faint | A hit against you misses on a 10 % chance. |
-| <img src="icons/essences/blur-3.webp" width="64" alt=""> | Blur Essence III | III | 900 gp (9) | uncommon | strong | A hit against you misses on a 15 % chance. |
-| <img src="icons/essences/blur-4.webp" width="64" alt=""> | Blur Essence IV | IV | 2,700 gp (27) | rare | strong | A hit against you misses on a 20 % chance. |
-| <img src="icons/essences/blur-5.webp" width="64" alt=""> | Blur Essence V | V | 8,100 gp (81) | rare | strong | A hit against you misses on a 25 % chance. |
-| <img src="icons/essences/blur-6.webp" width="64" alt=""> | Blur Essence VI | VI | 24,300 gp (243) | very rare | mythic | A hit against you misses on a 30 % chance. |
-| <img src="icons/essences/blur-7.webp" width="64" alt=""> | Blur Essence VII | VII | 72,900 gp (729) | very rare | mythic | A hit against you misses on a 35 % chance. |
-| <img src="icons/essences/blur-8.webp" width="64" alt=""> | Blur Essence VIII | VIII | 218,700 gp (2187) | legendary | mythic | A hit against you misses on a 40 % chance. |
+| | **Fire Resistance**: the same for each of the 13 damage types (three Ward III melded; bludgeoning, piercing, slashing: three Ward V) | | | | | |
+| <img src="icons/essences/resist-fire-5.webp" width="64" alt=""> | Fire Resistance Essence IV | IV | 2,400 gp (27) | rare | strong | You have resistance to fire damage. |
+| | **Fire Immunity**: the same for each of the 10 elements (three Ward V or nine Resistance melded) | | | | | |
+| <img src="icons/essences/immune-fire-6.webp" width="64" alt=""> | Fire Immunity Essence VI | VI | 24,300 gp (243) | very rare | mythic | You have immunity to fire damage. |
+| <img src="icons/essences/blur-1.webp" width="64" alt=""> | Blur Essence II | II | 300 gp (3) | uncommon | faint | A hit against you misses on a 5 % chance. |
+| <img src="icons/essences/blur-2.webp" width="64" alt=""> | Blur Essence III | III | 900 gp (9) | uncommon | strong | A hit against you misses on a 10 % chance. |
+| <img src="icons/essences/blur-3.webp" width="64" alt=""> | Blur Essence IV | IV | 2,700 gp (27) | rare | strong | A hit against you misses on a 15 % chance. |
+| <img src="icons/essences/blur-4.webp" width="64" alt=""> | Blur Essence V | V | 8,100 gp (81) | rare | strong | A hit against you misses on a 20 % chance. |
+| <img src="icons/essences/blur-5.webp" width="64" alt=""> | Blur Essence VI | VI | 24,300 gp (243) | very rare | mythic | A hit against you misses on a 25 % chance. |
+| <img src="icons/essences/blur-6.webp" width="64" alt=""> | Blur Essence VII | VII | 72,900 gp (729) | very rare | mythic | A hit against you misses on a 30 % chance. |
+| <img src="icons/essences/blur-7.webp" width="64" alt=""> | Blur Essence VIII | VIII | 218,700 gp (2187) | legendary | mythic | A hit against you misses on a 35 % chance. |
+| <img src="icons/essences/blur-8.webp" width="64" alt=""> | Blur Essence IX 🔗 attuned | VIII | 218,700 gp (2187) | legendary | mythic | A hit against you misses on a 40 % chance. |
 | <img src="icons/essences/missileward-1.webp" width="64" alt=""> | Missile Ward Essence II | II | 300 gp (3) | uncommon | faint | Your Armor Class against ranged attacks +1. |
 | <img src="icons/essences/missileward-2.webp" width="64" alt=""> | Missile Ward Essence III | III | 900 gp (9) | uncommon | strong | Your Armor Class against ranged attacks +2. |
 | <img src="icons/essences/missileward-3.webp" width="64" alt=""> | Missile Ward Essence IV | IV | 2,700 gp (27) | rare | strong | Your Armor Class against ranged attacks +3. |
 | <img src="icons/essences/missileward-4.webp" width="64" alt=""> | Missile Ward Essence V | V | 8,100 gp (81) | rare | strong | Your Armor Class against ranged attacks +4. |
 | <img src="icons/essences/missileward-5.webp" width="64" alt=""> | Missile Ward Essence VI | VI | 24,300 gp (243) | very rare | mythic | Your Armor Class against ranged attacks +5. |
-| <img src="icons/essences/spellward-1.webp" width="64" alt=""> | Spell Ward Essence I | I | 80 gp (1) | common | faint | Saving throws against spells +1. |
-| <img src="icons/essences/spellward-2.webp" width="64" alt=""> | Spell Ward Essence II | II | 260 gp (3) | uncommon | faint | Saving throws against spells +2. |
-| <img src="icons/essences/spellward-3.webp" width="64" alt=""> | Spell Ward Essence III | III | 780 gp (9) | uncommon | strong | Saving throws against spells +3. |
-| <img src="icons/essences/spellward-4.webp" width="64" alt=""> | Spell Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Saving throws against spells +4. |
-| <img src="icons/essences/spellward-5.webp" width="64" alt=""> | Spell Ward Essence V | V | 7,200 gp (81) | rare | strong | Saving throws against spells +5. |
+| <img src="icons/essences/spellward-1.webp" width="64" alt=""> | Spell Ward Essence II | II | 260 gp (3) | uncommon | faint | Saving throws against spells +1. |
+| <img src="icons/essences/spellward-2.webp" width="64" alt=""> | Spell Ward Essence III | III | 780 gp (9) | uncommon | strong | Saving throws against spells +2. |
+| <img src="icons/essences/spellward-3.webp" width="64" alt=""> | Spell Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Saving throws against spells +3. |
+| <img src="icons/essences/spellward-4.webp" width="64" alt=""> | Spell Ward Essence V | V | 7,200 gp (81) | rare | strong | Saving throws against spells +4. |
+| <img src="icons/essences/spellward-5.webp" width="64" alt=""> | Spell Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Saving throws against spells +5. |
 
 </details>
 
@@ -541,18 +621,18 @@ Each kind with every level; kinds that differ only by their type show one of the
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resolve-1.webp" width="64" alt=""> | Resolve Essence II | II | 200 gp (2) | uncommon | faint | Saving throws +1. |
-| <img src="icons/essences/resolve-2.webp" width="64" alt=""> | Resolve Essence IV | IV | 2,000 gp (20) | rare | strong | Saving throws +2. |
-| <img src="icons/essences/resolve-3.webp" width="64" alt=""> | Resolve Essence VI | VI | 20,000 gp (200) | very rare | mythic | Saving throws +3. |
-| <img src="icons/essences/spellstrike-1.webp" width="64" alt=""> | Spellstrike Essence II | II | 200 gp (2) | uncommon | faint | Spell attack rolls +1. |
-| <img src="icons/essences/spellstrike-2.webp" width="64" alt=""> | Spellstrike Essence IV | IV | 2,000 gp (20) | rare | strong | Spell attack rolls +2. |
-| <img src="icons/essences/spellstrike-3.webp" width="64" alt=""> | Spellstrike Essence VI | VI | 20,000 gp (200) | very rare | mythic | Spell attack rolls +3. |
-| <img src="icons/essences/spellbind-1.webp" width="64" alt=""> | Spellbind Essence II | II | 200 gp (2) | uncommon | faint | Spell save DC +1. |
-| <img src="icons/essences/spellbind-2.webp" width="64" alt=""> | Spellbind Essence IV | IV | 2,000 gp (20) | rare | strong | Spell save DC +2. |
-| <img src="icons/essences/spellbind-3.webp" width="64" alt=""> | Spellbind Essence VI | VI | 20,000 gp (200) | very rare | mythic | Spell save DC +3. |
-| <img src="icons/essences/focus-1.webp" width="64" alt=""> | Focus Essence III | III | 400 gp (4) | uncommon | strong | Spell attack rolls and spell save DC +1. |
-| <img src="icons/essences/focus-2.webp" width="64" alt=""> | Focus Essence V | V | 4,000 gp (40) | rare | strong | Spell attack rolls and spell save DC +2. |
-| <img src="icons/essences/focus-3.webp" width="64" alt=""> | Focus Essence VII | VII | 40,000 gp (400) | very rare | mythic | Spell attack rolls and spell save DC +3. |
+| <img src="icons/essences/resolve-1.webp" width="64" alt=""> | Resolve Essence III | III | 600 gp (6) | uncommon | strong | Saving throws +1. |
+| <img src="icons/essences/resolve-2.webp" width="64" alt=""> | Resolve Essence V | V | 6,000 gp (60) | rare | strong | Saving throws +2. |
+| <img src="icons/essences/resolve-3.webp" width="64" alt=""> | Resolve Essence VII | VII | 60,000 gp (600) | very rare | mythic | Saving throws +3. |
+| <img src="icons/essences/spellstrike-1.webp" width="64" alt=""> | Spellstrike Essence III | III | 600 gp (6) | uncommon | strong | Spell attack rolls +1. |
+| <img src="icons/essences/spellstrike-2.webp" width="64" alt=""> | Spellstrike Essence V | V | 6,000 gp (60) | rare | strong | Spell attack rolls +2. |
+| <img src="icons/essences/spellstrike-3.webp" width="64" alt=""> | Spellstrike Essence VII | VII | 60,000 gp (600) | very rare | mythic | Spell attack rolls +3. |
+| <img src="icons/essences/spellbind-1.webp" width="64" alt=""> | Spellbind Essence III | III | 600 gp (6) | uncommon | strong | Spell save DC +1. |
+| <img src="icons/essences/spellbind-2.webp" width="64" alt=""> | Spellbind Essence V | V | 6,000 gp (60) | rare | strong | Spell save DC +2. |
+| <img src="icons/essences/spellbind-3.webp" width="64" alt=""> | Spellbind Essence VII | VII | 60,000 gp (600) | very rare | mythic | Spell save DC +3. |
+| <img src="icons/essences/focus-1.webp" width="64" alt=""> | Focus Essence IV | IV | 1,200 gp (12) | rare | strong | Spell attack rolls and spell save DC +1. |
+| <img src="icons/essences/focus-2.webp" width="64" alt=""> | Focus Essence VI | VI | 12,000 gp (120) | very rare | mythic | Spell attack rolls and spell save DC +2. |
+| <img src="icons/essences/focus-3.webp" width="64" alt=""> | Focus Essence VIII | VIII | 120,000 gp (1200) | legendary | mythic | Spell attack rolls and spell save DC +3. |
 | <img src="icons/essences/vitality-1.webp" width="64" alt=""> | Vitality Essence I | I | 50 gp (1) | common | faint | Your hit point maximum increases by 0.5 for each of your levels (rounded down). |
 | <img src="icons/essences/vitality-2.webp" width="64" alt=""> | Vitality Essence II | II | 200 gp (3) | uncommon | faint | Your hit point maximum increases by 1 for each of your levels (rounded down). |
 | <img src="icons/essences/vitality-3.webp" width="64" alt=""> | Vitality Essence III | III | 600 gp (9) | uncommon | strong | Your hit point maximum increases by 1.5 for each of your levels (rounded down). |
@@ -561,14 +641,14 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/vitality-6.webp" width="64" alt=""> | Vitality Essence VI | VI | 16,200 gp (243) | very rare | mythic | Your hit point maximum increases by 3 for each of your levels (rounded down). |
 | <img src="icons/essences/vitality-7.webp" width="64" alt=""> | Vitality Essence VII | VII | 48,600 gp (729) | very rare | mythic | Your hit point maximum increases by 4 for each of your levels (rounded down). |
 | <img src="icons/essences/vitality-8.webp" width="64" alt=""> | Vitality Essence VIII | VIII | 145,800 gp (2187) | legendary | mythic | Your hit point maximum increases by 5 for each of your levels (rounded down). |
-| <img src="icons/essences/renewal-1.webp" width="64" alt=""> | Renewal Essence I | I | 80 gp (1) | common | faint | At the start of your turn in combat you gain 1 temporary hit points. |
-| <img src="icons/essences/renewal-2.webp" width="64" alt=""> | Renewal Essence II | II | 260 gp (3) | uncommon | faint | At the start of your turn in combat you gain 2 temporary hit points. |
-| <img src="icons/essences/renewal-3.webp" width="64" alt=""> | Renewal Essence III | III | 780 gp (9) | uncommon | strong | At the start of your turn in combat you gain 3 temporary hit points. |
-| <img src="icons/essences/renewal-4.webp" width="64" alt=""> | Renewal Essence IV | IV | 2,400 gp (27) | rare | strong | At the start of your turn in combat you gain 4 temporary hit points. |
-| <img src="icons/essences/renewal-5.webp" width="64" alt=""> | Renewal Essence V | V | 7,200 gp (81) | rare | strong | At the start of your turn in combat you regain 1 hit points, unless you took fire or acid damage since your last turn. |
-| <img src="icons/essences/renewal-6.webp" width="64" alt=""> | Renewal Essence VI | VI | 21,600 gp (243) | very rare | mythic | At the start of your turn in combat you regain 2 hit points, unless you took fire or acid damage since your last turn. |
-| <img src="icons/essences/renewal-7.webp" width="64" alt=""> | Renewal Essence VII | VII | 64,800 gp (729) | very rare | mythic | At the start of your turn in combat you regain 3 hit points, unless you took fire or acid damage since your last turn. |
-| <img src="icons/essences/renewal-8.webp" width="64" alt=""> | Renewal Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | At the start of your turn in combat you regain 5 hit points, unless you took fire or acid damage since your last turn. |
+| <img src="icons/essences/renewal-1.webp" width="64" alt=""> | Renewal Essence II | II | 260 gp (3) | uncommon | faint | At the start of your turn in combat you gain 1 temporary hit points. |
+| <img src="icons/essences/renewal-2.webp" width="64" alt=""> | Renewal Essence III | III | 780 gp (9) | uncommon | strong | At the start of your turn in combat you gain 2 temporary hit points. |
+| <img src="icons/essences/renewal-3.webp" width="64" alt=""> | Renewal Essence IV | IV | 2,400 gp (27) | rare | strong | At the start of your turn in combat you gain 3 temporary hit points. |
+| <img src="icons/essences/renewal-4.webp" width="64" alt=""> | Renewal Essence V | V | 7,200 gp (81) | rare | strong | At the start of your turn in combat you gain 4 temporary hit points. |
+| <img src="icons/essences/renewal-5.webp" width="64" alt=""> | Renewal Essence VI | VI | 21,600 gp (243) | very rare | mythic | At the start of your turn in combat you regain 1 hit points, unless you took fire or acid damage since your last turn. |
+| <img src="icons/essences/renewal-6.webp" width="64" alt=""> | Renewal Essence VII | VII | 64,800 gp (729) | very rare | mythic | At the start of your turn in combat you regain 2 hit points, unless you took fire or acid damage since your last turn. |
+| <img src="icons/essences/renewal-7.webp" width="64" alt=""> | Renewal Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | At the start of your turn in combat you regain 3 hit points, unless you took fire or acid damage since your last turn. |
+| <img src="icons/essences/renewal-8.webp" width="64" alt=""> | Renewal Essence IX 🔗 attuned | VIII | 194,400 gp (2187) | legendary | mythic | At the start of your turn in combat you regain 5 hit points, unless you took fire or acid damage since your last turn. |
 | <img src="icons/essences/swiftness-1.webp" width="64" alt=""> | Swiftness Essence I | I | 80 gp (1) | common | faint | Your walking speed increases by 5 feet. |
 | <img src="icons/essences/swiftness-2.webp" width="64" alt=""> | Swiftness Essence II | II | 260 gp (3) | uncommon | faint | Your walking speed increases by 10 feet. |
 | <img src="icons/essences/swiftness-3.webp" width="64" alt=""> | Swiftness Essence III | III | 780 gp (9) | uncommon | strong | Your walking speed increases by 15 feet. |
@@ -577,11 +657,11 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/swiftness-6.webp" width="64" alt=""> | Swiftness Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your walking speed increases by 40 feet. |
 | <img src="icons/essences/swiftness-7.webp" width="64" alt=""> | Swiftness Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your walking speed increases by 50 feet. |
 | <img src="icons/essences/swiftness-8.webp" width="64" alt=""> | Swiftness Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your walking speed increases by 60 feet. |
-| <img src="icons/essences/swimming-1.webp" width="64" alt=""> | Swimming Essence I | I | 60 gp (1) | common | faint | You have a swimming speed of 10 feet. |
-| <img src="icons/essences/swimming-2.webp" width="64" alt=""> | Swimming Essence II | II | 220 gp (3) | uncommon | faint | You have a swimming speed of 20 feet. |
-| <img src="icons/essences/swimming-3.webp" width="64" alt=""> | Swimming Essence III | III | 660 gp (9) | uncommon | strong | You have a swimming speed of 30 feet. |
-| <img src="icons/essences/swimming-4.webp" width="64" alt=""> | Swimming Essence IV | IV | 2,000 gp (27) | rare | strong | You have a swimming speed of 40 feet. |
-| <img src="icons/essences/swimming-5.webp" width="64" alt=""> | Swimming Essence V | V | 6,000 gp (81) | rare | strong | You have a swimming speed of 60 feet. |
+| <img src="icons/essences/swimming-1.webp" width="64" alt=""> | Swimming Essence I | I | 60 gp (1) | common | faint | You have a swimming speed of 20 feet. |
+| <img src="icons/essences/swimming-2.webp" width="64" alt=""> | Swimming Essence II | II | 220 gp (3) | uncommon | faint | You have a swimming speed of 30 feet. |
+| <img src="icons/essences/swimming-3.webp" width="64" alt=""> | Swimming Essence III | III | 660 gp (9) | uncommon | strong | You have a swimming speed of 40 feet. |
+| <img src="icons/essences/swimming-4.webp" width="64" alt=""> | Swimming Essence IV | IV | 2,000 gp (27) | rare | strong | You have a swimming speed of 60 feet. |
+| <img src="icons/essences/swimming-5.webp" width="64" alt=""> | Swimming Essence V | V | 6,000 gp (81) | rare | strong | You have a swimming speed of 80 feet. |
 | <img src="icons/essences/climbing-1.webp" width="64" alt=""> | Climbing Essence I | I | 60 gp (1) | common | faint | You have a climbing speed of 10 feet. |
 | <img src="icons/essences/climbing-2.webp" width="64" alt=""> | Climbing Essence II | II | 220 gp (3) | uncommon | faint | You have a climbing speed of 20 feet. |
 | <img src="icons/essences/climbing-3.webp" width="64" alt=""> | Climbing Essence III | III | 660 gp (9) | uncommon | strong | You have a climbing speed of 30 feet. |
@@ -598,22 +678,24 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/skill-ste-3.webp" width="64" alt=""> | Stealth Essence III | III | 600 gp (9) | uncommon | strong | Stealth checks +7. |
 | <img src="icons/essences/skill-ste-4.webp" width="64" alt=""> | Stealth Essence IV | IV | 1,800 gp (27) | rare | strong | Stealth checks +10. |
 | | **Strength**: the same for each ability | | | | | |
-| <img src="icons/essences/ability-str-1.webp" width="64" alt=""> | Strength Essence I | I | 60 gp (1) | common | faint | Strength checks, and so every skill of Strength, +1. |
-| <img src="icons/essences/ability-str-2.webp" width="64" alt=""> | Strength Essence II | II | 220 gp (3) | uncommon | faint | Strength checks, and so every skill of Strength, +3. |
-| <img src="icons/essences/ability-str-3.webp" width="64" alt=""> | Strength Essence III | III | 660 gp (9) | uncommon | strong | Strength checks, and so every skill of Strength, +5. |
-| <img src="icons/essences/ability-str-4.webp" width="64" alt=""> | Strength Essence IV | IV | 2,000 gp (27) | rare | strong | Strength checks, and so every skill of Strength, +7. |
+| <img src="icons/essences/ability-str-1.webp" width="64" alt=""> | Strength Essence II | II | 220 gp (3) | uncommon | faint | Strength checks, and so every skill of Strength, +1. |
+| <img src="icons/essences/ability-str-2.webp" width="64" alt=""> | Strength Essence III | III | 660 gp (9) | uncommon | strong | Strength checks, and so every skill of Strength, +3. |
+| <img src="icons/essences/ability-str-3.webp" width="64" alt=""> | Strength Essence IV | IV | 2,000 gp (27) | rare | strong | Strength checks, and so every skill of Strength, +5. |
+| <img src="icons/essences/ability-str-4.webp" width="64" alt=""> | Strength Essence V | V | 6,000 gp (81) | rare | strong | Strength checks, and so every skill of Strength, +7. |
 | | **Strength Score**: the same for each ability (three of its checks II melded) | | | | | |
-| <img src="icons/essences/score-str-3.webp" width="64" alt=""> | Strength Score Essence III | III | 780 gp (9) | uncommon | strong | Your Strength score is at least 19. |
-| <img src="icons/essences/score-str-4.webp" width="64" alt=""> | Strength Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Strength score is at least 21. |
-| <img src="icons/essences/score-str-5.webp" width="64" alt=""> | Strength Score Essence V | V | 7,200 gp (81) | rare | strong | Your Strength score is at least 22. |
-| <img src="icons/essences/score-str-6.webp" width="64" alt=""> | Strength Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Strength score is at least 23. |
-| <img src="icons/essences/score-str-7.webp" width="64" alt=""> | Strength Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Strength score is at least 25. |
-| <img src="icons/essences/score-str-8.webp" width="64" alt=""> | Strength Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Strength score is at least 27. |
-| <img src="icons/essences/deflection-1.webp" width="64" alt=""> | Deflection Essence III | III | 600 gp (6) | uncommon | strong | Armor Class +1. |
-| <img src="icons/essences/deflection-2.webp" width="64" alt=""> | Deflection Essence V | V | 6,000 gp (60) | rare | strong | Armor Class +2. |
-| <img src="icons/essences/deflection-3.webp" width="64" alt=""> | Deflection Essence VII | VII | 60,000 gp (600) | very rare | mythic | Armor Class +3. |
-| | **Bound Fire Resistance**: the same for each of the 13 damage types (a Resistance + Resolve +1 fused) | | | | | |
+| <img src="icons/essences/score-str-3.webp" width="64" alt=""> | Strength Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Strength score is at least 19. |
+| <img src="icons/essences/score-str-4.webp" width="64" alt=""> | Strength Score Essence V | V | 7,200 gp (81) | rare | strong | Your Strength score is at least 21. |
+| <img src="icons/essences/score-str-5.webp" width="64" alt=""> | Strength Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Strength score is at least 22. |
+| <img src="icons/essences/score-str-6.webp" width="64" alt=""> | Strength Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Strength score is at least 23. |
+| <img src="icons/essences/score-str-7.webp" width="64" alt=""> | Strength Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Strength score is at least 25. |
+| <img src="icons/essences/score-str-8.webp" width="64" alt=""> | Strength Score Essence IX 🔗 attuned | VIII | 194,400 gp (2187) | legendary | mythic | Your Strength score is at least 27. |
+| <img src="icons/essences/deflection-1.webp" width="64" alt=""> | Deflection Essence V | V | 3,600 gp (36) | rare | strong | Armor Class +1. |
+| <img src="icons/essences/deflection-2.webp" width="64" alt=""> | Deflection Essence VII | VII | 36,000 gp (360) | very rare | mythic | Armor Class +2. |
+| <img src="icons/essences/deflection-3.webp" width="64" alt=""> | Deflection Essence VIII | VIII | 360,000 gp (3600) | legendary | mythic | Armor Class +3. |
+| | **Bound Fire Resistance**: the same for each of the 13 damage types (a Resistance + Resolve +2 fused; bludgeoning, piercing, slashing Resolve +3) | | | | | |
 | <img src="icons/essences/bound-resist-fire-5.webp" width="64" alt=""> | Bound Fire Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to fire damage. |
+| | **Bound Fire Immunity**: the same for each of the 10 elements (an Immunity + Resolve +3 fused) | | | | | |
+| <img src="icons/essences/bound-immune-fire-7.webp" width="64" alt=""> | Bound Fire Immunity Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have immunity to fire damage. |
 | <img src="icons/essences/spellslot-1.webp" width="64" alt=""> | Spell Slot Essence I | I | 100 gp (1) | common | faint | You have one extra spell slot of level 1. A new slot starts expended and returns on a long rest. |
 | <img src="icons/essences/spellslot-2.webp" width="64" alt=""> | Spell Slot Essence II | II | 300 gp (3) | uncommon | faint | You have one extra spell slot of level 2. A new slot starts expended and returns on a long rest. |
 | <img src="icons/essences/spellslot-3.webp" width="64" alt=""> | Spell Slot Essence III | III | 900 gp (9) | uncommon | strong | You have one extra spell slot of level 3. A new slot starts expended and returns on a long rest. |
@@ -627,22 +709,22 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/darkvision-3.webp" width="64" alt=""> | Darkvision Essence III | III | 660 gp (9) | uncommon | strong | You have darkvision out to 60 feet. |
 | <img src="icons/essences/darkvision-4.webp" width="64" alt=""> | Darkvision Essence IV | IV | 2,000 gp (27) | rare | strong | You have darkvision out to 90 feet. |
 | <img src="icons/essences/darkvision-5.webp" width="64" alt=""> | Darkvision Essence V | V | 6,000 gp (81) | rare | strong | You have darkvision out to 120 feet. |
-| <img src="icons/essences/tremorsense-2.webp" width="64" alt=""> | Tremorsense Essence II | II | 260 gp (3) | uncommon | faint | You have tremorsense out to 5 feet. |
-| <img src="icons/essences/tremorsense-3.webp" width="64" alt=""> | Tremorsense Essence III | III | 780 gp (9) | uncommon | strong | You have tremorsense out to 10 feet. |
-| <img src="icons/essences/tremorsense-4.webp" width="64" alt=""> | Tremorsense Essence IV | IV | 2,400 gp (27) | rare | strong | You have tremorsense out to 15 feet. |
-| <img src="icons/essences/tremorsense-5.webp" width="64" alt=""> | Tremorsense Essence V | V | 7,200 gp (81) | rare | strong | You have tremorsense out to 20 feet. |
-| <img src="icons/essences/tremorsense-6.webp" width="64" alt=""> | Tremorsense Essence VI | VI | 21,600 gp (243) | very rare | mythic | You have tremorsense out to 30 feet. |
-| <img src="icons/essences/tremorsense-7.webp" width="64" alt=""> | Tremorsense Essence VII | VII | 64,800 gp (729) | very rare | mythic | You have tremorsense out to 60 feet. |
-| <img src="icons/essences/blindsight-3.webp" width="64" alt=""> | Blindsight Essence III | III | 780 gp (9) | uncommon | strong | You have blindsight out to 5 feet. |
-| <img src="icons/essences/blindsight-4.webp" width="64" alt=""> | Blindsight Essence IV | IV | 2,400 gp (27) | rare | strong | You have blindsight out to 10 feet. |
-| <img src="icons/essences/blindsight-5.webp" width="64" alt=""> | Blindsight Essence V | V | 7,200 gp (81) | rare | strong | You have blindsight out to 15 feet. |
-| <img src="icons/essences/blindsight-6.webp" width="64" alt=""> | Blindsight Essence VI | VI | 21,600 gp (243) | very rare | mythic | You have blindsight out to 20 feet. |
-| <img src="icons/essences/blindsight-7.webp" width="64" alt=""> | Blindsight Essence VII | VII | 64,800 gp (729) | very rare | mythic | You have blindsight out to 30 feet. |
-| <img src="icons/essences/blindsight-8.webp" width="64" alt=""> | Blindsight Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | You have blindsight out to 60 feet. |
-| <img src="icons/essences/truesight-5.webp" width="64" alt=""> | Truesight Essence V | V | 7,100 gp (81) | rare | strong | You have truesight out to 10 feet. |
-| <img src="icons/essences/truesight-6.webp" width="64" alt=""> | Truesight Essence VI | VI | 21,300 gp (243) | very rare | mythic | You have truesight out to 20 feet. |
-| <img src="icons/essences/truesight-7.webp" width="64" alt=""> | Truesight Essence VII | VII | 63,900 gp (729) | very rare | mythic | You have truesight out to 30 feet. |
-| <img src="icons/essences/truesight-8.webp" width="64" alt=""> | Truesight Essence VIII | VIII | 191,700 gp (2187) | legendary | mythic | You have truesight out to 60 feet. |
+| <img src="icons/essences/tremorsense-2.webp" width="64" alt=""> | Tremorsense Essence III | III | 780 gp (9) | uncommon | strong | You have tremorsense out to 5 feet. |
+| <img src="icons/essences/tremorsense-3.webp" width="64" alt=""> | Tremorsense Essence IV | IV | 2,400 gp (27) | rare | strong | You have tremorsense out to 10 feet. |
+| <img src="icons/essences/tremorsense-4.webp" width="64" alt=""> | Tremorsense Essence V | V | 7,200 gp (81) | rare | strong | You have tremorsense out to 15 feet. |
+| <img src="icons/essences/tremorsense-5.webp" width="64" alt=""> | Tremorsense Essence VI | VI | 21,600 gp (243) | very rare | mythic | You have tremorsense out to 20 feet. |
+| <img src="icons/essences/tremorsense-6.webp" width="64" alt=""> | Tremorsense Essence VII | VII | 64,800 gp (729) | very rare | mythic | You have tremorsense out to 30 feet. |
+| <img src="icons/essences/tremorsense-7.webp" width="64" alt=""> | Tremorsense Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | You have tremorsense out to 60 feet. |
+| <img src="icons/essences/blindsight-3.webp" width="64" alt=""> | Blindsight Essence IV | IV | 2,400 gp (27) | rare | strong | You have blindsight out to 5 feet. |
+| <img src="icons/essences/blindsight-4.webp" width="64" alt=""> | Blindsight Essence V | V | 7,200 gp (81) | rare | strong | You have blindsight out to 10 feet. |
+| <img src="icons/essences/blindsight-5.webp" width="64" alt=""> | Blindsight Essence VI | VI | 21,600 gp (243) | very rare | mythic | You have blindsight out to 15 feet. |
+| <img src="icons/essences/blindsight-6.webp" width="64" alt=""> | Blindsight Essence VII | VII | 64,800 gp (729) | very rare | mythic | You have blindsight out to 20 feet. |
+| <img src="icons/essences/blindsight-7.webp" width="64" alt=""> | Blindsight Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | You have blindsight out to 30 feet. |
+| <img src="icons/essences/blindsight-8.webp" width="64" alt=""> | Blindsight Essence IX 🔗 attuned | VIII | 194,400 gp (2187) | legendary | mythic | You have blindsight out to 60 feet. |
+| <img src="icons/essences/truesight-5.webp" width="64" alt=""> | Truesight Essence VI | VI | 21,100 gp (243) | very rare | mythic | You have truesight out to 10 feet. |
+| <img src="icons/essences/truesight-6.webp" width="64" alt=""> | Truesight Essence VII | VII | 63,300 gp (729) | very rare | mythic | You have truesight out to 20 feet. |
+| <img src="icons/essences/truesight-7.webp" width="64" alt=""> | Truesight Essence VIII | VIII | 189,900 gp (2187) | legendary | mythic | You have truesight out to 30 feet. |
+| <img src="icons/essences/truesight-8.webp" width="64" alt=""> | Truesight Essence IX 🔗 attuned | VIII | 191,700 gp (2187) | legendary | mythic | You have truesight out to 60 feet. |
 
 </details>
 

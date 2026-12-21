@@ -2,17 +2,17 @@
   "_id": "bim8e834a41048de",
   "_key": "!items!bim8e834a41048de",
   "folder": "bim879ca0ff7e143",
-  "sort": 5905,
+  "sort": 5605,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Spell Ward Essence V",
+  "name": "Spell Ward Essence VI",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/spellward-5.webp",
   "system": {
     "description": {
-      "value": "<p>Saving throws against spells +5.</p><p><em>Fits armor and shields; level V, worth 81.</em></p>"
+      "value": "<p>Saving throws against spells +5.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 7200,
+      "value": 21600,
       "denomination": "gp"
     },
     "rarities": [
-      "rare"
+      "veryRare"
     ],
-    "identifier": "spell-ward-essence-v",
+    "identifier": "spell-ward-essence-vi",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

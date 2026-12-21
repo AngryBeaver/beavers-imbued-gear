@@ -2,17 +2,17 @@
   "_id": "bime611497fb307f",
   "_key": "!items!bime611497fb307f",
   "folder": "bimd420dd34a1be5",
-  "sort": 9304,
+  "sort": 9004,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Charisma Essence IV",
+  "name": "Charisma Essence V",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/ability-cha-4.webp",
   "system": {
     "description": {
-      "value": "<p>Charisma checks, and so every skill of Charisma, +7.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+      "value": "<p>Charisma checks, and so every skill of Charisma, +7.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 2000,
+      "value": 6000,
       "denomination": "gp"
     },
     "rarities": [
       "rare"
     ],
-    "identifier": "charisma-essence-iv",
+    "identifier": "charisma-essence-v",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

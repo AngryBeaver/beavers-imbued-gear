@@ -1,6 +1,6 @@
 # Essences
 
-Every essence of Beaver's Imbued Gear (563), written by `pnpm essences` from
+Every essence of Beaver's Imbued Gear (477), written by `pnpm essences` from
 src/catalogue.ts. The level is a band of worth (I 1, II up to 3, III up to 9, … VII up to 729, VIII above), the orb
 the essence shows and its rarity. Price: inside its level's band (I up to 100 gp, II 101–300, III 301–900, … × 3 a level), strong kinds at the top. Socket: the smallest one it fits (faint up to worth 3, strong up to 81, mythic any).
 
@@ -199,159 +199,18 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/thunder-7.webp" width="64" alt=""> | Thunder Essence VII | VII | 64,800 gp (729) | very rare | mythic | A hit with this weapon deals 4d6 extra thunder damage. |
 | <img src="icons/essences/thunder-8.webp" width="64" alt=""> | Thunder Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | A hit with this weapon deals 5d6 extra thunder damage. |
 
-### Aberration Bane
+### Vicious
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-aberration-1.webp" width="64" alt=""> | Aberration Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a aberration deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-aberration-2.webp" width="64" alt=""> | Aberration Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a aberration deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-aberration-3.webp" width="64" alt=""> | Aberration Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a aberration deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-aberration-4.webp" width="64" alt=""> | Aberration Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a aberration deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-aberration-5.webp" width="64" alt=""> | Aberration Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a aberration deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-aberration-6.webp" width="64" alt=""> | Aberration Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a aberration deals 6d6 extra damage of the weapon's type. |
-
-### Beast Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-beast-1.webp" width="64" alt=""> | Beast Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a beast deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-beast-2.webp" width="64" alt=""> | Beast Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a beast deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-beast-3.webp" width="64" alt=""> | Beast Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a beast deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-beast-4.webp" width="64" alt=""> | Beast Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a beast deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-beast-5.webp" width="64" alt=""> | Beast Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a beast deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-beast-6.webp" width="64" alt=""> | Beast Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a beast deals 6d6 extra damage of the weapon's type. |
-
-### Celestial Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-celestial-1.webp" width="64" alt=""> | Celestial Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a celestial deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-celestial-2.webp" width="64" alt=""> | Celestial Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a celestial deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-celestial-3.webp" width="64" alt=""> | Celestial Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a celestial deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-celestial-4.webp" width="64" alt=""> | Celestial Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a celestial deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-celestial-5.webp" width="64" alt=""> | Celestial Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a celestial deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-celestial-6.webp" width="64" alt=""> | Celestial Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a celestial deals 6d6 extra damage of the weapon's type. |
-
-### Construct Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-construct-1.webp" width="64" alt=""> | Construct Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a construct deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-construct-2.webp" width="64" alt=""> | Construct Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a construct deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-construct-3.webp" width="64" alt=""> | Construct Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a construct deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-construct-4.webp" width="64" alt=""> | Construct Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a construct deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-construct-5.webp" width="64" alt=""> | Construct Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a construct deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-construct-6.webp" width="64" alt=""> | Construct Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a construct deals 6d6 extra damage of the weapon's type. |
-
-### Dragon Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-dragon-1.webp" width="64" alt=""> | Dragon Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a dragon deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-dragon-2.webp" width="64" alt=""> | Dragon Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a dragon deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-dragon-3.webp" width="64" alt=""> | Dragon Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a dragon deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-dragon-4.webp" width="64" alt=""> | Dragon Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a dragon deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-dragon-5.webp" width="64" alt=""> | Dragon Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a dragon deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-dragon-6.webp" width="64" alt=""> | Dragon Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a dragon deals 6d6 extra damage of the weapon's type. |
-
-### Elemental Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-elemental-1.webp" width="64" alt=""> | Elemental Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a elemental deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-elemental-2.webp" width="64" alt=""> | Elemental Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a elemental deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-elemental-3.webp" width="64" alt=""> | Elemental Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a elemental deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-elemental-4.webp" width="64" alt=""> | Elemental Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a elemental deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-elemental-5.webp" width="64" alt=""> | Elemental Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a elemental deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-elemental-6.webp" width="64" alt=""> | Elemental Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a elemental deals 6d6 extra damage of the weapon's type. |
-
-### Fey Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-fey-1.webp" width="64" alt=""> | Fey Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a fey deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-fey-2.webp" width="64" alt=""> | Fey Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a fey deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-fey-3.webp" width="64" alt=""> | Fey Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a fey deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-fey-4.webp" width="64" alt=""> | Fey Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a fey deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-fey-5.webp" width="64" alt=""> | Fey Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a fey deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-fey-6.webp" width="64" alt=""> | Fey Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a fey deals 6d6 extra damage of the weapon's type. |
-
-### Fiend Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-fiend-1.webp" width="64" alt=""> | Fiend Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a fiend deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-fiend-2.webp" width="64" alt=""> | Fiend Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a fiend deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-fiend-3.webp" width="64" alt=""> | Fiend Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a fiend deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-fiend-4.webp" width="64" alt=""> | Fiend Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a fiend deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-fiend-5.webp" width="64" alt=""> | Fiend Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a fiend deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-fiend-6.webp" width="64" alt=""> | Fiend Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a fiend deals 6d6 extra damage of the weapon's type. |
-
-### Giant Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-giant-1.webp" width="64" alt=""> | Giant Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a giant deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-giant-2.webp" width="64" alt=""> | Giant Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a giant deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-giant-3.webp" width="64" alt=""> | Giant Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a giant deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-giant-4.webp" width="64" alt=""> | Giant Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a giant deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-giant-5.webp" width="64" alt=""> | Giant Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a giant deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-giant-6.webp" width="64" alt=""> | Giant Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a giant deals 6d6 extra damage of the weapon's type. |
-
-### Humanoid Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-humanoid-1.webp" width="64" alt=""> | Humanoid Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a humanoid deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-humanoid-2.webp" width="64" alt=""> | Humanoid Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a humanoid deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-humanoid-3.webp" width="64" alt=""> | Humanoid Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a humanoid deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-humanoid-4.webp" width="64" alt=""> | Humanoid Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a humanoid deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-humanoid-5.webp" width="64" alt=""> | Humanoid Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a humanoid deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-humanoid-6.webp" width="64" alt=""> | Humanoid Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a humanoid deals 6d6 extra damage of the weapon's type. |
-
-### Monstrosity Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-monstrosity-1.webp" width="64" alt=""> | Monstrosity Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a monstrosity deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-monstrosity-2.webp" width="64" alt=""> | Monstrosity Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a monstrosity deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-monstrosity-3.webp" width="64" alt=""> | Monstrosity Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a monstrosity deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-monstrosity-4.webp" width="64" alt=""> | Monstrosity Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a monstrosity deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-monstrosity-5.webp" width="64" alt=""> | Monstrosity Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a monstrosity deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-monstrosity-6.webp" width="64" alt=""> | Monstrosity Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a monstrosity deals 6d6 extra damage of the weapon's type. |
-
-### Ooze Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-ooze-1.webp" width="64" alt=""> | Ooze Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a ooze deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-ooze-2.webp" width="64" alt=""> | Ooze Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a ooze deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-ooze-3.webp" width="64" alt=""> | Ooze Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a ooze deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-ooze-4.webp" width="64" alt=""> | Ooze Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a ooze deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-ooze-5.webp" width="64" alt=""> | Ooze Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a ooze deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-ooze-6.webp" width="64" alt=""> | Ooze Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a ooze deals 6d6 extra damage of the weapon's type. |
-
-### Plant Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-plant-1.webp" width="64" alt=""> | Plant Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against a plant deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-plant-2.webp" width="64" alt=""> | Plant Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against a plant deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-plant-3.webp" width="64" alt=""> | Plant Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against a plant deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-plant-4.webp" width="64" alt=""> | Plant Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against a plant deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-plant-5.webp" width="64" alt=""> | Plant Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against a plant deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-plant-6.webp" width="64" alt=""> | Plant Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against a plant deals 6d6 extra damage of the weapon's type. |
-
-### Undead Bane
-
-| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
-|---|---|---|---|---|---|---|
-| <img src="icons/essences/bane-undead-1.webp" width="64" alt=""> | Undead Bane Essence I | I | 60 gp (1) | common | faint | A hit with this weapon against an undead deals 1d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-undead-2.webp" width="64" alt=""> | Undead Bane Essence II | II | 220 gp (3) | uncommon | faint | A hit with this weapon against an undead deals 2d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-undead-3.webp" width="64" alt=""> | Undead Bane Essence III | III | 660 gp (9) | uncommon | strong | A hit with this weapon against an undead deals 3d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-undead-4.webp" width="64" alt=""> | Undead Bane Essence IV | IV | 2,000 gp (27) | rare | strong | A hit with this weapon against an undead deals 4d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-undead-5.webp" width="64" alt=""> | Undead Bane Essence V | V | 6,000 gp (81) | rare | strong | A hit with this weapon against an undead deals 5d6 extra damage of the weapon's type. |
-| <img src="icons/essences/bane-undead-6.webp" width="64" alt=""> | Undead Bane Essence VI | VI | 18,000 gp (243) | very rare | mythic | A hit with this weapon against an undead deals 6d6 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-1.webp" width="64" alt=""> | Vicious Essence I | I | 80 gp (1) | common | faint | A hit with this weapon deals 1 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-2.webp" width="64" alt=""> | Vicious Essence II | II | 260 gp (3) | uncommon | faint | A hit with this weapon deals 1d4 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-3.webp" width="64" alt=""> | Vicious Essence III | III | 780 gp (9) | uncommon | strong | A hit with this weapon deals 1d6 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-4.webp" width="64" alt=""> | Vicious Essence IV | IV | 2,400 gp (27) | rare | strong | A hit with this weapon deals 2d4 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-5.webp" width="64" alt=""> | Vicious Essence V | V | 7,200 gp (81) | rare | strong | A hit with this weapon deals 2d6 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-6.webp" width="64" alt=""> | Vicious Essence VI | VI | 21,600 gp (243) | very rare | mythic | A hit with this weapon deals 3d6 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-7.webp" width="64" alt=""> | Vicious Essence VII | VII | 64,800 gp (729) | very rare | mythic | A hit with this weapon deals 4d6 extra damage of the weapon's type. |
+| <img src="icons/essences/vicious-8.webp" width="64" alt=""> | Vicious Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | A hit with this weapon deals 5d6 extra damage of the weapon's type. |
 
 ## Armor and shields
 
@@ -372,9 +231,6 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ward-acid-3.webp" width="64" alt=""> | Acid Ward Essence III | III | 750 gp (9) | uncommon | strong | Acid damage you take is reduced by 9. |
 | <img src="icons/essences/ward-acid-4.webp" width="64" alt=""> | Acid Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Acid damage you take is reduced by 12. |
 | <img src="icons/essences/ward-acid-5.webp" width="64" alt=""> | Acid Ward Essence V | V | 6,900 gp (81) | rare | strong | Acid damage you take is reduced by 15. |
-| <img src="icons/essences/ward-acid-6.webp" width="64" alt=""> | Acid Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Acid damage you take is reduced by 20. |
-| <img src="icons/essences/ward-acid-7.webp" width="64" alt=""> | Acid Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Acid damage you take is reduced by 25. |
-| <img src="icons/essences/ward-acid-8.webp" width="64" alt=""> | Acid Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Acid damage you take is reduced by 30. |
 
 ### Bludgeoning Ward
 
@@ -398,9 +254,6 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ward-cold-3.webp" width="64" alt=""> | Cold Ward Essence III | III | 750 gp (9) | uncommon | strong | Cold damage you take is reduced by 9. |
 | <img src="icons/essences/ward-cold-4.webp" width="64" alt=""> | Cold Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Cold damage you take is reduced by 12. |
 | <img src="icons/essences/ward-cold-5.webp" width="64" alt=""> | Cold Ward Essence V | V | 6,900 gp (81) | rare | strong | Cold damage you take is reduced by 15. |
-| <img src="icons/essences/ward-cold-6.webp" width="64" alt=""> | Cold Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Cold damage you take is reduced by 20. |
-| <img src="icons/essences/ward-cold-7.webp" width="64" alt=""> | Cold Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Cold damage you take is reduced by 25. |
-| <img src="icons/essences/ward-cold-8.webp" width="64" alt=""> | Cold Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Cold damage you take is reduced by 30. |
 
 ### Fire Ward
 
@@ -411,9 +264,6 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ward-fire-3.webp" width="64" alt=""> | Fire Ward Essence III | III | 750 gp (9) | uncommon | strong | Fire damage you take is reduced by 9. |
 | <img src="icons/essences/ward-fire-4.webp" width="64" alt=""> | Fire Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Fire damage you take is reduced by 12. |
 | <img src="icons/essences/ward-fire-5.webp" width="64" alt=""> | Fire Ward Essence V | V | 6,900 gp (81) | rare | strong | Fire damage you take is reduced by 15. |
-| <img src="icons/essences/ward-fire-6.webp" width="64" alt=""> | Fire Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Fire damage you take is reduced by 20. |
-| <img src="icons/essences/ward-fire-7.webp" width="64" alt=""> | Fire Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Fire damage you take is reduced by 25. |
-| <img src="icons/essences/ward-fire-8.webp" width="64" alt=""> | Fire Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Fire damage you take is reduced by 30. |
 
 ### Force Ward
 
@@ -424,9 +274,6 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ward-force-3.webp" width="64" alt=""> | Force Ward Essence III | III | 750 gp (9) | uncommon | strong | Force damage you take is reduced by 9. |
 | <img src="icons/essences/ward-force-4.webp" width="64" alt=""> | Force Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Force damage you take is reduced by 12. |
 | <img src="icons/essences/ward-force-5.webp" width="64" alt=""> | Force Ward Essence V | V | 6,900 gp (81) | rare | strong | Force damage you take is reduced by 15. |
-| <img src="icons/essences/ward-force-6.webp" width="64" alt=""> | Force Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Force damage you take is reduced by 20. |
-| <img src="icons/essences/ward-force-7.webp" width="64" alt=""> | Force Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Force damage you take is reduced by 25. |
-| <img src="icons/essences/ward-force-8.webp" width="64" alt=""> | Force Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Force damage you take is reduced by 30. |
 
 ### Lightning Ward
 
@@ -437,9 +284,6 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ward-lightning-3.webp" width="64" alt=""> | Lightning Ward Essence III | III | 750 gp (9) | uncommon | strong | Lightning damage you take is reduced by 9. |
 | <img src="icons/essences/ward-lightning-4.webp" width="64" alt=""> | Lightning Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Lightning damage you take is reduced by 12. |
 | <img src="icons/essences/ward-lightning-5.webp" width="64" alt=""> | Lightning Ward Essence V | V | 6,900 gp (81) | rare | strong | Lightning damage you take is reduced by 15. |
-| <img src="icons/essences/ward-lightning-6.webp" width="64" alt=""> | Lightning Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Lightning damage you take is reduced by 20. |
-| <img src="icons/essences/ward-lightning-7.webp" width="64" alt=""> | Lightning Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Lightning damage you take is reduced by 25. |
-| <img src="icons/essences/ward-lightning-8.webp" width="64" alt=""> | Lightning Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Lightning damage you take is reduced by 30. |
 
 ### Necrotic Ward
 
@@ -450,9 +294,6 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ward-necrotic-3.webp" width="64" alt=""> | Necrotic Ward Essence III | III | 750 gp (9) | uncommon | strong | Necrotic damage you take is reduced by 9. |
 | <img src="icons/essences/ward-necrotic-4.webp" width="64" alt=""> | Necrotic Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Necrotic damage you take is reduced by 12. |
 | <img src="icons/essences/ward-necrotic-5.webp" width="64" alt=""> | Necrotic Ward Essence V | V | 6,900 gp (81) | rare | strong | Necrotic damage you take is reduced by 15. |
-| <img src="icons/essences/ward-necrotic-6.webp" width="64" alt=""> | Necrotic Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Necrotic damage you take is reduced by 20. |
-| <img src="icons/essences/ward-necrotic-7.webp" width="64" alt=""> | Necrotic Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Necrotic damage you take is reduced by 25. |
-| <img src="icons/essences/ward-necrotic-8.webp" width="64" alt=""> | Necrotic Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Necrotic damage you take is reduced by 30. |
 
 ### Piercing Ward
 
@@ -476,9 +317,6 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ward-poison-3.webp" width="64" alt=""> | Poison Ward Essence III | III | 750 gp (9) | uncommon | strong | Poison damage you take is reduced by 9. |
 | <img src="icons/essences/ward-poison-4.webp" width="64" alt=""> | Poison Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Poison damage you take is reduced by 12. |
 | <img src="icons/essences/ward-poison-5.webp" width="64" alt=""> | Poison Ward Essence V | V | 6,900 gp (81) | rare | strong | Poison damage you take is reduced by 15. |
-| <img src="icons/essences/ward-poison-6.webp" width="64" alt=""> | Poison Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Poison damage you take is reduced by 20. |
-| <img src="icons/essences/ward-poison-7.webp" width="64" alt=""> | Poison Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Poison damage you take is reduced by 25. |
-| <img src="icons/essences/ward-poison-8.webp" width="64" alt=""> | Poison Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Poison damage you take is reduced by 30. |
 
 ### Psychic Ward
 
@@ -489,9 +327,6 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ward-psychic-3.webp" width="64" alt=""> | Psychic Ward Essence III | III | 750 gp (9) | uncommon | strong | Psychic damage you take is reduced by 9. |
 | <img src="icons/essences/ward-psychic-4.webp" width="64" alt=""> | Psychic Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Psychic damage you take is reduced by 12. |
 | <img src="icons/essences/ward-psychic-5.webp" width="64" alt=""> | Psychic Ward Essence V | V | 6,900 gp (81) | rare | strong | Psychic damage you take is reduced by 15. |
-| <img src="icons/essences/ward-psychic-6.webp" width="64" alt=""> | Psychic Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Psychic damage you take is reduced by 20. |
-| <img src="icons/essences/ward-psychic-7.webp" width="64" alt=""> | Psychic Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Psychic damage you take is reduced by 25. |
-| <img src="icons/essences/ward-psychic-8.webp" width="64" alt=""> | Psychic Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Psychic damage you take is reduced by 30. |
 
 ### Radiant Ward
 
@@ -502,9 +337,6 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ward-radiant-3.webp" width="64" alt=""> | Radiant Ward Essence III | III | 750 gp (9) | uncommon | strong | Radiant damage you take is reduced by 9. |
 | <img src="icons/essences/ward-radiant-4.webp" width="64" alt=""> | Radiant Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Radiant damage you take is reduced by 12. |
 | <img src="icons/essences/ward-radiant-5.webp" width="64" alt=""> | Radiant Ward Essence V | V | 6,900 gp (81) | rare | strong | Radiant damage you take is reduced by 15. |
-| <img src="icons/essences/ward-radiant-6.webp" width="64" alt=""> | Radiant Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Radiant damage you take is reduced by 20. |
-| <img src="icons/essences/ward-radiant-7.webp" width="64" alt=""> | Radiant Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Radiant damage you take is reduced by 25. |
-| <img src="icons/essences/ward-radiant-8.webp" width="64" alt=""> | Radiant Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Radiant damage you take is reduced by 30. |
 
 ### Slashing Ward
 
@@ -528,100 +360,157 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | <img src="icons/essences/ward-thunder-3.webp" width="64" alt=""> | Thunder Ward Essence III | III | 750 gp (9) | uncommon | strong | Thunder damage you take is reduced by 9. |
 | <img src="icons/essences/ward-thunder-4.webp" width="64" alt=""> | Thunder Ward Essence IV | IV | 2,300 gp (27) | rare | strong | Thunder damage you take is reduced by 12. |
 | <img src="icons/essences/ward-thunder-5.webp" width="64" alt=""> | Thunder Ward Essence V | V | 6,900 gp (81) | rare | strong | Thunder damage you take is reduced by 15. |
-| <img src="icons/essences/ward-thunder-6.webp" width="64" alt=""> | Thunder Ward Essence VI | VI | 20,700 gp (243) | very rare | mythic | Thunder damage you take is reduced by 20. |
-| <img src="icons/essences/ward-thunder-7.webp" width="64" alt=""> | Thunder Ward Essence VII | VII | 62,100 gp (729) | very rare | mythic | Thunder damage you take is reduced by 25. |
-| <img src="icons/essences/ward-thunder-8.webp" width="64" alt=""> | Thunder Ward Essence VIII | VIII | 186,300 gp (2187) | legendary | mythic | Thunder damage you take is reduced by 30. |
 
 ### Acid Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-acid-5.webp" width="64" alt=""> | Acid Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to acid damage. |
+| <img src="icons/essences/resist-acid-5.webp" width="64" alt=""> | Acid Resistance Essence IV | IV | 2,400 gp (27) | rare | strong | You have resistance to acid damage. |
 
 ### Bludgeoning Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-bludgeoning-5.webp" width="64" alt=""> | Bludgeoning Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to bludgeoning damage. |
+| <img src="icons/essences/resist-bludgeoning-5.webp" width="64" alt=""> | Bludgeoning Resistance Essence VI | VI | 21,100 gp (243) | very rare | mythic | You have resistance to bludgeoning damage. |
 
 ### Cold Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-cold-5.webp" width="64" alt=""> | Cold Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to cold damage. |
+| <img src="icons/essences/resist-cold-5.webp" width="64" alt=""> | Cold Resistance Essence IV | IV | 2,400 gp (27) | rare | strong | You have resistance to cold damage. |
 
 ### Fire Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-fire-5.webp" width="64" alt=""> | Fire Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to fire damage. |
+| <img src="icons/essences/resist-fire-5.webp" width="64" alt=""> | Fire Resistance Essence IV | IV | 2,400 gp (27) | rare | strong | You have resistance to fire damage. |
 
 ### Force Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-force-5.webp" width="64" alt=""> | Force Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to force damage. |
+| <img src="icons/essences/resist-force-5.webp" width="64" alt=""> | Force Resistance Essence IV | IV | 2,400 gp (27) | rare | strong | You have resistance to force damage. |
 
 ### Lightning Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-lightning-5.webp" width="64" alt=""> | Lightning Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to lightning damage. |
+| <img src="icons/essences/resist-lightning-5.webp" width="64" alt=""> | Lightning Resistance Essence IV | IV | 2,400 gp (27) | rare | strong | You have resistance to lightning damage. |
 
 ### Necrotic Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-necrotic-5.webp" width="64" alt=""> | Necrotic Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to necrotic damage. |
+| <img src="icons/essences/resist-necrotic-5.webp" width="64" alt=""> | Necrotic Resistance Essence IV | IV | 2,400 gp (27) | rare | strong | You have resistance to necrotic damage. |
 
 ### Piercing Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-piercing-5.webp" width="64" alt=""> | Piercing Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to piercing damage. |
+| <img src="icons/essences/resist-piercing-5.webp" width="64" alt=""> | Piercing Resistance Essence VI | VI | 21,100 gp (243) | very rare | mythic | You have resistance to piercing damage. |
 
 ### Poison Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-poison-5.webp" width="64" alt=""> | Poison Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to poison damage. |
+| <img src="icons/essences/resist-poison-5.webp" width="64" alt=""> | Poison Resistance Essence IV | IV | 2,400 gp (27) | rare | strong | You have resistance to poison damage. |
 
 ### Psychic Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-psychic-5.webp" width="64" alt=""> | Psychic Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to psychic damage. |
+| <img src="icons/essences/resist-psychic-5.webp" width="64" alt=""> | Psychic Resistance Essence IV | IV | 2,400 gp (27) | rare | strong | You have resistance to psychic damage. |
 
 ### Radiant Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-radiant-5.webp" width="64" alt=""> | Radiant Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to radiant damage. |
+| <img src="icons/essences/resist-radiant-5.webp" width="64" alt=""> | Radiant Resistance Essence IV | IV | 2,400 gp (27) | rare | strong | You have resistance to radiant damage. |
 
 ### Slashing Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-slashing-5.webp" width="64" alt=""> | Slashing Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to slashing damage. |
+| <img src="icons/essences/resist-slashing-5.webp" width="64" alt=""> | Slashing Resistance Essence VI | VI | 21,100 gp (243) | very rare | mythic | You have resistance to slashing damage. |
 
 ### Thunder Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resist-thunder-5.webp" width="64" alt=""> | Thunder Resistance Essence V | V | 7,100 gp (81) | rare | strong | You have resistance to thunder damage. |
+| <img src="icons/essences/resist-thunder-5.webp" width="64" alt=""> | Thunder Resistance Essence IV | IV | 2,400 gp (27) | rare | strong | You have resistance to thunder damage. |
+
+### Acid Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/immune-acid-6.webp" width="64" alt=""> | Acid Immunity Essence VI | VI | 24,300 gp (243) | very rare | mythic | You have immunity to acid damage. |
+
+### Cold Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/immune-cold-6.webp" width="64" alt=""> | Cold Immunity Essence VI | VI | 24,300 gp (243) | very rare | mythic | You have immunity to cold damage. |
+
+### Fire Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/immune-fire-6.webp" width="64" alt=""> | Fire Immunity Essence VI | VI | 24,300 gp (243) | very rare | mythic | You have immunity to fire damage. |
+
+### Force Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/immune-force-6.webp" width="64" alt=""> | Force Immunity Essence VI | VI | 24,300 gp (243) | very rare | mythic | You have immunity to force damage. |
+
+### Lightning Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/immune-lightning-6.webp" width="64" alt=""> | Lightning Immunity Essence VI | VI | 24,300 gp (243) | very rare | mythic | You have immunity to lightning damage. |
+
+### Necrotic Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/immune-necrotic-6.webp" width="64" alt=""> | Necrotic Immunity Essence VI | VI | 24,300 gp (243) | very rare | mythic | You have immunity to necrotic damage. |
+
+### Poison Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/immune-poison-6.webp" width="64" alt=""> | Poison Immunity Essence VI | VI | 24,300 gp (243) | very rare | mythic | You have immunity to poison damage. |
+
+### Psychic Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/immune-psychic-6.webp" width="64" alt=""> | Psychic Immunity Essence VI | VI | 24,300 gp (243) | very rare | mythic | You have immunity to psychic damage. |
+
+### Radiant Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/immune-radiant-6.webp" width="64" alt=""> | Radiant Immunity Essence VI | VI | 24,300 gp (243) | very rare | mythic | You have immunity to radiant damage. |
+
+### Thunder Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/immune-thunder-6.webp" width="64" alt=""> | Thunder Immunity Essence VI | VI | 24,300 gp (243) | very rare | mythic | You have immunity to thunder damage. |
 
 ### Blur
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/blur-1.webp" width="64" alt=""> | Blur Essence I | I | 100 gp (1) | common | faint | A hit against you misses on a 5 % chance. |
-| <img src="icons/essences/blur-2.webp" width="64" alt=""> | Blur Essence II | II | 300 gp (3) | uncommon | faint | A hit against you misses on a 10 % chance. |
-| <img src="icons/essences/blur-3.webp" width="64" alt=""> | Blur Essence III | III | 900 gp (9) | uncommon | strong | A hit against you misses on a 15 % chance. |
-| <img src="icons/essences/blur-4.webp" width="64" alt=""> | Blur Essence IV | IV | 2,700 gp (27) | rare | strong | A hit against you misses on a 20 % chance. |
-| <img src="icons/essences/blur-5.webp" width="64" alt=""> | Blur Essence V | V | 8,100 gp (81) | rare | strong | A hit against you misses on a 25 % chance. |
-| <img src="icons/essences/blur-6.webp" width="64" alt=""> | Blur Essence VI | VI | 24,300 gp (243) | very rare | mythic | A hit against you misses on a 30 % chance. |
-| <img src="icons/essences/blur-7.webp" width="64" alt=""> | Blur Essence VII | VII | 72,900 gp (729) | very rare | mythic | A hit against you misses on a 35 % chance. |
-| <img src="icons/essences/blur-8.webp" width="64" alt=""> | Blur Essence VIII | VIII | 218,700 gp (2187) | legendary | mythic | A hit against you misses on a 40 % chance. |
+| <img src="icons/essences/blur-1.webp" width="64" alt=""> | Blur Essence II | II | 300 gp (3) | uncommon | faint | A hit against you misses on a 5 % chance. |
+| <img src="icons/essences/blur-2.webp" width="64" alt=""> | Blur Essence III | III | 900 gp (9) | uncommon | strong | A hit against you misses on a 10 % chance. |
+| <img src="icons/essences/blur-3.webp" width="64" alt=""> | Blur Essence IV | IV | 2,700 gp (27) | rare | strong | A hit against you misses on a 15 % chance. |
+| <img src="icons/essences/blur-4.webp" width="64" alt=""> | Blur Essence V | V | 8,100 gp (81) | rare | strong | A hit against you misses on a 20 % chance. |
+| <img src="icons/essences/blur-5.webp" width="64" alt=""> | Blur Essence VI | VI | 24,300 gp (243) | very rare | mythic | A hit against you misses on a 25 % chance. |
+| <img src="icons/essences/blur-6.webp" width="64" alt=""> | Blur Essence VII | VII | 72,900 gp (729) | very rare | mythic | A hit against you misses on a 30 % chance. |
+| <img src="icons/essences/blur-7.webp" width="64" alt=""> | Blur Essence VIII | VIII | 218,700 gp (2187) | legendary | mythic | A hit against you misses on a 35 % chance. |
+| <img src="icons/essences/blur-8.webp" width="64" alt=""> | Blur Essence IX 🔗 attuned | VIII | 218,700 gp (2187) | legendary | mythic | A hit against you misses on a 40 % chance. |
 
 ### Missile Ward
 
@@ -637,11 +526,11 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/spellward-1.webp" width="64" alt=""> | Spell Ward Essence I | I | 80 gp (1) | common | faint | Saving throws against spells +1. |
-| <img src="icons/essences/spellward-2.webp" width="64" alt=""> | Spell Ward Essence II | II | 260 gp (3) | uncommon | faint | Saving throws against spells +2. |
-| <img src="icons/essences/spellward-3.webp" width="64" alt=""> | Spell Ward Essence III | III | 780 gp (9) | uncommon | strong | Saving throws against spells +3. |
-| <img src="icons/essences/spellward-4.webp" width="64" alt=""> | Spell Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Saving throws against spells +4. |
-| <img src="icons/essences/spellward-5.webp" width="64" alt=""> | Spell Ward Essence V | V | 7,200 gp (81) | rare | strong | Saving throws against spells +5. |
+| <img src="icons/essences/spellward-1.webp" width="64" alt=""> | Spell Ward Essence II | II | 260 gp (3) | uncommon | faint | Saving throws against spells +1. |
+| <img src="icons/essences/spellward-2.webp" width="64" alt=""> | Spell Ward Essence III | III | 780 gp (9) | uncommon | strong | Saving throws against spells +2. |
+| <img src="icons/essences/spellward-3.webp" width="64" alt=""> | Spell Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Saving throws against spells +3. |
+| <img src="icons/essences/spellward-4.webp" width="64" alt=""> | Spell Ward Essence V | V | 7,200 gp (81) | rare | strong | Saving throws against spells +4. |
+| <img src="icons/essences/spellward-5.webp" width="64" alt=""> | Spell Ward Essence VI | VI | 21,600 gp (243) | very rare | mythic | Saving throws against spells +5. |
 
 ## Worn gear
 
@@ -649,33 +538,33 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/resolve-1.webp" width="64" alt=""> | Resolve Essence II | II | 200 gp (2) | uncommon | faint | Saving throws +1. |
-| <img src="icons/essences/resolve-2.webp" width="64" alt=""> | Resolve Essence IV | IV | 2,000 gp (20) | rare | strong | Saving throws +2. |
-| <img src="icons/essences/resolve-3.webp" width="64" alt=""> | Resolve Essence VI | VI | 20,000 gp (200) | very rare | mythic | Saving throws +3. |
+| <img src="icons/essences/resolve-1.webp" width="64" alt=""> | Resolve Essence III | III | 600 gp (6) | uncommon | strong | Saving throws +1. |
+| <img src="icons/essences/resolve-2.webp" width="64" alt=""> | Resolve Essence V | V | 6,000 gp (60) | rare | strong | Saving throws +2. |
+| <img src="icons/essences/resolve-3.webp" width="64" alt=""> | Resolve Essence VII | VII | 60,000 gp (600) | very rare | mythic | Saving throws +3. |
 
 ### Spellstrike
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/spellstrike-1.webp" width="64" alt=""> | Spellstrike Essence II | II | 200 gp (2) | uncommon | faint | Spell attack rolls +1. |
-| <img src="icons/essences/spellstrike-2.webp" width="64" alt=""> | Spellstrike Essence IV | IV | 2,000 gp (20) | rare | strong | Spell attack rolls +2. |
-| <img src="icons/essences/spellstrike-3.webp" width="64" alt=""> | Spellstrike Essence VI | VI | 20,000 gp (200) | very rare | mythic | Spell attack rolls +3. |
+| <img src="icons/essences/spellstrike-1.webp" width="64" alt=""> | Spellstrike Essence III | III | 600 gp (6) | uncommon | strong | Spell attack rolls +1. |
+| <img src="icons/essences/spellstrike-2.webp" width="64" alt=""> | Spellstrike Essence V | V | 6,000 gp (60) | rare | strong | Spell attack rolls +2. |
+| <img src="icons/essences/spellstrike-3.webp" width="64" alt=""> | Spellstrike Essence VII | VII | 60,000 gp (600) | very rare | mythic | Spell attack rolls +3. |
 
 ### Spellbind
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/spellbind-1.webp" width="64" alt=""> | Spellbind Essence II | II | 200 gp (2) | uncommon | faint | Spell save DC +1. |
-| <img src="icons/essences/spellbind-2.webp" width="64" alt=""> | Spellbind Essence IV | IV | 2,000 gp (20) | rare | strong | Spell save DC +2. |
-| <img src="icons/essences/spellbind-3.webp" width="64" alt=""> | Spellbind Essence VI | VI | 20,000 gp (200) | very rare | mythic | Spell save DC +3. |
+| <img src="icons/essences/spellbind-1.webp" width="64" alt=""> | Spellbind Essence III | III | 600 gp (6) | uncommon | strong | Spell save DC +1. |
+| <img src="icons/essences/spellbind-2.webp" width="64" alt=""> | Spellbind Essence V | V | 6,000 gp (60) | rare | strong | Spell save DC +2. |
+| <img src="icons/essences/spellbind-3.webp" width="64" alt=""> | Spellbind Essence VII | VII | 60,000 gp (600) | very rare | mythic | Spell save DC +3. |
 
 ### Focus
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/focus-1.webp" width="64" alt=""> | Focus Essence III | III | 400 gp (4) | uncommon | strong | Spell attack rolls and spell save DC +1. |
-| <img src="icons/essences/focus-2.webp" width="64" alt=""> | Focus Essence V | V | 4,000 gp (40) | rare | strong | Spell attack rolls and spell save DC +2. |
-| <img src="icons/essences/focus-3.webp" width="64" alt=""> | Focus Essence VII | VII | 40,000 gp (400) | very rare | mythic | Spell attack rolls and spell save DC +3. |
+| <img src="icons/essences/focus-1.webp" width="64" alt=""> | Focus Essence IV | IV | 1,200 gp (12) | rare | strong | Spell attack rolls and spell save DC +1. |
+| <img src="icons/essences/focus-2.webp" width="64" alt=""> | Focus Essence VI | VI | 12,000 gp (120) | very rare | mythic | Spell attack rolls and spell save DC +2. |
+| <img src="icons/essences/focus-3.webp" width="64" alt=""> | Focus Essence VIII | VIII | 120,000 gp (1200) | legendary | mythic | Spell attack rolls and spell save DC +3. |
 
 ### Vitality
 
@@ -694,14 +583,14 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/renewal-1.webp" width="64" alt=""> | Renewal Essence I | I | 80 gp (1) | common | faint | At the start of your turn in combat you gain 1 temporary hit points. |
-| <img src="icons/essences/renewal-2.webp" width="64" alt=""> | Renewal Essence II | II | 260 gp (3) | uncommon | faint | At the start of your turn in combat you gain 2 temporary hit points. |
-| <img src="icons/essences/renewal-3.webp" width="64" alt=""> | Renewal Essence III | III | 780 gp (9) | uncommon | strong | At the start of your turn in combat you gain 3 temporary hit points. |
-| <img src="icons/essences/renewal-4.webp" width="64" alt=""> | Renewal Essence IV | IV | 2,400 gp (27) | rare | strong | At the start of your turn in combat you gain 4 temporary hit points. |
-| <img src="icons/essences/renewal-5.webp" width="64" alt=""> | Renewal Essence V | V | 7,200 gp (81) | rare | strong | At the start of your turn in combat you regain 1 hit points, unless you took fire or acid damage since your last turn. |
-| <img src="icons/essences/renewal-6.webp" width="64" alt=""> | Renewal Essence VI | VI | 21,600 gp (243) | very rare | mythic | At the start of your turn in combat you regain 2 hit points, unless you took fire or acid damage since your last turn. |
-| <img src="icons/essences/renewal-7.webp" width="64" alt=""> | Renewal Essence VII | VII | 64,800 gp (729) | very rare | mythic | At the start of your turn in combat you regain 3 hit points, unless you took fire or acid damage since your last turn. |
-| <img src="icons/essences/renewal-8.webp" width="64" alt=""> | Renewal Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | At the start of your turn in combat you regain 5 hit points, unless you took fire or acid damage since your last turn. |
+| <img src="icons/essences/renewal-1.webp" width="64" alt=""> | Renewal Essence II | II | 260 gp (3) | uncommon | faint | At the start of your turn in combat you gain 1 temporary hit points. |
+| <img src="icons/essences/renewal-2.webp" width="64" alt=""> | Renewal Essence III | III | 780 gp (9) | uncommon | strong | At the start of your turn in combat you gain 2 temporary hit points. |
+| <img src="icons/essences/renewal-3.webp" width="64" alt=""> | Renewal Essence IV | IV | 2,400 gp (27) | rare | strong | At the start of your turn in combat you gain 3 temporary hit points. |
+| <img src="icons/essences/renewal-4.webp" width="64" alt=""> | Renewal Essence V | V | 7,200 gp (81) | rare | strong | At the start of your turn in combat you gain 4 temporary hit points. |
+| <img src="icons/essences/renewal-5.webp" width="64" alt=""> | Renewal Essence VI | VI | 21,600 gp (243) | very rare | mythic | At the start of your turn in combat you regain 1 hit points, unless you took fire or acid damage since your last turn. |
+| <img src="icons/essences/renewal-6.webp" width="64" alt=""> | Renewal Essence VII | VII | 64,800 gp (729) | very rare | mythic | At the start of your turn in combat you regain 2 hit points, unless you took fire or acid damage since your last turn. |
+| <img src="icons/essences/renewal-7.webp" width="64" alt=""> | Renewal Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | At the start of your turn in combat you regain 3 hit points, unless you took fire or acid damage since your last turn. |
+| <img src="icons/essences/renewal-8.webp" width="64" alt=""> | Renewal Essence IX 🔗 attuned | VIII | 194,400 gp (2187) | legendary | mythic | At the start of your turn in combat you regain 5 hit points, unless you took fire or acid damage since your last turn. |
 
 ### Swiftness
 
@@ -720,11 +609,11 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/swimming-1.webp" width="64" alt=""> | Swimming Essence I | I | 60 gp (1) | common | faint | You have a swimming speed of 10 feet. |
-| <img src="icons/essences/swimming-2.webp" width="64" alt=""> | Swimming Essence II | II | 220 gp (3) | uncommon | faint | You have a swimming speed of 20 feet. |
-| <img src="icons/essences/swimming-3.webp" width="64" alt=""> | Swimming Essence III | III | 660 gp (9) | uncommon | strong | You have a swimming speed of 30 feet. |
-| <img src="icons/essences/swimming-4.webp" width="64" alt=""> | Swimming Essence IV | IV | 2,000 gp (27) | rare | strong | You have a swimming speed of 40 feet. |
-| <img src="icons/essences/swimming-5.webp" width="64" alt=""> | Swimming Essence V | V | 6,000 gp (81) | rare | strong | You have a swimming speed of 60 feet. |
+| <img src="icons/essences/swimming-1.webp" width="64" alt=""> | Swimming Essence I | I | 60 gp (1) | common | faint | You have a swimming speed of 20 feet. |
+| <img src="icons/essences/swimming-2.webp" width="64" alt=""> | Swimming Essence II | II | 220 gp (3) | uncommon | faint | You have a swimming speed of 30 feet. |
+| <img src="icons/essences/swimming-3.webp" width="64" alt=""> | Swimming Essence III | III | 660 gp (9) | uncommon | strong | You have a swimming speed of 40 feet. |
+| <img src="icons/essences/swimming-4.webp" width="64" alt=""> | Swimming Essence IV | IV | 2,000 gp (27) | rare | strong | You have a swimming speed of 60 feet. |
+| <img src="icons/essences/swimming-5.webp" width="64" alt=""> | Swimming Essence V | V | 6,000 gp (81) | rare | strong | You have a swimming speed of 80 feet. |
 
 ### Climbing
 
@@ -912,129 +801,129 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ability-str-1.webp" width="64" alt=""> | Strength Essence I | I | 60 gp (1) | common | faint | Strength checks, and so every skill of Strength, +1. |
-| <img src="icons/essences/ability-str-2.webp" width="64" alt=""> | Strength Essence II | II | 220 gp (3) | uncommon | faint | Strength checks, and so every skill of Strength, +3. |
-| <img src="icons/essences/ability-str-3.webp" width="64" alt=""> | Strength Essence III | III | 660 gp (9) | uncommon | strong | Strength checks, and so every skill of Strength, +5. |
-| <img src="icons/essences/ability-str-4.webp" width="64" alt=""> | Strength Essence IV | IV | 2,000 gp (27) | rare | strong | Strength checks, and so every skill of Strength, +7. |
+| <img src="icons/essences/ability-str-1.webp" width="64" alt=""> | Strength Essence II | II | 220 gp (3) | uncommon | faint | Strength checks, and so every skill of Strength, +1. |
+| <img src="icons/essences/ability-str-2.webp" width="64" alt=""> | Strength Essence III | III | 660 gp (9) | uncommon | strong | Strength checks, and so every skill of Strength, +3. |
+| <img src="icons/essences/ability-str-3.webp" width="64" alt=""> | Strength Essence IV | IV | 2,000 gp (27) | rare | strong | Strength checks, and so every skill of Strength, +5. |
+| <img src="icons/essences/ability-str-4.webp" width="64" alt=""> | Strength Essence V | V | 6,000 gp (81) | rare | strong | Strength checks, and so every skill of Strength, +7. |
 
 ### Dexterity
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ability-dex-1.webp" width="64" alt=""> | Dexterity Essence I | I | 60 gp (1) | common | faint | Dexterity checks, and so every skill of Dexterity, +1. |
-| <img src="icons/essences/ability-dex-2.webp" width="64" alt=""> | Dexterity Essence II | II | 220 gp (3) | uncommon | faint | Dexterity checks, and so every skill of Dexterity, +3. |
-| <img src="icons/essences/ability-dex-3.webp" width="64" alt=""> | Dexterity Essence III | III | 660 gp (9) | uncommon | strong | Dexterity checks, and so every skill of Dexterity, +5. |
-| <img src="icons/essences/ability-dex-4.webp" width="64" alt=""> | Dexterity Essence IV | IV | 2,000 gp (27) | rare | strong | Dexterity checks, and so every skill of Dexterity, +7. |
+| <img src="icons/essences/ability-dex-1.webp" width="64" alt=""> | Dexterity Essence II | II | 220 gp (3) | uncommon | faint | Dexterity checks, and so every skill of Dexterity, +1. |
+| <img src="icons/essences/ability-dex-2.webp" width="64" alt=""> | Dexterity Essence III | III | 660 gp (9) | uncommon | strong | Dexterity checks, and so every skill of Dexterity, +3. |
+| <img src="icons/essences/ability-dex-3.webp" width="64" alt=""> | Dexterity Essence IV | IV | 2,000 gp (27) | rare | strong | Dexterity checks, and so every skill of Dexterity, +5. |
+| <img src="icons/essences/ability-dex-4.webp" width="64" alt=""> | Dexterity Essence V | V | 6,000 gp (81) | rare | strong | Dexterity checks, and so every skill of Dexterity, +7. |
 
 ### Constitution
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ability-con-1.webp" width="64" alt=""> | Constitution Essence I | I | 60 gp (1) | common | faint | Constitution checks, and so every skill of Constitution, +1. |
-| <img src="icons/essences/ability-con-2.webp" width="64" alt=""> | Constitution Essence II | II | 220 gp (3) | uncommon | faint | Constitution checks, and so every skill of Constitution, +3. |
-| <img src="icons/essences/ability-con-3.webp" width="64" alt=""> | Constitution Essence III | III | 660 gp (9) | uncommon | strong | Constitution checks, and so every skill of Constitution, +5. |
-| <img src="icons/essences/ability-con-4.webp" width="64" alt=""> | Constitution Essence IV | IV | 2,000 gp (27) | rare | strong | Constitution checks, and so every skill of Constitution, +7. |
+| <img src="icons/essences/ability-con-1.webp" width="64" alt=""> | Constitution Essence II | II | 220 gp (3) | uncommon | faint | Constitution checks, and so every skill of Constitution, +1. |
+| <img src="icons/essences/ability-con-2.webp" width="64" alt=""> | Constitution Essence III | III | 660 gp (9) | uncommon | strong | Constitution checks, and so every skill of Constitution, +3. |
+| <img src="icons/essences/ability-con-3.webp" width="64" alt=""> | Constitution Essence IV | IV | 2,000 gp (27) | rare | strong | Constitution checks, and so every skill of Constitution, +5. |
+| <img src="icons/essences/ability-con-4.webp" width="64" alt=""> | Constitution Essence V | V | 6,000 gp (81) | rare | strong | Constitution checks, and so every skill of Constitution, +7. |
 
 ### Intelligence
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ability-int-1.webp" width="64" alt=""> | Intelligence Essence I | I | 60 gp (1) | common | faint | Intelligence checks, and so every skill of Intelligence, +1. |
-| <img src="icons/essences/ability-int-2.webp" width="64" alt=""> | Intelligence Essence II | II | 220 gp (3) | uncommon | faint | Intelligence checks, and so every skill of Intelligence, +3. |
-| <img src="icons/essences/ability-int-3.webp" width="64" alt=""> | Intelligence Essence III | III | 660 gp (9) | uncommon | strong | Intelligence checks, and so every skill of Intelligence, +5. |
-| <img src="icons/essences/ability-int-4.webp" width="64" alt=""> | Intelligence Essence IV | IV | 2,000 gp (27) | rare | strong | Intelligence checks, and so every skill of Intelligence, +7. |
+| <img src="icons/essences/ability-int-1.webp" width="64" alt=""> | Intelligence Essence II | II | 220 gp (3) | uncommon | faint | Intelligence checks, and so every skill of Intelligence, +1. |
+| <img src="icons/essences/ability-int-2.webp" width="64" alt=""> | Intelligence Essence III | III | 660 gp (9) | uncommon | strong | Intelligence checks, and so every skill of Intelligence, +3. |
+| <img src="icons/essences/ability-int-3.webp" width="64" alt=""> | Intelligence Essence IV | IV | 2,000 gp (27) | rare | strong | Intelligence checks, and so every skill of Intelligence, +5. |
+| <img src="icons/essences/ability-int-4.webp" width="64" alt=""> | Intelligence Essence V | V | 6,000 gp (81) | rare | strong | Intelligence checks, and so every skill of Intelligence, +7. |
 
 ### Wisdom
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ability-wis-1.webp" width="64" alt=""> | Wisdom Essence I | I | 60 gp (1) | common | faint | Wisdom checks, and so every skill of Wisdom, +1. |
-| <img src="icons/essences/ability-wis-2.webp" width="64" alt=""> | Wisdom Essence II | II | 220 gp (3) | uncommon | faint | Wisdom checks, and so every skill of Wisdom, +3. |
-| <img src="icons/essences/ability-wis-3.webp" width="64" alt=""> | Wisdom Essence III | III | 660 gp (9) | uncommon | strong | Wisdom checks, and so every skill of Wisdom, +5. |
-| <img src="icons/essences/ability-wis-4.webp" width="64" alt=""> | Wisdom Essence IV | IV | 2,000 gp (27) | rare | strong | Wisdom checks, and so every skill of Wisdom, +7. |
+| <img src="icons/essences/ability-wis-1.webp" width="64" alt=""> | Wisdom Essence II | II | 220 gp (3) | uncommon | faint | Wisdom checks, and so every skill of Wisdom, +1. |
+| <img src="icons/essences/ability-wis-2.webp" width="64" alt=""> | Wisdom Essence III | III | 660 gp (9) | uncommon | strong | Wisdom checks, and so every skill of Wisdom, +3. |
+| <img src="icons/essences/ability-wis-3.webp" width="64" alt=""> | Wisdom Essence IV | IV | 2,000 gp (27) | rare | strong | Wisdom checks, and so every skill of Wisdom, +5. |
+| <img src="icons/essences/ability-wis-4.webp" width="64" alt=""> | Wisdom Essence V | V | 6,000 gp (81) | rare | strong | Wisdom checks, and so every skill of Wisdom, +7. |
 
 ### Charisma
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/ability-cha-1.webp" width="64" alt=""> | Charisma Essence I | I | 60 gp (1) | common | faint | Charisma checks, and so every skill of Charisma, +1. |
-| <img src="icons/essences/ability-cha-2.webp" width="64" alt=""> | Charisma Essence II | II | 220 gp (3) | uncommon | faint | Charisma checks, and so every skill of Charisma, +3. |
-| <img src="icons/essences/ability-cha-3.webp" width="64" alt=""> | Charisma Essence III | III | 660 gp (9) | uncommon | strong | Charisma checks, and so every skill of Charisma, +5. |
-| <img src="icons/essences/ability-cha-4.webp" width="64" alt=""> | Charisma Essence IV | IV | 2,000 gp (27) | rare | strong | Charisma checks, and so every skill of Charisma, +7. |
+| <img src="icons/essences/ability-cha-1.webp" width="64" alt=""> | Charisma Essence II | II | 220 gp (3) | uncommon | faint | Charisma checks, and so every skill of Charisma, +1. |
+| <img src="icons/essences/ability-cha-2.webp" width="64" alt=""> | Charisma Essence III | III | 660 gp (9) | uncommon | strong | Charisma checks, and so every skill of Charisma, +3. |
+| <img src="icons/essences/ability-cha-3.webp" width="64" alt=""> | Charisma Essence IV | IV | 2,000 gp (27) | rare | strong | Charisma checks, and so every skill of Charisma, +5. |
+| <img src="icons/essences/ability-cha-4.webp" width="64" alt=""> | Charisma Essence V | V | 6,000 gp (81) | rare | strong | Charisma checks, and so every skill of Charisma, +7. |
 
 ### Strength Score
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/score-str-3.webp" width="64" alt=""> | Strength Score Essence III | III | 780 gp (9) | uncommon | strong | Your Strength score is at least 19. |
-| <img src="icons/essences/score-str-4.webp" width="64" alt=""> | Strength Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Strength score is at least 21. |
-| <img src="icons/essences/score-str-5.webp" width="64" alt=""> | Strength Score Essence V | V | 7,200 gp (81) | rare | strong | Your Strength score is at least 22. |
-| <img src="icons/essences/score-str-6.webp" width="64" alt=""> | Strength Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Strength score is at least 23. |
-| <img src="icons/essences/score-str-7.webp" width="64" alt=""> | Strength Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Strength score is at least 25. |
-| <img src="icons/essences/score-str-8.webp" width="64" alt=""> | Strength Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Strength score is at least 27. |
+| <img src="icons/essences/score-str-3.webp" width="64" alt=""> | Strength Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Strength score is at least 19. |
+| <img src="icons/essences/score-str-4.webp" width="64" alt=""> | Strength Score Essence V | V | 7,200 gp (81) | rare | strong | Your Strength score is at least 21. |
+| <img src="icons/essences/score-str-5.webp" width="64" alt=""> | Strength Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Strength score is at least 22. |
+| <img src="icons/essences/score-str-6.webp" width="64" alt=""> | Strength Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Strength score is at least 23. |
+| <img src="icons/essences/score-str-7.webp" width="64" alt=""> | Strength Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Strength score is at least 25. |
+| <img src="icons/essences/score-str-8.webp" width="64" alt=""> | Strength Score Essence IX 🔗 attuned | VIII | 194,400 gp (2187) | legendary | mythic | Your Strength score is at least 27. |
 
 ### Dexterity Score
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/score-dex-3.webp" width="64" alt=""> | Dexterity Score Essence III | III | 780 gp (9) | uncommon | strong | Your Dexterity score is at least 19. |
-| <img src="icons/essences/score-dex-4.webp" width="64" alt=""> | Dexterity Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Dexterity score is at least 21. |
-| <img src="icons/essences/score-dex-5.webp" width="64" alt=""> | Dexterity Score Essence V | V | 7,200 gp (81) | rare | strong | Your Dexterity score is at least 22. |
-| <img src="icons/essences/score-dex-6.webp" width="64" alt=""> | Dexterity Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Dexterity score is at least 23. |
-| <img src="icons/essences/score-dex-7.webp" width="64" alt=""> | Dexterity Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Dexterity score is at least 25. |
-| <img src="icons/essences/score-dex-8.webp" width="64" alt=""> | Dexterity Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Dexterity score is at least 27. |
+| <img src="icons/essences/score-dex-3.webp" width="64" alt=""> | Dexterity Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Dexterity score is at least 19. |
+| <img src="icons/essences/score-dex-4.webp" width="64" alt=""> | Dexterity Score Essence V | V | 7,200 gp (81) | rare | strong | Your Dexterity score is at least 21. |
+| <img src="icons/essences/score-dex-5.webp" width="64" alt=""> | Dexterity Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Dexterity score is at least 22. |
+| <img src="icons/essences/score-dex-6.webp" width="64" alt=""> | Dexterity Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Dexterity score is at least 23. |
+| <img src="icons/essences/score-dex-7.webp" width="64" alt=""> | Dexterity Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Dexterity score is at least 25. |
+| <img src="icons/essences/score-dex-8.webp" width="64" alt=""> | Dexterity Score Essence IX 🔗 attuned | VIII | 194,400 gp (2187) | legendary | mythic | Your Dexterity score is at least 27. |
 
 ### Constitution Score
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/score-con-3.webp" width="64" alt=""> | Constitution Score Essence III | III | 780 gp (9) | uncommon | strong | Your Constitution score is at least 19. |
-| <img src="icons/essences/score-con-4.webp" width="64" alt=""> | Constitution Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Constitution score is at least 21. |
-| <img src="icons/essences/score-con-5.webp" width="64" alt=""> | Constitution Score Essence V | V | 7,200 gp (81) | rare | strong | Your Constitution score is at least 22. |
-| <img src="icons/essences/score-con-6.webp" width="64" alt=""> | Constitution Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Constitution score is at least 23. |
-| <img src="icons/essences/score-con-7.webp" width="64" alt=""> | Constitution Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Constitution score is at least 25. |
-| <img src="icons/essences/score-con-8.webp" width="64" alt=""> | Constitution Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Constitution score is at least 27. |
+| <img src="icons/essences/score-con-3.webp" width="64" alt=""> | Constitution Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Constitution score is at least 19. |
+| <img src="icons/essences/score-con-4.webp" width="64" alt=""> | Constitution Score Essence V | V | 7,200 gp (81) | rare | strong | Your Constitution score is at least 21. |
+| <img src="icons/essences/score-con-5.webp" width="64" alt=""> | Constitution Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Constitution score is at least 22. |
+| <img src="icons/essences/score-con-6.webp" width="64" alt=""> | Constitution Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Constitution score is at least 23. |
+| <img src="icons/essences/score-con-7.webp" width="64" alt=""> | Constitution Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Constitution score is at least 25. |
+| <img src="icons/essences/score-con-8.webp" width="64" alt=""> | Constitution Score Essence IX 🔗 attuned | VIII | 194,400 gp (2187) | legendary | mythic | Your Constitution score is at least 27. |
 
 ### Intelligence Score
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/score-int-3.webp" width="64" alt=""> | Intelligence Score Essence III | III | 780 gp (9) | uncommon | strong | Your Intelligence score is at least 19. |
-| <img src="icons/essences/score-int-4.webp" width="64" alt=""> | Intelligence Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Intelligence score is at least 21. |
-| <img src="icons/essences/score-int-5.webp" width="64" alt=""> | Intelligence Score Essence V | V | 7,200 gp (81) | rare | strong | Your Intelligence score is at least 22. |
-| <img src="icons/essences/score-int-6.webp" width="64" alt=""> | Intelligence Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Intelligence score is at least 23. |
-| <img src="icons/essences/score-int-7.webp" width="64" alt=""> | Intelligence Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Intelligence score is at least 25. |
-| <img src="icons/essences/score-int-8.webp" width="64" alt=""> | Intelligence Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Intelligence score is at least 27. |
+| <img src="icons/essences/score-int-3.webp" width="64" alt=""> | Intelligence Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Intelligence score is at least 19. |
+| <img src="icons/essences/score-int-4.webp" width="64" alt=""> | Intelligence Score Essence V | V | 7,200 gp (81) | rare | strong | Your Intelligence score is at least 21. |
+| <img src="icons/essences/score-int-5.webp" width="64" alt=""> | Intelligence Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Intelligence score is at least 22. |
+| <img src="icons/essences/score-int-6.webp" width="64" alt=""> | Intelligence Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Intelligence score is at least 23. |
+| <img src="icons/essences/score-int-7.webp" width="64" alt=""> | Intelligence Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Intelligence score is at least 25. |
+| <img src="icons/essences/score-int-8.webp" width="64" alt=""> | Intelligence Score Essence IX 🔗 attuned | VIII | 194,400 gp (2187) | legendary | mythic | Your Intelligence score is at least 27. |
 
 ### Wisdom Score
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/score-wis-3.webp" width="64" alt=""> | Wisdom Score Essence III | III | 780 gp (9) | uncommon | strong | Your Wisdom score is at least 19. |
-| <img src="icons/essences/score-wis-4.webp" width="64" alt=""> | Wisdom Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Wisdom score is at least 21. |
-| <img src="icons/essences/score-wis-5.webp" width="64" alt=""> | Wisdom Score Essence V | V | 7,200 gp (81) | rare | strong | Your Wisdom score is at least 22. |
-| <img src="icons/essences/score-wis-6.webp" width="64" alt=""> | Wisdom Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Wisdom score is at least 23. |
-| <img src="icons/essences/score-wis-7.webp" width="64" alt=""> | Wisdom Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Wisdom score is at least 25. |
-| <img src="icons/essences/score-wis-8.webp" width="64" alt=""> | Wisdom Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Wisdom score is at least 27. |
+| <img src="icons/essences/score-wis-3.webp" width="64" alt=""> | Wisdom Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Wisdom score is at least 19. |
+| <img src="icons/essences/score-wis-4.webp" width="64" alt=""> | Wisdom Score Essence V | V | 7,200 gp (81) | rare | strong | Your Wisdom score is at least 21. |
+| <img src="icons/essences/score-wis-5.webp" width="64" alt=""> | Wisdom Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Wisdom score is at least 22. |
+| <img src="icons/essences/score-wis-6.webp" width="64" alt=""> | Wisdom Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Wisdom score is at least 23. |
+| <img src="icons/essences/score-wis-7.webp" width="64" alt=""> | Wisdom Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Wisdom score is at least 25. |
+| <img src="icons/essences/score-wis-8.webp" width="64" alt=""> | Wisdom Score Essence IX 🔗 attuned | VIII | 194,400 gp (2187) | legendary | mythic | Your Wisdom score is at least 27. |
 
 ### Charisma Score
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/score-cha-3.webp" width="64" alt=""> | Charisma Score Essence III | III | 780 gp (9) | uncommon | strong | Your Charisma score is at least 19. |
-| <img src="icons/essences/score-cha-4.webp" width="64" alt=""> | Charisma Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Charisma score is at least 21. |
-| <img src="icons/essences/score-cha-5.webp" width="64" alt=""> | Charisma Score Essence V | V | 7,200 gp (81) | rare | strong | Your Charisma score is at least 22. |
-| <img src="icons/essences/score-cha-6.webp" width="64" alt=""> | Charisma Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Charisma score is at least 23. |
-| <img src="icons/essences/score-cha-7.webp" width="64" alt=""> | Charisma Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Charisma score is at least 25. |
-| <img src="icons/essences/score-cha-8.webp" width="64" alt=""> | Charisma Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Charisma score is at least 27. |
+| <img src="icons/essences/score-cha-3.webp" width="64" alt=""> | Charisma Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Charisma score is at least 19. |
+| <img src="icons/essences/score-cha-4.webp" width="64" alt=""> | Charisma Score Essence V | V | 7,200 gp (81) | rare | strong | Your Charisma score is at least 21. |
+| <img src="icons/essences/score-cha-5.webp" width="64" alt=""> | Charisma Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Charisma score is at least 22. |
+| <img src="icons/essences/score-cha-6.webp" width="64" alt=""> | Charisma Score Essence VII | VII | 64,800 gp (729) | very rare | mythic | Your Charisma score is at least 23. |
+| <img src="icons/essences/score-cha-7.webp" width="64" alt=""> | Charisma Score Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | Your Charisma score is at least 25. |
+| <img src="icons/essences/score-cha-8.webp" width="64" alt=""> | Charisma Score Essence IX 🔗 attuned | VIII | 194,400 gp (2187) | legendary | mythic | Your Charisma score is at least 27. |
 
 ### Deflection
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/deflection-1.webp" width="64" alt=""> | Deflection Essence III | III | 600 gp (6) | uncommon | strong | Armor Class +1. |
-| <img src="icons/essences/deflection-2.webp" width="64" alt=""> | Deflection Essence V | V | 6,000 gp (60) | rare | strong | Armor Class +2. |
-| <img src="icons/essences/deflection-3.webp" width="64" alt=""> | Deflection Essence VII | VII | 60,000 gp (600) | very rare | mythic | Armor Class +3. |
+| <img src="icons/essences/deflection-1.webp" width="64" alt=""> | Deflection Essence V | V | 3,600 gp (36) | rare | strong | Armor Class +1. |
+| <img src="icons/essences/deflection-2.webp" width="64" alt=""> | Deflection Essence VII | VII | 36,000 gp (360) | very rare | mythic | Armor Class +2. |
+| <img src="icons/essences/deflection-3.webp" width="64" alt=""> | Deflection Essence VIII | VIII | 360,000 gp (3600) | legendary | mythic | Armor Class +3. |
 
 ### Bound Acid Resistance
 
@@ -1046,7 +935,7 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/bound-resist-bludgeoning-5.webp" width="64" alt=""> | Bound Bludgeoning Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to bludgeoning damage. |
+| <img src="icons/essences/bound-resist-bludgeoning-5.webp" width="64" alt=""> | Bound Bludgeoning Resistance Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have resistance to bludgeoning damage. |
 
 ### Bound Cold Resistance
 
@@ -1082,7 +971,7 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/bound-resist-piercing-5.webp" width="64" alt=""> | Bound Piercing Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to piercing damage. |
+| <img src="icons/essences/bound-resist-piercing-5.webp" width="64" alt=""> | Bound Piercing Resistance Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have resistance to piercing damage. |
 
 ### Bound Poison Resistance
 
@@ -1106,13 +995,73 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/bound-resist-slashing-5.webp" width="64" alt=""> | Bound Slashing Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to slashing damage. |
+| <img src="icons/essences/bound-resist-slashing-5.webp" width="64" alt=""> | Bound Slashing Resistance Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have resistance to slashing damage. |
 
 ### Bound Thunder Resistance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
 | <img src="icons/essences/bound-resist-thunder-5.webp" width="64" alt=""> | Bound Thunder Resistance Essence V | V | 8,100 gp (81) | rare | strong | You have resistance to thunder damage. |
+
+### Bound Acid Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-immune-acid-7.webp" width="64" alt=""> | Bound Acid Immunity Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have immunity to acid damage. |
+
+### Bound Cold Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-immune-cold-7.webp" width="64" alt=""> | Bound Cold Immunity Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have immunity to cold damage. |
+
+### Bound Fire Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-immune-fire-7.webp" width="64" alt=""> | Bound Fire Immunity Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have immunity to fire damage. |
+
+### Bound Force Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-immune-force-7.webp" width="64" alt=""> | Bound Force Immunity Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have immunity to force damage. |
+
+### Bound Lightning Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-immune-lightning-7.webp" width="64" alt=""> | Bound Lightning Immunity Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have immunity to lightning damage. |
+
+### Bound Necrotic Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-immune-necrotic-7.webp" width="64" alt=""> | Bound Necrotic Immunity Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have immunity to necrotic damage. |
+
+### Bound Poison Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-immune-poison-7.webp" width="64" alt=""> | Bound Poison Immunity Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have immunity to poison damage. |
+
+### Bound Psychic Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-immune-psychic-7.webp" width="64" alt=""> | Bound Psychic Immunity Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have immunity to psychic damage. |
+
+### Bound Radiant Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-immune-radiant-7.webp" width="64" alt=""> | Bound Radiant Immunity Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have immunity to radiant damage. |
+
+### Bound Thunder Immunity
+
+| | Essence | Level | Price (worth) | Rarity | Socket | Effect |
+|---|---|---|---|---|---|---|
+| <img src="icons/essences/bound-immune-thunder-7.webp" width="64" alt=""> | Bound Thunder Immunity Essence VII | VII | 72,900 gp (729) | very rare | mythic | You have immunity to thunder damage. |
 
 ### Spell Slot
 
@@ -1141,29 +1090,29 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/tremorsense-2.webp" width="64" alt=""> | Tremorsense Essence II | II | 260 gp (3) | uncommon | faint | You have tremorsense out to 5 feet. |
-| <img src="icons/essences/tremorsense-3.webp" width="64" alt=""> | Tremorsense Essence III | III | 780 gp (9) | uncommon | strong | You have tremorsense out to 10 feet. |
-| <img src="icons/essences/tremorsense-4.webp" width="64" alt=""> | Tremorsense Essence IV | IV | 2,400 gp (27) | rare | strong | You have tremorsense out to 15 feet. |
-| <img src="icons/essences/tremorsense-5.webp" width="64" alt=""> | Tremorsense Essence V | V | 7,200 gp (81) | rare | strong | You have tremorsense out to 20 feet. |
-| <img src="icons/essences/tremorsense-6.webp" width="64" alt=""> | Tremorsense Essence VI | VI | 21,600 gp (243) | very rare | mythic | You have tremorsense out to 30 feet. |
-| <img src="icons/essences/tremorsense-7.webp" width="64" alt=""> | Tremorsense Essence VII | VII | 64,800 gp (729) | very rare | mythic | You have tremorsense out to 60 feet. |
+| <img src="icons/essences/tremorsense-2.webp" width="64" alt=""> | Tremorsense Essence III | III | 780 gp (9) | uncommon | strong | You have tremorsense out to 5 feet. |
+| <img src="icons/essences/tremorsense-3.webp" width="64" alt=""> | Tremorsense Essence IV | IV | 2,400 gp (27) | rare | strong | You have tremorsense out to 10 feet. |
+| <img src="icons/essences/tremorsense-4.webp" width="64" alt=""> | Tremorsense Essence V | V | 7,200 gp (81) | rare | strong | You have tremorsense out to 15 feet. |
+| <img src="icons/essences/tremorsense-5.webp" width="64" alt=""> | Tremorsense Essence VI | VI | 21,600 gp (243) | very rare | mythic | You have tremorsense out to 20 feet. |
+| <img src="icons/essences/tremorsense-6.webp" width="64" alt=""> | Tremorsense Essence VII | VII | 64,800 gp (729) | very rare | mythic | You have tremorsense out to 30 feet. |
+| <img src="icons/essences/tremorsense-7.webp" width="64" alt=""> | Tremorsense Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | You have tremorsense out to 60 feet. |
 
 ### Blindsight
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/blindsight-3.webp" width="64" alt=""> | Blindsight Essence III | III | 780 gp (9) | uncommon | strong | You have blindsight out to 5 feet. |
-| <img src="icons/essences/blindsight-4.webp" width="64" alt=""> | Blindsight Essence IV | IV | 2,400 gp (27) | rare | strong | You have blindsight out to 10 feet. |
-| <img src="icons/essences/blindsight-5.webp" width="64" alt=""> | Blindsight Essence V | V | 7,200 gp (81) | rare | strong | You have blindsight out to 15 feet. |
-| <img src="icons/essences/blindsight-6.webp" width="64" alt=""> | Blindsight Essence VI | VI | 21,600 gp (243) | very rare | mythic | You have blindsight out to 20 feet. |
-| <img src="icons/essences/blindsight-7.webp" width="64" alt=""> | Blindsight Essence VII | VII | 64,800 gp (729) | very rare | mythic | You have blindsight out to 30 feet. |
-| <img src="icons/essences/blindsight-8.webp" width="64" alt=""> | Blindsight Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | You have blindsight out to 60 feet. |
+| <img src="icons/essences/blindsight-3.webp" width="64" alt=""> | Blindsight Essence IV | IV | 2,400 gp (27) | rare | strong | You have blindsight out to 5 feet. |
+| <img src="icons/essences/blindsight-4.webp" width="64" alt=""> | Blindsight Essence V | V | 7,200 gp (81) | rare | strong | You have blindsight out to 10 feet. |
+| <img src="icons/essences/blindsight-5.webp" width="64" alt=""> | Blindsight Essence VI | VI | 21,600 gp (243) | very rare | mythic | You have blindsight out to 15 feet. |
+| <img src="icons/essences/blindsight-6.webp" width="64" alt=""> | Blindsight Essence VII | VII | 64,800 gp (729) | very rare | mythic | You have blindsight out to 20 feet. |
+| <img src="icons/essences/blindsight-7.webp" width="64" alt=""> | Blindsight Essence VIII | VIII | 194,400 gp (2187) | legendary | mythic | You have blindsight out to 30 feet. |
+| <img src="icons/essences/blindsight-8.webp" width="64" alt=""> | Blindsight Essence IX 🔗 attuned | VIII | 194,400 gp (2187) | legendary | mythic | You have blindsight out to 60 feet. |
 
 ### Truesight
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/truesight-5.webp" width="64" alt=""> | Truesight Essence V | V | 7,100 gp (81) | rare | strong | You have truesight out to 10 feet. |
-| <img src="icons/essences/truesight-6.webp" width="64" alt=""> | Truesight Essence VI | VI | 21,300 gp (243) | very rare | mythic | You have truesight out to 20 feet. |
-| <img src="icons/essences/truesight-7.webp" width="64" alt=""> | Truesight Essence VII | VII | 63,900 gp (729) | very rare | mythic | You have truesight out to 30 feet. |
-| <img src="icons/essences/truesight-8.webp" width="64" alt=""> | Truesight Essence VIII | VIII | 191,700 gp (2187) | legendary | mythic | You have truesight out to 60 feet. |
+| <img src="icons/essences/truesight-5.webp" width="64" alt=""> | Truesight Essence VI | VI | 21,100 gp (243) | very rare | mythic | You have truesight out to 10 feet. |
+| <img src="icons/essences/truesight-6.webp" width="64" alt=""> | Truesight Essence VII | VII | 63,300 gp (729) | very rare | mythic | You have truesight out to 20 feet. |
+| <img src="icons/essences/truesight-7.webp" width="64" alt=""> | Truesight Essence VIII | VIII | 189,900 gp (2187) | legendary | mythic | You have truesight out to 30 feet. |
+| <img src="icons/essences/truesight-8.webp" width="64" alt=""> | Truesight Essence IX 🔗 attuned | VIII | 191,700 gp (2187) | legendary | mythic | You have truesight out to 60 feet. |

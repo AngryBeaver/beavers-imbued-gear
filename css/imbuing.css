@@ -108,3 +108,12 @@
 .beavers-imbued-gear-pick-ring[data-candidate]:hover { outline: 2px dashed #d9a441; outline-offset: 2px; }
 .beavers-imbued-gear-pick-ring.chosen { outline: 2px solid #d9a441; outline-offset: 2px; }
 .beavers-imbued-gear-pick-add .beavers-imbued-gear-socket { align-items: center; justify-content: center; font-size: 11px; opacity: 0.85; }
+
+/* 1.4.0: a flaw is a condition on an essence or trophy: small icons on it */
+.beavers-imbued-gear-socket.filled { position: relative; }
+.beavers-imbued-gear-flaws { display: inline-flex; gap: 2px; margin-left: 4px; font-size: 0.75em; color: #b0412e; vertical-align: middle; }
+.beavers-imbued-gear-flaws.on-ring {
+  position: absolute; right: -3px; bottom: -3px; margin: 0; padding: 1px 2px; font-size: 7px; line-height: 1;
+  background: rgba(20, 12, 8, 0.85); color: #f0b48a; border-radius: 3px; pointer-events: none;
+}
+.beavers-imbued-gear-flaws.in-list { font-size: 0.7em; }

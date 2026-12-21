@@ -2,17 +2,17 @@
   "_id": "bimd455c80846a9d",
   "_key": "!items!bimd455c80846a9d",
   "folder": "bimd420dd34a1be5",
-  "sort": 6301,
+  "sort": 6001,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Focus Essence III",
+  "name": "Focus Essence IV",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/focus-1.webp",
   "system": {
     "description": {
-      "value": "<p>Spell attack rolls and spell save DC +1.</p><p><em>Fits worn gear; level III, worth 4.</em></p>"
+      "value": "<p>Spell attack rolls and spell save DC +1.</p><p><em>Fits worn gear; level IV, worth 12.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 400,
+      "value": 1200,
       "denomination": "gp"
     },
     "rarities": [
-      "uncommon"
+      "rare"
     ],
-    "identifier": "focus-essence-iii",
+    "identifier": "focus-essence-iv",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

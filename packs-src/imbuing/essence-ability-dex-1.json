@@ -2,17 +2,17 @@
   "_id": "bim4f689f5587ae3",
   "_key": "!items!bim4f689f5587ae3",
   "folder": "bimd420dd34a1be5",
-  "sort": 8901,
+  "sort": 8601,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Dexterity Essence I",
+  "name": "Dexterity Essence II",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/ability-dex-1.webp",
   "system": {
     "description": {
-      "value": "<p>Dexterity checks, and so every skill of Dexterity, +1.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
+      "value": "<p>Dexterity checks, and so every skill of Dexterity, +1.</p><p><em>Fits worn gear; level II, worth 3.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 60,
+      "value": 220,
       "denomination": "gp"
     },
     "rarities": [
-      "common"
+      "uncommon"
     ],
-    "identifier": "dexterity-essence-i",
+    "identifier": "dexterity-essence-ii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

@@ -2,17 +2,17 @@
   "_id": "bimb56775ab21267",
   "_key": "!items!bimb56775ab21267",
   "folder": "bim879ca0ff7e143",
-  "sort": 5105,
+  "sort": 3805,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Piercing Resistance Essence V",
+  "name": "Piercing Resistance Essence VI",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/resist-piercing-5.webp",
   "system": {
     "description": {
-      "value": "<p>You have resistance to piercing damage.</p><p><em>Fits armor and shields; level V, worth 81.</em></p>"
+      "value": "<p>You have resistance to piercing damage.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 7100,
+      "value": 21100,
       "denomination": "gp"
     },
     "rarities": [
-      "rare"
+      "veryRare"
     ],
-    "identifier": "piercing-resistance-essence-v",
+    "identifier": "piercing-resistance-essence-vi",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

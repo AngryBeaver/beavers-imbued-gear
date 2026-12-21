@@ -4,14 +4,20 @@
 ![Foundry Core Compatible Version](https://img.shields.io/endpoint?url=https%3A%2F%2Ffoundryshields.com%2Fversion%3Fstyle%3Dflat%26url%3Dhttps%3A%2F%2Fgithub.com%2FAngryBeaver%2Fbeavers-imbued-gear%2Freleases%2Flatest%2Fdownload%2Fmodule.json)
 ![Foundry Systems](https://img.shields.io/endpoint?url=https%3A%2F%2Ffoundryshields.com%2Fsystem%3FnameType%3Draw%26showVersion%3D1%26style%3Dflat%26url%3Dhttps%3A%2F%2Fgithub.com%2FAngryBeaver%2Fbeavers-imbued-gear%2Freleases%2Flatest%2Fdownload%2Fmodule.json)
 ![Download Count](https://img.shields.io/github/downloads/AngryBeaver/beavers-imbued-gear/total?color=green)
+![Magic items](https://img.shields.io/badge/magic%20items-63%2C000%2B-blueviolet)
+![Powers](https://img.shields.io/badge/powers-588-blue)
+![Automated](https://img.shields.io/badge/automated-93%25-brightgreen)
+![Actors](https://img.shields.io/badge/actors-1%20forge-orange)
 
 
 **Sockets and essences for dnd5e: magic items that grow with you.**
 
 Make loot exciting again. Every weapon, armor and ring your party finds can come with up to 6 sockets: faint, strong
 or mythic. Fill them with essences: +2d6 fire damage, +2 to hit, a fire ward, darkvision, Blur, an extra spell slot …
-563 essences over 8 levels, melded from common to legendary. Your gear grows with your character: the plain longsword
-from level 1 can become your legendary blade at level 17.
+477 essences over 8 levels, melded from common to legendary, and 111 trophies: 588 powers to socket, more than the
+DMG has magic items, for over 63,000 different magic items with up to two powers. 548 of the 588 powers (93 %) are
+fully automated; the other 40, all trophies, count their uses and leave the effect to the Gamemaster. Your gear grows
+with your character: the plain longsword from level 1 can become your legendary blade at level 17.
 
 ![A Fighter's gear with sockets](pictures/inventory.png)
 
@@ -29,6 +35,12 @@ have more, and a strong or even a mythic socket is a real find. The higher the l
 the character's level, or the Gamemaster's choice), the more and the stronger the sockets.
 
 The rings under an item's name and next to it in the inventory show its sockets: grey faint, blue strong, gold mythic.
+
+**Flawed essences.** Now and then an essence drops with a flaw: attuned, a vulnerability, exposed to a creature type
+(it has advantage on you), disadvantage against one, on an ability's checks or on a save, or only against one. It does what it always does, but counts as fewer levels: a stronger
+essence, found earlier, that fits a weaker socket. An attuned essence makes its item need attunement. With or without
+midi-qol, the rolls know it: Fire only against undead joins the damage when you hit a zombie, and a Vicious blade only against dragons is
+a Dragon Slayer.
 
 ## Loot from the bodies
 
@@ -90,9 +102,11 @@ listed are only those that fit the socket; the **result** is the item with the e
 ## Meld and fuse
 
 Three essences of a level meld into one of the next, ten bonus essences into the next bonus. Fusing makes one that
-does both: one Might (to hit) and two Edge (damage) become Honed. Some essences branch: three Fire Ward IV meld into a
-Fire Resistance instead, three Strength II into a Strength Score; Resolve binds armor magic to worn gear (Warding →
-Deflection, a ring's Armor Class).
+does both: one Might (to hit) and two Edge (damage) become Honed. Some essences branch: three Fire Ward III meld into a
+Fire Resistance instead, three Fire Ward V (or nine Resistances) into a Fire Immunity, three Strength III into a
+Strength Score; Resolve binds armor magic to worn gear (Warding →
+Deflection, a ring's Armor Class). A flaw comes out again: meld three of the same flawed essence into one without it,
+or fuse it with a trophy.
 
 ![Meld Essences](pictures/crafting-meld.png)
 ![Fuse Essences](pictures/crafting-fuse.png)
@@ -109,10 +123,10 @@ It opens the crafting window with the forge filled in: choose the item and start
 
 ![Add Socket at the forge](pictures/forge-window.png)
 
-## 563 essences
+## 477 essences
 
-Extra damage of every type, Bane against every creature type, to hit and damage, Armor Class, wards and resistance against every
-damage type, Blur, saving throws, spell attack and DC, hit points, regeneration, speed, swimming, climbing,
+Extra damage of every type and of the weapon's own (Vicious), to hit and damage, Armor Class, wards and resistance against every
+damage type, immunity to the elements, Blur, saving throws, spell attack and DC, hit points, regeneration, speed, swimming, climbing,
 initiative, every skill and ability, ability scores (Belt of Giant Strength), Armor Class from a ring or cloak, spell slots, darkvision up to truesight. The full list: [GAME-RULES.md](GAME-RULES.md#all-essences).
 
 ![The essences in the compendium](pictures/essences-compendium.png)

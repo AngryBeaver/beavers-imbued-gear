@@ -8,7 +8,7 @@
   "sort": 800,
   "system": {
     "description": {
-      "value": "<p>Bonus essences of the same step become one that does both, in one socket: one Might and two Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Resolve binds armor magic to the body, for worn gear: Warding and Resolve of the same bonus become Deflection (Armor Class), a Resistance and a Resolve +1 a Bound Resistance. An Alchemist's Supplies or an Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+      "value": "<p>Bonus essences of the same step become one that does both, in one socket: one Might +1 and two Edge +1 become Honed +1 (attack and damage; Honed +2 and +3 by melding it), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Resolve binds armor magic to the body, for worn gear: Warding and Resolve become Deflection (Armor Class: Warding +1 and Resolve +2, +2 and Resolve +3, +3 and six Resolve +3), a Resistance and a Resolve +2 a Bound Resistance (bludgeoning, piercing, slashing Resolve +3), an Immunity and a Resolve +3 a Bound Immunity: binding to the body costs a little. A flawed essence and any trophy worth at least what the flaw takes off become the essence without the flaw (the trophy is gone). An Alchemist's Supplies or an Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
       "chat": ""
     },
     "identifier": "fuse-essences",
@@ -50,7 +50,7 @@
         "version": 5,
         "kind": "recipe",
         "folder": "Upgrade",
-        "instruction": "<p>Bonus essences of the same step become one that does both, in one socket: one Might and two Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Resolve binds armor magic to the body, for worn gear: Warding and Resolve of the same bonus become Deflection (Armor Class), a Resistance and a Resolve +1 a Bound Resistance. An Alchemist's Supplies or an Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
+        "instruction": "<p>Bonus essences of the same step become one that does both, in one socket: one Might +1 and two Edge +1 become Honed +1 (attack and damage; Honed +2 and +3 by melding it), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Resolve binds armor magic to the body, for worn gear: Warding and Resolve become Deflection (Armor Class: Warding +1 and Resolve +2, +2 and Resolve +3, +3 and six Resolve +3), a Resistance and a Resolve +2 a Bound Resistance (bludgeoning, piercing, slashing Resolve +3), an Immunity and a Resolve +3 a Bound Immunity: binding to the body costs a little. A flawed essence and any trophy worth at least what the flaw takes off become the essence without the flaw (the trophy is gone). An Alchemist's Supplies or an Arcana check, DC 5 + 2 × the level of the result. On a fail nothing is lost. With the setting <em>Imbuing without checks</em> the check is one increment step instead: nothing is rolled, it just works.</p>",
         "activation": [
           "craftingWindow"
         ],

@@ -1,6 +1,11 @@
 // The essences dnd5e can't do by itself (FEATURES.md 4, "own code"), as hooks of dnd5e 6. midi-qol rolls through the
 // same activity rolls, so these hooks fire with midi as well; where midi takes its own way it is said below.
-// - Bane: extra damage of the weapon's type against one creature type (dnd5e.preRollDamageV2)
+// - Vicious (1.4.0, replaces Bane): extra damage of the weapon's own type, joining its first damage roll
+//   (dnd5e.preRollDamageV2); against one creature type it is a Vicious with the flaw "only against" (narrow)
+// - 1.4.0, flaws (FEATURES.md 11): a narrow essence (only against a creature type) joins the attack and damage rolls
+//   against that type; exposed gives a creature of its type advantage on the attack roll, "disadvantage against" gives
+//   your attack on one disadvantage (dnd5e.preRollAttackV2: midi fires it too, after its own advantage, which a "no
+//   advantage" of midi's keeps)
 // - Missile Ward: AC against ranged attacks, as a malus on the attack roll (dnd5e.preRollAttackV2)
 // - Spell Ward: saving throws against spells (dnd5e.preRollSavingThrowV2; the spell from the save button's card, with
 //   midi from its save request)
@@ -8,7 +13,7 @@
 // - Spell Slot (native, a "final" effect): when the essence stops working, the extra slot goes with it
 // Blur: src/blur.ts.
 
-import { SPECIAL, kindOf } from "./catalogue.ts";
+import { SPECIAL, flawsOf, kindOf, narrowOf } from "./catalogue.ts";
 import type { EssenceKind } from "./catalogue.ts";
 import { MODULE } from "./dnd5e.ts";
 
@@ -18,13 +23,14 @@ const g = () => globalThis as any;
 /*  Which essences work                                               */
 /* ---------------------------------------------------------------- */
 
-/** the essences whose effects work on an item: not disabled, not suppressed (dnd5e: unequipped, not attuned) */
+/** the essences whose effects work on an item: not disabled, not suppressed (dnd5e: unequipped, not attuned); a narrow
+ *  one only against its type (narrowOn) */
 export function essencesOn(item: any, match: (kind: EssenceKind) => boolean): { kind: EssenceKind; level: number }[] {
   const out: { kind: EssenceKind; level: number }[] = [];
   for (const effect of item?.effects ?? []) {
     const f = effect.flags?.[MODULE];
     const kind = f?.kind ? kindOf(f.kind) : undefined;
-    if (!kind || !match(kind) || effect.disabled || effect.isSuppressed) continue;
+    if (!kind || !match(kind) || effect.disabled || effect.isSuppressed || narrowOf(flawsOf(f?.flaws))) continue;
     out.push({ kind, level: f.level });
   }
   return out;
@@ -45,34 +51,108 @@ function targetActors(): any[] {
 }
 
 /* ---------------------------------------------------------------- */
-/*  Bane                                                              */
+/*  Vicious                                                           */
 /* ---------------------------------------------------------------- */
 
+/** a creature's type; a character without one (its species gives none) counts as a humanoid */
 function creatureType(actor: any): string | undefined {
-  return actor?.system?.details?.type?.value || undefined;
+  return actor?.system?.details?.type?.value || (actor?.type === "character" ? "humanoid" : undefined);
 }
 
-/** a weapon attack's damage: the bane dice join the first roll, so they take the weapon's damage type (and double on a crit) */
-function bane(config: any) {
+/** a weapon attack's damage: the Vicious dice join the first roll, so they take the weapon's damage type (and double on
+ *  a crit); the highest of the item's plain ones (the same essences don't stack) */
+function vicious(config: any) {
   const activity = config?.subject;
   const item = activity?.item;
   if (activity?.type !== "attack" || !item?.actor) return;
-  const banes = essencesOn(item, special("bane"));
-  if (!banes.length) return;
-  const targets = targetActors();
-  if (!targets.length) return;
-  const best = new Map<string, number>();
-  for (const b of banes) {
-    const type = b.kind.id.slice("bane-".length);
-    best.set(type, Math.max(best.get(type) ?? 0, b.level));
-  }
+  const level = Math.max(0, ...essencesOn(item, special("vicious")).map((v) => v.level));
   const roll = config.rolls?.[0];
-  if (!roll) return;
-  roll.parts ??= [];
-  for (const [type, level] of best) {
-    // one roll for all targets: only when every target is of the type
-    if (targets.every((a) => creatureType(a) === type)) roll.parts.push(SPECIAL.bane[level]);
+  if (!level || !roll) return;
+  (roll.parts ??= []).push(SPECIAL.vicious[level]);
+}
+
+/* ---------------------------------------------------------------- */
+/*  Flaws: narrow, exposed (1.4.0)                                    */
+/* ---------------------------------------------------------------- */
+
+/** the narrow essences that work on an item: kind, level and the creature type they work against */
+function narrowOn(item: any): { kind: EssenceKind; level: number; type: string }[] {
+  const out: { kind: EssenceKind; level: number; type: string }[] = [];
+  for (const effect of item?.effects ?? []) {
+    const f = effect.flags?.[MODULE];
+    const kind = f?.kind ? kindOf(f.kind) : undefined;
+    const type = narrowOf(flawsOf(f?.flaws));
+    if (!kind || !type || effect.disabled || effect.isSuppressed) continue;
+    out.push({ kind, level: f.level, type });
   }
+  return out;
+}
+
+/** a weapon attack's narrow essences whose type every target is (one roll for all targets) */
+function narrowHits(config: any): { kind: EssenceKind; level: number }[] {
+  const activity = config?.subject;
+  const item = activity?.item;
+  if (activity?.type !== "attack" || !item?.actor) return [];
+  const narrow = narrowOn(item);
+  const targets = narrow.length ? targetActors() : [];
+  if (!targets.length) return [];
+  return narrow.filter((n) => targets.every((a) => creatureType(a) === n.type));
+}
+
+/** the formula of a damage part ("2d6", "1") */
+const partFormula = (p: any) => (p?.custom?.enabled ? String(p.custom.formula) : `${p?.number}d${p?.denomination}`);
+
+/** the attack roll: Might and Honed of a narrow essence (their bonus) */
+function narrowAttack(config: any) {
+  const roll = config?.rolls?.[0];
+  if (!roll) return;
+  for (const n of narrowHits(config)) {
+    for (const c of n.kind.changes(n.level)) {
+      if (c.key === "activities[attack].attack.bonus" || c.key === "system.magicalBonus") (roll.parts ??= []).push(`+${Number(String(c.value).replace("+", ""))}`);
+    }
+  }
+}
+
+/** the damage roll: Edge and Honed join the first roll, the extra damage of an element is a roll of its own type */
+function narrowDamage(config: any) {
+  const first = config?.rolls?.[0];
+  if (!first) return;
+  for (const n of narrowHits(config)) {
+    // Vicious: the weapon's own type, so in its first roll
+    if (n.kind.special === "vicious") (first.parts ??= []).push(SPECIAL.vicious[n.level]);
+    for (const c of n.kind.changes(n.level)) {
+      if (c.key === "system.damage.bonus" || c.key === "system.magicalBonus") (first.parts ??= []).push(`+${Number(String(c.value).replace("+", ""))}`);
+      if (c.key === "activities[attack].damage.parts" && typeof c.value === "object") {
+        const type = (c.value as any).types?.[0];
+        config.rolls.push({ parts: [partFormula(c.value)], data: first.data, options: { type, types: [type], properties: [...(first.options?.properties ?? [])] } });
+      }
+    }
+  }
+}
+
+/** does a flaw (a marker effect of an item: exposed-<type>, disadvantage-<type>) work on the actor */
+function flawWorks(actor: any, flaw: string): boolean {
+  for (const item of actor?.items ?? []) {
+    for (const effect of item.effects ?? []) {
+      if (effect.flags?.[MODULE]?.flaw === flaw && !effect.disabled && !effect.isSuppressed) return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * an attack roll: by a creature every target is exposed to, advantage (unless something said no advantage, e.g. midi);
+ * against targets all of a type the attacker has "disadvantage against", disadvantage (unless something said none)
+ */
+function exposed(config: any) {
+  const attacker = config?.subject?.actor;
+  const targets = targetActors();
+  if (!attacker || !targets.length) return;
+  const type = creatureType(attacker);
+  if (type && config.advantage !== false && targets.every((a) => flawWorks(a, `exposed-${type}`))) config.advantage = true;
+  const types = new Set(targets.map(creatureType));
+  const [only] = types;
+  if (types.size === 1 && only && config.disadvantage !== false && flawWorks(attacker, `disadvantage-${only}`)) config.disadvantage = true;
 }
 
 /* ---------------------------------------------------------------- */
@@ -206,8 +286,11 @@ async function dropSlots(options: any, userId: string) {
 /* ---------------------------------------------------------------- */
 
 export function registerSpecials() {
-  Hooks.on("dnd5e.preRollDamageV2", bane);
+  Hooks.on("dnd5e.preRollDamageV2", vicious);
+  Hooks.on("dnd5e.preRollDamageV2", narrowDamage);
   Hooks.on("dnd5e.preRollAttackV2", missileWard);
+  Hooks.on("dnd5e.preRollAttackV2", narrowAttack);
+  Hooks.on("dnd5e.preRollAttackV2", exposed);
   Hooks.on("dnd5e.preRollSavingThrowV2", spellWard);
   Hooks.on("dnd5e.preCalculateDamage", markBurn);
   Hooks.on("dnd5e.preApplyDamage", burn);

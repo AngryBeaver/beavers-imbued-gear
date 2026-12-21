@@ -2,17 +2,17 @@
   "_id": "bim54f1c45ef2752",
   "_key": "!items!bim54f1c45ef2752",
   "folder": "bimd420dd34a1be5",
-  "sort": 10001,
+  "sort": 9701,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Deflection Essence III",
+  "name": "Deflection Essence V",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/deflection-1.webp",
   "system": {
     "description": {
-      "value": "<p>Armor Class +1.</p><p><em>Fits worn gear; level III, worth 6.</em></p>"
+      "value": "<p>Armor Class +1.</p><p><em>Fits worn gear; level V, worth 36.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 600,
+      "value": 3600,
       "denomination": "gp"
     },
     "rarities": [
-      "uncommon"
+      "rare"
     ],
-    "identifier": "deflection-essence-iii",
+    "identifier": "deflection-essence-v",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

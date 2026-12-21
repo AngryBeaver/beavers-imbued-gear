@@ -2,17 +2,17 @@
   "_id": "bim8034867783493",
   "_key": "!items!bim8034867783493",
   "folder": "bimd420dd34a1be5",
-  "sort": 9803,
+  "sort": 9503,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Wisdom Score Essence III",
+  "name": "Wisdom Score Essence IV",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/score-wis-3.webp",
   "system": {
     "description": {
-      "value": "<p>Your Wisdom score is at least 19.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+      "value": "<p>Your Wisdom score is at least 19.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 780,
+      "value": 2400,
       "denomination": "gp"
     },
     "rarities": [
-      "uncommon"
+      "rare"
     ],
-    "identifier": "wisdom-score-essence-iii",
+    "identifier": "wisdom-score-essence-iv",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

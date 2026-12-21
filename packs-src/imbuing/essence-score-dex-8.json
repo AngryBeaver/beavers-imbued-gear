@@ -2,17 +2,17 @@
   "_id": "bim581a1b62d4da3",
   "_key": "!items!bim581a1b62d4da3",
   "folder": "bimd420dd34a1be5",
-  "sort": 9508,
+  "sort": 9208,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Dexterity Score Essence VIII",
+  "name": "Dexterity Score Essence IX",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/score-dex-8.webp",
   "system": {
     "description": {
-      "value": "<p>Your Dexterity score is at least 27.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+      "value": "<p>Your Dexterity score is at least 27.</p><p><i class=\"fa-solid fa-link\"></i> <strong>Attuned: it works only while its item is attuned; the item needs attunement.</strong></p><p><em>Fits worn gear; level VIII (its flaws: counts as level VIII), worth 2187.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -30,7 +30,7 @@
     "rarities": [
       "legendary"
     ],
-    "identifier": "dexterity-score-essence-viii",
+    "identifier": "dexterity-score-essence-ix",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",
@@ -42,7 +42,10 @@
     "beavers-imbued-gear": {
       "essence": {
         "kind": "score-dex",
-        "level": 8
+        "level": 8,
+        "flaws": [
+          "attuned"
+        ]
       }
     }
   }

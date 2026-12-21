@@ -13,18 +13,23 @@
 //   beavers-imbued-gear.addSocket  data.breaks?                           result: the item picked, a new faint socket (or broken)
 //   beavers-imbued-gear.meld       data.ladder?: scaling | capped      the worth ratio (3, 10, …) of one essence → the next level,
 //                                                                     or a branch (BRANCHES: three Fire Ward IV → Fire Resistance)
+//                                                                     1.4.0: or a flaw out: the same essences, 3 per level it takes off
 //   beavers-imbued-gear.fuse                                           FUSIONS: Might + 2 Edge → Honed, Spellstrike + Spellbind → Focus,
-//                                                                     Warding + Resolve → Deflection, Resistance + Resolve +1 → Bound
+//                                                                     Warding + Resolve → Deflection, Resistance + Resolve +1 → Bound;
+//                                                                     1.4.0: a flawed essence + a trophy worth the gap: the flaw out
 //   beavers-imbued-gear.essences   (a cost, shown only)                what a meld or fuse takes: the code "chosen" adds it on
 //                                                                     the left of the window; the result takes it
 //   beavers-imbued-gear.shown      (shown only)                        the item an imbuing works on (required), what it does
 //                                                                     (a result line): the result does it
 
-import { BRANCHES, FUSIONS, MAX_SOCKETS, essenceName, fits, kindOf, meldCount, stepKey, worthOf } from "./catalogue.ts";
-import type { EssenceKind, Slot, Socket, Tier } from "./catalogue.ts";
-import { MODULE, essenceIcon, essenceOf, pieceOf, slotOf, trophyOf } from "./dnd5e.ts";
 import {
-  addSocket, combine, freeSocketFor, imbue, isSpent, rekindle, restoreItem, socketsOf, trophySocket, uncombine, unimbue, unrekindle, unsocket, ununsocket, upgrade,
+  BRANCHES, FUSIONS, MAX_SOCKETS, allowed, meldable, essenceName, essenceWorth, fits, flawGap, flawedWorth, kindOf, meldCount, meldOutCount, pieceKey, stepKey,
+} from "./catalogue.ts";
+import type { EssenceKind, Flaw, Slot, Socket, Tier } from "./catalogue.ts";
+import { MODULE, essenceIcon, essenceOf, flawedName, flawLabel, pieceOf, slotOf, trophyFlawsOf, trophyOf } from "./dnd5e.ts";
+import {
+  addSocket, combine, freeSocketFor, imbue, isSpent, rekindle, restoreItem, socketsOf, trophySocket, uncombine, unimbue, unrekindle, unsocket,
+  ununsocket, upgrade,
 } from "./sockets.ts";
 import { trophyWorth } from "./trophies.ts";
 import type { Trophy } from "./trophies.ts";
@@ -85,14 +90,14 @@ function each(run: (e: Entry) => Promise<any>) {
   };
 }
 
-/** the essences of an actor, summed per kind and level (stacks) */
+/** the essences of an actor, summed per kind, level and flaws (stacks; 1.4.0: a flawed one is another) */
 function essencesOf(actor: any) {
-  const out = new Map<string, { kind: EssenceKind; level: number; items: any[]; qty: number }>();
+  const out = new Map<string, { kind: EssenceKind; level: number; flaws: Flaw[]; key: string; items: any[]; qty: number }>();
   for (const item of actor.items) {
     const e = essenceOf(item);
     if (!e) continue;
-    const key = `${e.kind.id}:${e.level}`;
-    const entry = out.get(key) ?? { kind: e.kind, level: e.level, items: [], qty: 0 };
+    const key = pieceKey(e.kind.id, e.level, e.flaws);
+    const entry = out.get(key) ?? { kind: e.kind, level: e.level, flaws: e.flaws, key, items: [], qty: 0 };
     entry.items.push(item);
     entry.qty += item.system?.quantity ?? 1;
     out.set(key, entry);
@@ -100,16 +105,18 @@ function essencesOf(actor: any) {
   return [...out.values()];
 }
 
-/** the trophies of an actor that go into sockets (src/trophies.ts), summed per trophy */
+/** the trophies of an actor that go into sockets (src/trophies.ts), summed per trophy and flaws */
 function trophiesOf(actor: any) {
-  const out = new Map<string, { trophy: Trophy; items: any[]; qty: number }>();
+  const out = new Map<string, { trophy: Trophy; flaws: Flaw[]; key: string; items: any[]; qty: number }>();
   for (const item of actor.items) {
     const t = trophyOf(item);
     if (!t) continue;
-    const entry = out.get(t.id) ?? { trophy: t, items: [], qty: 0 };
+    const flaws = trophyFlawsOf(item);
+    const key = pieceKey("trophy", 0, flaws).replace("trophy:0", `trophy:${t.id}`);
+    const entry = out.get(key) ?? { trophy: t, flaws, key, items: [], qty: 0 };
     entry.items.push(item);
     entry.qty += item.system?.quantity ?? 1;
-    out.set(t.id, entry);
+    out.set(key, entry);
   }
   return [...out.values()];
 }
@@ -228,11 +235,13 @@ export function registerKinds(api: any) {
       for (const e of essencesOf(actor)) {
         if (need?.essence && (e.kind.id !== need.essence.kind || e.level < need.essence.level)) continue;
         if (slot && e.kind.slot !== slot) continue;
-        if (socket?.tier && !need && !fits(socket.tier, worthOf(e.kind, e.level))) continue;
+        // a Rekindle Trophy takes a plain essence; any other fits by its worth with its flaws
+        if (need?.essence && e.flaws.length) continue;
+        if (socket?.tier && !need && !fits(socket.tier, essenceWorth(e.kind, e.level, e.flaws))) continue;
         const chosen = focus?.essence ? e.items.find((i) => i.uuid === focus!.essence) : e.items[0];
         if (!chosen) continue;
         out.push({
-          kind: ing.kind, ref: `${e.kind.id}:${e.level}`, qty: ing.qty, name: essenceName(e.kind, e.level), img: essenceIcon(e.kind, e.level),
+          kind: ing.kind, ref: e.key, qty: ing.qty, name: flawedName(essenceName(e.kind, e.level), e.flaws), img: essenceIcon(e.kind, e.level),
           data: { ...ing.data, essence: chosen.uuid, have: e.qty },
         });
       }
@@ -241,10 +250,11 @@ export function registerKinds(api: any) {
       if (!ing.data?.rekindle && !(item && trophySocket(socketsOf(item) ?? []) >= 0)) {
         for (const t of trophiesOf(actor)) {
           if (slot && t.trophy.slot !== slot) continue;
-          if (socket?.tier && !fits(socket.tier, trophyWorth(t.trophy))) continue;
+          if (socket?.tier && !fits(socket.tier, flawedWorth(trophyWorth(t.trophy), t.flaws))) continue;
           const chosen = focus?.essence ? t.items.find((i) => i.uuid === focus!.essence) : t.items[0];
           if (!chosen) continue;
-          out.push({ kind: ing.kind, ref: `trophy:${t.trophy.id}`, qty: ing.qty, name: t.trophy.name, img: chosen.img, data: { ...ing.data, essence: chosen.uuid, have: t.qty, trophy: t.trophy.id } });
+          out.push({ kind: ing.kind, ref: t.key, qty: ing.qty, name: flawedName(t.trophy.name, t.flaws), img: chosen.img,
+            data: { ...ing.data, essence: chosen.uuid, have: t.qty, trophy: t.trophy.id } });
         }
       }
       out.sort((a, b) => a.name.localeCompare(b.name));
@@ -260,7 +270,7 @@ export function registerKinds(api: any) {
         // not picked yet (the recipe list, an open choice): the essences (and trophies) of the item kind there are
         const fitsKind = (slot: Slot) => !ing.data?.itemKind || slot === ing.data.itemKind;
         const have = ing.data?.essence
-          ? (ing.data?.trophy ? trophies.find((t) => t.trophy.id === ing.data!.trophy)?.qty : stacks.find((e) => `${e.kind.id}:${e.level}` === ing.ref)?.qty) ?? 0
+          ? (ing.data?.trophy ? trophies.find((t) => t.key === ing.ref)?.qty : stacks.find((e) => e.key === ing.ref)?.qty) ?? 0
           : stacks.filter((e) => fitsKind(e.kind.slot)).reduce((sum, e) => sum + e.qty, 0)
             + (ing.data?.rekindle ? 0 : trophies.filter((t) => fitsKind(t.trophy.slot)).reduce((sum, t) => sum + t.qty, 0));
         return { ok: have >= ing.qty, have };
@@ -361,26 +371,55 @@ export function registerKinds(api: any) {
         // the first part of each fusion the actor has (it is in one fusion only)
         for (const fusion of FUSIONS) {
           const [first] = fusion.from;
-          const e = essences.find((x) => x.kind.id === first.kind && x.level === first.level);
+          // 1.4.0: only plain essences fuse
+          const e = essences.find((x) => x.kind.id === first.kind && x.level === first.level && !x.flaws.length);
           if (!e) continue;
           out.push({ kind: ing.kind, ref: `${first.kind}:${first.level}`, qty: first.qty, name: essenceName(e.kind, e.level), img: essenceIcon(e.kind, e.level),
             data: { ...ing.data, have: e.qty, kind: first.kind, level: first.level, fusion: stepKey(fusion.to) } });
+        }
+        // 1.4.0 (decided 2026-12-21): a flawed essence and any trophy worth the gap or more: the essence without the flaw
+        const trophies = trophiesOf(actor);
+        for (const e of essences) {
+          for (const flaw of e.flaws) {
+            if (!meldOutCount(e.kind, e.level, e.flaws, flaw)) continue;
+            const gap = flawGap(e.kind, e.level, e.flaws, flaw);
+            for (const t of trophies) {
+              if (flawedWorth(trophyWorth(t.trophy), t.flaws) < gap) continue;
+              out.push({ kind: ing.kind, ref: `${e.key}-${flaw}+${t.key}`, qty: 1,
+                name: `${flawedName(essenceName(e.kind, e.level), e.flaws)} without ${flawLabel(flaw)}, by ${flawedName(t.trophy.name, t.flaws)}`,
+                img: essenceIcon(e.kind, e.level),
+                data: { ...ing.data, have: e.qty, kind: e.kind.id, level: e.level, flaws: e.flaws, clean: flaw, trophy: t.key, fusion: `clean:${e.key}-${flaw}` } });
+            }
+          }
         }
       } else {
         for (const e of essences) {
           if (ing.data?.ladder && e.kind.ladder !== ing.data.ladder) continue;
           const need = meldCount(e.kind, e.level);
           if (!need) continue;
-          out.push({ kind: ing.kind, ref: `${e.kind.id}:${e.level}`, qty: need, name: essenceName(e.kind, e.level), img: essenceIcon(e.kind, e.level),
-            data: { ...ing.data, have: e.qty, kind: e.kind.id, level: e.level } });
+          // 1.4.0: the same flaws meld and stay; a step beyond VIII only attuned
+          if (e.flaws.length ? !meldable(e.kind, e.level, e.flaws) : !allowed(e.kind, e.kind.levels[e.kind.levels.indexOf(e.level) + 1], e.flaws)) continue;
+          out.push({ kind: ing.kind, ref: e.key, qty: need, name: flawedName(essenceName(e.kind, e.level), e.flaws), img: essenceIcon(e.kind, e.level),
+            data: { ...ing.data, have: e.qty, kind: e.kind.id, level: e.level, flaws: e.flaws } });
+        }
+        // 1.4.0 (decided 2026-12-21): a flaw out: 3 of the same essence per level it takes off give one without it
+        for (const e of essences) {
+          if (ing.data?.ladder && e.kind.ladder !== ing.data.ladder) continue;
+          for (const flaw of e.flaws) {
+            const need = meldOutCount(e.kind, e.level, e.flaws, flaw);
+            if (!need) continue;
+            out.push({ kind: ing.kind, ref: `${e.key}-${flaw}`, qty: need, name: `${flawedName(essenceName(e.kind, e.level), e.flaws)} without ${flawLabel(flaw)}`,
+              img: essenceIcon(e.kind, e.level), data: { ...ing.data, have: e.qty, kind: e.kind.id, level: e.level, flaws: e.flaws, clean: flaw } });
+          }
         }
         // 1.3.0: a branch: the same essences become another kind (three Fire Ward IV → a Fire Resistance)
         for (const branch of BRANCHES) {
-          const e = essences.find((x) => x.kind.id === branch.from.kind && x.level === branch.from.level);
           const to = kindOf(branch.to.kind);
-          if (!e || !to || (ing.data?.ladder && e.kind.ladder !== ing.data.ladder)) continue;
-          out.push({ kind: ing.kind, ref: `${e.kind.id}:${e.level}>${to.id}`, qty: branch.from.qty, name: `${essenceName(e.kind, e.level)} → ${to.name}`,
-            img: essenceIcon(e.kind, e.level), data: { ...ing.data, have: e.qty, kind: e.kind.id, level: e.level, branch: stepKey(branch.to) } });
+          for (const e of essences.filter((x) => x.kind.id === branch.from.kind && x.level === branch.from.level)) {
+            if (!to || (ing.data?.ladder && e.kind.ladder !== ing.data.ladder)) continue;
+            out.push({ kind: ing.kind, ref: `${e.key}>${to.id}`, qty: branch.from.qty, name: `${flawedName(essenceName(e.kind, e.level), e.flaws)} → ${to.name}`,
+              img: essenceIcon(e.kind, e.level), data: { ...ing.data, have: e.qty, kind: e.kind.id, level: e.level, flaws: e.flaws, branch: stepKey(branch.to) } });
+          }
         }
       }
       out.sort((a, b) => a.name.localeCompare(b.name));
@@ -397,7 +436,7 @@ export function registerKinds(api: any) {
           out.push({ ok: enough, ...(enough ? {} : { reason: "not enough essences of one kind and level" }) });
           continue;
         }
-        const have = stacks.find((e) => e.kind.id === ing.data!.kind && e.level === ing.data!.level)?.qty ?? 0;
+        const have = stacks.find((e) => e.key === pieceKey(ing.data!.kind, ing.data!.level, ing.data!.flaws ?? []))?.qty ?? 0;
         out.push({ ok: have >= ing.qty, have });
       }
       return out;
@@ -415,12 +454,16 @@ export function registerKinds(api: any) {
       // the next level of its own, or the kind of the branch picked (1.3.0)
       const branch = picked.data!.branch ? BRANCHES.find((b) => stepKey(b.to) === picked.data!.branch) : undefined;
       const outKind = branch ? kindOf(branch.to.kind)! : kind;
-      const next = branch ? branch.to.level : kind.levels[kind.levels.indexOf(level) + 1];
-      const stack = essencesOf(await actorOf(actorUuid)).find((e) => e.kind.id === kind.id && e.level === level);
-      return { ingredients: [{ ...ing, ref: `${outKind.id}:${next}`, name: essenceName(outKind, next), img: essenceIcon(outKind, next),
-        data: { ...ing.data, owner: actorUuid, inputs: fromStacks(stack?.items ?? [], picked.qty), out: { kind: outKind.id, level: next }, takes: [] } }] };
+      // 1.4.0: a flaw out keeps the level
+      const clean: Flaw | undefined = picked.data!.clean;
+      const next = branch ? branch.to.level : clean ? level : kind.levels[kind.levels.indexOf(level) + 1];
+      const flaws: Flaw[] = picked.data!.flaws ?? [];
+      const outFlaws = clean ? flaws.filter((f) => f !== clean) : flaws;
+      const stack = essencesOf(await actorOf(actorUuid)).find((e) => e.key === pieceKey(kind.id, level, flaws));
+      return { ingredients: [{ ...ing, ref: pieceKey(outKind.id, next, outFlaws), name: flawedName(essenceName(outKind, next), outFlaws), img: essenceIcon(outKind, next),
+        data: { ...ing.data, owner: actorUuid, inputs: fromStacks(stack?.items ?? [], picked.qty), out: { kind: outKind.id, level: next, flaws: outFlaws }, takes: [] } }] };
     },
-    apply: each((e) => combine(e.data!.owner, e.data!.inputs, { kind: kindOf(e.data!.out.kind)!, level: e.data!.out.level })),
+    apply: each((e) => combine(e.data!.owner, e.data!.inputs, { kind: kindOf(e.data!.out.kind)!, level: e.data!.out.level, flaws: e.data!.out.flaws ?? [] })),
     revert: each((e) => uncombine(e.undo)),
   });
 
@@ -431,17 +474,31 @@ export function registerKinds(api: any) {
     async resolve(ing: Ingredient, actorUuid: string, preview: boolean, _section: string, context: any) {
       const picked = context?.costs?.find((i: Ingredient) => i.kind === ID("melding") && i.data?.fusion);
       if (!picked) return waiting(ing, preview, "the essences to fuse");
+      // 1.4.0: a flaw out by a trophy: the essence of the same level without it, the trophy a cost line
+      if (picked.data!.clean) {
+        const kind = kindOf(picked.data!.kind)!;
+        const level = picked.data!.level;
+        const flaws: Flaw[] = picked.data!.flaws ?? [];
+        const outFlaws = flaws.filter((f) => f !== picked.data!.clean);
+        const actor = await actorOf(actorUuid);
+        const stack = essencesOf(actor).find((e) => e.key === pieceKey(kind.id, level, flaws));
+        const trophy = trophiesOf(actor).find((t) => t.key === picked.data!.trophy);
+        if (!stack || !trophy) return waiting(ing, preview, "the essence and the trophy");
+        return { ingredients: [{ ...ing, ref: pieceKey(kind.id, level, outFlaws), name: flawedName(essenceName(kind, level), outFlaws), img: essenceIcon(kind, level),
+          data: { ...ing.data, owner: actorUuid, inputs: [...fromStacks(stack.items, 1), ...fromStacks(trophy.items, 1)], out: { kind: kind.id, level, flaws: outFlaws },
+            takes: [{ ref: trophy.key, qty: 1, name: flawedName(trophy.trophy.name, trophy.flaws), img: trophy.items[0]?.img }] } }] };
+      }
       const fusion = FUSIONS.find((f) => stepKey(f.to) === picked.data!.fusion);
       if (!fusion) return waiting(ing, preview, "the essences to fuse");
       const fused = kindOf(fusion.to.kind)!;
       const level = fusion.to.level;
       const essences = essencesOf(await actorOf(actorUuid));
-      const inputs = fusion.from.flatMap((p) => fromStacks(essences.find((e) => e.kind.id === p.kind && e.level === p.level)?.items ?? [], p.qty));
+      const inputs = fusion.from.flatMap((p) => fromStacks(essences.find((e) => e.key === pieceKey(p.kind, p.level))?.items ?? [], p.qty));
       return { ingredients: [{ ...ing, ref: stepKey(fusion.to), name: essenceName(fused, level), img: essenceIcon(fused, level),
         data: { ...ing.data, owner: actorUuid, inputs, out: { kind: fusion.to.kind, level },
           takes: fusion.from.slice(1).map((p) => ({ kind: p.kind, level: p.level, qty: p.qty })) } }] };
     },
-    apply: each((e) => combine(e.data!.owner, e.data!.inputs, { kind: kindOf(e.data!.out.kind)!, level: e.data!.out.level })),
+    apply: each((e) => combine(e.data!.owner, e.data!.inputs, { kind: kindOf(e.data!.out.kind)!, level: e.data!.out.level, flaws: e.data!.out.flaws ?? [] })),
     revert: each((e) => uncombine(e.undo)),
   });
 
@@ -459,8 +516,10 @@ export function registerKinds(api: any) {
     async evaluate(ings: Ingredient[], actorUuid: string) {
       const actor = await actorOf(actorUuid);
       const stacks = essencesOf(actor);
+      const trophies = trophiesOf(actor);
       return ings.map((ing) => {
-        const have = stacks.find((e) => `${e.kind.id}:${e.level}` === ing.ref)?.qty ?? 0;
+        // an essence, or the trophy of a flaw taken out (1.4.0)
+        const have = (stacks.find((e) => e.key === ing.ref) ?? trophies.find((t) => t.key === ing.ref))?.qty ?? 0;
         return { ok: have >= ing.qty, have };
       });
     },

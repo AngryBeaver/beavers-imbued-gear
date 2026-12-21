@@ -57,7 +57,7 @@ const OTHER: Record<string, Palette> = {
   resolve: "#f2b630", spellstrike: "#7a5cff", spellbind: "#b84dff", vitality: "#e8304f", renewal: "#3ddc84",
   swiftness: "#5ee0ff", spellslot: "#4a3aff", darkvision: "#4a3a8a", tremorsense: "#8a6a3a", blindsight: "#d8e6f0",
   focus: ["#1a0a4a", "#7a5cff", "#ff9cf0"], missileward: "#6a8aa8", spellward: "#5a4ad6", swimming: "#1a9ab8",
-  climbing: "#7a8a2a", alertness: "#ffd02a", truesight: ["#0a3a2a", "#2fe0a0", "#f0fff8"], bane: ["#200808", "#8a1a1a", "#ffb060"],
+  climbing: "#7a8a2a", alertness: "#ffd02a", truesight: ["#0a3a2a", "#2fe0a0", "#f0fff8"], vicious: ["#200808", "#8a1a1a", "#ffb060"],
 };
 
 export function colorOf(kind: EssenceKind): Palette {
@@ -70,8 +70,10 @@ export function colorOf(kind: EssenceKind): Palette {
   // 1.3.0: a resistance in the colour of its type, an ability score in its ability's
   if (id.startsWith("resist-")) return DAMAGE[id.slice(7)] ?? "#888888";
   if (id.startsWith("bound-resist-")) return DAMAGE[id.slice(13)] ?? "#888888";
+  // 1.4.0: an immunity in the colour of its type
+  if (id.startsWith("immune-")) return DAMAGE[id.slice(7)] ?? "#888888";
+  if (id.startsWith("bound-immune-")) return DAMAGE[id.slice(13)] ?? "#888888";
   if (id.startsWith("score-")) return ABILITY[id.slice(6)] ?? "#888888";
-  if (id.startsWith("bane-")) return OTHER.bane;
   if (id.startsWith("ability-")) return ABILITY[id.slice(8)] ?? "#888888";
   if (id.startsWith("skill-")) return ABILITY[SKILL_ABILITY[id.slice(6)]] ?? "#888888";
   return "#888888";

@@ -10,8 +10,8 @@
 //   essencesFor(actor, gp)    the essence rule: a lucky find, then from the top level the coins pay for down; what is
 //                             left of the coins
 
-import { KINDS, kindOf, priceOf } from "./catalogue.ts";
-import type { EssenceKind } from "./catalogue.ts";
+import { ABILITIES, DAMAGE_TYPES, FLAW_CREATURES, FLAW_SKILLS, KINDS, allowed, essencePrice, essenceWorth, flawsOf, kindOf, levelOf, narrowable } from "./catalogue.ts";
+import type { EssenceKind, Flaw } from "./catalogue.ts";
 import { MODULE, essenceItemData } from "./dnd5e.ts";
 import { LOOT_ICONS } from "./loot-icons.ts";
 import { ring } from "./rings.ts";
@@ -288,9 +288,10 @@ const usualHp = (cr: number) => (cr < 1 ? 15 : 15 + 15 * cr);
 export function specialtiesOf(actor: any): { kind: string; why: string }[] {
   const p = profileOf(actor);
   const out: { kind: string; score: number; why: string }[] = [];
-  const add = (kind: string, score: number, why: string) => { if (kindOf(kind)) out.push({ kind, score, why }); };
-  // 1.3.0: immune to a type gives its Resistance (it exists at level V only; below the Ward)
+  const add = (kind: string, score: number, why: string) => { if (specialtyPiece(kind)) out.push({ kind, score, why }); };
+  // 1.3.0: immune to a type gives its Resistance (level IV; below the Ward); 1.4.0: an element its Immunity (VI) first
   for (const t of p.immune) if (ELEMENTS.includes(t) || PHYSICAL.includes(t)) {
+    add(`immune-${t}`, 7, `immune to ${t}`);
     add(`resist-${t}`, 6.5, `immune to ${t}`);
     add(`ward-${t}`, 6, `immune to ${t}`);
   }
@@ -331,7 +332,8 @@ export function specialtiesOf(actor: any): { kind: string; why: string }[] {
   out.sort((a, b) => b.score - a.score);
   const seen = new Set<string>();
   const list = out.filter((o) => (seen.has(o.kind) ? false : (seen.add(o.kind), true))).map(({ kind, why }) => ({ kind, why }));
-  if (kindOf(`bane-${p.type}`)) list.push({ kind: `bane-${p.type}`, why: `a ${p.type}` });
+  // 1.4.0: what was its Bane: Vicious only against its type
+  if (FLAW_CREATURES.includes(p.type)) list.push({ kind: `vicious|narrow-${p.type}`, why: `a ${p.type}` });
   return list;
 }
 
@@ -340,22 +342,84 @@ export function specialtiesOf(actor: any): { kind: string; why: string }[] {
 /* ---------------------------------------------------------------- */
 
 const LEVELS = [1, 2, 3, 4, 5, 6, 7, 8];
-/** the cheapest essence of each level (I 50 gp, II 200 …) */
+
+/** an essence that can drop: its kind, its level, its flaws */
+export interface Drop { kind: EssenceKind; level: number; flaws: Flaw[] }
+
+/** a specialty: an essence kind, or one with flaws it always has ("vicious|narrow-undead", 1.4.0: what was a Bane) */
+function specialtyPiece(id: string): { kind: EssenceKind; flaws: Flaw[] } | undefined {
+  const [kind, ...flaws] = id.split("|");
+  const k = kindOf(kind);
+  return k ? { kind: k, flaws: flawsOf(flaws) } : undefined;
+}
+
+/** the essences of a kind that count as this level (by their worth, with their flaws) */
+function dropsAt(kind: EssenceKind, level: number, flaws: Flaw[]): Drop[] {
+  return kind.levels.filter((l) => allowed(kind, l, flaws) && levelOf(essenceWorth(kind, l, flaws)) === level).map((l) => ({ kind, level: l, flaws }));
+}
+
+/** the plain essences of a kind at a level (by worth; 1.4.0: a shifted kind's level I is a higher worth) */
+const plainAt = (kind: EssenceKind, level: number) => dropsAt(kind, level, []);
+
+/** the cheapest plain essence of each level (I 50 gp, II 200 …): of the levelled kinds (a +N sits low in its band) */
 export const CHEAPEST: Record<number, number> = Object.fromEntries(LEVELS.map((l) => [l,
-  Math.min(...KINDS.filter((k) => k.levels.includes(l)).map((k) => priceOf(k, l)))]));
+  Math.min(...KINDS.filter((k) => k.ladder === "scaling").flatMap((k) => plainAt(k, l).map((d) => essencePrice(d.kind, d.level))))]));
 export const ESSENCE_CHANCE = 0.15;
+/**
+ * 1.4.0 (FEATURES.md 11): an essence found is flawed on this chance: one of a higher level that counts as the level
+ * found (an attuned Fire VI where a Fire V drops). Which flaw (decided 2026-12-21): attuned most often, a vulnerability
+ * (an element twice as often as a weapon type), exposed to or disadvantage against a creature type, clumsy (an
+ * ability's checks, or Perception, Stealth), a save; an essence aimed at a target (the extra damage, Vicious, Might,
+ * Edge, Honed) can also be narrow.
+ */
+export const FLAW_CHANCE = 0.2;
+export const FLAW_SPLIT: [string, number][] = [["attuned", 0.4], ["vulnerable", 0.2], ["exposed", 0.1], ["disadvantage", 0.1], ["clumsy", 0.1], ["saves", 0.1]];
+export const FLAW_SPLIT_AIMED: [string, number][] = [["attuned", 0.35], ["vulnerable", 0.15], ["exposed", 0.1], ["disadvantage", 0.1], ["clumsy", 0.05], ["saves", 0.05], ["narrow", 0.2]];
+
+/** a vulnerability: an element twice as often as a weapon type, never the kind's own type */
+function vulnerability(kind: EssenceKind, random: Random): string {
+  const types = Object.keys(DAMAGE_TYPES).filter((t) => !kind.id.includes(t));
+  return pick(types.flatMap((t) => (PHYSICAL.includes(t) ? [t] : [t, t])), random) ?? "fire";
+}
+
+/** the flawed essences of a kind at a level: a flaw of the split */
+function flawedAt(kind: EssenceKind, level: number, random: Random): Drop[] {
+  const r = random();
+  let at = 0;
+  const split = narrowable(kind) ? FLAW_SPLIT_AIMED : FLAW_SPLIT;
+  const which = split.find(([, p]) => r < (at += p))?.[0] ?? "attuned";
+  // never a drawback of its own power (Dexterity checks on a Dexterity essence)
+  const abilities = Object.keys(ABILITIES).filter((a) => !kind.id.includes(a));
+  const clumsy = [...abilities.flatMap((a) => [`checks-${a}`, `checks-${a}`]), ...FLAW_SKILLS.filter((sk) => !kind.id.includes(sk)).map((sk) => `skill-${sk}`)];
+  const flaw = which === "vulnerable" ? `vulnerable-${vulnerability(kind, random)}`
+    : which === "exposed" || which === "narrow" || which === "disadvantage" ? `${which}-${pick(FLAW_CREATURES, random)}`
+    : which === "clumsy" ? pick(clumsy, random) ?? "attuned"
+    : which === "saves" ? `saves-${pick(abilities, random)}` : which;
+  return dropsAt(kind, level, [flaw]).filter((d) => d.level !== plainAt(kind, level)[0]?.level);
+}
 /** what a lucky find leaves of the coins (decided 2026-12-17: it takes most, not all) */
 export const LUCKY_KEEPS = 0.2;
 /** a stray essence: any kind of the level, something a former victim of the creature carried */
 export const STRAY_CHANCE = 0.1;
 
-/** the essence of a level: the creature's specialties (a kind not given yet first), a stray one now and then */
-function essenceAt(level: number, specialties: string[], given: string[], gp: number | undefined, random: Random): EssenceKind | undefined {
-  const fits = (k: EssenceKind | undefined): k is EssenceKind => !!k && k.levels.includes(level) && (gp === undefined || priceOf(k, level) <= gp);
-  const stray = () => pick(KINDS.filter(fits), random);
-  if (random() < STRAY_CHANCE) return stray();
-  const own = specialties.map(kindOf).filter(fits);
-  return own.find((k) => !given.includes(k.id)) ?? own[0] ?? stray();
+/** the essence of a level: the creature's specialties (a kind not given yet first), a stray one now and then; on the
+ *  flaw chance a flawed one of a higher level (1.4.0) */
+function essenceAt(level: number, specialties: string[], given: string[], gp: number | undefined, random: Random): Drop | undefined {
+  type Piece = { kind: EssenceKind; flaws: Flaw[] };
+  const at = (p: Piece) => dropsAt(p.kind, level, p.flaws).find((d) => gp === undefined || essencePrice(d.kind, d.level, d.flaws) <= gp);
+  const fits = (p: Piece | undefined): p is Piece => !!p && !!at(p);
+  const stray = () => pick(KINDS.map((kind) => ({ kind, flaws: [] as Flaw[] })).filter(fits), random);
+  const piece = random() < STRAY_CHANCE ? stray() : (() => {
+    const own = specialties.map(specialtyPiece).filter(fits);
+    return own.find((p) => !given.includes(p.kind.id)) ?? own[0] ?? stray();
+  })();
+  if (!piece) return undefined;
+  // a specialty with its own flaws (Vicious only against its type) comes as it is
+  if (!piece.flaws.length && random() < FLAW_CHANCE) {
+    const flawed = flawedAt(piece.kind, level, random).find((d) => gp === undefined || essencePrice(d.kind, d.level, d.flaws) <= gp);
+    if (flawed) return flawed;
+  }
+  return at(piece);
 }
 
 const topLevel = (gp: number) => [...LEVELS].reverse().find((l) => CHEAPEST[l] <= gp) ?? 0;
@@ -369,14 +433,14 @@ const topLevel = (gp: number) => [...LEVELS].reverse().find((l) => CHEAPEST[l] <
  */
 export function essencesFor(actor: any, coins: number, random: Random = Math.random) {
   const specialties = specialtiesOf(actor).map((s) => s.kind);
-  const got: { kind: string; level: number; price: number; lucky?: boolean }[] = [];
+  const got: { kind: string; level: number; flaws?: Flaw[]; price: number; lucky?: boolean }[] = [];
   let gp = Math.max(0, coins);
   let kept = 0;
   const lucky = topLevel(gp) + 1;
   if (lucky <= 8 && random() < ESSENCE_CHANCE * gp / CHEAPEST[lucky]) {
-    const k = essenceAt(lucky, specialties, [], undefined, random);
-    if (k) {
-      got.push({ kind: k.id, level: lucky, price: priceOf(k, lucky), lucky: true });
+    const d = essenceAt(lucky, specialties, [], undefined, random);
+    if (d) {
+      got.push({ ...dropEntry(d), lucky: true });
       kept = gp * LUCKY_KEEPS;
       gp = 0;
     }
@@ -385,11 +449,11 @@ export function essencesFor(actor: any, coins: number, random: Random = Math.ran
   let misses = 0;
   while (level >= 1) {
     const times = Math.floor(gp / CHEAPEST[level]);
-    const k = times >= 1 && random() < ESSENCE_CHANCE * times ? essenceAt(level, specialties, got.map((e) => e.kind), gp, random) : undefined;
-    if (k) {
-      const price = priceOf(k, level);
-      got.push({ kind: k.id, level, price });
-      gp -= price;
+    const d = times >= 1 && random() < ESSENCE_CHANCE * times ? essenceAt(level, specialties, got.map((e) => e.kind), gp, random) : undefined;
+    if (d) {
+      const entry = dropEntry(d);
+      got.push(entry);
+      gp -= entry.price;
       misses = 0;
       level = topLevel(gp);
     } else {
@@ -400,15 +464,23 @@ export function essencesFor(actor: any, coins: number, random: Random = Math.ran
   return { essences: got, coins: Math.max(0, gp + kept) };
 }
 
+/** a drop as essencesFor lists it: kind id, level, flaws (only when flawed), price */
+function dropEntry(d: Drop) {
+  return { kind: d.kind.id, level: d.level, ...(d.flaws.length ? { flaws: d.flaws } : {}), price: essencePrice(d.kind, d.level, d.flaws) };
+}
+
+const sameDrop = (f: any, e: { kind: string; level: number; flaws?: Flaw[] }) =>
+  f?.kind === e.kind && f?.level === e.level && flawsOf(f?.flaws).join() === flawsOf(e.flaws).join();
+
 /** the item data of the essences essencesFor gave */
-export function essenceItems(essences: { kind: string; level: number }[]) {
+export function essenceItems(essences: { kind: string; level: number; flaws?: Flaw[] }[]) {
   const out: Record<string, any>[] = [];
   for (const e of essences) {
     const kind = kindOf(e.kind);
     if (!kind) continue;
-    const same = out.find((d) => d.flags?.[MODULE]?.essence?.kind === e.kind && d.flags?.[MODULE]?.essence?.level === e.level);
+    const same = out.find((d) => sameDrop(d.flags?.[MODULE]?.essence, e));
     if (same) same.system.quantity += 1;
-    else out.push(essenceItemData(kind, e.level));
+    else out.push(essenceItemData(kind, e.level, flawsOf(e.flaws)));
   }
   return out;
 }
@@ -449,19 +521,28 @@ export async function fillLoot(actor: any, loot: { worth: number; items: any[]; 
 }
 
 let essenceIndex: Promise<any[]> | undefined;
-/** the essences as references to this module's compendium: { uuid, name, img, qty } */
-async function essenceRefs(essences: { kind: string; level: number }[]) {
+/**
+ * the essences as references to this module's compendium: { uuid, name, img, qty, flags? }. A flawed one (1.4.0) is the
+ * compendium's essence of its kind and level with its flaws as flags: main.ts gives it its price and description when it
+ * is made (preCreateItem)
+ */
+async function essenceRefs(essences: { kind: string; level: number; flaws?: Flaw[] }[]) {
   essenceIndex ??= g().game.packs.get(LOOT_PACK)?.getIndex({ fields: [`flags.${MODULE}.essence`] }).then((i: any) => [...i]) ?? Promise.resolve([]);
   const index = await essenceIndex!;
-  const out: { uuid: string; name: string; img: string; qty: number }[] = [];
+  const out: { uuid: string; name: string; img: string; qty: number; flaws: Flaw[]; flags?: Record<string, any> }[] = [];
   for (const e of essences) {
     const entry = index.find((d: any) => d.flags?.[MODULE]?.essence?.kind === e.kind && d.flags?.[MODULE]?.essence?.level === e.level);
     if (!entry) continue;
-    const same = out.find((r) => r.uuid === entry.uuid);
+    const flaws = flawsOf(e.flaws);
+    const same = out.find((r) => r.uuid === entry.uuid && r.flaws.join() === flaws.join());
     if (same) same.qty += 1;
-    else out.push({ uuid: entry.uuid, name: entry.name, img: entry.img, qty: 1 });
+    else {
+      const packFlaws = flawsOf(entry.flags?.[MODULE]?.essence?.flaws);
+      const flags = flaws.join() === packFlaws.join() ? undefined : { [MODULE]: { essence: { kind: e.kind, level: e.level, flaws } } };
+      out.push({ uuid: entry.uuid, name: entry.name, img: entry.img, qty: 1, flaws, ...(flags ? { flags } : {}) });
+    }
   }
-  return out;
+  return out.map(({ flaws: _f, ...r }) => r);
 }
 
 /** "beavers-looting.offer": search a creature that drops gear (a troll, a medusa); draw essences of any creature */

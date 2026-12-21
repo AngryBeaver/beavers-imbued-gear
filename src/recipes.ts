@@ -9,8 +9,8 @@
 // The setting noChecks: the step is one increment step instead (IncrementStep, no roll), everything just works.
 // Numbers: FEATURES.md 5.
 
-import { essenceName, kindOf, levelOf, worthOf } from "./catalogue.ts";
-import { MODULE, essenceIcon, essenceOf, pieceOf, trophyOf } from "./dnd5e.ts";
+import { essenceName, essenceWorth, flawedWorth, kindOf, levelOf, worthOf } from "./catalogue.ts";
+import { MODULE, essenceIcon, essenceOf, flawedName, pieceOf, trophyOf, trophyFlawsOf } from "./dnd5e.ts";
 import { breakPercent, socketsOf } from "./sockets.ts";
 import { describeTrophy, trophyWorth } from "./trophies.ts";
 
@@ -119,13 +119,18 @@ const BREAK_IMG = "icons/commodities/metal/fragments-sword-steel.webp";
  */
 function showAsRecipe(ctx: Ctx, ing: Ingredient, kind: any, data: any) {
   for (const t of data.takes ?? []) {
+    // the trophy that takes a flaw out (1.4.0)
+    if (t.ref) {
+      ctx.costs.add({ kind: `${MODULE}.essences`, ref: t.ref, qty: t.qty, name: t.name, img: t.img });
+      continue;
+    }
     const from = kindOf(t.kind);
     if (!from) continue;
     ctx.costs.add({
       kind: `${MODULE}.essences`, ref: `${t.kind}:${t.level}`, qty: t.qty, name: essenceName(from, t.level), img: essenceIcon(from, t.level),
     });
   }
-  ing.name = essenceName(kind, data.out.level);
+  ing.name = flawedName(essenceName(kind, data.out.level), data.out.flaws ?? []);
   ing.img = essenceIcon(kind, data.out.level);
 }
 
@@ -156,7 +161,8 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
     if (e) showEffect(ctx, e);
     if (trophy) ctx.results.add({ kind: `${MODULE}.shown`, ref: "", qty: 1, name: describeTrophy(trophy), img: piece.img });
     if (noChecks) return void (ctx.checks = NO_ROLL);
-    const dc = e ? arcanaDc(worthOf(e.kind, e.level)) : trophy ? arcanaDc(trophyWorth(trophy)) : 10;
+    // 1.4.0: by the worth its flaws leave
+    const dc = e ? arcanaDc(essenceWorth(e.kind, e.level, e.flaws)) : trophy ? arcanaDc(flawedWorth(trophyWorth(trophy), trophyFlawsOf(piece))) : 10;
     ctx.checks = toolOrArcana(ctx, JEWELER, dc);
     return;
   }
@@ -177,7 +183,7 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
     if (!kind) return;
     showAsRecipe(ctx, ing, kind, data);
     if (noChecks) return;
-    const worth = worthOf(kind, data.out.level);
+    const worth = essenceWorth(kind, data.out.level, data.out.flaws ?? []);
     ctx.checks = toolOrArcana(ctx, ALCHEMIST, 5 + 2 * levelOf(worth));
     return;
   }

@@ -2,17 +2,17 @@
   "_id": "bimb4b1cd000d534",
   "_key": "!items!bimb4b1cd000d534",
   "folder": "bim879ca0ff7e143",
-  "sort": 4605,
+  "sort": 3305,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Cold Resistance Essence V",
+  "name": "Cold Resistance Essence IV",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/resist-cold-5.webp",
   "system": {
     "description": {
-      "value": "<p>You have resistance to cold damage.</p><p><em>Fits armor and shields; level V, worth 81.</em></p>"
+      "value": "<p>You have resistance to cold damage.</p><p><em>Fits armor and shields; level IV, worth 27.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 7100,
+      "value": 2400,
       "denomination": "gp"
     },
     "rarities": [
       "rare"
     ],
-    "identifier": "cold-resistance-essence-v",
+    "identifier": "cold-resistance-essence-iv",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

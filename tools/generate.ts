@@ -10,7 +10,9 @@ import { createHash } from "crypto";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { BRANCHES, FUSIONS, KINDS, essenceName, kindOf, levelOf, meldCount, priceBottom, priceOf, priceTop, worthOf } from "../src/catalogue.ts";
+import {
+  BRANCHES, FUSIONS, KINDS, allowed, meldable, essenceName, essencePrice, essenceWorth, flawFits, flawGap, flawOf, kindOf, levelOf, meldCount, meldOutCount, minFlaws, priceBottom, priceOf, priceTop, worthOf,
+} from "../src/catalogue.ts";
 import type { Slot } from "../src/catalogue.ts";
 import { essenceItemData } from "../src/dnd5e.ts";
 import { iconFile } from "./icons.ts";
@@ -29,19 +31,29 @@ const PACK = "imbuing";
 const id = (base: string): string => "bim" + createHash("sha1").update(base).digest("hex").slice(0, 13);
 const slug = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-// every melding / empowering step must end in a higher level (decided 2026-12-13): no recipe without a visible step up
+// every melding / empowering step must end in a higher level (decided 2026-12-13): no recipe without a visible step up.
+// 1.4.0: checked plain, and attuned (flaws stay when melding; the steps beyond VIII exist only attuned)
 for (const kind of KINDS) {
-  kind.levels.slice(1).forEach((next, i) => {
-    const from = levelOf(worthOf(kind, kind.levels[i]));
-    const to = levelOf(worthOf(kind, next));
-    if (to <= from) throw new Error(`${essenceName(kind, kind.levels[i])} → ${essenceName(kind, next)} stays at level ${from}`);
-    // at least 3 essences for each level gained (decided 2026-12-13)
-    const count = meldCount(kind, kind.levels[i])!;
-    if (count < 3 * (to - from)) throw new Error(`${essenceName(kind, kind.levels[i])} → ${essenceName(kind, next)}: ${count} for ${to - from} levels, at least ${3 * (to - from)}`);
-    // melding never loses gold: the next costs at least what goes in
-    const gpIn = count * priceOf(kind, kind.levels[i]);
-    if (priceOf(kind, next) < gpIn) throw new Error(`${essenceName(kind, next)}: ${priceOf(kind, next)} gp, less than the ${gpIn} gp melded into it`);
-  });
+  for (const flaws of [[], ["attuned"], ["vulnerable-fire"], ["vulnerable-slashing"], ["attuned", "vulnerable-slashing", "exposed-dragon"]]) {
+    kind.levels.slice(1).forEach((next, i) => {
+      if (flaws.length ? !meldable(kind, kind.levels[i], flaws) : !allowed(kind, next, flaws)) return;
+      const name = `${essenceName(kind, next)}${flaws.length ? ` (${flaws.join(", ")})` : ""}`;
+      const from = levelOf(essenceWorth(kind, kind.levels[i], flaws));
+      const to = levelOf(essenceWorth(kind, next, flaws));
+      // 1.4.0: a flawed essence exists only where its flaws take their full levels off, so every meld steps up
+      if (to <= from) throw new Error(`${essenceName(kind, kind.levels[i])} → ${name} stays at level ${from}`);
+      // at least 3 essences for each level gained (decided 2026-12-13)
+      const count = meldCount(kind, kind.levels[i])!;
+      // 1.4.0: never more worth out than in
+      if (essenceWorth(kind, next, flaws) > count * essenceWorth(kind, kind.levels[i], flaws) + 1e-9) throw new Error(`${name}: more worth than the ${count} melded into it`);
+      if (count < 3 * (to - from)) throw new Error(`${essenceName(kind, kind.levels[i])} → ${name}: ${count} for ${to - from} levels, at least ${3 * (to - from)}`);
+      // melding never loses gold: the next costs at least what goes in (where it keeps the worth exactly; a step that
+      // rounds its count up, Might +1 → +2 eight, loses a little worth and so gold: fine, decided 2026-12-21)
+      const gpIn = count * essencePrice(kind, kind.levels[i], flaws);
+      const exact = Math.abs(essenceWorth(kind, next, flaws) - count * essenceWorth(kind, kind.levels[i], flaws)) < 1e-9;
+      if (exact && essencePrice(kind, next, flaws) < gpIn) throw new Error(`${name}: ${essencePrice(kind, next, flaws)} gp, less than the ${gpIn} gp melded into it`);
+    });
+  }
 }
 
 // a fuse or a branch never loses gold either: the essence costs at least what goes in; every part exists, and a
@@ -57,24 +69,50 @@ for (const fusion of FUSIONS) {
   const first = `${fusion.from[0].kind}:${fusion.from[0].level}`;
   if (firsts.has(first)) throw new Error(`${first} starts two fusions`);
   firsts.add(first);
-  const gpIn = fusion.from.reduce((sum, p) => sum + p.qty * priceOf(part(p, essenceName(to, fusion.to.level)), p.level), 0);
-  if (priceOf(to, fusion.to.level) < gpIn) throw new Error(`${essenceName(to, fusion.to.level)}: ${priceOf(to, fusion.to.level)} gp, less than the ${gpIn} gp fused into it`);
+  // 1.4.0 (decided 2026-12-21): a fusion never makes worth (losing some is fine: binding to the body pays the wrong slot)
+  const worthIn = fusion.from.reduce((sum, p) => sum + p.qty * worthOf(part(p, essenceName(to, fusion.to.level)), p.level), 0);
+  if (worthOf(to, fusion.to.level) > worthIn) throw new Error(`${essenceName(to, fusion.to.level)}: worth ${worthOf(to, fusion.to.level)}, more than the ${worthIn} fused into it`);
 }
+// 1.4.0: a flaw taken out never makes worth either: by melding (3 per level it takes off) or by fusing a trophy worth
+// the gap; every kind, level and flaw that can be
+const FLAW_SAMPLES = ["attuned", "vulnerable-fire", "vulnerable-slashing", "exposed-undead", "narrow-undead", "disadvantage-dragon",
+  "checks-dex", "skill-prc", "saves-str", "saves-dex"];
+for (const kind of KINDS) {
+  for (const level of kind.levels) {
+    for (const one of FLAW_SAMPLES) {
+      for (const flaws of [[one], ["attuned", one].filter((f, i, a) => a.indexOf(f) === i)]) {
+        if (!flawOf(one) || !flaws.every((f) => flawFits(kind, f)) || !allowed(kind, level, flaws)) continue;
+        for (const flaw of flaws) {
+          const n = meldOutCount(kind, level, flaws, flaw);
+          if (!n) continue;
+          const rest = flaws.filter((f) => f !== flaw);
+          const out = essenceWorth(kind, level, rest);
+          if (out > n * essenceWorth(kind, level, flaws) + 1e-9) throw new Error(`${essenceName(kind, level)} (${flaws}) without ${flaw}: more worth than the ${n} melded`);
+          if (out > essenceWorth(kind, level, flaws) + flawGap(kind, level, flaws, flaw) + 1e-9) throw new Error(`${essenceName(kind, level)} (${flaws}) without ${flaw}: the trophy's gap is short`);
+        }
+      }
+    }
+  }
+}
+
 for (const branch of BRANCHES) {
   const to = part(branch.to, "branch");
   const from = part(branch.from, essenceName(to, branch.to.level));
   const gpIn = branch.from.qty * priceOf(from, branch.from.level);
+  if (worthOf(to, branch.to.level) > branch.from.qty * worthOf(from, branch.from.level)) throw new Error(`${essenceName(to, branch.to.level)}: more worth than melded into it`);
   if (priceOf(to, branch.to.level) < gpIn) throw new Error(`${essenceName(to, branch.to.level)}: ${priceOf(to, branch.to.level)} gp, less than the ${gpIn} gp melded into it`);
   // like any melding step: a higher level, at least 3 essences a level gained
   const [l0, l1] = [levelOf(worthOf(from, branch.from.level)), levelOf(worthOf(to, branch.to.level))];
   if (l1 <= l0 || branch.from.qty < 3 * (l1 - l0)) throw new Error(`${essenceName(from, branch.from.level)} → ${essenceName(to, branch.to.level)}: not a melding step`);
 }
 
-// every price lies in its level's band (decided 2026-12-13): the price tells the level
+// every price lies in its level's band (decided 2026-12-13): the price tells the level (the compendium's: plain, or
+// attuned beyond VIII)
 for (const kind of KINDS) {
   for (const level of kind.levels) {
-    const l = levelOf(worthOf(kind, level));
-    const gp = priceOf(kind, level);
+    const flaws = minFlaws(kind, level);
+    const l = levelOf(essenceWorth(kind, level, flaws));
+    const gp = essencePrice(kind, level, flaws);
     if (gp <= priceBottom(l) || (l < 8 && gp > priceTop(l))) {
       throw new Error(`${essenceName(kind, level)}: ${gp} gp is outside level ${l}'s prices (${priceBottom(l)} < price ≤ ${priceTop(l)})`);
     }
@@ -108,7 +146,8 @@ const SLOT_FOLDER: Record<Slot, string> = {
 let essences = 0;
 KINDS.forEach((kind, k) => {
   for (const level of kind.levels) {
-    const data = essenceItemData(kind, level);
+    // 1.4.0: the steps beyond VIII exist only attuned
+    const data = essenceItemData(kind, level, minFlaws(kind, level));
     const _id = id(`essence-${kind.id}-${level}`);
     data.system.identifier = slug(essenceName(kind, level));
     // the painted icon (node tools/icons.ts), otherwise the Foundry icon of the kind
@@ -307,13 +346,13 @@ const RECIPE_DEFS: RecipeDef[] = [
     name: "Meld Essences", img: "icons/magic/fire/orb-vortex.webp", kind: "meld", data: {},
     costs: [{ kind: `${NS}.melding`, ref: `${NS}.melding`, qty: 1, name: "Essences of one kind and level", img: "icons/magic/fire/orb-vortex.webp", data: { mode: "meld" } }],
     label: "One essence of the next level",
-    instruction: `<p>Essences of the same kind and level become one of the next level: three of a level (each level is worth three of the one before), ten of a bonus essence (+1 → +2 → +3: like a +N magic item, each step is worth ten of the one before; Might +1 → +2 seven, Honed +1 → +2 eight, Edge three as its damage is priced like a level). Some can branch instead: three Ward IV of a damage type become a Resistance to it (armor), three of an ability's checks II a Score III of that ability (its score at least 19; worn gear); the list shows them with an arrow. ${meldCheck}${noChecks}</p>`,
+    instruction: `<p>Essences of the same kind and level become one of the next level: three of a level (each level is worth three of the one before), ten of a bonus essence (+1 → +2 → +3: like a +N magic item, each step is worth ten of the one before; Might +1 → +2 eight, Honed +1 → +2 nine, Edge three as its damage is priced like a level). Some can branch instead: three Ward III of a damage type become a Resistance to it (armor; bludgeoning, piercing and slashing three Ward V), three Ward V of an element or nine of its Resistance an Immunity to it, three of an ability's checks II a Score III of that ability (its score at least 19; worn gear); the list shows them with an arrow. A flawed essence melds only with the same flaws, and keeps them; or the same flawed essences take a flaw out: three for each level it takes off give one of the same level without it (three attuned Fire VI: one Fire VI). ${meldCheck}${noChecks}</p>`,
   },
   {
     name: "Fuse Essences", img: "icons/magic/holy/yin-yang-balance-symbol.webp", kind: "fuse",
     costs: [{ kind: `${NS}.melding`, ref: `${NS}.melding`, qty: 1, name: "A Might, Spellstrike, Warding or Resistance essence", img: "icons/magic/holy/yin-yang-balance-symbol.webp", data: { mode: "fuse" } }],
     label: "One essence that does both",
-    instruction: `<p>Bonus essences of the same step become one that does both, in one socket: one Might and two Edge become Honed (attack and damage), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Resolve binds armor magic to the body, for worn gear: Warding and Resolve of the same bonus become Deflection (Armor Class), a Resistance and a Resolve +1 a Bound Resistance. ${meldCheck}${noChecks}</p>`,
+    instruction: `<p>Bonus essences of the same step become one that does both, in one socket: one Might +1 and two Edge +1 become Honed +1 (attack and damage; Honed +2 and +3 by melding it), Spellstrike and Spellbind become Focus (spell attack and spell save DC). Resolve binds armor magic to the body, for worn gear: Warding and Resolve become Deflection (Armor Class: Warding +1 and Resolve +2, +2 and Resolve +3, +3 and six Resolve +3), a Resistance and a Resolve +2 a Bound Resistance (bludgeoning, piercing, slashing Resolve +3), an Immunity and a Resolve +3 a Bound Immunity: binding to the body costs a little. A flawed essence and any trophy worth at least what the flaw takes off become the essence without the flaw (the trophy is gone). ${meldCheck}${noChecks}</p>`,
   },
   {
     name: "Rekindle Trophy", img: "icons/magic/light/explosion-star-glow-silhouette.webp", kind: "rekindle", data: { withEssence: true },

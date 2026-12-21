@@ -2,17 +2,17 @@
   "_id": "bim0cf6af5ef2a6a",
   "_key": "!items!bim0cf6af5ef2a6a",
   "folder": "bimd420dd34a1be5",
-  "sort": 6502,
+  "sort": 6202,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Renewal Essence II",
+  "name": "Renewal Essence III",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/renewal-2.webp",
   "system": {
     "description": {
-      "value": "<p>At the start of your turn in combat you gain 2 temporary hit points.</p><p><em>Fits worn gear; level II, worth 3.</em></p>"
+      "value": "<p>At the start of your turn in combat you gain 2 temporary hit points.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 260,
+      "value": 780,
       "denomination": "gp"
     },
     "rarities": [
       "uncommon"
     ],
-    "identifier": "renewal-essence-ii",
+    "identifier": "renewal-essence-iii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

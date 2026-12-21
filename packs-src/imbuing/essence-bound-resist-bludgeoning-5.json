@@ -2,17 +2,17 @@
   "_id": "bimb8aa63d67527f",
   "_key": "!items!bimb8aa63d67527f",
   "folder": "bimd420dd34a1be5",
-  "sort": 10205,
+  "sort": 9905,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Bound Bludgeoning Resistance Essence V",
+  "name": "Bound Bludgeoning Resistance Essence VII",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/bound-resist-bludgeoning-5.webp",
   "system": {
     "description": {
-      "value": "<p>You have resistance to bludgeoning damage.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
+      "value": "<p>You have resistance to bludgeoning damage.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 8100,
+      "value": 72900,
       "denomination": "gp"
     },
     "rarities": [
-      "rare"
+      "veryRare"
     ],
-    "identifier": "bound-bludgeoning-resistance-essence-v",
+    "identifier": "bound-bludgeoning-resistance-essence-vii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

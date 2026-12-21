@@ -2,17 +2,17 @@
   "_id": "bimf643e50c0d358",
   "_key": "!items!bimf643e50c0d358",
   "folder": "bimd420dd34a1be5",
-  "sort": 6303,
+  "sort": 6003,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Focus Essence VII",
+  "name": "Focus Essence VIII",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/focus-3.webp",
   "system": {
     "description": {
-      "value": "<p>Spell attack rolls and spell save DC +3.</p><p><em>Fits worn gear; level VII, worth 400.</em></p>"
+      "value": "<p>Spell attack rolls and spell save DC +3.</p><p><em>Fits worn gear; level VIII, worth 1200.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 40000,
+      "value": 120000,
       "denomination": "gp"
     },
     "rarities": [
-      "veryRare"
+      "legendary"
     ],
-    "identifier": "focus-essence-vii",
+    "identifier": "focus-essence-viii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

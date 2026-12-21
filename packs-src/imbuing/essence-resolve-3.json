@@ -2,17 +2,17 @@
   "_id": "bimf4993f25005b6",
   "_key": "!items!bimf4993f25005b6",
   "folder": "bimd420dd34a1be5",
-  "sort": 6003,
+  "sort": 5703,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Resolve Essence VI",
+  "name": "Resolve Essence VII",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/resolve-3.webp",
   "system": {
     "description": {
-      "value": "<p>Saving throws +3.</p><p><em>Fits worn gear; level VI, worth 200.</em></p>"
+      "value": "<p>Saving throws +3.</p><p><em>Fits worn gear; level VII, worth 600.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 20000,
+      "value": 60000,
       "denomination": "gp"
     },
     "rarities": [
       "veryRare"
     ],
-    "identifier": "resolve-essence-vi",
+    "identifier": "resolve-essence-vii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

@@ -2,17 +2,17 @@
   "_id": "bime04ed060a22a1",
   "_key": "!items!bime04ed060a22a1",
   "folder": "bimd420dd34a1be5",
-  "sort": 6202,
+  "sort": 5902,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Spellbind Essence IV",
+  "name": "Spellbind Essence V",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/spellbind-2.webp",
   "system": {
     "description": {
-      "value": "<p>Spell save DC +2.</p><p><em>Fits worn gear; level IV, worth 20.</em></p>"
+      "value": "<p>Spell save DC +2.</p><p><em>Fits worn gear; level V, worth 60.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 2000,
+      "value": 6000,
       "denomination": "gp"
     },
     "rarities": [
       "rare"
     ],
-    "identifier": "spellbind-essence-iv",
+    "identifier": "spellbind-essence-v",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

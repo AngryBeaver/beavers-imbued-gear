@@ -2,17 +2,17 @@
   "_id": "bimf8e210ca7040f",
   "_key": "!items!bimf8e210ca7040f",
   "folder": "bimd420dd34a1be5",
-  "sort": 8804,
+  "sort": 8504,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Strength Essence IV",
+  "name": "Strength Essence V",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/ability-str-4.webp",
   "system": {
     "description": {
-      "value": "<p>Strength checks, and so every skill of Strength, +7.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+      "value": "<p>Strength checks, and so every skill of Strength, +7.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 2000,
+      "value": 6000,
       "denomination": "gp"
     },
     "rarities": [
       "rare"
     ],
-    "identifier": "strength-essence-iv",
+    "identifier": "strength-essence-v",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

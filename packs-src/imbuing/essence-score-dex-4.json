@@ -2,17 +2,17 @@
   "_id": "bim9ec2ab5155a50",
   "_key": "!items!bim9ec2ab5155a50",
   "folder": "bimd420dd34a1be5",
-  "sort": 9504,
+  "sort": 9204,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Dexterity Score Essence IV",
+  "name": "Dexterity Score Essence V",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/score-dex-4.webp",
   "system": {
     "description": {
-      "value": "<p>Your Dexterity score is at least 21.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+      "value": "<p>Your Dexterity score is at least 21.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 2400,
+      "value": 7200,
       "denomination": "gp"
     },
     "rarities": [
       "rare"
     ],
-    "identifier": "dexterity-score-essence-iv",
+    "identifier": "dexterity-score-essence-v",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

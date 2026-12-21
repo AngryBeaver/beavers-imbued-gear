@@ -2,17 +2,17 @@
   "_id": "bimd47e1abea17d0",
   "_key": "!items!bimd47e1abea17d0",
   "folder": "bimd420dd34a1be5",
-  "sort": 9903,
+  "sort": 9603,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Charisma Score Essence III",
+  "name": "Charisma Score Essence IV",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/score-cha-3.webp",
   "system": {
     "description": {
-      "value": "<p>Your Charisma score is at least 19.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+      "value": "<p>Your Charisma score is at least 19.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 780,
+      "value": 2400,
       "denomination": "gp"
     },
     "rarities": [
-      "uncommon"
+      "rare"
     ],
-    "identifier": "charisma-score-essence-iii",
+    "identifier": "charisma-score-essence-iv",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

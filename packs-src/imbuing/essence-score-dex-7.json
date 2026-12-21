@@ -2,17 +2,17 @@
   "_id": "bim1afd67e0e5ecc",
   "_key": "!items!bim1afd67e0e5ecc",
   "folder": "bimd420dd34a1be5",
-  "sort": 9507,
+  "sort": 9207,
   "effects": [],
   "ownership": {
     "default": 0
   },
-  "name": "Dexterity Score Essence VII",
+  "name": "Dexterity Score Essence VIII",
   "type": "loot",
   "img": "modules/beavers-imbued-gear/icons/essences/score-dex-7.webp",
   "system": {
     "description": {
-      "value": "<p>Your Dexterity score is at least 25.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
+      "value": "<p>Your Dexterity score is at least 25.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,13 +24,13 @@
       "units": "lb"
     },
     "price": {
-      "value": 64800,
+      "value": 194400,
       "denomination": "gp"
     },
     "rarities": [
-      "veryRare"
+      "legendary"
     ],
-    "identifier": "dexterity-score-essence-vii",
+    "identifier": "dexterity-score-essence-viii",
     "source": {
       "custom": "Beaver's Imbued Gear",
       "rules": "2024",

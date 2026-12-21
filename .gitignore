@@ -5,3 +5,6 @@ node_modules
 /package/
 /FEATURES.md
 /DMG-CATALOG.md
+/DMG-REVIEW.json
+/DMG-REVIEW-ANSWERS.json
+/dmg-rebuild.patch
