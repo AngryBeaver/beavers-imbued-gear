@@ -1,0 +1,49 @@
+{
+  "_id": "bimc7662c2b7cd54",
+  "_key": "!items!bimc7662c2b7cd54",
+  "folder": "bimd420dd34a1be5",
+  "sort": 11107,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Bound Acid Immunity Essence VII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bound-immune-acid-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have immunity to acid damage.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 72900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "bound-acid-immunity-essence-vii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bound-immune-acid",
+        "level": 7
+      }
+    }
+  }
+}

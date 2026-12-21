@@ -1,0 +1,49 @@
+{
+  "_id": "bim0cc261836afed",
+  "_key": "!items!bim0cc261836afed",
+  "folder": "bim879ca0ff7e143",
+  "sort": 4806,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Lightning Immunity Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/immune-lightning-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have immunity to lightning damage.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 24300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "lightning-immunity-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "immune-lightning",
+        "level": 6
+      }
+    }
+  }
+}

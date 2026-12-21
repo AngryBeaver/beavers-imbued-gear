@@ -1,0 +1,49 @@
+{
+  "_id": "bima0a670e473c84",
+  "_key": "!items!bima0a670e473c84",
+  "folder": "bim879ca0ff7e143",
+  "sort": 5206,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Radiant Immunity Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/immune-radiant-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have immunity to radiant damage.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 24300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "radiant-immunity-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "immune-radiant",
+        "level": 6
+      }
+    }
+  }
+}

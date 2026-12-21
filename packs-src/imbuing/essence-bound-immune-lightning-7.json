@@ -1,0 +1,49 @@
+{
+  "_id": "bim0151a565188fb",
+  "_key": "!items!bim0151a565188fb",
+  "folder": "bimd420dd34a1be5",
+  "sort": 11507,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Bound Lightning Immunity Essence VII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bound-immune-lightning-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have immunity to lightning damage.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 72900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "bound-lightning-immunity-essence-vii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bound-immune-lightning",
+        "level": 7
+      }
+    }
+  }
+}

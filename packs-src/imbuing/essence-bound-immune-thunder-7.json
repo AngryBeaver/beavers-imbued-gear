@@ -1,0 +1,49 @@
+{
+  "_id": "bim96d76384f701b",
+  "_key": "!items!bim96d76384f701b",
+  "folder": "bimd420dd34a1be5",
+  "sort": 12007,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Bound Thunder Immunity Essence VII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bound-immune-thunder-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have immunity to thunder damage.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 72900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "bound-thunder-immunity-essence-vii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bound-immune-thunder",
+        "level": 7
+      }
+    }
+  }
+}

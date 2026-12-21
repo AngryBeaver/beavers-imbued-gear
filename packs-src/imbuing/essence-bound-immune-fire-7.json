@@ -1,0 +1,49 @@
+{
+  "_id": "bimd7ac612eeb703",
+  "_key": "!items!bimd7ac612eeb703",
+  "folder": "bimd420dd34a1be5",
+  "sort": 11307,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Bound Fire Immunity Essence VII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/bound-immune-fire-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have immunity to fire damage.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 72900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "bound-fire-immunity-essence-vii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "bound-immune-fire",
+        "level": 7
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "bim60e77525e4677",
+  "_key": "!items!bim60e77525e4677",
+  "folder": "bim879ca0ff7e143",
+  "sort": 4706,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Force Immunity Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/immune-force-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have immunity to force damage.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 24300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "force-immunity-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "immune-force",
+        "level": 6
+      }
+    }
+  }
+}

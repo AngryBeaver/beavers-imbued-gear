@@ -1,0 +1,49 @@
+{
+  "_id": "bimd11385a449b28",
+  "_key": "!items!bimd11385a449b28",
+  "folder": "bim76c2826618041",
+  "sort": 1608,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Vicious Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/vicious-8.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 5d6 extra damage of the weapon's type.</p><p><em>Fits weapons; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 194400,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "vicious-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "vicious",
+        "level": 8
+      }
+    }
+  }
+}

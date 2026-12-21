@@ -1,0 +1,49 @@
+{
+  "_id": "bim3da73e96c56ca",
+  "_key": "!items!bim3da73e96c56ca",
+  "folder": "bim879ca0ff7e143",
+  "sort": 4906,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Necrotic Immunity Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/immune-necrotic-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have immunity to necrotic damage.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 24300,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "necrotic-immunity-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "immune-necrotic",
+        "level": 6
+      }
+    }
+  }
+}

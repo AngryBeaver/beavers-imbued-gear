@@ -1,0 +1,49 @@
+{
+  "_id": "bim8eb4f4ab89784",
+  "_key": "!items!bim8eb4f4ab89784",
+  "folder": "bim76c2826618041",
+  "sort": 1601,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Vicious Essence I",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/vicious-1.webp",
+  "system": {
+    "description": {
+      "value": "<p>A hit with this weapon deals 1 extra damage of the weapon's type.</p><p><em>Fits weapons; level I, worth 1.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 80,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "common"
+    ],
+    "identifier": "vicious-essence-i",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "vicious",
+        "level": 1
+      }
+    }
+  }
+}
