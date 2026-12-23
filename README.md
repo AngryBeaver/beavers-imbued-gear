@@ -4,8 +4,8 @@
 ![Foundry Core Compatible Version](https://img.shields.io/endpoint?url=https%3A%2F%2Ffoundryshields.com%2Fversion%3Fstyle%3Dflat%26url%3Dhttps%3A%2F%2Fgithub.com%2FAngryBeaver%2Fbeavers-imbued-gear%2Freleases%2Flatest%2Fdownload%2Fmodule.json)
 ![Foundry Systems](https://img.shields.io/endpoint?url=https%3A%2F%2Ffoundryshields.com%2Fsystem%3FnameType%3Draw%26showVersion%3D1%26style%3Dflat%26url%3Dhttps%3A%2F%2Fgithub.com%2FAngryBeaver%2Fbeavers-imbued-gear%2Freleases%2Flatest%2Fdownload%2Fmodule.json)
 ![Download Count](https://img.shields.io/github/downloads/AngryBeaver/beavers-imbued-gear/total?color=green)
-![Magic items](https://img.shields.io/badge/magic%20items-63%2C000%2B-blueviolet)
-![Powers](https://img.shields.io/badge/powers-588-blue)
+![Magic items](https://img.shields.io/badge/magic%20items-80%2C000%2B-blueviolet)
+![Powers](https://img.shields.io/badge/powers-614-blue)
 ![Automated](https://img.shields.io/badge/automated-93%25-brightgreen)
 ![Actors](https://img.shields.io/badge/actors-1%20forge-orange)
 
@@ -14,8 +14,8 @@
 
 Make loot exciting again. Every weapon, armor and ring your party finds can come with up to 6 sockets: faint, strong
 or mythic. Fill them with essences: +2d6 fire damage, +2 to hit, a fire ward, darkvision, Blur, an extra spell slot …
-477 essences over 8 levels, melded from common to legendary, and 111 trophies: 588 powers to socket, more than the
-DMG has magic items, for over 63,000 different magic items with up to two powers. 548 of the 588 powers (93 %) are
+529 essences over 8 levels, melded from common to legendary, and 111 trophies: 614 different powers to socket, more than
+the DMG has magic items, for over 80,000 different magic items with up to two powers. 574 of the 614 powers (93 %) are
 fully automated; the other 40, all trophies, count their uses and leave the effect to the Gamemaster. Your gear grows
 with your character: the plain longsword from level 1 can become your legendary blade at level 17.
 
@@ -26,6 +26,8 @@ For D&D 5e (2024 rules, dnd5e 6) on Foundry VTT 14, built on
 [Beaver's Looting](https://github.com/AngryBeaver/beavers-looting) (2.1.0 or newer): searched bodies drop the gear
 and the essences. Plain dnd5e effects, rarity and
 price by the DMG, with or without midi-qol. All numbers and tables: **[GAME-RULES.md](GAME-RULES.md)**.
+For the players, on paper: **[HANDOUT.html](HANDOUT.html)** (open it in a browser and print it: four A4 pages with the
+rules, every essence's value per level and a sheet for your gear and its sockets).
 
 
 ## Lucky finds
@@ -123,7 +125,7 @@ It opens the crafting window with the forge filled in: choose the item and start
 
 ![Add Socket at the forge](pictures/forge-window.png)
 
-## 477 essences
+## 529 essences
 
 Extra damage of every type and of the weapon's own (Vicious), to hit and damage, Armor Class, wards and resistance against every
 damage type, immunity to the elements, Blur, saving throws, spell attack and DC, hit points, regeneration, speed, swimming, climbing,

@@ -1,0 +1,49 @@
+{
+  "_id": "bim5e00b14cbc399",
+  "_key": "!items!bim5e00b14cbc399",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7206,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "History Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-his-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>History checks have advantage and +4.</p><p><em>Fits worn gear; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 11700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "history-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-his",
+        "level": 6
+      }
+    }
+  }
+}

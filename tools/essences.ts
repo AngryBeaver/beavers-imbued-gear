@@ -28,7 +28,7 @@ const FAMILIES: { match: (k: EssenceKind) => boolean; show: string; others: stri
   { match: (k) => k.id.startsWith("bound-resist-"), show: "bound-resist-fire", others: `the same for each of the ${Object.keys(DAMAGE_TYPES).length} damage types (a Resistance + Resolve +2 fused; bludgeoning, piercing, slashing Resolve +3)` },
   { match: (k) => k.id.startsWith("immune-"), show: "immune-fire", others: "the same for each of the 10 elements (three Ward V or nine Resistance melded)" },
   { match: (k) => k.id.startsWith("bound-immune-"), show: "bound-immune-fire", others: "the same for each of the 10 elements (an Immunity + Resolve +3 fused)" },
-  { match: (k) => k.id.startsWith("score-"), show: "score-str", others: "the same for each ability (three of its checks II melded)" },
+  { match: (k) => k.id.startsWith("score-"), show: "score-str", others: "the same for each ability (nine of its checks II melded)" },
   { match: (k) => k.id.startsWith("skill-"), show: "skill-ste", others: "the same for each skill" },
   { match: (k) => k.id.startsWith("ability-"), show: "ability-str", others: "the same for each ability" },
 ];

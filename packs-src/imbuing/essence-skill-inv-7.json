@@ -1,0 +1,49 @@
+{
+  "_id": "bima6a5a9413e1b9",
+  "_key": "!items!bima6a5a9413e1b9",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7507,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Investigation Essence VII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-inv-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>Investigation checks have advantage and +6.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 35100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "investigation-essence-vii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-inv",
+        "level": 7
+      }
+    }
+  }
+}

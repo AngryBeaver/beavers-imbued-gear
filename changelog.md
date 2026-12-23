@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.5.0
+⚠️ **rebalance: gear you have can get weaker.** Two of the same essence no longer add up (only the highest works),
+and skills, an ability's checks and Missile Ward have the DMG's lower bonuses now. Your essences are converted once when
+the Gamemaster opens the world; check your characters' gear after the update.
+
+- **only the highest of an essence works** (decided 2026-12-23, GAME-RULES.md "Essences: level, worth, rarity"): two of
+  the same essence never add up, whatever their levels (Stealth III and Stealth IV: only IV); different essences do
+  (Stealth and Dexterity checks, Warding and Deflection). The PHB's rule for the same spell, the most potent applies
+  - what an essence gives its owner: the highest over all the owner's items, the weaker one shows as suppressed
+  - what it gives its weapon or armor: the highest in that item (another weapon is another item)
+  - only against a creature type: against that type the plain and the narrow one of an essence meet, only the higher
+    counts (a plain Fire III and a Fire VI only against undead: against a zombie only the 3d6)
+  - not a Spell Slot (for now): each one is another slot, two give two
+- **rebalancing by the DMG** (its Magic Item Power by Rarity, and the DMG items for one skill):
+  - **skills** +1 / +3 / +5 at I–III, advantage at IV, advantage and +2 / +4 / +6 at V–VII (were +2 / +5 / +7 / +10 at
+    I–IV); the +5 at the Gloves of Thievery's price (III, 420 gp); advantage cancels a disadvantage (heavy armor)
+  - **an ability's checks** (and so its skills) +1 / +2 / +3 / +4 at II / IV / VI / VIII (were +1 / +3 / +5 / +7 at
+    II–V), melded nine to one; an Ability Score III from nine of II (was three of III)
+  - **Missile Ward** +1 / +2 / +3 at II / IV / VI (were +1 … +5 at II–VI), melded nine to one
+- **migrations** (src/migrations.ts): a world's essences are brought to each version once, by the Gamemaster at ready;
+  the setting migratedVersion keeps the last step, so a step never runs again (1.4.0's conversion is its first step).
+  1.5.0's step: every essence keeps its level and takes that level's values (a Stealth IV +10 gives advantage); a level
+  that is gone becomes the level below (an ability's checks III → II, V → IV; Missile Ward III → II, V → IV)
+- **loot by the new worth**: the skills, now the cheapest essences of levels I–VII (I 20 gp, was 50), count for how
+  often a body has essences: more of them, fewer coins (a CR 10 body 1.7 essences on average, was 1.2)
+- **a player handout** (HANDOUT.html, from `pnpm generate`): four A4 pages to print for a table without Foundry: the
+  rules (sockets, levels, recipes, only the highest, flaws), every essence's value per level in the color of the socket
+  it needs, and a sheet for the gear, its sockets and the essences carried
+- 529 essences now (477: +54 skills V–VII, −2 Missile Ward); README numbers recounted without duplicate powers (the
+  same power from two essences counts once: Warding and Deflection, a Resistance or Immunity in armor and in gear):
+  614 powers, 80,000+ magic items with up to two different powers, 93 % automated
+
 ## 1.4.0
 - **flawed essences and trophies** (decided 2026-12-21, GAME-RULES.md "Flaws"): a flaw is a condition on an essence or a
   trophy, never an essence of its own. The piece keeps its name and its effect, a small icon on it shows the flaw (on

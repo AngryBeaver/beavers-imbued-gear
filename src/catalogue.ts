@@ -214,8 +214,9 @@ const EXTRA_DAMAGE = ["", "1", "1d4", "1d6", "2d4", "2d6", "3d6", "4d6", "5d6"];
 const WARD = [0, 2, 5, 9, 12, 15, 20, 25, 30];
 /** miss chance in %; Cloak of Displacement rare */
 const BLUR = [0, 5, 10, 15, 20, 25, 30, 35, 40];
-/** Missile Ward, I–V: AC against ranged attacks; Arrow-Catching Shield (+2) rare */
-const MISSILE_WARD = [0, 1, 2, 3, 4, 5];
+/** Missile Ward: AC against ranged attacks; Arrow-Catching Shield (+2, attuned) rare. 1.5.0 (the DMG's maximum bonus
+ *  by rarity): +1 / +2 / +3 at II / IV / VI (data levels 1, 3, 5), a level below Warding */
+const MISSILE_WARD = [0, 1, 0, 2, 0, 3];
 /** Spell Ward, I–V: saving throws against spells; Mantle of Spell Resistance rare */
 const SPELL_WARD = [0, 1, 2, 3, 4, 5];
 /** hit points per character level (2026-12-13: per level instead of %, native in dnd5e); IV = the Tough feat */
@@ -228,10 +229,14 @@ const MOVE = [0, 10, 20, 30, 40, 60];
 const SWIM = [0, 20, 30, 40, 60, 80];
 /** initiative, I–V; Sentinel Shield uncommon */
 const ALERTNESS = [0, 1, 2, 3, 4, 5];
-/** a skill, I–IV; Gloves of Thievery (+5) uncommon */
-const SKILL = [0, 2, 5, 7, 10];
-/** an ability's checks, I–IV; Gauntlets of Ogre Power, Luckstone uncommon */
-const ABILITY = [0, 1, 3, 5, 7];
+/** a skill, I–VII (1.5.0, decided 2026-12-23): +1 / +3 / +5, then advantage, advantage +2 / +4 / +6. The DMG prices
+ *  one skill's +5 (Gloves of Thievery) and its advantage (Boots of Elvenkind) alike: uncommon, 400 gp, no attunement */
+const SKILL = [0, 1, 3, 5, 0, 2, 4, 6];
+/** from this level a skill essence gives advantage */
+const SKILL_ADVANTAGE = 4;
+/** an ability's checks (and so its skills): +1 / +2 / +3 / +4 at II / IV / VI / VIII (data levels 1, 3, 5, 7, shifted),
+ *  the DMG's maximum bonus by rarity (1.5.0); the Stone of Good Luck (+1, attuned) uncommon */
+const ABILITY = [0, 1, 0, 2, 0, 3, 0, 4];
 /** feet, I–V; Goggles of Night (60) uncommon */
 const DARKVISION = [0, 10, 30, 60, 90, 120];
 /** feet: Tremorsense II–VII, Blindsight III–VIII, Truesight V–VIII (Robe of Eyes rare) */
@@ -327,7 +332,7 @@ function buildKinds(): EssenceKind[] {
   kinds.push(shifted(scaling("blur", "Blur", "armor", "icons/magic/air/air-smoke-casting.webp", ALL,
     (l) => `A hit against you misses on a ${BLUR[l]} % chance.`, undefined, "blur")));
   // worth × 3 (2026-12-13): +2 against ranged stays below Warding +1 against everything
-  kinds.push({ ...scaling("missileward", "Missile Ward", "armor", "icons/skills/ranged/arrow-flying-white-blue.webp", range(1, 5),
+  kinds.push({ ...scaling("missileward", "Missile Ward", "armor", "icons/skills/ranged/arrow-flying-white-blue.webp", [1, 3, 5],
     (l) => `Your Armor Class against ranged attacks ${sign(MISSILE_WARD[l])}.`, undefined, "missileWard"), worthFactor: 3 });
   // 1.4.0: Missile Ward stays unshifted (its anchor, the Arrow-Catching Shield, needs attunement): shifted, AC against
   // ranged attacks alone would cost as much as Warding's AC against all
@@ -362,16 +367,20 @@ function buildKinds(): EssenceKind[] {
     (l) => `Initiative ${sign(ALERTNESS[l])}.`,
     (l) => [{ on: "actor", key: "system.attributes.init.bonus", type: "add", value: `+${ALERTNESS[l]}` }]));
   for (const [id, s] of Object.entries(SKILLS)) {
-    kinds.push(scaling(`skill-${id}`, s.name, "gear", "icons/sundries/books/book-symbol-triangle-silver-blue.webp", range(1, 4),
-      (l) => `${s.name} checks ${sign(SKILL[l])}.`,
-      (l) => [{ on: "actor", key: `system.skills.${id}.roll.bonus`, type: "add", value: `+${SKILL[l]}` }]));
+    kinds.push(scaling(`skill-${id}`, s.name, "gear", "icons/sundries/books/book-symbol-triangle-silver-blue.webp", range(1, 7),
+      (l) => (l < SKILL_ADVANTAGE ? `${s.name} checks ${sign(SKILL[l])}.`
+        : `${s.name} checks have advantage${SKILL[l] ? ` and ${sign(SKILL[l])}` : ""}.`),
+      (l) => [
+        ...(SKILL[l] ? [{ on: "actor" as const, key: `system.skills.${id}.roll.bonus`, type: "add" as const, value: `+${SKILL[l]}` }] : []),
+        ...(l >= SKILL_ADVANTAGE ? [{ on: "actor" as const, key: `system.skills.${id}.roll.mode`, type: "add" as const, value: 1 }] : []),
+      ]));
   }
   for (const [id, name] of Object.entries(ABILITIES)) {
-    kinds.push(shifted(scaling(`ability-${id}`, name, "gear", "icons/sundries/books/book-symbol-canterbury-cross.webp", range(1, 4),
+    kinds.push(shifted(scaling(`ability-${id}`, name, "gear", "icons/sundries/books/book-symbol-canterbury-cross.webp", [1, 3, 5, 7],
       (l) => `${name} checks, and so every skill of ${name}, ${sign(ABILITY[l])}.`,
       (l) => [{ on: "actor", key: `system.abilities.${id}.check.roll.bonus`, type: "add", value: `+${ABILITY[l]}` }])));
   }
-  // 1.3.0: an ability score at least, III–VIII: a branch of melding three of the ability's checks II (BRANCHES)
+  // 1.3.0: an ability score at least, III–VIII: a branch of melding nine of the ability's checks II (BRANCHES; 1.5.0, was three)
   for (const [id, name] of Object.entries(ABILITIES)) {
     kinds.push(shifted(scaling(`score-${id}`, `${name} Score`, "gear", "icons/sundries/books/book-symbol-canterbury-cross.webp", range(3, 8),
       (l) => `Your ${name} score is at least ${SCORE[l]}.`,
@@ -433,7 +442,9 @@ function pricePositionOf(kind: EssenceKind): number | undefined {
   // a bound resistance costs what is fused into it and more: the top of its band (1.3.0)
   // an Immunity at the top too (1.4.0): it costs at least the nine Resistances melded into it
   if (["blur", "spellslot", "force", "radiant"].includes(id) || id.startsWith("bound-resist-") || /^(bound-)?immune-/.test(id)) return undefined;
-  if (id === "vitality" || id.startsWith("skill-")) return 0.5;
+  if (id === "vitality") return 0.5;
+  // 1.5.0: a skill +5 (III) costs about the Gloves of Thievery's 400 gp (each step at least three of the one before)
+  if (id.startsWith("skill-")) return 1 / 6;
   // decided 2026-12-15: Ward I reduces by 2 and costs 75 gp; the higher levels follow a little cheaper too
   if (id.startsWith("ward-")) return 0.75;
   if (id === "poison" || id.startsWith("ability-") || ["swimming", "climbing", "darkvision"].includes(id)) return 0.6;
@@ -847,5 +858,6 @@ export const BRANCHES: Branch[] = [
     { from: { kind: `ward-${t}`, level: 5, qty: 3 }, to: { kind: `immune-${t}`, level: 6 } },
     { from: { kind: `resist-${t}`, level: 5, qty: 9 }, to: { kind: `immune-${t}`, level: 6 } },
   ]),
-  ...Object.keys(ABILITIES).map((a) => ({ from: { kind: `ability-${a}`, level: 2, qty: 3 }, to: { kind: `score-${a}`, level: 3 } })),
+  // 1.5.0: the ability's checks skip a level (II, IV, …): nine of II, the same worth as the three of III before
+  ...Object.keys(ABILITIES).map((a) => ({ from: { kind: `ability-${a}`, level: 1, qty: 9 }, to: { kind: `score-${a}`, level: 3 } })),
 ];

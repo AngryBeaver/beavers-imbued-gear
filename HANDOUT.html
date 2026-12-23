@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imbued Gear Player Handout</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+/* Layout: A4 sheets on a bench; the four pages print one per sheet; on screen they stack, a sheet wide.
+   One look on purpose (it is paper): ink on parchment white, the three socket tiers as the only colors. */
+:root {
+  --paper: #fbfaf6; --ink: #22252b; --muted: #5d6470; --rule: #d9d6cc; --band: #f0eee6;
+  --accent: #2c4f63;
+  --faint: #e6edf2; --faint-ink: #3c5466; --strong: #f6e9cf; --strong-ink: #6e4b0e; --mythic: #ece3f3; --mythic-ink: #553071;
+  --display: "Alegreya SC", "Palatino Linotype", Palatino, Georgia, serif;
+  --text: "Alegreya Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 13px; line-height: 1.4; margin: 0; }
+main { max-width: 210mm; margin: 0 auto; padding-block: 24px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+.page { display: grid; gap: 14px; align-content: start; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); color: var(--accent); margin: 0; text-wrap: balance; font-weight: 700; }
+h1 { font-size: 30px; line-height: 1.05; }
+h2 { font-size: 19px; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+h3 { font-size: 15px; }
+.where { font-family: var(--text); font-size: 12px; color: var(--muted); font-weight: 400; }
+p { margin: 0; max-width: 75ch; }
+.lead { color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 22px; align-items: start; }
+.cols > * { min-width: 0; display: grid; gap: 8px; align-content: start; }
+ul { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border: 1px solid var(--rule); padding: 3px 5px; text-align: left; vertical-align: top; }
+thead th { background: var(--band); font-weight: 700; font-size: 11.5px; }
+.n { text-align: right; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+.tier { display: inline-block; padding: 0 6px; border-radius: 3px; font-size: 11.5px; }
+.t-faint { background: var(--faint); color: var(--faint-ink); }
+.t-strong { background: var(--strong); color: var(--strong-ink); }
+.t-mythic { background: var(--mythic); color: var(--mythic-ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); align-items: center; }
+.ess { font-size: 11.5px; }
+.ess .kind { font-weight: 700; white-space: nowrap; background: none; }
+.ess .members { display: block; font-weight: 400; font-size: 10px; color: var(--muted); white-space: normal; }
+.ess .eff { min-width: 18ch; }
+.ess .lv { text-align: center; white-space: nowrap; min-width: 3.4em; }
+.ess th.lv { text-align: center; }
+.ess .empty { background: none; }
+sup { font-size: 8px; margin-left: 1px; font-weight: 700; }
+.slot { display: grid; gap: 6px; }
+.note { font-size: 12px; color: var(--muted); }
+.box { border: 1.5px solid var(--accent); padding: 8px 10px; display: grid; gap: 4px; }
+.sheet td { height: 30px; }
+.sheet .w-item { width: 24%; }
+.sheet .w-slot, .sheet .w-att { text-align: center; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.sheet .sock { width: 10%; position: relative; }
+.fsm { position: absolute; right: 3px; top: 1px; font-size: 8px; color: var(--muted); letter-spacing: 0.08em; }
+.fill { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.fill span { flex: 1 1 200px; border-bottom: 1px solid var(--ink); padding-top: 14px; font-size: 11px; color: var(--muted); }
+.carried td { height: 22px; }
+footer { font-size: 11px; color: var(--muted); }
+@page { size: A4; margin: 9mm; }
+@media print {
+  body { font-size: 9.2pt; background: #fff; }
+  main { max-width: none; padding: 0; gap: 0; }
+  .page { break-after: page; gap: 8px; }
+  .page:last-child { break-after: auto; }
+  .ess { font-size: 7.6pt; }
+  .ess .members { font-size: 6.6pt; }
+  .ess .lv { min-width: 0; }
+  th, td { padding: 1.5px 3px; }
+  .slot, tr { break-inside: avoid; }
+  .scroll { overflow: visible; }
+  thead th, .tier, .t-faint, .t-strong, .t-mythic { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<section class="page" id="rules">
+  <h1>Imbued Gear</h1>
+  <p class="lead">Sockets and essences: magic items that grow with you. What you need at the table, without a computer.</p>
+
+  <div class="cols">
+    <div>
+      <h2>Sockets</h2>
+      <p>A weapon, armor, shield or piece of worn gear can have <b>0 to 6 sockets</b>. Each socket is <span class="tier t-faint">faint</span>, <span class="tier t-strong">strong</span> or <span class="tier t-mythic">mythic</span> and holds one essence (or one trophy):</p>
+      <ul>
+        <li><span class="tier t-faint">faint</span> essences up to level II</li>
+        <li><span class="tier t-strong">strong</span> up to level V</li>
+        <li><span class="tier t-mythic">mythic</span> any level</li>
+      </ul>
+      <p>Sockets stay with the item when it changes hands. Empty sockets do nothing: a sword with two empty sockets is still a plain sword.</p>
+      <h2>Where an essence goes</h2>
+      <ul>
+        <li><b>Weapons</b>: what a hit with that weapon does.</li>
+        <li><b>Armor and shields</b>: your Armor Class, damage you take, Blur.</li>
+        <li><b>Worn gear</b> (rings, amulets, cloaks, boots, belts …): what you can do.</li>
+      </ul>
+      <p>An essence fits only its own kind of item.</p>
+    </div>
+    <div>
+      <h2>Levels</h2>
+      <p>Essences have <b>levels I to VIII</b>. The level sets the rarity, the socket it needs and its price. Three of a level meld into one of the next.</p>
+      <table class="levels"><thead><tr><th>Level</th><th>Rarity</th><th>Needs a socket</th><th>Price</th><th>Imbue DC</th><th>Meld into it DC</th></tr></thead><tbody>
+<tr><th scope="row">I</th><td>common</td><td><span class="tier t-faint">faint</span></td><td class="n">up to 100 gp</td><td class="n">10</td><td class="n">—</td></tr>
+<tr><th scope="row">II</th><td>uncommon</td><td><span class="tier t-faint">faint</span></td><td class="n">up to 300 gp</td><td class="n">12</td><td class="n">9</td></tr>
+<tr><th scope="row">III</th><td>uncommon</td><td><span class="tier t-strong">strong</span></td><td class="n">up to 900 gp</td><td class="n">14</td><td class="n">11</td></tr>
+<tr><th scope="row">IV</th><td>rare</td><td><span class="tier t-strong">strong</span></td><td class="n">up to 2,700 gp</td><td class="n">16</td><td class="n">13</td></tr>
+<tr><th scope="row">V</th><td>rare</td><td><span class="tier t-strong">strong</span></td><td class="n">up to 8,100 gp</td><td class="n">18</td><td class="n">15</td></tr>
+<tr><th scope="row">VI</th><td>very rare</td><td><span class="tier t-mythic">mythic</span></td><td class="n">up to 24,300 gp</td><td class="n">20</td><td class="n">17</td></tr>
+<tr><th scope="row">VII</th><td>very rare</td><td><span class="tier t-mythic">mythic</span></td><td class="n">up to 72,900 gp</td><td class="n">22</td><td class="n">19</td></tr>
+<tr><th scope="row">VIII</th><td>legendary</td><td><span class="tier t-mythic">mythic</span></td><td class="n">72,901 + gp</td><td class="n">24</td><td class="n">21</td></tr>
+</tbody></table>
+      <p class="note">Imbue DC: Jeweler's Tools or Arcana. Meld DC: Alchemist's Supplies or Arcana. On a failed check nothing is lost.</p>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>What you can do</h2>
+      <ul>
+        <li><b>Imbue</b>: put an essence into a free socket it fits. DC by its level.</li>
+        <li><b>Unsocket</b>: take an essence out, no check. On a d100 roll of 1 the item breaks; every essence in it comes back.</li>
+        <li><b>Meld</b>: three of the same essence and level make one of the next level. Nine where a kind skips a level (ability checks, Missile Ward). A bonus +1 → +2 → +3 takes ten (Might eight, Honed nine).</li>
+        <li><b>Meld a branch</b>: three Ward III → that Resistance (bludgeoning, piercing, slashing: three Ward V); three Ward V or nine Resistances of an element → that Immunity; nine of an ability's checks II → that Ability Score III.</li>
+        <li><b>Fuse</b>: Might +1 and two Edge +1 → Honed +1; Spellstrike + Spellbind → Focus; Warding + Resolve → Deflection; a Resistance + Resolve +2 → Bound Resistance (worn gear).</li>
+        <li><b>At a forge</b>: add a faint socket (100 gp, DC 12 + 3 per socket the item has, at most 6; on a d100 roll of 1 the item breaks), or raise an empty socket one tier (200 gp to strong, DC 15; 2,000 gp to mythic, DC 20). A failed check loses half the gold.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>In play</h2>
+      <div class="box">
+        <p><b>Only the highest of an essence works.</b> Two of the same essence never add up, whatever their levels: Stealth I and Stealth III give +5. Different essences add up: Stealth III and Dexterity checks IV give +5 and +2.</p>
+      </div>
+      <ul>
+        <li>Worn gear and armor: the highest over all your items. Weapons: the highest in that weapon; an attack uses one weapon.</li>
+        <li>An essence <i>only against</i> a creature type counts only against that type, and there only the higher of it and the plain one counts.</li>
+        <li><b>Spell Slots</b> are the exception: each one is a slot of its own, two give two slots.</li>
+        <li>Ability checks also raise every skill of that ability.</li>
+        <li>Advantage from a skill essence cancels a disadvantage (heavy armor on Stealth).</li>
+        <li><b>Trophies</b> from slain monsters go into sockets like essences. What each one does is written on it.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Flaws</h2>
+  <p>A flawed essence counts as fewer levels (for its price, rarity and the socket it needs) but keeps its full effect. The flaw stays with it. Melding keeps the flaw; three of the same flawed essence per level the flaw takes off give one without it.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Flaw</th><th class="n">Levels off</th><th>While it works</th></tr></thead>
+    <tbody>
+      <tr><td>Attuned</td><td class="n">1</td><td>Only while the item is attuned; the item needs attunement while an attuned piece is in it.</td></tr>
+      <tr><td>Vulnerable to an element / a weapon type</td><td class="n">1 / 2</td><td>You have vulnerability to that damage type.</td></tr>
+      <tr><td>Exposed to a creature type</td><td class="n">1</td><td>Creatures of that type have advantage on attacks against you.</td></tr>
+      <tr><td>Only against a creature type</td><td class="n">1</td><td>It works only against creatures of that type (weapon essences).</td></tr>
+      <tr><td>Disadvantage against a creature type</td><td class="n">1</td><td>Your attacks against that type have disadvantage.</td></tr>
+      <tr><td>Disadvantage on checks</td><td class="n">1</td><td>An ability's checks (and all its skills), or Perception, or Stealth.</td></tr>
+      <tr><td>Disadvantage on a save</td><td class="n">1 or 2</td><td>Strength, Intelligence, Charisma: 1. Dexterity, Constitution, Wisdom: 2.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="page" id="essences">
+  <h1>The essences</h1>
+  <div class="legend">
+    <span>The value at each level. The color is the socket it needs:</span>
+    <span class="tier t-faint">faint</span><span class="tier t-strong">strong</span><span class="tier t-mythic">mythic</span>
+    <span><b>A</b>: exists only attuned · <b>adv.</b>: advantage · <b>✓</b>: one level only</span>
+  </div>
+  <section class="slot"><h3>Weapons <span class="where">a hit with this weapon</span></h3>
+<div class="scroll"><table class="ess"><thead><tr><th>Essence</th><th>What it does</th><th class="lv">I</th><th class="lv">II</th><th class="lv">III</th><th class="lv">IV</th><th class="lv">V</th><th class="lv">VI</th><th class="lv">VII</th><th class="lv">VIII</th><th class="lv">IX</th></tr></thead><tbody>
+<tr><th scope="row" class="kind">Might</th><td class="eff">Attack rolls with this weapon …</td><td class="lv empty"></td><td class="lv t-faint">+1</td><td class="lv empty"></td><td class="lv t-strong">+2</td><td class="lv empty"></td><td class="lv t-mythic">+3</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Edge</th><td class="eff">Damage rolls with this weapon …</td><td class="lv t-faint">+1</td><td class="lv t-faint">+2</td><td class="lv t-strong">+3</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Honed</th><td class="eff">Attack and damage rolls with this weapon (magical bonus) …</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">+1</td><td class="lv empty"></td><td class="lv t-strong">+2</td><td class="lv empty"></td><td class="lv t-mythic">+3</td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Extra damage</th><td class="eff">A hit with this weapon deals … extra <i>type</i> damage.<span class="members">one for each: acid, bludgeoning, cold, fire, force, lightning, necrotic, piercing, poison, psychic, radiant, slashing, thunder</span></td><td class="lv t-faint">1</td><td class="lv t-faint">1d4</td><td class="lv t-strong">1d6</td><td class="lv t-strong">2d4</td><td class="lv t-strong">2d6</td><td class="lv t-mythic">3d6</td><td class="lv t-mythic">4d6</td><td class="lv t-mythic">5d6</td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Vicious</th><td class="eff">A hit with this weapon deals … extra damage of the weapon's type.</td><td class="lv t-faint">1</td><td class="lv t-faint">1d4</td><td class="lv t-strong">1d6</td><td class="lv t-strong">2d4</td><td class="lv t-strong">2d6</td><td class="lv t-mythic">3d6</td><td class="lv t-mythic">4d6</td><td class="lv t-mythic">5d6</td><td class="lv empty"></td></tr>
+</tbody></table></div></section>
+  <section class="slot"><h3>Armor and shields <span class="where">on you while you wear it</span></h3>
+<div class="scroll"><table class="ess"><thead><tr><th>Essence</th><th>What it does</th><th class="lv">I</th><th class="lv">II</th><th class="lv">III</th><th class="lv">IV</th><th class="lv">V</th><th class="lv">VI</th><th class="lv">VII</th><th class="lv">VIII</th><th class="lv">IX</th></tr></thead><tbody>
+<tr><th scope="row" class="kind">Warding</th><td class="eff">Armor Class …</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">+1</td><td class="lv empty"></td><td class="lv t-strong">+2</td><td class="lv empty"></td><td class="lv t-mythic">+3</td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Ward (elements)</th><td class="eff"><i>Type</i> damage you take is reduced by …<span class="members">one for each: acid, cold, fire, force, lightning, necrotic, poison, psychic, radiant, thunder</span></td><td class="lv t-faint">2</td><td class="lv t-faint">5</td><td class="lv t-strong">9</td><td class="lv t-strong">12</td><td class="lv t-strong">15</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Ward (weapon types)</th><td class="eff"><i>Type</i> damage you take is reduced by …<span class="members">one for each: bludgeoning, piercing, slashing</span></td><td class="lv t-faint">2</td><td class="lv t-faint">5</td><td class="lv t-strong">9</td><td class="lv t-strong">12</td><td class="lv t-strong">15</td><td class="lv t-mythic">20</td><td class="lv t-mythic">25</td><td class="lv t-mythic">30</td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Resistance</th><td class="eff">You have resistance to <i>type</i> damage.<span class="members">one for each: acid, bludgeoning, cold, fire, force, lightning, necrotic, piercing, poison, psychic, radiant, slashing, thunder</span></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">✓</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Immunity</th><td class="eff">You have immunity to <i>type</i> damage.<span class="members">one for each: acid, cold, fire, force, lightning, necrotic, poison, psychic, radiant, thunder</span></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-mythic">✓</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Blur</th><td class="eff">A hit against you misses on a … % chance.</td><td class="lv empty"></td><td class="lv t-faint">5</td><td class="lv t-strong">10</td><td class="lv t-strong">15</td><td class="lv t-strong">20</td><td class="lv t-mythic">25</td><td class="lv t-mythic">30</td><td class="lv t-mythic">40<sup title="only attuned">A</sup></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Missile Ward</th><td class="eff">Your Armor Class against ranged attacks …</td><td class="lv empty"></td><td class="lv t-faint">+1</td><td class="lv empty"></td><td class="lv t-strong">+2</td><td class="lv empty"></td><td class="lv t-mythic">+3</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Spell Ward</th><td class="eff">Saving throws against spells …</td><td class="lv empty"></td><td class="lv t-faint">+1</td><td class="lv t-strong">+2</td><td class="lv t-strong">+3</td><td class="lv t-strong">+4</td><td class="lv t-mythic">+5</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+</tbody></table></div></section>
+</section>
+
+<section class="page" id="gear">
+  <h1>The essences <span class="where">continued</span></h1>
+  <section class="slot"><h3>Worn gear <span class="where">rings, amulets, cloaks, boots …</span></h3>
+<div class="scroll"><table class="ess"><thead><tr><th>Essence</th><th>What it does</th><th class="lv">I</th><th class="lv">II</th><th class="lv">III</th><th class="lv">IV</th><th class="lv">V</th><th class="lv">VI</th><th class="lv">VII</th><th class="lv">VIII</th><th class="lv">IX</th></tr></thead><tbody>
+<tr><th scope="row" class="kind">Resolve</th><td class="eff">Saving throws …</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">+1</td><td class="lv empty"></td><td class="lv t-strong">+2</td><td class="lv empty"></td><td class="lv t-mythic">+3</td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Spellstrike</th><td class="eff">Spell attack rolls …</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">+1</td><td class="lv empty"></td><td class="lv t-strong">+2</td><td class="lv empty"></td><td class="lv t-mythic">+3</td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Spellbind</th><td class="eff">Spell save DC …</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">+1</td><td class="lv empty"></td><td class="lv t-strong">+2</td><td class="lv empty"></td><td class="lv t-mythic">+3</td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Focus</th><td class="eff">Spell attack rolls and spell save DC …</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">+1</td><td class="lv empty"></td><td class="lv t-mythic">+2</td><td class="lv empty"></td><td class="lv t-mythic">+3</td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Vitality</th><td class="eff">Your hit point maximum increases by … for each of your levels (rounded down).</td><td class="lv t-faint">0.5</td><td class="lv t-faint">1</td><td class="lv t-strong">1.5</td><td class="lv t-strong">2</td><td class="lv t-strong">2.5</td><td class="lv t-mythic">3</td><td class="lv t-mythic">4</td><td class="lv t-mythic">5</td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Renewal</th><td class="eff">At the start of your turn in combat: temporary hit points (temp.); from V you regain hit points instead (heal), unless you took fire or acid damage since your last turn.</td><td class="lv empty"></td><td class="lv t-faint">1 temp.</td><td class="lv t-strong">2 temp.</td><td class="lv t-strong">3 temp.</td><td class="lv t-strong">4 temp.</td><td class="lv t-mythic">heal 1</td><td class="lv t-mythic">heal 2</td><td class="lv t-mythic">heal 5<sup title="only attuned">A</sup></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Swiftness</th><td class="eff">Your walking speed increases by … feet.</td><td class="lv t-faint">5</td><td class="lv t-faint">10</td><td class="lv t-strong">15</td><td class="lv t-strong">20</td><td class="lv t-strong">30</td><td class="lv t-mythic">40</td><td class="lv t-mythic">50</td><td class="lv t-mythic">60</td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Swimming</th><td class="eff">You have a swimming speed of … feet.</td><td class="lv t-faint">20</td><td class="lv t-faint">30</td><td class="lv t-strong">40</td><td class="lv t-strong">60</td><td class="lv t-strong">80</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Climbing</th><td class="eff">You have a climbing speed of … feet.</td><td class="lv t-faint">10</td><td class="lv t-faint">20</td><td class="lv t-strong">30</td><td class="lv t-strong">40</td><td class="lv t-strong">60</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Alertness</th><td class="eff">Initiative …</td><td class="lv t-faint">+1</td><td class="lv t-faint">+2</td><td class="lv t-strong">+3</td><td class="lv t-strong">+4</td><td class="lv t-strong">+5</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Skill</th><td class="eff"><i>Skill</i> checks …<span class="members">one for each: Acrobatics, Animal Handling, Arcana, Athletics, Deception, History, Insight, Intimidation, Investigation, Medicine, Nature, Perception, Performance, Persuasion, Religion, Sleight of Hand, Stealth, Survival</span></td><td class="lv t-faint">+1</td><td class="lv t-faint">+3</td><td class="lv t-strong">+5</td><td class="lv t-strong">adv.</td><td class="lv t-strong">adv. +2</td><td class="lv t-mythic">adv. +4</td><td class="lv t-mythic">adv. +6</td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Ability checks</th><td class="eff"><i>Ability</i> checks, and so every skill of <i>ability</i>, …<span class="members">one for each: Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma</span></td><td class="lv empty"></td><td class="lv t-faint">+1</td><td class="lv empty"></td><td class="lv t-strong">+2</td><td class="lv empty"></td><td class="lv t-mythic">+3</td><td class="lv empty"></td><td class="lv t-mythic">+4</td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Ability score</th><td class="eff">Your <i>ability</i> score is at least …<span class="members">one for each: Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma</span></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">19</td><td class="lv t-strong">21</td><td class="lv t-mythic">22</td><td class="lv t-mythic">23</td><td class="lv t-mythic">27<sup title="only attuned">A</sup></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Deflection</th><td class="eff">Armor Class …</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">+1</td><td class="lv empty"></td><td class="lv t-mythic">+2</td><td class="lv empty"></td><td class="lv t-mythic">+3</td></tr>
+<tr><th scope="row" class="kind">Bound Resistance</th><td class="eff">You have resistance to <i>type</i> damage.<span class="members">one for each: acid, bludgeoning, cold, fire, force, lightning, necrotic, piercing, poison, psychic, radiant, slashing, thunder</span></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">✓</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Bound Immunity</th><td class="eff">You have immunity to <i>type</i> damage.<span class="members">one for each: acid, cold, fire, force, lightning, necrotic, poison, psychic, radiant, thunder</span></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-mythic">✓</td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Spell Slot</th><td class="eff">You have one extra spell slot of level … A new slot starts expended and returns on a long rest.</td><td class="lv t-faint">1</td><td class="lv t-faint">2</td><td class="lv t-strong">3</td><td class="lv t-strong">4</td><td class="lv t-strong">5</td><td class="lv t-mythic">6</td><td class="lv t-mythic">7</td><td class="lv t-mythic">8</td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Darkvision</th><td class="eff">You have darkvision out to … feet.</td><td class="lv t-faint">10</td><td class="lv t-faint">30</td><td class="lv t-strong">60</td><td class="lv t-strong">90</td><td class="lv t-strong">120</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Tremorsense</th><td class="eff">You have tremorsense out to … feet.</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">5</td><td class="lv t-strong">10</td><td class="lv t-strong">15</td><td class="lv t-mythic">20</td><td class="lv t-mythic">30</td><td class="lv t-mythic">60</td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Blindsight</th><td class="eff">You have blindsight out to … feet.</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-strong">5</td><td class="lv t-strong">10</td><td class="lv t-mythic">15</td><td class="lv t-mythic">20</td><td class="lv t-mythic">60<sup title="only attuned">A</sup></td><td class="lv empty"></td></tr>
+<tr><th scope="row" class="kind">Truesight</th><td class="eff">You have truesight out to … feet.</td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv empty"></td><td class="lv t-mythic">10</td><td class="lv t-mythic">20</td><td class="lv t-mythic">60<sup title="only attuned">A</sup></td><td class="lv empty"></td></tr>
+</tbody></table></div></section>
+  <p class="note">529 essences and 111 trophies in all. The Gamemaster has the full list with prices (GAME-RULES.md).</p>
+</section>
+
+<section class="page" id="sheet">
+  <h1>My imbued gear</h1>
+  <div class="fill"><span>Character</span><span>Player</span><span>Attuned items (max 3)</span></div>
+  <p class="note">Slot: W weapon · A armor or shield · G worn gear. Circle each socket's tier (F faint, S strong, M mythic) and write the essence and its level in it, e.g. <i>Fire IV</i>, <i>Stealth II (attuned)</i>. Strike out a socket the item does not have.</p>
+  <div class="scroll"><table class="sheet">
+    <thead><tr><th>Item</th><th>Slot</th><th>Attuned</th><th>Socket 1</th><th>Socket 2</th><th>Socket 3</th><th>Socket 4</th><th>Socket 5</th><th>Socket 6</th></tr></thead>
+    <tbody>
+<tr><td class="w-item"></td><td class="w-slot">W · A · G</td><td class="w-att">☐</td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td></tr>
+<tr><td class="w-item"></td><td class="w-slot">W · A · G</td><td class="w-att">☐</td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td></tr>
+<tr><td class="w-item"></td><td class="w-slot">W · A · G</td><td class="w-att">☐</td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td></tr>
+<tr><td class="w-item"></td><td class="w-slot">W · A · G</td><td class="w-att">☐</td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td></tr>
+<tr><td class="w-item"></td><td class="w-slot">W · A · G</td><td class="w-att">☐</td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td></tr>
+<tr><td class="w-item"></td><td class="w-slot">W · A · G</td><td class="w-att">☐</td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td></tr>
+<tr><td class="w-item"></td><td class="w-slot">W · A · G</td><td class="w-att">☐</td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td></tr>
+<tr><td class="w-item"></td><td class="w-slot">W · A · G</td><td class="w-att">☐</td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td></tr>
+<tr><td class="w-item"></td><td class="w-slot">W · A · G</td><td class="w-att">☐</td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td><td class="sock"><span class="fsm">F S M</span></td></tr>
+    </tbody>
+  </table></div>
+  <h2>Essences and trophies carried</h2>
+  <div class="scroll"><table class="carried">
+    <thead><tr><th>Essence or trophy</th><th class="n">Level</th><th>Flaw</th><th class="n">How many</th></tr></thead>
+    <tbody>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+<tr><td></td><td class="n"></td><td></td><td class="n"></td></tr>
+    </tbody>
+  </table></div>
+  <footer>Beaver's Imbued Gear · generated from the module's own values (tools/handout.ts)</footer>
+</section>
+
+</main>
+</body>
+</html>

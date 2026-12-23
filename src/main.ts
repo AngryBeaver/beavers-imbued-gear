@@ -8,6 +8,8 @@
 // - src/sockets.ts: the socket flag, the initial roll, the operations and their undo
 // - src/sheet.ts: the socket row on the item sheet
 // - src/specials.ts, src/blur.ts, src/attack.ts: the essences dnd5e can't do by itself (Vicious, flaws, wards, Renewal, Blur)
+// - src/highest.ts: only the highest of an essence works (1.5.0)
+// - src/migrations.ts: a world's essences brought to each version, once
 // Design and decisions: FEATURES.md.
 
 import { DEFAULT_CHANCES, KINDS, essenceName, socketOdds, worthOf } from "./catalogue.ts";
@@ -22,7 +24,9 @@ import { blurDialog, listenBlur, registerBlur } from "./blur.ts";
 import { registerSpecials } from "./specials.ts";
 import { DEFAULT_GEAR_NAMES, LOOT_MODES, lootMode, dropsGear, essenceItems, listenLooting, rollIconOnCreate, essencesFor, rollGear, specialtiesOf } from "./loot.ts";
 import { maxSocketsOf } from "./worn.ts";
-import { convertWorld, flawOnCreate, registerFlawHooks, setFlaws } from "./flaws.ts";
+import { flawOnCreate, registerFlawHooks, setFlaws } from "./flaws.ts";
+import { migrateWorld } from "./migrations.ts";
+import { registerHighest } from "./highest.ts";
 import { FLAW_CHANCE } from "./loot.ts";
 import { flawOf } from "./catalogue.ts";
 
@@ -73,7 +77,8 @@ Hooks.once("init", () => {
     choices: { low: "Low", normal: "Normal", high: "High" },
     default: "normal",
   });
-  // 1.4.0: the essences from before converted to attuned ones (src/flaws.ts), once
+  // the migrations of a world's essences (src/migrations.ts): the last step done; flawsVersion 3 was 1.4.0's step
+  g().game.settings.register(MODULE, "migratedVersion", { scope: "world", config: false, type: String, default: "" });
   g().game.settings.register(MODULE, "flawsVersion", { scope: "world", config: false, type: Number, default: 0 });
   g().game.settings.register(MODULE, "breakChance", {
     name: "Chance that an item breaks when unsocketed or given a new socket",
@@ -84,6 +89,8 @@ Hooks.once("init", () => {
   });
   registerBlur();
   registerSpecials();
+  // 1.5.0: only the highest of an essence works (src/highest.ts)
+  if (g().game.system.id === "dnd5e") registerHighest();
   registerAttackHook();
   registerFlawHooks();
   g().game.modules.get(MODULE).api = {
@@ -136,7 +143,7 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", () => {
   listenBlur();
-  if (g().game.system.id === "dnd5e") void convertWorld();
+  if (g().game.system.id === "dnd5e") void migrateWorld();
 });
 listenLooting();
 

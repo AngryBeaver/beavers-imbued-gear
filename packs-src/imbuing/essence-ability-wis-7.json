@@ -1,0 +1,49 @@
+{
+  "_id": "bim8c7af5d570afb",
+  "_key": "!items!bim8c7af5d570afb",
+  "folder": "bimd420dd34a1be5",
+  "sort": 8907,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Wisdom Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ability-wis-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>Wisdom checks, and so every skill of Wisdom, +4.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 162000,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "wisdom-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ability-wis",
+        "level": 7
+      }
+    }
+  }
+}

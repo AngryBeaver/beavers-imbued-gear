@@ -1,0 +1,49 @@
+{
+  "_id": "bim9055e6b6a9ccc",
+  "_key": "!items!bim9055e6b6a9ccc",
+  "folder": "bimd420dd34a1be5",
+  "sort": 8306,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Stealth Essence VI",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-ste-6.webp",
+  "system": {
+    "description": {
+      "value": "<p>Stealth checks have advantage and +4.</p><p><em>Fits worn gear; level VI, worth 243.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 11700,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "stealth-essence-vi",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-ste",
+        "level": 6
+      }
+    }
+  }
+}

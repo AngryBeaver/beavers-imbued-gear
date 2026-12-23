@@ -1,0 +1,49 @@
+{
+  "_id": "bim527a17811d619",
+  "_key": "!items!bim527a17811d619",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7405,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Intimidation Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-itm-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>Intimidation checks have advantage and +2.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 3900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "intimidation-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-itm",
+        "level": 5
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@
   "img": "modules/beavers-imbued-gear/icons/essences/skill-itm-3.webp",
   "system": {
     "description": {
-      "value": "<p>Intimidation checks +7.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
+      "value": "<p>Intimidation checks +5.</p><p><em>Fits worn gear; level III, worth 9.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,7 +24,7 @@
       "units": "lb"
     },
     "price": {
-      "value": 600,
+      "value": 420,
       "denomination": "gp"
     },
     "rarities": [

@@ -12,7 +12,7 @@
   "img": "modules/beavers-imbued-gear/icons/essences/ability-dex-3.webp",
   "system": {
     "description": {
-      "value": "<p>Dexterity checks, and so every skill of Dexterity, +5.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+      "value": "<p>Dexterity checks, and so every skill of Dexterity, +2.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
     },
     "type": {
       "value": "essence",

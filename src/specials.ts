@@ -16,6 +16,7 @@
 import { SPECIAL, flawsOf, kindOf, narrowOf } from "./catalogue.ts";
 import type { EssenceKind } from "./catalogue.ts";
 import { MODULE } from "./dnd5e.ts";
+import { plainLevelOn } from "./highest.ts";
 
 const g = () => globalThis as any;
 
@@ -65,7 +66,9 @@ function vicious(config: any) {
   const activity = config?.subject;
   const item = activity?.item;
   if (activity?.type !== "attack" || !item?.actor) return;
-  const level = Math.max(0, ...essencesOn(item, special("vicious")).map((v) => v.level));
+  // 1.5.0: only the highest Vicious, plain or narrow against its type (src/highest.ts)
+  const narrow = narrowHits(config).filter((n) => n.kind.special === "vicious").map((n) => n.level);
+  const level = Math.max(0, ...essencesOn(item, special("vicious")).map((v) => v.level), ...narrow);
   const roll = config.rolls?.[0];
   if (!level || !roll) return;
   (roll.parts ??= []).push(SPECIAL.vicious[level]);
@@ -96,34 +99,46 @@ function narrowHits(config: any): { kind: EssenceKind; level: number }[] {
   const narrow = narrowOn(item);
   const targets = narrow.length ? targetActors() : [];
   if (!targets.length) return [];
-  return narrow.filter((n) => targets.every((a) => creatureType(a) === n.type));
+  // 1.5.0: only the highest of an essence: a narrow one counts only above the plain one of its kind (src/highest.ts),
+  // and of two narrow ones of a kind against these targets (two types can't both match) the higher
+  const hits = narrow.filter((n) => targets.every((a) => creatureType(a) === n.type) && n.level > plainLevelOn(item, n.kind.id));
+  return hits.filter((n) => !hits.some((o) => o !== n && o.kind.id === n.kind.id && o.level > n.level));
 }
 
 /** the formula of a damage part ("2d6", "1") */
 const partFormula = (p: any) => (p?.custom?.enabled ? String(p.custom.formula) : `${p?.number}d${p?.denomination}`);
 
-/** the attack roll: Might and Honed of a narrow essence (their bonus) */
+/** a bonus of a capped essence (Might, Edge, Honed: +level) above the plain one of its kind, which is in the roll already */
+const bonusAbovePlain = (config: any, n: { kind: EssenceKind; level: number }) => n.level - plainLevelOn(config?.subject?.item, n.kind.id);
+
+/** the attack roll: Might and Honed of a narrow essence (their bonus, above the plain one's) */
 function narrowAttack(config: any) {
   const roll = config?.rolls?.[0];
   if (!roll) return;
   for (const n of narrowHits(config)) {
     for (const c of n.kind.changes(n.level)) {
-      if (c.key === "activities[attack].attack.bonus" || c.key === "system.magicalBonus") (roll.parts ??= []).push(`+${Number(String(c.value).replace("+", ""))}`);
+      if (c.key === "activities[attack].attack.bonus" || c.key === "system.magicalBonus") (roll.parts ??= []).push(`+${bonusAbovePlain(config, n)}`);
     }
   }
 }
 
-/** the damage roll: Edge and Honed join the first roll, the extra damage of an element is a roll of its own type */
+/** the damage roll: Edge and Honed join the first roll, the extra damage of an element is a roll of its own type
+ *  (replacing the plain one's roll); Vicious: vicious() */
 function narrowDamage(config: any) {
   const first = config?.rolls?.[0];
   if (!first) return;
+  const item = config?.subject?.item;
   for (const n of narrowHits(config)) {
-    // Vicious: the weapon's own type, so in its first roll
-    if (n.kind.special === "vicious") (first.parts ??= []).push(SPECIAL.vicious[n.level]);
     for (const c of n.kind.changes(n.level)) {
-      if (c.key === "system.damage.bonus" || c.key === "system.magicalBonus") (first.parts ??= []).push(`+${Number(String(c.value).replace("+", ""))}`);
+      if (c.key === "system.damage.bonus" || c.key === "system.magicalBonus") (first.parts ??= []).push(`+${bonusAbovePlain(config, n)}`);
       if (c.key === "activities[attack].damage.parts" && typeof c.value === "object") {
         const type = (c.value as any).types?.[0];
+        const plain = plainLevelOn(item, n.kind.id);
+        if (plain) {
+          const formula = partFormula(n.kind.changes(plain).find((p) => p.key === c.key)?.value);
+          const i = config.rolls.findIndex((r: any, k: number) => k > 0 && r.options?.type === type && r.parts?.length === 1 && r.parts[0] === formula);
+          if (i > 0) config.rolls.splice(i, 1);
+        }
         config.rolls.push({ parts: [partFormula(c.value)], data: first.data, options: { type, types: [type], properties: [...(first.options?.properties ?? [])] } });
       }
     }

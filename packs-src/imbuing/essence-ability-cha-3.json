@@ -12,7 +12,7 @@
   "img": "modules/beavers-imbued-gear/icons/essences/ability-cha-3.webp",
   "system": {
     "description": {
-      "value": "<p>Charisma checks, and so every skill of Charisma, +5.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+      "value": "<p>Charisma checks, and so every skill of Charisma, +2.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
     },
     "type": {
       "value": "essence",

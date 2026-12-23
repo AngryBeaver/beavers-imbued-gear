@@ -361,7 +361,8 @@ function dropsAt(kind: EssenceKind, level: number, flaws: Flaw[]): Drop[] {
 /** the plain essences of a kind at a level (by worth; 1.4.0: a shifted kind's level I is a higher worth) */
 const plainAt = (kind: EssenceKind, level: number) => dropsAt(kind, level, []);
 
-/** the cheapest plain essence of each level (I 50 gp, II 200 …): of the levelled kinds (a +N sits low in its band) */
+/** the cheapest plain essence of each level (I 50 gp, II 200 …): of the levelled kinds (a +N sits low in its band).
+ *  1.5.0: the skills (from 20 gp) too: the coins buy essences by what they are worth now */
 export const CHEAPEST: Record<number, number> = Object.fromEntries(LEVELS.map((l) => [l,
   Math.min(...KINDS.filter((k) => k.ladder === "scaling").flatMap((k) => plainAt(k, l).map((d) => essencePrice(d.kind, d.level))))]));
 export const ESSENCE_CHANCE = 0.15;

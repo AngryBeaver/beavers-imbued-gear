@@ -12,7 +12,7 @@
   "img": "modules/beavers-imbued-gear/icons/essences/skill-ath-1.webp",
   "system": {
     "description": {
-      "value": "<p>Athletics checks +2.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
+      "value": "<p>Athletics checks +1.</p><p><em>Fits worn gear; level I, worth 1.</em></p>"
     },
     "type": {
       "value": "essence",
@@ -24,7 +24,7 @@
       "units": "lb"
     },
     "price": {
-      "value": 50,
+      "value": 20,
       "denomination": "gp"
     },
     "rarities": [

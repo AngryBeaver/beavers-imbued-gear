@@ -1,0 +1,49 @@
+{
+  "_id": "bimf537849903a96",
+  "_key": "!items!bimf537849903a96",
+  "folder": "bimd420dd34a1be5",
+  "sort": 8207,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Sleight of Hand Essence VII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-slt-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>Sleight of Hand checks have advantage and +6.</p><p><em>Fits worn gear; level VII, worth 729.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 35100,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "veryRare"
+    ],
+    "identifier": "sleight-of-hand-essence-vii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-slt",
+        "level": 7
+      }
+    }
+  }
+}

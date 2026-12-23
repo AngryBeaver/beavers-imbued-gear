@@ -1,0 +1,49 @@
+{
+  "_id": "bim1acd6ff48008c",
+  "_key": "!items!bim1acd6ff48008c",
+  "folder": "bimd420dd34a1be5",
+  "sort": 9007,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Charisma Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ability-cha-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>Charisma checks, and so every skill of Charisma, +4.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 162000,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "charisma-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ability-cha",
+        "level": 7
+      }
+    }
+  }
+}

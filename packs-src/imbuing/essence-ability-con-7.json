@@ -1,0 +1,49 @@
+{
+  "_id": "bimde77185c20f9e",
+  "_key": "!items!bimde77185c20f9e",
+  "folder": "bimd420dd34a1be5",
+  "sort": 8707,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Constitution Essence VIII",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/ability-con-7.webp",
+  "system": {
+    "description": {
+      "value": "<p>Constitution checks, and so every skill of Constitution, +4.</p><p><em>Fits worn gear; level VIII, worth 2187.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 162000,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "legendary"
+    ],
+    "identifier": "constitution-essence-viii",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "ability-con",
+        "level": 7
+      }
+    }
+  }
+}

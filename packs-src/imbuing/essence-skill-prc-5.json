@@ -1,0 +1,49 @@
+{
+  "_id": "bim541ea9345106a",
+  "_key": "!items!bim541ea9345106a",
+  "folder": "bimd420dd34a1be5",
+  "sort": 7805,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Perception Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-prc-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>Perception checks have advantage and +2.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 3900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "perception-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-prc",
+        "level": 5
+      }
+    }
+  }
+}

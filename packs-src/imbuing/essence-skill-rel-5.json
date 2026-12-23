@@ -1,0 +1,49 @@
+{
+  "_id": "bim9dd4ed6159758",
+  "_key": "!items!bim9dd4ed6159758",
+  "folder": "bimd420dd34a1be5",
+  "sort": 8105,
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "name": "Religion Essence V",
+  "type": "loot",
+  "img": "modules/beavers-imbued-gear/icons/essences/skill-rel-5.webp",
+  "system": {
+    "description": {
+      "value": "<p>Religion checks have advantage and +2.</p><p><em>Fits worn gear; level V, worth 81.</em></p>"
+    },
+    "type": {
+      "value": "essence",
+      "subtype": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 3900,
+      "denomination": "gp"
+    },
+    "rarities": [
+      "rare"
+    ],
+    "identifier": "religion-essence-v",
+    "source": {
+      "custom": "Beaver's Imbued Gear",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    }
+  },
+  "flags": {
+    "beavers-imbued-gear": {
+      "essence": {
+        "kind": "skill-rel",
+        "level": 5
+      }
+    }
+  }
+}

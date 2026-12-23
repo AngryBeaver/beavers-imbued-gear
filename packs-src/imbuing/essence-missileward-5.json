@@ -12,7 +12,7 @@
   "img": "modules/beavers-imbued-gear/icons/essences/missileward-5.webp",
   "system": {
     "description": {
-      "value": "<p>Your Armor Class against ranged attacks +5.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
+      "value": "<p>Your Armor Class against ranged attacks +3.</p><p><em>Fits armor and shields; level VI, worth 243.</em></p>"
     },
     "type": {
       "value": "essence",

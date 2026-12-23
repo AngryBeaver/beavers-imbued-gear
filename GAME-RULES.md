@@ -72,7 +72,8 @@ ends in a higher level; the level is the orb an essence shows, its rarity and it
 | rarity | common | uncommon | uncommon | rare | rare | very rare | very rare | legendary |
 | smallest socket | faint | faint | strong | strong | strong | mythic | mythic | mythic |
 
-The bonus essences (+1 / +2 / +3) by their level and worth (Missile Ward: +1 … +5 worth 3 … 243):
+The bonus essences (+1 / +2 / +3) by their level and worth. Their bonus by rarity is the DMG's maximum bonus (Magic Item
+Power by Rarity: uncommon +1, rare +2, very rare +3, legendary +4); an ability's checks reach +4 at VIII:
 
 | | +1 | +2 | +3 |
 |---|---|---|---|
@@ -83,6 +84,26 @@ The bonus essences (+1 / +2 / +3) by their level and worth (Missile Ward: +1 …
 | Resolve, Spellstrike, Spellbind | III · 6 | V · 60 | VII · 600 |
 | Focus | IV · 12 | VI · 120 | VIII · 1,200 |
 | Deflection (Warding + Resolve, worn gear) | V · 36 | VII · 360 | VIII · 3,600 |
+| Missile Ward (Armor Class against ranged attacks, a level below Warding) | II · 3 | IV · 27 | VI · 243 |
+| An ability's checks, and so its skills (+4: VIII · 2,187) | II · 3 | IV · 27 | VI · 243 |
+
+**Skills** (1.5.0): +1, +3, +5 at I–III, then advantage at IV, advantage and +2 / +4 / +6 at V–VII. The DMG prices one
+skill's +5 (Gloves of Thievery) and its advantage (Boots of Elvenkind) alike, uncommon, 400 gp, without attunement: a
+skill's III costs 420 gp. Advantage meets dnd5e's own roll modes, so it cancels a disadvantage (heavy armor on
+Stealth).
+
+**Only the highest of an essence works** (1.5.0). Two of the same essence never add up, whatever their levels: a
+Stealth III and a Stealth IV give only the IV. Different essences add up: a Stealth III and a Dexterity IV give +5 and
++2, Warding and Deflection both raise the Armor Class. Like the PHB's rule for the same spell ("the most potent
+effect applies"):
+- what an essence gives its owner (worn gear, armor): the highest over all the owner's items; the weaker one shows as
+  suppressed on its item
+- what an essence gives its weapon or armor: the highest in that item. Another weapon is another item: an attack uses
+  one
+- only against a creature type (a narrow essence): the narrow ones of one type compete with each other; against that
+  type the plain and the narrow one of an essence meet in the roll, and only the higher counts (a plain Fire III and a
+  Fire VI only against undead: against a zombie only the 3d6, against a wolf the 1d6)
+- not a Spell Slot (for now): each one is a slot of its own, two give two slots
 
 **Priced by the DMG without attunement (1.4.0).** The DMG gives the same rarity to an item with and without
 attunement (Vicious Weapon and Flame Tongue, Ring and Armor of Resistance, Boots and Cloak of Elvenkind), the attuned
@@ -123,7 +144,8 @@ A step over several levels takes at least 3 essences per level (10 Might II → 
 | Blur, Spell Slot, Force, Radiant, Bound Resistance | top | 100 | 300 | 900 |
 | other damage, elemental wards, Resistance, Ability Scores, Renewal, Swiftness, Alertness, Spell Ward, the senses | 80 % | 80 | 260 | 780 |
 | Poison (damage), Abilities, Swimming, Climbing, Darkvision | 60 % | 60 | 220 | 660 |
-| Skills, Vitality | 50 % | 50 | 200 | 600 |
+| Vitality | 50 % | 50 | 200 | 600 |
+| Skills (III at the Gloves of Thievery's 400 gp) | ⅙ | 20 | 140 | 420 |
 | the bonus essences (+1 / +2 / +3, Deflection) and Missile Ward | 100 gp per worth, like the DMG's +N items | | | |
 
 - An imbued item's rarity follows the worth of its essences, its price adds their prices.
@@ -195,7 +217,7 @@ In the compendium "Imbuing" (folder "Beaver's Imbued Gear").
 | Unsocket | choose an essence: it comes out, the socket stays empty | none | — (1%, a d100 in chat: the item breaks, every essence in it comes back) |
 | Upgrade Socket | **at a forge**: an empty socket one tier up (200 / 2000 gp) | the tool that fits the item, DC 15 / 20 | half the price is lost |
 | Add Socket | **at a forge**: a new faint socket (100 gp, at most 6); 1% (a d100 in chat, only after the check passed): the item breaks, every essence in it comes back | the tool, DC 12 + 3 per socket the item has | half the price is lost |
-| Meld Essences | 3 of a level → 1 of the next; 10 of a bonus → the next bonus (+1 → +2 → +3; Might +1 eight, Honed +1 nine); or a branch: 3 Ward III → that Resistance (bludgeoning, piercing, slashing: 3 Ward V), 3 Ward V of an element or 9 of its Resistance → that Immunity VI, 3 of an ability's checks II → that ability's Score III; or a flaw out: 3 of the same flawed essence per level the flaw takes off → 1 of the same level without it | Alchemist's Supplies or Arcana, DC 5 + 2 × the level of the result | nothing is lost |
+| Meld Essences | 3 of a level → 1 of the next (9 where a kind skips a level: an ability's checks, Missile Ward); 10 of a bonus → the next bonus (+1 → +2 → +3; Might +1 eight, Honed +1 nine); or a branch: 3 Ward III → that Resistance (bludgeoning, piercing, slashing: 3 Ward V), 3 Ward V of an element or 9 of its Resistance → that Immunity VI, 9 of an ability's checks II → that ability's Score III; or a flaw out: 3 of the same flawed essence per level the flaw takes off → 1 of the same level without it | Alchemist's Supplies or Arcana, DC 5 + 2 × the level of the result | nothing is lost |
 | Fuse Essences | one Might +1 + two Edge +1 → Honed +1, Spellstrike + Spellbind → Focus of the same bonus; Warding + Resolve → Deflection (+1: Resolve +2; +2: Resolve +3; +3: six Resolve +3); a Resistance + Resolve +2 → its Bound Resistance (bludgeoning, piercing, slashing Resolve +3), an Immunity + Resolve +3 → its Bound Immunity (worn gear); a flawed essence + any trophy worth what the flaw takes off → the essence without it | the same | nothing is lost |
 
 ### The forge
@@ -311,22 +333,23 @@ Part of what a body is worth (in gp, Beaver's Looting) can come as essences: the
    A miss: one level lower. Two misses in a row end it.
 3. What is left of the coins drops as coins.
 
-Cheapest essence of each level: I 50 gp, II 200, III 600, IV 1,800, V 5,400, VI 16,200, VII 48,600, VIII 145,800 gp.
+Cheapest essence of each level (1.5.0: a skill up to VII): I 20 gp, II 140, III 420, IV 1,300, V 3,900, VI 11,700, VII 35,100,
+VIII 145,800 gp.
 The worth of a body (Beaver's Looting 2.1.0) grows with each challenge rating up to 30, times its luck (nearly nothing
 to almost three times): a lucky CR 20 body (up to about 22,800 gp) can give level VII, from CR 24 on level VIII.
 
 | CR | Worth on average | Essences on average | A body with any | Coins left | Highest level (20,000 bodies) |
 |---|---|---|---|---|---|
-| 0 | 5 gp | 0.02 | 2 % | 5 gp | I |
-| 4 | 23 gp | 0.07 | 7 % | 21 gp | II |
-| 5 | 34 gp | 0.10 | 10 % | 30 gp | II |
-| 10 | 255 gp | 1.2 | 58 % | 128 gp | IV |
-| 11 | 388 gp | 1.5 | 65 % | 189 gp | IV |
-| 16 | 2,330 gp | 2.5 | 77 % | 1,072 gp | VI |
-| 17 | 3,146 gp | 2.6 | 81 % | 1,413 gp | VI |
-| 20 | 7,745 gp | 2.9 | 79 % | 3,298 gp | VII |
-| 24 | 19,653 gp | 2.8 | 81 % | 8,703 gp | VIII |
-| 30 | 74,970 gp | 2.7 | 73 % | 37,597 gp | VIII |
+| 0 | 5 gp | 0.03 | 3 % | 5 gp | I |
+| 4 | 23 gp | 0.16 | 15 % | 20 gp | II |
+| 5 | 34 gp | 0.26 | 24 % | 25 gp | II |
+| 10 | 255 gp | 1.7 | 80 % | 78 gp | IV |
+| 11 | 388 gp | 1.8 | 83 % | 126 gp | IV |
+| 16 | 2,325 gp | 2.6 | 83 % | 856 gp | VI |
+| 17 | 3,118 gp | 2.4 | 79 % | 1,225 gp | VI |
+| 20 | 7,770 gp | 2.7 | 82 % | 3,129 gp | VII |
+| 24 | 19,685 gp | 2.5 | 78 % | 7,919 gp | VIII |
+| 30 | 75,078 gp | 3.1 | 81 % | 23,806 gp | VIII |
 
 **Which essence: what the creature stands out for.** The strongest first; several essences of one body are of
 different kinds where it can, the same kind again only when nothing else fits.
@@ -534,7 +557,7 @@ worked out the slots (Foundry 14's final phase); a new slot starts expended, and
 | Renewal | at the start of the wearer's turn in combat: temporary hit points (I–IV) or hit points (V–VIII, not after fire or acid damage since the last turn), shown in dnd5e's turn card | the same |
 | Blur | a hit on the wearer misses on a d100 of the chance or lower; a critical hit always hits; only attack rolls, so areas and saves never meet it | midi deals the missed target no damage |
 
-Only the highest of the same essence counts. **Blur's d100** (setting "Blur: who rolls the d100"): the player of the
+Only the highest of the same essence counts ([see above](#essences-level-worth-rarity)). **Blur's d100** (setting "Blur: who rolls the d100"): the player of the
 blurred character rolls in a popup with a 30 second countdown; with no player online, no roll in time, or the setting
 "Automatically", it is rolled at once. Both show in the chat.
 
@@ -605,10 +628,8 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/blur-7.webp" width="64" alt=""> | Blur Essence VIII | VIII | 218,700 gp (2187) | legendary | mythic | A hit against you misses on a 35 % chance. |
 | <img src="icons/essences/blur-8.webp" width="64" alt=""> | Blur Essence IX 🔗 attuned | VIII | 218,700 gp (2187) | legendary | mythic | A hit against you misses on a 40 % chance. |
 | <img src="icons/essences/missileward-1.webp" width="64" alt=""> | Missile Ward Essence II | II | 300 gp (3) | uncommon | faint | Your Armor Class against ranged attacks +1. |
-| <img src="icons/essences/missileward-2.webp" width="64" alt=""> | Missile Ward Essence III | III | 900 gp (9) | uncommon | strong | Your Armor Class against ranged attacks +2. |
-| <img src="icons/essences/missileward-3.webp" width="64" alt=""> | Missile Ward Essence IV | IV | 2,700 gp (27) | rare | strong | Your Armor Class against ranged attacks +3. |
-| <img src="icons/essences/missileward-4.webp" width="64" alt=""> | Missile Ward Essence V | V | 8,100 gp (81) | rare | strong | Your Armor Class against ranged attacks +4. |
-| <img src="icons/essences/missileward-5.webp" width="64" alt=""> | Missile Ward Essence VI | VI | 24,300 gp (243) | very rare | mythic | Your Armor Class against ranged attacks +5. |
+| <img src="icons/essences/missileward-3.webp" width="64" alt=""> | Missile Ward Essence IV | IV | 2,700 gp (27) | rare | strong | Your Armor Class against ranged attacks +2. |
+| <img src="icons/essences/missileward-5.webp" width="64" alt=""> | Missile Ward Essence VI | VI | 24,300 gp (243) | very rare | mythic | Your Armor Class against ranged attacks +3. |
 | <img src="icons/essences/spellward-1.webp" width="64" alt=""> | Spell Ward Essence II | II | 260 gp (3) | uncommon | faint | Saving throws against spells +1. |
 | <img src="icons/essences/spellward-2.webp" width="64" alt=""> | Spell Ward Essence III | III | 780 gp (9) | uncommon | strong | Saving throws against spells +2. |
 | <img src="icons/essences/spellward-3.webp" width="64" alt=""> | Spell Ward Essence IV | IV | 2,400 gp (27) | rare | strong | Saving throws against spells +3. |
@@ -673,16 +694,19 @@ Each kind with every level; kinds that differ only by their type show one of the
 | <img src="icons/essences/alertness-4.webp" width="64" alt=""> | Alertness Essence IV | IV | 2,400 gp (27) | rare | strong | Initiative +4. |
 | <img src="icons/essences/alertness-5.webp" width="64" alt=""> | Alertness Essence V | V | 7,200 gp (81) | rare | strong | Initiative +5. |
 | | **Stealth**: the same for each skill | | | | | |
-| <img src="icons/essences/skill-ste-1.webp" width="64" alt=""> | Stealth Essence I | I | 50 gp (1) | common | faint | Stealth checks +2. |
-| <img src="icons/essences/skill-ste-2.webp" width="64" alt=""> | Stealth Essence II | II | 200 gp (3) | uncommon | faint | Stealth checks +5. |
-| <img src="icons/essences/skill-ste-3.webp" width="64" alt=""> | Stealth Essence III | III | 600 gp (9) | uncommon | strong | Stealth checks +7. |
-| <img src="icons/essences/skill-ste-4.webp" width="64" alt=""> | Stealth Essence IV | IV | 1,800 gp (27) | rare | strong | Stealth checks +10. |
+| <img src="icons/essences/skill-ste-1.webp" width="64" alt=""> | Stealth Essence I | I | 20 gp (1) | common | faint | Stealth checks +1. |
+| <img src="icons/essences/skill-ste-2.webp" width="64" alt=""> | Stealth Essence II | II | 140 gp (3) | uncommon | faint | Stealth checks +3. |
+| <img src="icons/essences/skill-ste-3.webp" width="64" alt=""> | Stealth Essence III | III | 420 gp (9) | uncommon | strong | Stealth checks +5. |
+| <img src="icons/essences/skill-ste-4.webp" width="64" alt=""> | Stealth Essence IV | IV | 1,300 gp (27) | rare | strong | Stealth checks have advantage. |
+| <img src="icons/essences/skill-ste-5.webp" width="64" alt=""> | Stealth Essence V | V | 3,900 gp (81) | rare | strong | Stealth checks have advantage and +2. |
+| <img src="icons/essences/skill-ste-6.webp" width="64" alt=""> | Stealth Essence VI | VI | 11,700 gp (243) | very rare | mythic | Stealth checks have advantage and +4. |
+| <img src="icons/essences/skill-ste-7.webp" width="64" alt=""> | Stealth Essence VII | VII | 35,100 gp (729) | very rare | mythic | Stealth checks have advantage and +6. |
 | | **Strength**: the same for each ability | | | | | |
 | <img src="icons/essences/ability-str-1.webp" width="64" alt=""> | Strength Essence II | II | 220 gp (3) | uncommon | faint | Strength checks, and so every skill of Strength, +1. |
-| <img src="icons/essences/ability-str-2.webp" width="64" alt=""> | Strength Essence III | III | 660 gp (9) | uncommon | strong | Strength checks, and so every skill of Strength, +3. |
-| <img src="icons/essences/ability-str-3.webp" width="64" alt=""> | Strength Essence IV | IV | 2,000 gp (27) | rare | strong | Strength checks, and so every skill of Strength, +5. |
-| <img src="icons/essences/ability-str-4.webp" width="64" alt=""> | Strength Essence V | V | 6,000 gp (81) | rare | strong | Strength checks, and so every skill of Strength, +7. |
-| | **Strength Score**: the same for each ability (three of its checks II melded) | | | | | |
+| <img src="icons/essences/ability-str-3.webp" width="64" alt=""> | Strength Essence IV | IV | 2,000 gp (27) | rare | strong | Strength checks, and so every skill of Strength, +2. |
+| <img src="icons/essences/ability-str-5.webp" width="64" alt=""> | Strength Essence VI | VI | 18,000 gp (243) | very rare | mythic | Strength checks, and so every skill of Strength, +3. |
+| <img src="icons/essences/ability-str-7.webp" width="64" alt=""> | Strength Essence VIII | VIII | 162,000 gp (2187) | legendary | mythic | Strength checks, and so every skill of Strength, +4. |
+| | **Strength Score**: the same for each ability (nine of its checks II melded) | | | | | |
 | <img src="icons/essences/score-str-3.webp" width="64" alt=""> | Strength Score Essence IV | IV | 2,400 gp (27) | rare | strong | Your Strength score is at least 19. |
 | <img src="icons/essences/score-str-4.webp" width="64" alt=""> | Strength Score Essence V | V | 7,200 gp (81) | rare | strong | Your Strength score is at least 21. |
 | <img src="icons/essences/score-str-5.webp" width="64" alt=""> | Strength Score Essence VI | VI | 21,600 gp (243) | very rare | mythic | Your Strength score is at least 22. |

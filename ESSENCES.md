@@ -1,6 +1,6 @@
 # Essences
 
-Every essence of Beaver's Imbued Gear (477), written by `pnpm essences` from
+Every essence of Beaver's Imbued Gear (529), written by `pnpm essences` from
 src/catalogue.ts. The level is a band of worth (I 1, II up to 3, III up to 9, … VII up to 729, VIII above), the orb
 the essence shows and its rarity. Price: inside its level's band (I up to 100 gp, II 101–300, III 301–900, … × 3 a level), strong kinds at the top. Socket: the smallest one it fits (faint up to worth 3, strong up to 81, mythic any).
 
@@ -517,10 +517,8 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
 | <img src="icons/essences/missileward-1.webp" width="64" alt=""> | Missile Ward Essence II | II | 300 gp (3) | uncommon | faint | Your Armor Class against ranged attacks +1. |
-| <img src="icons/essences/missileward-2.webp" width="64" alt=""> | Missile Ward Essence III | III | 900 gp (9) | uncommon | strong | Your Armor Class against ranged attacks +2. |
-| <img src="icons/essences/missileward-3.webp" width="64" alt=""> | Missile Ward Essence IV | IV | 2,700 gp (27) | rare | strong | Your Armor Class against ranged attacks +3. |
-| <img src="icons/essences/missileward-4.webp" width="64" alt=""> | Missile Ward Essence V | V | 8,100 gp (81) | rare | strong | Your Armor Class against ranged attacks +4. |
-| <img src="icons/essences/missileward-5.webp" width="64" alt=""> | Missile Ward Essence VI | VI | 24,300 gp (243) | very rare | mythic | Your Armor Class against ranged attacks +5. |
+| <img src="icons/essences/missileward-3.webp" width="64" alt=""> | Missile Ward Essence IV | IV | 2,700 gp (27) | rare | strong | Your Armor Class against ranged attacks +2. |
+| <img src="icons/essences/missileward-5.webp" width="64" alt=""> | Missile Ward Essence VI | VI | 24,300 gp (243) | very rare | mythic | Your Armor Class against ranged attacks +3. |
 
 ### Spell Ward
 
@@ -639,217 +637,271 @@ the essence shows and its rarity. Price: inside its level's band (I up to 100 gp
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-acr-1.webp" width="64" alt=""> | Acrobatics Essence I | I | 50 gp (1) | common | faint | Acrobatics checks +2. |
-| <img src="icons/essences/skill-acr-2.webp" width="64" alt=""> | Acrobatics Essence II | II | 200 gp (3) | uncommon | faint | Acrobatics checks +5. |
-| <img src="icons/essences/skill-acr-3.webp" width="64" alt=""> | Acrobatics Essence III | III | 600 gp (9) | uncommon | strong | Acrobatics checks +7. |
-| <img src="icons/essences/skill-acr-4.webp" width="64" alt=""> | Acrobatics Essence IV | IV | 1,800 gp (27) | rare | strong | Acrobatics checks +10. |
+| <img src="icons/essences/skill-acr-1.webp" width="64" alt=""> | Acrobatics Essence I | I | 20 gp (1) | common | faint | Acrobatics checks +1. |
+| <img src="icons/essences/skill-acr-2.webp" width="64" alt=""> | Acrobatics Essence II | II | 140 gp (3) | uncommon | faint | Acrobatics checks +3. |
+| <img src="icons/essences/skill-acr-3.webp" width="64" alt=""> | Acrobatics Essence III | III | 420 gp (9) | uncommon | strong | Acrobatics checks +5. |
+| <img src="icons/essences/skill-acr-4.webp" width="64" alt=""> | Acrobatics Essence IV | IV | 1,300 gp (27) | rare | strong | Acrobatics checks have advantage. |
+| <img src="icons/essences/skill-acr-5.webp" width="64" alt=""> | Acrobatics Essence V | V | 3,900 gp (81) | rare | strong | Acrobatics checks have advantage and +2. |
+| <img src="icons/essences/skill-acr-6.webp" width="64" alt=""> | Acrobatics Essence VI | VI | 11,700 gp (243) | very rare | mythic | Acrobatics checks have advantage and +4. |
+| <img src="icons/essences/skill-acr-7.webp" width="64" alt=""> | Acrobatics Essence VII | VII | 35,100 gp (729) | very rare | mythic | Acrobatics checks have advantage and +6. |
 
 ### Animal Handling
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-ani-1.webp" width="64" alt=""> | Animal Handling Essence I | I | 50 gp (1) | common | faint | Animal Handling checks +2. |
-| <img src="icons/essences/skill-ani-2.webp" width="64" alt=""> | Animal Handling Essence II | II | 200 gp (3) | uncommon | faint | Animal Handling checks +5. |
-| <img src="icons/essences/skill-ani-3.webp" width="64" alt=""> | Animal Handling Essence III | III | 600 gp (9) | uncommon | strong | Animal Handling checks +7. |
-| <img src="icons/essences/skill-ani-4.webp" width="64" alt=""> | Animal Handling Essence IV | IV | 1,800 gp (27) | rare | strong | Animal Handling checks +10. |
+| <img src="icons/essences/skill-ani-1.webp" width="64" alt=""> | Animal Handling Essence I | I | 20 gp (1) | common | faint | Animal Handling checks +1. |
+| <img src="icons/essences/skill-ani-2.webp" width="64" alt=""> | Animal Handling Essence II | II | 140 gp (3) | uncommon | faint | Animal Handling checks +3. |
+| <img src="icons/essences/skill-ani-3.webp" width="64" alt=""> | Animal Handling Essence III | III | 420 gp (9) | uncommon | strong | Animal Handling checks +5. |
+| <img src="icons/essences/skill-ani-4.webp" width="64" alt=""> | Animal Handling Essence IV | IV | 1,300 gp (27) | rare | strong | Animal Handling checks have advantage. |
+| <img src="icons/essences/skill-ani-5.webp" width="64" alt=""> | Animal Handling Essence V | V | 3,900 gp (81) | rare | strong | Animal Handling checks have advantage and +2. |
+| <img src="icons/essences/skill-ani-6.webp" width="64" alt=""> | Animal Handling Essence VI | VI | 11,700 gp (243) | very rare | mythic | Animal Handling checks have advantage and +4. |
+| <img src="icons/essences/skill-ani-7.webp" width="64" alt=""> | Animal Handling Essence VII | VII | 35,100 gp (729) | very rare | mythic | Animal Handling checks have advantage and +6. |
 
 ### Arcana
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-arc-1.webp" width="64" alt=""> | Arcana Essence I | I | 50 gp (1) | common | faint | Arcana checks +2. |
-| <img src="icons/essences/skill-arc-2.webp" width="64" alt=""> | Arcana Essence II | II | 200 gp (3) | uncommon | faint | Arcana checks +5. |
-| <img src="icons/essences/skill-arc-3.webp" width="64" alt=""> | Arcana Essence III | III | 600 gp (9) | uncommon | strong | Arcana checks +7. |
-| <img src="icons/essences/skill-arc-4.webp" width="64" alt=""> | Arcana Essence IV | IV | 1,800 gp (27) | rare | strong | Arcana checks +10. |
+| <img src="icons/essences/skill-arc-1.webp" width="64" alt=""> | Arcana Essence I | I | 20 gp (1) | common | faint | Arcana checks +1. |
+| <img src="icons/essences/skill-arc-2.webp" width="64" alt=""> | Arcana Essence II | II | 140 gp (3) | uncommon | faint | Arcana checks +3. |
+| <img src="icons/essences/skill-arc-3.webp" width="64" alt=""> | Arcana Essence III | III | 420 gp (9) | uncommon | strong | Arcana checks +5. |
+| <img src="icons/essences/skill-arc-4.webp" width="64" alt=""> | Arcana Essence IV | IV | 1,300 gp (27) | rare | strong | Arcana checks have advantage. |
+| <img src="icons/essences/skill-arc-5.webp" width="64" alt=""> | Arcana Essence V | V | 3,900 gp (81) | rare | strong | Arcana checks have advantage and +2. |
+| <img src="icons/essences/skill-arc-6.webp" width="64" alt=""> | Arcana Essence VI | VI | 11,700 gp (243) | very rare | mythic | Arcana checks have advantage and +4. |
+| <img src="icons/essences/skill-arc-7.webp" width="64" alt=""> | Arcana Essence VII | VII | 35,100 gp (729) | very rare | mythic | Arcana checks have advantage and +6. |
 
 ### Athletics
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-ath-1.webp" width="64" alt=""> | Athletics Essence I | I | 50 gp (1) | common | faint | Athletics checks +2. |
-| <img src="icons/essences/skill-ath-2.webp" width="64" alt=""> | Athletics Essence II | II | 200 gp (3) | uncommon | faint | Athletics checks +5. |
-| <img src="icons/essences/skill-ath-3.webp" width="64" alt=""> | Athletics Essence III | III | 600 gp (9) | uncommon | strong | Athletics checks +7. |
-| <img src="icons/essences/skill-ath-4.webp" width="64" alt=""> | Athletics Essence IV | IV | 1,800 gp (27) | rare | strong | Athletics checks +10. |
+| <img src="icons/essences/skill-ath-1.webp" width="64" alt=""> | Athletics Essence I | I | 20 gp (1) | common | faint | Athletics checks +1. |
+| <img src="icons/essences/skill-ath-2.webp" width="64" alt=""> | Athletics Essence II | II | 140 gp (3) | uncommon | faint | Athletics checks +3. |
+| <img src="icons/essences/skill-ath-3.webp" width="64" alt=""> | Athletics Essence III | III | 420 gp (9) | uncommon | strong | Athletics checks +5. |
+| <img src="icons/essences/skill-ath-4.webp" width="64" alt=""> | Athletics Essence IV | IV | 1,300 gp (27) | rare | strong | Athletics checks have advantage. |
+| <img src="icons/essences/skill-ath-5.webp" width="64" alt=""> | Athletics Essence V | V | 3,900 gp (81) | rare | strong | Athletics checks have advantage and +2. |
+| <img src="icons/essences/skill-ath-6.webp" width="64" alt=""> | Athletics Essence VI | VI | 11,700 gp (243) | very rare | mythic | Athletics checks have advantage and +4. |
+| <img src="icons/essences/skill-ath-7.webp" width="64" alt=""> | Athletics Essence VII | VII | 35,100 gp (729) | very rare | mythic | Athletics checks have advantage and +6. |
 
 ### Deception
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-dec-1.webp" width="64" alt=""> | Deception Essence I | I | 50 gp (1) | common | faint | Deception checks +2. |
-| <img src="icons/essences/skill-dec-2.webp" width="64" alt=""> | Deception Essence II | II | 200 gp (3) | uncommon | faint | Deception checks +5. |
-| <img src="icons/essences/skill-dec-3.webp" width="64" alt=""> | Deception Essence III | III | 600 gp (9) | uncommon | strong | Deception checks +7. |
-| <img src="icons/essences/skill-dec-4.webp" width="64" alt=""> | Deception Essence IV | IV | 1,800 gp (27) | rare | strong | Deception checks +10. |
+| <img src="icons/essences/skill-dec-1.webp" width="64" alt=""> | Deception Essence I | I | 20 gp (1) | common | faint | Deception checks +1. |
+| <img src="icons/essences/skill-dec-2.webp" width="64" alt=""> | Deception Essence II | II | 140 gp (3) | uncommon | faint | Deception checks +3. |
+| <img src="icons/essences/skill-dec-3.webp" width="64" alt=""> | Deception Essence III | III | 420 gp (9) | uncommon | strong | Deception checks +5. |
+| <img src="icons/essences/skill-dec-4.webp" width="64" alt=""> | Deception Essence IV | IV | 1,300 gp (27) | rare | strong | Deception checks have advantage. |
+| <img src="icons/essences/skill-dec-5.webp" width="64" alt=""> | Deception Essence V | V | 3,900 gp (81) | rare | strong | Deception checks have advantage and +2. |
+| <img src="icons/essences/skill-dec-6.webp" width="64" alt=""> | Deception Essence VI | VI | 11,700 gp (243) | very rare | mythic | Deception checks have advantage and +4. |
+| <img src="icons/essences/skill-dec-7.webp" width="64" alt=""> | Deception Essence VII | VII | 35,100 gp (729) | very rare | mythic | Deception checks have advantage and +6. |
 
 ### History
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-his-1.webp" width="64" alt=""> | History Essence I | I | 50 gp (1) | common | faint | History checks +2. |
-| <img src="icons/essences/skill-his-2.webp" width="64" alt=""> | History Essence II | II | 200 gp (3) | uncommon | faint | History checks +5. |
-| <img src="icons/essences/skill-his-3.webp" width="64" alt=""> | History Essence III | III | 600 gp (9) | uncommon | strong | History checks +7. |
-| <img src="icons/essences/skill-his-4.webp" width="64" alt=""> | History Essence IV | IV | 1,800 gp (27) | rare | strong | History checks +10. |
+| <img src="icons/essences/skill-his-1.webp" width="64" alt=""> | History Essence I | I | 20 gp (1) | common | faint | History checks +1. |
+| <img src="icons/essences/skill-his-2.webp" width="64" alt=""> | History Essence II | II | 140 gp (3) | uncommon | faint | History checks +3. |
+| <img src="icons/essences/skill-his-3.webp" width="64" alt=""> | History Essence III | III | 420 gp (9) | uncommon | strong | History checks +5. |
+| <img src="icons/essences/skill-his-4.webp" width="64" alt=""> | History Essence IV | IV | 1,300 gp (27) | rare | strong | History checks have advantage. |
+| <img src="icons/essences/skill-his-5.webp" width="64" alt=""> | History Essence V | V | 3,900 gp (81) | rare | strong | History checks have advantage and +2. |
+| <img src="icons/essences/skill-his-6.webp" width="64" alt=""> | History Essence VI | VI | 11,700 gp (243) | very rare | mythic | History checks have advantage and +4. |
+| <img src="icons/essences/skill-his-7.webp" width="64" alt=""> | History Essence VII | VII | 35,100 gp (729) | very rare | mythic | History checks have advantage and +6. |
 
 ### Insight
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-ins-1.webp" width="64" alt=""> | Insight Essence I | I | 50 gp (1) | common | faint | Insight checks +2. |
-| <img src="icons/essences/skill-ins-2.webp" width="64" alt=""> | Insight Essence II | II | 200 gp (3) | uncommon | faint | Insight checks +5. |
-| <img src="icons/essences/skill-ins-3.webp" width="64" alt=""> | Insight Essence III | III | 600 gp (9) | uncommon | strong | Insight checks +7. |
-| <img src="icons/essences/skill-ins-4.webp" width="64" alt=""> | Insight Essence IV | IV | 1,800 gp (27) | rare | strong | Insight checks +10. |
+| <img src="icons/essences/skill-ins-1.webp" width="64" alt=""> | Insight Essence I | I | 20 gp (1) | common | faint | Insight checks +1. |
+| <img src="icons/essences/skill-ins-2.webp" width="64" alt=""> | Insight Essence II | II | 140 gp (3) | uncommon | faint | Insight checks +3. |
+| <img src="icons/essences/skill-ins-3.webp" width="64" alt=""> | Insight Essence III | III | 420 gp (9) | uncommon | strong | Insight checks +5. |
+| <img src="icons/essences/skill-ins-4.webp" width="64" alt=""> | Insight Essence IV | IV | 1,300 gp (27) | rare | strong | Insight checks have advantage. |
+| <img src="icons/essences/skill-ins-5.webp" width="64" alt=""> | Insight Essence V | V | 3,900 gp (81) | rare | strong | Insight checks have advantage and +2. |
+| <img src="icons/essences/skill-ins-6.webp" width="64" alt=""> | Insight Essence VI | VI | 11,700 gp (243) | very rare | mythic | Insight checks have advantage and +4. |
+| <img src="icons/essences/skill-ins-7.webp" width="64" alt=""> | Insight Essence VII | VII | 35,100 gp (729) | very rare | mythic | Insight checks have advantage and +6. |
 
 ### Intimidation
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-itm-1.webp" width="64" alt=""> | Intimidation Essence I | I | 50 gp (1) | common | faint | Intimidation checks +2. |
-| <img src="icons/essences/skill-itm-2.webp" width="64" alt=""> | Intimidation Essence II | II | 200 gp (3) | uncommon | faint | Intimidation checks +5. |
-| <img src="icons/essences/skill-itm-3.webp" width="64" alt=""> | Intimidation Essence III | III | 600 gp (9) | uncommon | strong | Intimidation checks +7. |
-| <img src="icons/essences/skill-itm-4.webp" width="64" alt=""> | Intimidation Essence IV | IV | 1,800 gp (27) | rare | strong | Intimidation checks +10. |
+| <img src="icons/essences/skill-itm-1.webp" width="64" alt=""> | Intimidation Essence I | I | 20 gp (1) | common | faint | Intimidation checks +1. |
+| <img src="icons/essences/skill-itm-2.webp" width="64" alt=""> | Intimidation Essence II | II | 140 gp (3) | uncommon | faint | Intimidation checks +3. |
+| <img src="icons/essences/skill-itm-3.webp" width="64" alt=""> | Intimidation Essence III | III | 420 gp (9) | uncommon | strong | Intimidation checks +5. |
+| <img src="icons/essences/skill-itm-4.webp" width="64" alt=""> | Intimidation Essence IV | IV | 1,300 gp (27) | rare | strong | Intimidation checks have advantage. |
+| <img src="icons/essences/skill-itm-5.webp" width="64" alt=""> | Intimidation Essence V | V | 3,900 gp (81) | rare | strong | Intimidation checks have advantage and +2. |
+| <img src="icons/essences/skill-itm-6.webp" width="64" alt=""> | Intimidation Essence VI | VI | 11,700 gp (243) | very rare | mythic | Intimidation checks have advantage and +4. |
+| <img src="icons/essences/skill-itm-7.webp" width="64" alt=""> | Intimidation Essence VII | VII | 35,100 gp (729) | very rare | mythic | Intimidation checks have advantage and +6. |
 
 ### Investigation
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-inv-1.webp" width="64" alt=""> | Investigation Essence I | I | 50 gp (1) | common | faint | Investigation checks +2. |
-| <img src="icons/essences/skill-inv-2.webp" width="64" alt=""> | Investigation Essence II | II | 200 gp (3) | uncommon | faint | Investigation checks +5. |
-| <img src="icons/essences/skill-inv-3.webp" width="64" alt=""> | Investigation Essence III | III | 600 gp (9) | uncommon | strong | Investigation checks +7. |
-| <img src="icons/essences/skill-inv-4.webp" width="64" alt=""> | Investigation Essence IV | IV | 1,800 gp (27) | rare | strong | Investigation checks +10. |
+| <img src="icons/essences/skill-inv-1.webp" width="64" alt=""> | Investigation Essence I | I | 20 gp (1) | common | faint | Investigation checks +1. |
+| <img src="icons/essences/skill-inv-2.webp" width="64" alt=""> | Investigation Essence II | II | 140 gp (3) | uncommon | faint | Investigation checks +3. |
+| <img src="icons/essences/skill-inv-3.webp" width="64" alt=""> | Investigation Essence III | III | 420 gp (9) | uncommon | strong | Investigation checks +5. |
+| <img src="icons/essences/skill-inv-4.webp" width="64" alt=""> | Investigation Essence IV | IV | 1,300 gp (27) | rare | strong | Investigation checks have advantage. |
+| <img src="icons/essences/skill-inv-5.webp" width="64" alt=""> | Investigation Essence V | V | 3,900 gp (81) | rare | strong | Investigation checks have advantage and +2. |
+| <img src="icons/essences/skill-inv-6.webp" width="64" alt=""> | Investigation Essence VI | VI | 11,700 gp (243) | very rare | mythic | Investigation checks have advantage and +4. |
+| <img src="icons/essences/skill-inv-7.webp" width="64" alt=""> | Investigation Essence VII | VII | 35,100 gp (729) | very rare | mythic | Investigation checks have advantage and +6. |
 
 ### Medicine
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-med-1.webp" width="64" alt=""> | Medicine Essence I | I | 50 gp (1) | common | faint | Medicine checks +2. |
-| <img src="icons/essences/skill-med-2.webp" width="64" alt=""> | Medicine Essence II | II | 200 gp (3) | uncommon | faint | Medicine checks +5. |
-| <img src="icons/essences/skill-med-3.webp" width="64" alt=""> | Medicine Essence III | III | 600 gp (9) | uncommon | strong | Medicine checks +7. |
-| <img src="icons/essences/skill-med-4.webp" width="64" alt=""> | Medicine Essence IV | IV | 1,800 gp (27) | rare | strong | Medicine checks +10. |
+| <img src="icons/essences/skill-med-1.webp" width="64" alt=""> | Medicine Essence I | I | 20 gp (1) | common | faint | Medicine checks +1. |
+| <img src="icons/essences/skill-med-2.webp" width="64" alt=""> | Medicine Essence II | II | 140 gp (3) | uncommon | faint | Medicine checks +3. |
+| <img src="icons/essences/skill-med-3.webp" width="64" alt=""> | Medicine Essence III | III | 420 gp (9) | uncommon | strong | Medicine checks +5. |
+| <img src="icons/essences/skill-med-4.webp" width="64" alt=""> | Medicine Essence IV | IV | 1,300 gp (27) | rare | strong | Medicine checks have advantage. |
+| <img src="icons/essences/skill-med-5.webp" width="64" alt=""> | Medicine Essence V | V | 3,900 gp (81) | rare | strong | Medicine checks have advantage and +2. |
+| <img src="icons/essences/skill-med-6.webp" width="64" alt=""> | Medicine Essence VI | VI | 11,700 gp (243) | very rare | mythic | Medicine checks have advantage and +4. |
+| <img src="icons/essences/skill-med-7.webp" width="64" alt=""> | Medicine Essence VII | VII | 35,100 gp (729) | very rare | mythic | Medicine checks have advantage and +6. |
 
 ### Nature
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-nat-1.webp" width="64" alt=""> | Nature Essence I | I | 50 gp (1) | common | faint | Nature checks +2. |
-| <img src="icons/essences/skill-nat-2.webp" width="64" alt=""> | Nature Essence II | II | 200 gp (3) | uncommon | faint | Nature checks +5. |
-| <img src="icons/essences/skill-nat-3.webp" width="64" alt=""> | Nature Essence III | III | 600 gp (9) | uncommon | strong | Nature checks +7. |
-| <img src="icons/essences/skill-nat-4.webp" width="64" alt=""> | Nature Essence IV | IV | 1,800 gp (27) | rare | strong | Nature checks +10. |
+| <img src="icons/essences/skill-nat-1.webp" width="64" alt=""> | Nature Essence I | I | 20 gp (1) | common | faint | Nature checks +1. |
+| <img src="icons/essences/skill-nat-2.webp" width="64" alt=""> | Nature Essence II | II | 140 gp (3) | uncommon | faint | Nature checks +3. |
+| <img src="icons/essences/skill-nat-3.webp" width="64" alt=""> | Nature Essence III | III | 420 gp (9) | uncommon | strong | Nature checks +5. |
+| <img src="icons/essences/skill-nat-4.webp" width="64" alt=""> | Nature Essence IV | IV | 1,300 gp (27) | rare | strong | Nature checks have advantage. |
+| <img src="icons/essences/skill-nat-5.webp" width="64" alt=""> | Nature Essence V | V | 3,900 gp (81) | rare | strong | Nature checks have advantage and +2. |
+| <img src="icons/essences/skill-nat-6.webp" width="64" alt=""> | Nature Essence VI | VI | 11,700 gp (243) | very rare | mythic | Nature checks have advantage and +4. |
+| <img src="icons/essences/skill-nat-7.webp" width="64" alt=""> | Nature Essence VII | VII | 35,100 gp (729) | very rare | mythic | Nature checks have advantage and +6. |
 
 ### Perception
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-prc-1.webp" width="64" alt=""> | Perception Essence I | I | 50 gp (1) | common | faint | Perception checks +2. |
-| <img src="icons/essences/skill-prc-2.webp" width="64" alt=""> | Perception Essence II | II | 200 gp (3) | uncommon | faint | Perception checks +5. |
-| <img src="icons/essences/skill-prc-3.webp" width="64" alt=""> | Perception Essence III | III | 600 gp (9) | uncommon | strong | Perception checks +7. |
-| <img src="icons/essences/skill-prc-4.webp" width="64" alt=""> | Perception Essence IV | IV | 1,800 gp (27) | rare | strong | Perception checks +10. |
+| <img src="icons/essences/skill-prc-1.webp" width="64" alt=""> | Perception Essence I | I | 20 gp (1) | common | faint | Perception checks +1. |
+| <img src="icons/essences/skill-prc-2.webp" width="64" alt=""> | Perception Essence II | II | 140 gp (3) | uncommon | faint | Perception checks +3. |
+| <img src="icons/essences/skill-prc-3.webp" width="64" alt=""> | Perception Essence III | III | 420 gp (9) | uncommon | strong | Perception checks +5. |
+| <img src="icons/essences/skill-prc-4.webp" width="64" alt=""> | Perception Essence IV | IV | 1,300 gp (27) | rare | strong | Perception checks have advantage. |
+| <img src="icons/essences/skill-prc-5.webp" width="64" alt=""> | Perception Essence V | V | 3,900 gp (81) | rare | strong | Perception checks have advantage and +2. |
+| <img src="icons/essences/skill-prc-6.webp" width="64" alt=""> | Perception Essence VI | VI | 11,700 gp (243) | very rare | mythic | Perception checks have advantage and +4. |
+| <img src="icons/essences/skill-prc-7.webp" width="64" alt=""> | Perception Essence VII | VII | 35,100 gp (729) | very rare | mythic | Perception checks have advantage and +6. |
 
 ### Performance
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-prf-1.webp" width="64" alt=""> | Performance Essence I | I | 50 gp (1) | common | faint | Performance checks +2. |
-| <img src="icons/essences/skill-prf-2.webp" width="64" alt=""> | Performance Essence II | II | 200 gp (3) | uncommon | faint | Performance checks +5. |
-| <img src="icons/essences/skill-prf-3.webp" width="64" alt=""> | Performance Essence III | III | 600 gp (9) | uncommon | strong | Performance checks +7. |
-| <img src="icons/essences/skill-prf-4.webp" width="64" alt=""> | Performance Essence IV | IV | 1,800 gp (27) | rare | strong | Performance checks +10. |
+| <img src="icons/essences/skill-prf-1.webp" width="64" alt=""> | Performance Essence I | I | 20 gp (1) | common | faint | Performance checks +1. |
+| <img src="icons/essences/skill-prf-2.webp" width="64" alt=""> | Performance Essence II | II | 140 gp (3) | uncommon | faint | Performance checks +3. |
+| <img src="icons/essences/skill-prf-3.webp" width="64" alt=""> | Performance Essence III | III | 420 gp (9) | uncommon | strong | Performance checks +5. |
+| <img src="icons/essences/skill-prf-4.webp" width="64" alt=""> | Performance Essence IV | IV | 1,300 gp (27) | rare | strong | Performance checks have advantage. |
+| <img src="icons/essences/skill-prf-5.webp" width="64" alt=""> | Performance Essence V | V | 3,900 gp (81) | rare | strong | Performance checks have advantage and +2. |
+| <img src="icons/essences/skill-prf-6.webp" width="64" alt=""> | Performance Essence VI | VI | 11,700 gp (243) | very rare | mythic | Performance checks have advantage and +4. |
+| <img src="icons/essences/skill-prf-7.webp" width="64" alt=""> | Performance Essence VII | VII | 35,100 gp (729) | very rare | mythic | Performance checks have advantage and +6. |
 
 ### Persuasion
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-per-1.webp" width="64" alt=""> | Persuasion Essence I | I | 50 gp (1) | common | faint | Persuasion checks +2. |
-| <img src="icons/essences/skill-per-2.webp" width="64" alt=""> | Persuasion Essence II | II | 200 gp (3) | uncommon | faint | Persuasion checks +5. |
-| <img src="icons/essences/skill-per-3.webp" width="64" alt=""> | Persuasion Essence III | III | 600 gp (9) | uncommon | strong | Persuasion checks +7. |
-| <img src="icons/essences/skill-per-4.webp" width="64" alt=""> | Persuasion Essence IV | IV | 1,800 gp (27) | rare | strong | Persuasion checks +10. |
+| <img src="icons/essences/skill-per-1.webp" width="64" alt=""> | Persuasion Essence I | I | 20 gp (1) | common | faint | Persuasion checks +1. |
+| <img src="icons/essences/skill-per-2.webp" width="64" alt=""> | Persuasion Essence II | II | 140 gp (3) | uncommon | faint | Persuasion checks +3. |
+| <img src="icons/essences/skill-per-3.webp" width="64" alt=""> | Persuasion Essence III | III | 420 gp (9) | uncommon | strong | Persuasion checks +5. |
+| <img src="icons/essences/skill-per-4.webp" width="64" alt=""> | Persuasion Essence IV | IV | 1,300 gp (27) | rare | strong | Persuasion checks have advantage. |
+| <img src="icons/essences/skill-per-5.webp" width="64" alt=""> | Persuasion Essence V | V | 3,900 gp (81) | rare | strong | Persuasion checks have advantage and +2. |
+| <img src="icons/essences/skill-per-6.webp" width="64" alt=""> | Persuasion Essence VI | VI | 11,700 gp (243) | very rare | mythic | Persuasion checks have advantage and +4. |
+| <img src="icons/essences/skill-per-7.webp" width="64" alt=""> | Persuasion Essence VII | VII | 35,100 gp (729) | very rare | mythic | Persuasion checks have advantage and +6. |
 
 ### Religion
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-rel-1.webp" width="64" alt=""> | Religion Essence I | I | 50 gp (1) | common | faint | Religion checks +2. |
-| <img src="icons/essences/skill-rel-2.webp" width="64" alt=""> | Religion Essence II | II | 200 gp (3) | uncommon | faint | Religion checks +5. |
-| <img src="icons/essences/skill-rel-3.webp" width="64" alt=""> | Religion Essence III | III | 600 gp (9) | uncommon | strong | Religion checks +7. |
-| <img src="icons/essences/skill-rel-4.webp" width="64" alt=""> | Religion Essence IV | IV | 1,800 gp (27) | rare | strong | Religion checks +10. |
+| <img src="icons/essences/skill-rel-1.webp" width="64" alt=""> | Religion Essence I | I | 20 gp (1) | common | faint | Religion checks +1. |
+| <img src="icons/essences/skill-rel-2.webp" width="64" alt=""> | Religion Essence II | II | 140 gp (3) | uncommon | faint | Religion checks +3. |
+| <img src="icons/essences/skill-rel-3.webp" width="64" alt=""> | Religion Essence III | III | 420 gp (9) | uncommon | strong | Religion checks +5. |
+| <img src="icons/essences/skill-rel-4.webp" width="64" alt=""> | Religion Essence IV | IV | 1,300 gp (27) | rare | strong | Religion checks have advantage. |
+| <img src="icons/essences/skill-rel-5.webp" width="64" alt=""> | Religion Essence V | V | 3,900 gp (81) | rare | strong | Religion checks have advantage and +2. |
+| <img src="icons/essences/skill-rel-6.webp" width="64" alt=""> | Religion Essence VI | VI | 11,700 gp (243) | very rare | mythic | Religion checks have advantage and +4. |
+| <img src="icons/essences/skill-rel-7.webp" width="64" alt=""> | Religion Essence VII | VII | 35,100 gp (729) | very rare | mythic | Religion checks have advantage and +6. |
 
 ### Sleight of Hand
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-slt-1.webp" width="64" alt=""> | Sleight of Hand Essence I | I | 50 gp (1) | common | faint | Sleight of Hand checks +2. |
-| <img src="icons/essences/skill-slt-2.webp" width="64" alt=""> | Sleight of Hand Essence II | II | 200 gp (3) | uncommon | faint | Sleight of Hand checks +5. |
-| <img src="icons/essences/skill-slt-3.webp" width="64" alt=""> | Sleight of Hand Essence III | III | 600 gp (9) | uncommon | strong | Sleight of Hand checks +7. |
-| <img src="icons/essences/skill-slt-4.webp" width="64" alt=""> | Sleight of Hand Essence IV | IV | 1,800 gp (27) | rare | strong | Sleight of Hand checks +10. |
+| <img src="icons/essences/skill-slt-1.webp" width="64" alt=""> | Sleight of Hand Essence I | I | 20 gp (1) | common | faint | Sleight of Hand checks +1. |
+| <img src="icons/essences/skill-slt-2.webp" width="64" alt=""> | Sleight of Hand Essence II | II | 140 gp (3) | uncommon | faint | Sleight of Hand checks +3. |
+| <img src="icons/essences/skill-slt-3.webp" width="64" alt=""> | Sleight of Hand Essence III | III | 420 gp (9) | uncommon | strong | Sleight of Hand checks +5. |
+| <img src="icons/essences/skill-slt-4.webp" width="64" alt=""> | Sleight of Hand Essence IV | IV | 1,300 gp (27) | rare | strong | Sleight of Hand checks have advantage. |
+| <img src="icons/essences/skill-slt-5.webp" width="64" alt=""> | Sleight of Hand Essence V | V | 3,900 gp (81) | rare | strong | Sleight of Hand checks have advantage and +2. |
+| <img src="icons/essences/skill-slt-6.webp" width="64" alt=""> | Sleight of Hand Essence VI | VI | 11,700 gp (243) | very rare | mythic | Sleight of Hand checks have advantage and +4. |
+| <img src="icons/essences/skill-slt-7.webp" width="64" alt=""> | Sleight of Hand Essence VII | VII | 35,100 gp (729) | very rare | mythic | Sleight of Hand checks have advantage and +6. |
 
 ### Stealth
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-ste-1.webp" width="64" alt=""> | Stealth Essence I | I | 50 gp (1) | common | faint | Stealth checks +2. |
-| <img src="icons/essences/skill-ste-2.webp" width="64" alt=""> | Stealth Essence II | II | 200 gp (3) | uncommon | faint | Stealth checks +5. |
-| <img src="icons/essences/skill-ste-3.webp" width="64" alt=""> | Stealth Essence III | III | 600 gp (9) | uncommon | strong | Stealth checks +7. |
-| <img src="icons/essences/skill-ste-4.webp" width="64" alt=""> | Stealth Essence IV | IV | 1,800 gp (27) | rare | strong | Stealth checks +10. |
+| <img src="icons/essences/skill-ste-1.webp" width="64" alt=""> | Stealth Essence I | I | 20 gp (1) | common | faint | Stealth checks +1. |
+| <img src="icons/essences/skill-ste-2.webp" width="64" alt=""> | Stealth Essence II | II | 140 gp (3) | uncommon | faint | Stealth checks +3. |
+| <img src="icons/essences/skill-ste-3.webp" width="64" alt=""> | Stealth Essence III | III | 420 gp (9) | uncommon | strong | Stealth checks +5. |
+| <img src="icons/essences/skill-ste-4.webp" width="64" alt=""> | Stealth Essence IV | IV | 1,300 gp (27) | rare | strong | Stealth checks have advantage. |
+| <img src="icons/essences/skill-ste-5.webp" width="64" alt=""> | Stealth Essence V | V | 3,900 gp (81) | rare | strong | Stealth checks have advantage and +2. |
+| <img src="icons/essences/skill-ste-6.webp" width="64" alt=""> | Stealth Essence VI | VI | 11,700 gp (243) | very rare | mythic | Stealth checks have advantage and +4. |
+| <img src="icons/essences/skill-ste-7.webp" width="64" alt=""> | Stealth Essence VII | VII | 35,100 gp (729) | very rare | mythic | Stealth checks have advantage and +6. |
 
 ### Survival
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
-| <img src="icons/essences/skill-sur-1.webp" width="64" alt=""> | Survival Essence I | I | 50 gp (1) | common | faint | Survival checks +2. |
-| <img src="icons/essences/skill-sur-2.webp" width="64" alt=""> | Survival Essence II | II | 200 gp (3) | uncommon | faint | Survival checks +5. |
-| <img src="icons/essences/skill-sur-3.webp" width="64" alt=""> | Survival Essence III | III | 600 gp (9) | uncommon | strong | Survival checks +7. |
-| <img src="icons/essences/skill-sur-4.webp" width="64" alt=""> | Survival Essence IV | IV | 1,800 gp (27) | rare | strong | Survival checks +10. |
+| <img src="icons/essences/skill-sur-1.webp" width="64" alt=""> | Survival Essence I | I | 20 gp (1) | common | faint | Survival checks +1. |
+| <img src="icons/essences/skill-sur-2.webp" width="64" alt=""> | Survival Essence II | II | 140 gp (3) | uncommon | faint | Survival checks +3. |
+| <img src="icons/essences/skill-sur-3.webp" width="64" alt=""> | Survival Essence III | III | 420 gp (9) | uncommon | strong | Survival checks +5. |
+| <img src="icons/essences/skill-sur-4.webp" width="64" alt=""> | Survival Essence IV | IV | 1,300 gp (27) | rare | strong | Survival checks have advantage. |
+| <img src="icons/essences/skill-sur-5.webp" width="64" alt=""> | Survival Essence V | V | 3,900 gp (81) | rare | strong | Survival checks have advantage and +2. |
+| <img src="icons/essences/skill-sur-6.webp" width="64" alt=""> | Survival Essence VI | VI | 11,700 gp (243) | very rare | mythic | Survival checks have advantage and +4. |
+| <img src="icons/essences/skill-sur-7.webp" width="64" alt=""> | Survival Essence VII | VII | 35,100 gp (729) | very rare | mythic | Survival checks have advantage and +6. |
 
 ### Strength
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
 | <img src="icons/essences/ability-str-1.webp" width="64" alt=""> | Strength Essence II | II | 220 gp (3) | uncommon | faint | Strength checks, and so every skill of Strength, +1. |
-| <img src="icons/essences/ability-str-2.webp" width="64" alt=""> | Strength Essence III | III | 660 gp (9) | uncommon | strong | Strength checks, and so every skill of Strength, +3. |
-| <img src="icons/essences/ability-str-3.webp" width="64" alt=""> | Strength Essence IV | IV | 2,000 gp (27) | rare | strong | Strength checks, and so every skill of Strength, +5. |
-| <img src="icons/essences/ability-str-4.webp" width="64" alt=""> | Strength Essence V | V | 6,000 gp (81) | rare | strong | Strength checks, and so every skill of Strength, +7. |
+| <img src="icons/essences/ability-str-3.webp" width="64" alt=""> | Strength Essence IV | IV | 2,000 gp (27) | rare | strong | Strength checks, and so every skill of Strength, +2. |
+| <img src="icons/essences/ability-str-5.webp" width="64" alt=""> | Strength Essence VI | VI | 18,000 gp (243) | very rare | mythic | Strength checks, and so every skill of Strength, +3. |
+| <img src="icons/essences/ability-str-7.webp" width="64" alt=""> | Strength Essence VIII | VIII | 162,000 gp (2187) | legendary | mythic | Strength checks, and so every skill of Strength, +4. |
 
 ### Dexterity
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
 | <img src="icons/essences/ability-dex-1.webp" width="64" alt=""> | Dexterity Essence II | II | 220 gp (3) | uncommon | faint | Dexterity checks, and so every skill of Dexterity, +1. |
-| <img src="icons/essences/ability-dex-2.webp" width="64" alt=""> | Dexterity Essence III | III | 660 gp (9) | uncommon | strong | Dexterity checks, and so every skill of Dexterity, +3. |
-| <img src="icons/essences/ability-dex-3.webp" width="64" alt=""> | Dexterity Essence IV | IV | 2,000 gp (27) | rare | strong | Dexterity checks, and so every skill of Dexterity, +5. |
-| <img src="icons/essences/ability-dex-4.webp" width="64" alt=""> | Dexterity Essence V | V | 6,000 gp (81) | rare | strong | Dexterity checks, and so every skill of Dexterity, +7. |
+| <img src="icons/essences/ability-dex-3.webp" width="64" alt=""> | Dexterity Essence IV | IV | 2,000 gp (27) | rare | strong | Dexterity checks, and so every skill of Dexterity, +2. |
+| <img src="icons/essences/ability-dex-5.webp" width="64" alt=""> | Dexterity Essence VI | VI | 18,000 gp (243) | very rare | mythic | Dexterity checks, and so every skill of Dexterity, +3. |
+| <img src="icons/essences/ability-dex-7.webp" width="64" alt=""> | Dexterity Essence VIII | VIII | 162,000 gp (2187) | legendary | mythic | Dexterity checks, and so every skill of Dexterity, +4. |
 
 ### Constitution
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
 | <img src="icons/essences/ability-con-1.webp" width="64" alt=""> | Constitution Essence II | II | 220 gp (3) | uncommon | faint | Constitution checks, and so every skill of Constitution, +1. |
-| <img src="icons/essences/ability-con-2.webp" width="64" alt=""> | Constitution Essence III | III | 660 gp (9) | uncommon | strong | Constitution checks, and so every skill of Constitution, +3. |
-| <img src="icons/essences/ability-con-3.webp" width="64" alt=""> | Constitution Essence IV | IV | 2,000 gp (27) | rare | strong | Constitution checks, and so every skill of Constitution, +5. |
-| <img src="icons/essences/ability-con-4.webp" width="64" alt=""> | Constitution Essence V | V | 6,000 gp (81) | rare | strong | Constitution checks, and so every skill of Constitution, +7. |
+| <img src="icons/essences/ability-con-3.webp" width="64" alt=""> | Constitution Essence IV | IV | 2,000 gp (27) | rare | strong | Constitution checks, and so every skill of Constitution, +2. |
+| <img src="icons/essences/ability-con-5.webp" width="64" alt=""> | Constitution Essence VI | VI | 18,000 gp (243) | very rare | mythic | Constitution checks, and so every skill of Constitution, +3. |
+| <img src="icons/essences/ability-con-7.webp" width="64" alt=""> | Constitution Essence VIII | VIII | 162,000 gp (2187) | legendary | mythic | Constitution checks, and so every skill of Constitution, +4. |
 
 ### Intelligence
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
 | <img src="icons/essences/ability-int-1.webp" width="64" alt=""> | Intelligence Essence II | II | 220 gp (3) | uncommon | faint | Intelligence checks, and so every skill of Intelligence, +1. |
-| <img src="icons/essences/ability-int-2.webp" width="64" alt=""> | Intelligence Essence III | III | 660 gp (9) | uncommon | strong | Intelligence checks, and so every skill of Intelligence, +3. |
-| <img src="icons/essences/ability-int-3.webp" width="64" alt=""> | Intelligence Essence IV | IV | 2,000 gp (27) | rare | strong | Intelligence checks, and so every skill of Intelligence, +5. |
-| <img src="icons/essences/ability-int-4.webp" width="64" alt=""> | Intelligence Essence V | V | 6,000 gp (81) | rare | strong | Intelligence checks, and so every skill of Intelligence, +7. |
+| <img src="icons/essences/ability-int-3.webp" width="64" alt=""> | Intelligence Essence IV | IV | 2,000 gp (27) | rare | strong | Intelligence checks, and so every skill of Intelligence, +2. |
+| <img src="icons/essences/ability-int-5.webp" width="64" alt=""> | Intelligence Essence VI | VI | 18,000 gp (243) | very rare | mythic | Intelligence checks, and so every skill of Intelligence, +3. |
+| <img src="icons/essences/ability-int-7.webp" width="64" alt=""> | Intelligence Essence VIII | VIII | 162,000 gp (2187) | legendary | mythic | Intelligence checks, and so every skill of Intelligence, +4. |
 
 ### Wisdom
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
 | <img src="icons/essences/ability-wis-1.webp" width="64" alt=""> | Wisdom Essence II | II | 220 gp (3) | uncommon | faint | Wisdom checks, and so every skill of Wisdom, +1. |
-| <img src="icons/essences/ability-wis-2.webp" width="64" alt=""> | Wisdom Essence III | III | 660 gp (9) | uncommon | strong | Wisdom checks, and so every skill of Wisdom, +3. |
-| <img src="icons/essences/ability-wis-3.webp" width="64" alt=""> | Wisdom Essence IV | IV | 2,000 gp (27) | rare | strong | Wisdom checks, and so every skill of Wisdom, +5. |
-| <img src="icons/essences/ability-wis-4.webp" width="64" alt=""> | Wisdom Essence V | V | 6,000 gp (81) | rare | strong | Wisdom checks, and so every skill of Wisdom, +7. |
+| <img src="icons/essences/ability-wis-3.webp" width="64" alt=""> | Wisdom Essence IV | IV | 2,000 gp (27) | rare | strong | Wisdom checks, and so every skill of Wisdom, +2. |
+| <img src="icons/essences/ability-wis-5.webp" width="64" alt=""> | Wisdom Essence VI | VI | 18,000 gp (243) | very rare | mythic | Wisdom checks, and so every skill of Wisdom, +3. |
+| <img src="icons/essences/ability-wis-7.webp" width="64" alt=""> | Wisdom Essence VIII | VIII | 162,000 gp (2187) | legendary | mythic | Wisdom checks, and so every skill of Wisdom, +4. |
 
 ### Charisma
 
 | | Essence | Level | Price (worth) | Rarity | Socket | Effect |
 |---|---|---|---|---|---|---|
 | <img src="icons/essences/ability-cha-1.webp" width="64" alt=""> | Charisma Essence II | II | 220 gp (3) | uncommon | faint | Charisma checks, and so every skill of Charisma, +1. |
-| <img src="icons/essences/ability-cha-2.webp" width="64" alt=""> | Charisma Essence III | III | 660 gp (9) | uncommon | strong | Charisma checks, and so every skill of Charisma, +3. |
-| <img src="icons/essences/ability-cha-3.webp" width="64" alt=""> | Charisma Essence IV | IV | 2,000 gp (27) | rare | strong | Charisma checks, and so every skill of Charisma, +5. |
-| <img src="icons/essences/ability-cha-4.webp" width="64" alt=""> | Charisma Essence V | V | 6,000 gp (81) | rare | strong | Charisma checks, and so every skill of Charisma, +7. |
+| <img src="icons/essences/ability-cha-3.webp" width="64" alt=""> | Charisma Essence IV | IV | 2,000 gp (27) | rare | strong | Charisma checks, and so every skill of Charisma, +2. |
+| <img src="icons/essences/ability-cha-5.webp" width="64" alt=""> | Charisma Essence VI | VI | 18,000 gp (243) | very rare | mythic | Charisma checks, and so every skill of Charisma, +3. |
+| <img src="icons/essences/ability-cha-7.webp" width="64" alt=""> | Charisma Essence VIII | VIII | 162,000 gp (2187) | legendary | mythic | Charisma checks, and so every skill of Charisma, +4. |
 
 ### Strength Score
 

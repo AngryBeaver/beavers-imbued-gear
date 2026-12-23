@@ -12,7 +12,7 @@
   "img": "modules/beavers-imbued-gear/icons/essences/ability-str-3.webp",
   "system": {
     "description": {
-      "value": "<p>Strength checks, and so every skill of Strength, +5.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
+      "value": "<p>Strength checks, and so every skill of Strength, +2.</p><p><em>Fits worn gear; level IV, worth 27.</em></p>"
     },
     "type": {
       "value": "essence",
