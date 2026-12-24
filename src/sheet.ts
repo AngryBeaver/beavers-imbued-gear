@@ -1,15 +1,18 @@
-// The sockets on the sheets (dnd5e 6), decided 2026-12-13 (mockups/sockets-on-the-item-sheet.html, A + B + E):
+// The sockets on the sheets (dnd5e 6) (mockups/sockets-on-the-item-sheet.html, A + B + E):
 // - A: a row of sockets under the item's name; the tooltip says what an essence does. The GM gets "Roll sockets" on an
 //   item that has none yet.
 // - B: a "Sockets" tab on the item sheet (dnd5e's own TABS / PARTS): each socket with its strength, essence, effect and
 //   worth, and buttons that start this module's recipes for exactly that item or socket (kinds.ts: focus)
 // - E: small socket rings next to each item in the actor's inventory
+// - a trophy item (1.6.0): magical or not under its name; the GM gets "Roll again"
 
 import { nextTier, rarityOf, worthOfSockets } from "./catalogue.ts";
 import type { Socket } from "./catalogue.ts";
 import { flawOf, flawsOf } from "./catalogue.ts";
 import type { FlawDef } from "./catalogue.ts";
-import { MODULE, essenceOf, flawBadges, pieceOf, slotOf, trophyFlawsOf, trophyOf } from "./dnd5e.ts";
+import { MODULE, essenceOf, flawBadges, pieceOf, plainTrophyOf, slotOf, trophyFlawsOf, trophyOf } from "./dnd5e.ts";
+import { trophyOfData } from "./trophies.ts";
+import { crOf, isRolled, rerollTrophy } from "./trophy-magic.ts";
 import { withFocus } from "./kinds.ts";
 import { isDim, isSpent, rollFor, socketsOf } from "./sockets.ts";
 import { FITS, TIER_LABEL, escape, ring } from "./rings.ts";
@@ -25,6 +28,7 @@ const TAB = "imbuedSockets";
 
 export function renderSockets(app: any, html: any) {
   const item = app.document ?? app.item;
+  if (item && plainTrophyOf(item)) return renderTrophy(item, html);
   if (!item || !slotOf(item)) return;
   const element: HTMLElement = html instanceof HTMLElement ? html : html?.[0];
   const anchor = element?.querySelector(".sheet-header .identity-info");
@@ -46,6 +50,36 @@ export function renderSockets(app: any, html: any) {
   anchor.appendChild(row);
   if (sockets?.length && item.actor && item.isOwner) acceptEssences(row, item);
   fillTab(item, element);
+}
+
+/** a trophy item: magical (its power goes into a socket) or plain; the Gamemaster can roll it again */
+function renderTrophy(item: any, html: any) {
+  const element: HTMLElement = html instanceof HTMLElement ? html : html?.[0];
+  const anchor = element?.querySelector(".sheet-header .identity-info");
+  if (!anchor) return;
+  element.querySelector(`.${MODULE}-sockets`)?.remove();
+  const row = document.createElement("div");
+  row.className = `${MODULE}-sockets`;
+  const magic = !!trophyOf(item);
+  const state = !isRolled(item) ? "Not rolled yet: rolled when it lands in an inventory" : magic ? "Magical: it goes into a socket" : "Not magical";
+  row.innerHTML = `<span class="${MODULE}-none"><i class="fa-solid ${magic ? "fa-wand-sparkles" : "fa-bone"}"></i> ${state}</span>`;
+  if (g().game.user.isGM) {
+    // the CR of its body: the roll goes by it; a trophy from before 1.6.0 (or one Looting didn't mark) has none
+    const cr = crOf(item.flags?.[MODULE]);
+    const t = plainTrophyOf(item)!;
+    row.insertAdjacentHTML("beforeend", ` <label class="${MODULE}-cr" data-tooltip="The CR of the body it came from: the higher, the likelier it is magical when rolled">CR
+      <input type="number" min="0" max="30" step="any" value="${cr ?? ""}" placeholder="${t.cr}" style="width: 4em"></label>`
+      + (cr === undefined ? ` <i class="fa-solid fa-triangle-exclamation" data-tooltip="No CR of its body stored: enter it before rolling (else you are asked)"></i>` : "")
+      + ` <button type="button" class="${MODULE}-roll" data-tooltip="Roll its magic and flaws again, by the CR of its body"><i class="fa-solid fa-dice"></i> Roll again</button>`);
+    row.querySelector("input")?.addEventListener("change", (e) => {
+      const v = (e.target as HTMLInputElement).value;
+      const n = Number(v);
+      if (v === "") void item.unsetFlag(MODULE, "cr");
+      else if (Number.isFinite(n) && n >= 0) void item.setFlag(MODULE, "cr", n);
+    });
+    row.querySelector("button")?.addEventListener("click", () => void rerollTrophy(item, trophyOfData));
+  }
+  anchor.appendChild(row);
 }
 
 /* ---------------------------------------------------------------- */
@@ -76,7 +110,7 @@ const imbueRecipe = (item: any) => ({ weapon: "Imbue Weapon", armor: "Imbue Armo
 
 /**
  * the recipes a socket offers, by name in this module's compendium. Adding and upgrading a socket happen only at a forge
- * (decided 2026-12-13): right-click a forge token, not here
+ *: right-click a forge token, not here
  */
 /** the recipe that rekindles a spent one-use trophy (src/trophies.ts recharge) */
 export const REKINDLE_RECIPE: Record<string, string> = { rekindle: "Rekindle Trophy", release: "Release a Soul", wail: "Catch a Wail" };
@@ -164,7 +198,10 @@ function acceptEssences(zone: HTMLElement, item: any) {
     event.stopPropagation();
     zone.querySelectorAll(".drop").forEach((el) => el.classList.remove("drop"));
     const dropped = await g().fromUuid(data.uuid);
-    if (!essenceOf(dropped) && !trophyOf(dropped)) return;
+    if (!essenceOf(dropped) && !trophyOf(dropped)) {
+      if (plainTrophyOf(dropped)) g().ui.notifications.warn(`${dropped.name} is not magical: it goes into no socket`);
+      return;
+    }
     if (dropped.parent !== item.actor) {
       g().ui.notifications.warn(`${dropped.name}: put it into ${item.actor.name}'s inventory first`);
       return;
@@ -199,7 +236,13 @@ export function renderInventory(app: any, html: any) {
   element.querySelectorAll<HTMLElement>("li.item[data-item-id]").forEach((li) => {
     li.querySelector(`.${MODULE}-dots`)?.remove();
     li.querySelector(`.${MODULE}-flaws`)?.remove();
+    li.querySelector(`.${MODULE}-magic`)?.remove();
     const item = actor.items.get(li.dataset.itemId);
+    // 1.6.0: a magical trophy shows a wand next to its name (a plain one goes into no socket)
+    if (item && trophyOf(item)) {
+      const name = li.querySelector(".item-name .title, .item-name h4, .item-name") as HTMLElement | null;
+      name?.insertAdjacentHTML("beforeend", ` <i class="fa-solid fa-wand-sparkles ${MODULE}-magic" data-tooltip="Magical trophy: it goes into a socket"></i>`);
+    }
     // 1.4.0: a flawed essence or trophy shows its flaws small next to its name
     const flaws = item ? (essenceOf(item)?.flaws ?? (trophyOf(item) ? trophyFlawsOf(item) : [])) : [];
     if (flaws.length) {

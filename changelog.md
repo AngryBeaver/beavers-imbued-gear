@@ -1,11 +1,47 @@
 # Changelog
 
+## 1.6.0
+⚠️ **trophies are magical only now and then.** A trophy Beaver's Looting drops is rolled once when it first lands in an
+inventory: most are plain and go into no socket. Your trophies are converted once when the Gamemaster opens the world:
+those in a socket stay magical with their 1.6.0 powers (the uses spent kept); the others are plain now, and the
+Gamemaster can roll each once on its sheet, with the CR of the body it came from.
+
+- **magical trophies** (GAME-RULES.md "Trophies", ECONOMY.md "Trophies"): flaws first, then the chance 15 % × the
+  trophy value of the body's CR / the power's price after the flaws; 30 % for a monster met alone. Each power has a
+  price of its own by what it does, on top of the plain trophy's; its level sets the rarity, the socket and the DC.
+  A magical trophy shows a wand next to its name in the inventory (and dnd5e's property Magical); its sheet says
+  whether it is magical. There the Gamemaster can set the CR of its body (a warning when none is stored, as on trophies
+  from before) and roll it again, as often as they like
+- **new settings** *Magical trophies* and *Magical essences* (Low, Normal, High): the power's price counts in full,
+  half or a quarter for a trophy's chance; the lucky find of an essence ×1, ×2 or ×3
+- **essences have their flaws first** (GAME-RULES.md "Loot", ECONOMY.md "Essences"): one or more flaws (20 %, then 20 %
+  again while one more fits); a flawed essence is likelier found for its lower price, the coins pay the plain one. The
+  lucky find replaces one essence of the top level instead of all the coins; the essences go no lower than 3 levels
+  below the top level
+- **a creature met alone gives more**: legendary actions or resistance, a lair, or the only one of its kind in the
+  fight: essences 22.5 % instead of 15 %, a trophy 30 % instead of 15 % (once Beaver's Looting writes it on the trophy;
+  until then the monster's legendary status and how it is usually met count)
+- **trophies**: a worn-gear trophy goes into any item with sockets; the same trophy twice only works once (the higher);
+  trophy flaws are never against their own power (no vulnerability to what it protects against or deals, no
+  disadvantage on what it gives advantage on)
+- **changed powers**: the trophies of creatures of CR 1 or less are weak (level I, 5–20 gp): Cranium Rat Brain,
+  Shrieker Cap, Stirge Proboscis, Blink Dog Tuft, Cockatrice Beak, Rust Monster Antenna, Darkness Sac, Dryad Blossom
+  (Druidcraft at will), Giant Strider Fire Plume, Harpy Song Feather (advantage on one Performance check a day), Faerie
+  Dragon Scale. Nothic's Weeping Eye and Owlbear Feather give advantage once a day; Couatl Rainbow Feather adds Shield
+  once a day; Living Clay absorbs acid; Froghemoth Tongue pulls and restrains (DC 15); Iron Golem Core is a weapon
+  trophy with a Poison Blast on a hit (DC 17, 6d8); Balor Ember's Fire Aura adds fire resistance and burns who hits
+  you; Empyrean Ichor adds 1d4 + 1; Tarrasque Scale reflects on a 5 or 6 and gives advantage on saves against spells
+- ECONOMY.md (`pnpm balance`): what a body gives as essences (every CR, group and alone, every mode: each level
+  unflawed, flawed and lucky, the worth and the coins left) and the chance of every trophy from every monster
+- for module developers: `isSolo(actor, token)`, `trophyOfAny(item)`, `rerollTrophy(item, cr?)`, `magicChance`,
+  `powerPrice`; a trophy's flags `cr` and `solo` (its body) are used by the roll, `magic` says it was rolled
+
 ## 1.5.0
 ⚠️ **rebalance: gear you have can get weaker.** Two of the same essence no longer add up (only the highest works),
 and skills, an ability's checks and Missile Ward have the DMG's lower bonuses now. Your essences are converted once when
 the Gamemaster opens the world; check your characters' gear after the update.
 
-- **only the highest of an essence works** (decided 2026-12-23, GAME-RULES.md "Essences: level, worth, rarity"): two of
+- **only the highest of an essence works** (GAME-RULES.md "Essences: level, worth, rarity"): two of
   the same essence never add up, whatever their levels (Stealth III and Stealth IV: only IV); different essences do
   (Stealth and Dexterity checks, Warding and Deflection). The PHB's rule for the same spell, the most potent applies
   - what an essence gives its owner: the highest over all the owner's items, the weaker one shows as suppressed
@@ -33,7 +69,7 @@ the Gamemaster opens the world; check your characters' gear after the update.
   614 powers, 80,000+ magic items with up to two different powers, 93 % automated
 
 ## 1.4.0
-- **flawed essences and trophies** (decided 2026-12-21, GAME-RULES.md "Flaws"): a flaw is a condition on an essence or a
+- **flawed essences and trophies** (GAME-RULES.md "Flaws"): a flaw is a condition on an essence or a
   trophy, never an essence of its own. The piece keeps its name and its effect, a small icon on it shows the flaw (on
   its ring, in the Sockets tab, in the inventory); it counts as fewer levels for its worth, price, rarity, the socket it
   fits and its checks. A flaw is a drawback that stays (a curse is none: Remove Curse ends it)
@@ -86,7 +122,7 @@ the Gamemaster opens the world; check your characters' gear after the update.
 - README: badges for the magic items, powers, automation and the forge
 
 ## 1.3.0
-- three new essences (decided 2026-12-20), 563 essences now:
+- three new essences, 563 essences now:
   - **Resistance** (armor and shields): resistance to one damage type, level V (7,100 gp, Armor of Resistance). Meld
     Essences branches: three Ward IV of a type become that Ward V, or that Resistance instead
   - **Ability Score** (worn gear): an ability score at least 19 / 21 / 22 / 23 / 25 / 27 at levels III–VIII (Gauntlets of
@@ -106,7 +142,7 @@ the Gamemaster opens the world; check your characters' gear after the update.
   sockets by the creature's challenge rating when found (unless they have sockets already)
 
 ## 1.2.0
-- the trophies of Beaver's Looting go into sockets (decided 2026-12-18, GAME-RULES.md "Trophies"): all 111, each with
+- the trophies of Beaver's Looting go into sockets (GAME-RULES.md "Trophies"): all 111, each with
   a power of its own. A trophy is unique (one per item, never melded) and fits the kind of item of its row (weapon,
   armor and shields, worn gear). It is worth its price in Beaver's Looting: the price sets its level like an essence's
   (I up to 100 gp …), and so its rarity, socket and imbue DC; its power is about that level (a fixed spell once a day
@@ -131,7 +167,7 @@ the Gamemaster opens the world; check your characters' gear after the update.
   row of the search's chat card (Crafting 5.3.2 hook `beavers-crafting.chatCardResult`)
 - the rules as a journal in the compendium ("Rules": Beaver's Imbued Gear, a page per chapter of GAME-RULES.md and every
   essence), made from the same files as the GitHub pages
-- loot from a body for Beaver's Looting (decided 2026-12-16, GAME-RULES.md "Loot"): which creatures drop gear (humanoid
+- loot from a body for Beaver's Looting (GAME-RULES.md "Loot"): which creatures drop gear (humanoid
   form), the gear (the kinds weighted by the magic items of the DMG; wands and rods from spellcasters; a creature
   with weapons or armor of its own drops one of those 60 % of the time), the
   essences part of the coins come as (by what the creature stands out for, a lucky find that leaves 20 % of the coins,
@@ -151,7 +187,7 @@ the Gamemaster opens the world; check your characters' gear after the update.
   the crafter picks (the DCs stay); without the tool only Arcana
 
 ## 1.0.2
-- Meld and Fuse read like recipes (decided 2026-12-15): the cost is the essences that go in, picked like an AnyOf;
+- Meld and Fuse read like recipes: the cost is the essences that go in, picked like an AnyOf;
   listed is every essence there is, also when there are too few (the line shows have / need and is not met). Fuse
   adds the other parts as a second cost line (2 × Edge, a Spellbind). The result is the essence that comes out, a
   question mark until the cost is picked
@@ -173,7 +209,7 @@ the Gamemaster opens the world; check your characters' gear after the update.
   right-click menu and its crafting window; the crafting window with only the Imbuing recipes open
 - the Forge's token shows its name, no hit point bar
 - for module developers: the API and the loot level flag in the README
-- essence prices vary inside each level (decided 2026-12-13): each level has a price band (I up to 100 gp, II 101–300,
+- essence prices vary inside each level: each level has a price band (I up to 100 gp, II 101–300,
   III 301–900, … × 3 a level) and the price tells the level; Blur, Spell Slot, Force and Radiant cost the most of their
   level (Blur I 100 gp), skills and Vitality the least (Vitality I 50 gp, Vitality II 200 gp). Melding never loses
   gold, a step over several levels takes at least 3 essences per level (both checked when the compendium is built). The level, socket, rarity and melding stay by worth; an imbued item's price adds its essences' prices
@@ -185,76 +221,76 @@ the Gamemaster opens the world; check your characters' gear after the update.
 - an item counts as magical only when what is imbued in it reaches level III (worth 4): before, any weapon essence made
   it magical. Items imbued in 1.0.0 keep the magic of their old effects until the essence is taken out and imbued again
 - needs Beaver's Crafting 5.3.0
-- Imbue reads like a recipe (decided 2026-12-15): required is the item, picked in the crafting window like an AnyOf and
+- Imbue reads like a recipe: required is the item, picked in the crafting window like an AnyOf and
   drawn with its sockets, the first empty one picked (a click on another ring takes that one); the cost is the
   essence, listed are only those that fit the picked socket; the result is the item with the essence and what it
   does, a question mark until both are picked. Before, one list of every item and essence
 - Unsocket, Upgrade Socket and Add Socket the same way: the item and its socket are required (Add Socket: only
   weapons, armor and worn gear, never loot), the result is what comes of it
-- Edge is priced like the extra damage dice (decided 2026-12-14): +1 level I (100 gp), +2 level II (300 gp), +3 level
+- Edge is priced like the extra damage dice: +1 level I (100 gp), +2 level II (300 gp), +3 level
   III (900 gp), three meld into the next; before +2 was level IV (1,000 gp) and +3 level VI (10,000 gp)
-- sockets are rarer (decided 2026-12-14): at loot levels 1–4 an item has a socket 30 % of the time, two sockets 1 in
+- sockets are rarer: at loot levels 1–4 an item has a socket 30 % of the time, two sockets 1 in
   1,000, never three; a socket is strong 1 in 1,000, never mythic. Strong and mythic have their own chances by loot
   level (the setting socketChances takes `strong` and `mythic` per anchor; without them as before)
 - Add Socket costs 100 gp (was 1,000 gp)
-- Ward I reduces the damage by 2 (was 3) and costs 75 gp, Ward II by 5 (was 6) (decided 2026-12-15); the higher Wards cost a little less
+- Ward I reduces the damage by 2 (was 3) and costs 75 gp, Ward II by 5 (was 6); the higher Wards cost a little less
   too (II 250 gp, III 750 gp, IV 2,300 gp …), their reduction stays
 - the 1 % break is rolled in the open: a d100 in chat when Unsocket or Add Socket is carried out (Add Socket only after
   its check passed), and the recipe shows it as a line: "1 %: the item breaks …"
 
 ## 1.0.0
-- the name: Beaver's Imbued Gear, id beavers-imbued-gear (decided 2026-12-13)
+- the name: Beaver's Imbued Gear, id beavers-imbued-gear
 - the images are under their own license (LICENSE-ASSETS.md): used in Foundry VTT with this module, not changed, not used for other images or AI training; the code stays MIT. The README carries the Wizards of the Coast Fan Content and SRD 5.2 notices
 - sockets on weapons, armor and worn gear (dnd5e 6, Foundry 14): rolled once when an item first lands in an
   inventory, kept when it moves; "Roll sockets" for the Gamemaster; the socket row on the item sheet
 - 498 essences in the compendium (one item per kind and level), 9 recipes: Imbue Weapon / Armor / Gear, Unsocket,
   Upgrade Socket, Add Socket, Meld Essences, Empower Essence (10 → 1), Fuse Essences (Might + Edge → Honed,
   Spellstrike + Spellbind → Focus)
-- worth, rarity and effects priced by the DMG 2024 (decided 2026-12-12): two levels per rarity, +1 / +2 / +3 like
+- worth, rarity and effects priced by the DMG 2024: two levels per rarity, +1 / +2 / +3 like
   +N magic items (worth 2 / 20 / 200, Honed, Focus, Warding twice that), rarity by level (below);
   sockets faint up to 3, strong up to 81; new kinds Bane, Missile Ward,
   Spell Ward, Focus, Swimming, Climbing, Alertness, Truesight; Keen leaves the essences (a unique, later)
 - the effects: enchantments of the item (to hit, damage, magical bonus, extra damage, critical, AC) or effects on the
   wearer (damage reduction, saves, spell attack and DC, hit points, speed, skills, abilities, senses); rarity and price
   by worth
-- one step per recipe, the check (decided 2026-12-12): Arcana for imbuing (DC 10 + 2 per melding step) and melding
+- one step per recipe, the check: Arcana for imbuing (DC 10 + 2 per melding step) and melding
   (DC 5 + 2 × the level of the result, nothing lost on a fail); the tool for Upgrade Socket (DC 15 / 20) and Add Socket
   (DC 12 + 3 per socket), without the tool its ability at DC +3, half the price lost on a fail; Unsocket without a
   check, the essence is chosen, 1% the item breaks and every essence in it comes back
 - setting "Imbuing without checks": the step is one increment step instead, nothing is rolled
 - essence icons: grey orbs painted in GIMP (images/orb-1.png … orb-8.png), coloured per kind with a mark for weapon /
   armor / gear by tools/icons.ts (pnpm icons, needs sharp), 498 icons in icons/essences
-- the special essences (decided 2026-12-13): Vitality per level (+0.5 … +5 hit points per level) and Spell Slot native
+- the special essences: Vitality per level (+0.5 … +5 hit points per level) and Spell Slot native
   in dnd5e (the slot goes with the essence); Bane, Missile Ward, Spell Ward, Renewal and Blur by this module's hooks,
   with midi-qol too; Blur's d100 rolled by the blurred character's player in a popup (setting: or automatically)
 - the hook `beavers-imbued-gear.attackRollComplete` for other modules: after an attack roll, with the targets it hits,
   from dnd5e or midi-qol
 - Foundry 14.371: damage parts of essences are stored as objects (a JSON text is no longer read); the recipes are
   instant again (`time` was missing); Climbing and Alertness show icons that exist
-- the sockets on the sheets (decided 2026-12-13): the row under the item's name, a Sockets tab on the item sheet with
+- the sockets on the sheets: the row under the item's name, a Sockets tab on the item sheet with
   the recipes for that item or socket (Imbue into a chosen socket, Upgrade, Unsocket, Add socket), rings in the
   inventory; the three strengths drawn as grey ring / blue double ring / gold ring with a rune circle
 - every essence shows its painted icon, also one made by melding or fusing, and on its effect
 - recipe icons: Imbue Weapon a glowing dagger, Imbue Armor a glowing shield barrier, Imbue Gear a gem pendant, Meld an
   orb vortex, Empower a glowing orb, Fuse yin and yang
-- worth rebalanced (decided 2026-12-13): Might +1 / +2 / +3 worth 3 / 30 / 300 and Edge 1 / 10 / 100 (the attack
+- worth rebalanced: Might +1 / +2 / +3 worth 3 / 30 / 300 and Edge 1 / 10 / 100 (the attack
   bonus carries a +N weapon's price; Edge +1 is worth what Cold I is), Honed stays 4 / 40 / 400; Missile Ward worth
   three times its level (I = 3 … V = 243), below Warding (like a Cloak of Protection); an essence's orb follows its worth
-- levels are bands of worth (decided 2026-12-13): a level holds up to the worth of a plain essence of that level (I 1,
+- levels are bands of worth: a level holds up to the worth of a plain essence of that level (I 1,
   II 3, III 9, … VIII above 729); the level is the orb, the rarity (I common, II–III uncommon, IV–V rare, VI–VII very
   rare, VIII legendary) and the recipe DCs; every melding step ends in a higher level (the generator checks it);
   Honed, Focus, Warding +1 are level III; Missile Ward is named +1 … +5; the level shows in the socket tooltip, the
   Sockets tab and the essence's description
-- every essence is named by its level (decided 2026-12-13): Might +1 is Might Essence II, Edge +1 Edge Essence I,
+- every essence is named by its level: Might +1 is Might Essence II, Edge +1 Edge Essence I,
   Honed +1 Honed Essence III; the bonus is in the description; empty sockets say "fits level II / V or lower"
-- the Sockets tab (decided 2026-12-13): the buttons show the recipes' icons; no "Add socket" button (adding a socket
+- the Sockets tab: the buttons show the recipes' icons; no "Add socket" button (adding a socket
   is meant to be rare); imbuing by drag and drop of an essence onto a socket
 - Add Socket: 1% chance the item breaks, every essence in it comes back (the same setting as unsocketing)
-- sockets by loot level (decided 2026-12-13): the loot level (1–20) is the item's flag `lootLevel` (e.g. a slain
+- sockets by loot level: the loot level (1–20) is the item's flag `lootLevel` (e.g. a slain
   creature's CR), else the setting "Loot level", else the receiving actor's level or CR; higher levels give more and
   stronger sockets (no socket 60 % at level 1, 10 % at 20; 4 or more 0.1 % at 1, 1 % at 10, 20 % at 20); a socket is
   strong as often as 3+ sockets, mythic as often as 4+; the table in the README is generated from the rule
-- the forge (decided 2026-12-13): Add Socket and Upgrade Socket only next to a forge, started by right-clicking it
+- the forge: Add Socket and Upgrade Socket only next to a forge, started by right-clicking it
   (crafting's token context), not from the crafting window or the Sockets tab; the compendium "Forges" has one to place;
   any token whose name says "forge" counts too (`isForge(actor, token)` in the API)
 - essences are their own loot type "Essence" (not "Gemstone")

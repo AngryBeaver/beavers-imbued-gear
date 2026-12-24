@@ -1,5 +1,5 @@
 // Foundry's own pictures of each kind of worn gear (icons/equipment, icons/weapons): a plain item that drops gets one of
-// them at random. Written from the icon folders of Foundry 14 (2026-12-16), the glowing, magic and modern ones left out, and those
+// them at random. Written from the icon folders of Foundry 14, the glowing, magic and modern ones left out, and those
 // that don't fit the look picked out by hand.
 
 export const LOOT_ICONS: Record<string, string[]> = {

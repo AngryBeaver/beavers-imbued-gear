@@ -1,6 +1,6 @@
 // The ingredient kinds this module registers with Beaver's Crafting 5.3 (registerKind). The results do their work when
 // the crafting succeeds, and crafting undoes it (revert) when the crafting fails afterwards.
-// Decided 2026-12-15: a recipe reads like any recipe. Required: the item and its socket (kind socket, picked in the
+// a recipe reads like any recipe. Required: the item and its socket (kind socket, picked in the
 // window, drawn with its rings by src/pick.ts). Cost: the essence that fits that socket (kind essence; crafting 5.3.0
 // hands the picks above to resolve as context, so the list follows the socket). Result: what comes of it, resolved
 // from those picks (a question mark until they are made).
@@ -31,7 +31,7 @@ import {
   addSocket, combine, freeSocketFor, imbue, isSpent, rekindle, restoreItem, socketsOf, trophySocket, uncombine, unimbue, unrekindle, unsocket,
   ununsocket, upgrade,
 } from "./sockets.ts";
-import { trophyWorth } from "./trophies.ts";
+import { trophyFits, trophyWorth } from "./trophies.ts";
 import type { Trophy } from "./trophies.ts";
 import { socketView } from "./pick.ts";
 import { maxSocketsOf } from "./worn.ts";
@@ -245,11 +245,11 @@ export function registerKinds(api: any) {
           data: { ...ing.data, essence: chosen.uuid, have: e.qty },
         });
       }
-      // a trophy: one per item (decided 2026-12-18), the item picked holds none yet
+      // a trophy: one per item, the item picked holds none yet
       const item = socket?.item ? await g().fromUuid(socket.item) : undefined;
       if (!ing.data?.rekindle && !(item && trophySocket(socketsOf(item) ?? []) >= 0)) {
         for (const t of trophiesOf(actor)) {
-          if (slot && t.trophy.slot !== slot) continue;
+          if (slot && !trophyFits(t.trophy, slot)) continue;
           if (socket?.tier && !fits(socket.tier, flawedWorth(trophyWorth(t.trophy), t.flaws))) continue;
           const chosen = focus?.essence ? t.items.find((i) => i.uuid === focus!.essence) : t.items[0];
           if (!chosen) continue;
@@ -272,7 +272,7 @@ export function registerKinds(api: any) {
         const have = ing.data?.essence
           ? (ing.data?.trophy ? trophies.find((t) => t.key === ing.ref)?.qty : stacks.find((e) => e.key === ing.ref)?.qty) ?? 0
           : stacks.filter((e) => fitsKind(e.kind.slot)).reduce((sum, e) => sum + e.qty, 0)
-            + (ing.data?.rekindle ? 0 : trophies.filter((t) => fitsKind(t.trophy.slot)).reduce((sum, t) => sum + t.qty, 0));
+            + (ing.data?.rekindle ? 0 : trophies.filter((t) => !ing.data?.itemKind || trophyFits(t.trophy, ing.data.itemKind)).reduce((sum, t) => sum + t.qty, 0));
         return { ok: have >= ing.qty, have };
       });
     },
@@ -358,7 +358,7 @@ export function registerKinds(api: any) {
     revert: each((e) => unrekindle(e.undo)),
   });
 
-  // cost of Meld / Fuse (decided 2026-12-15, the user: "a cost that I can not pay"): the essences that go in, picked
+  // cost of Meld / Fuse: the essences that go in, picked
   // like an AnyOf; listed is every essence there is to meld (or the first part of a fusion), also when there are too
   // few: the line then shows have / need and is not met. Shown and checked here; the result takes them (no apply).
   api.registerKind({
@@ -377,7 +377,7 @@ export function registerKinds(api: any) {
           out.push({ kind: ing.kind, ref: `${first.kind}:${first.level}`, qty: first.qty, name: essenceName(e.kind, e.level), img: essenceIcon(e.kind, e.level),
             data: { ...ing.data, have: e.qty, kind: first.kind, level: first.level, fusion: stepKey(fusion.to) } });
         }
-        // 1.4.0 (decided 2026-12-21): a flawed essence and any trophy worth the gap or more: the essence without the flaw
+        // 1.4.0: a flawed essence and any trophy worth the gap or more: the essence without the flaw
         const trophies = trophiesOf(actor);
         for (const e of essences) {
           for (const flaw of e.flaws) {
@@ -402,7 +402,7 @@ export function registerKinds(api: any) {
           out.push({ kind: ing.kind, ref: e.key, qty: need, name: flawedName(essenceName(e.kind, e.level), e.flaws), img: essenceIcon(e.kind, e.level),
             data: { ...ing.data, have: e.qty, kind: e.kind.id, level: e.level, flaws: e.flaws } });
         }
-        // 1.4.0 (decided 2026-12-21): a flaw out: 3 of the same essence per level it takes off give one without it
+        // 1.4.0: a flaw out: 3 of the same essence per level it takes off give one without it
         for (const e of essences) {
           if (ing.data?.ladder && e.kind.ladder !== ing.data.ladder) continue;
           for (const flaw of e.flaws) {

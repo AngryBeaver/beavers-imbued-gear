@@ -1,5 +1,5 @@
-// The crafting window draws the required item and socket (Beaver's Crafting 5.3.0, KindDefinition.view), decided with
-// the user 2026-12-15: pick a weapon like an AnyOf, then the line shows the weapon with its sockets, the first fitting
+// The crafting window draws the required item and socket (Beaver's Crafting 5.3.0, KindDefinition.view):
+// pick a weapon like an AnyOf, then the line shows the weapon with its sockets, the first fitting
 // one picked; a click on another ring switches to it.
 // - open: one row per item; a click on the item picks its first socket, a click on a ring picks that socket
 // - chosen (context.chosen): the chosen item's row, its socket marked; the other rings it may take can be clicked

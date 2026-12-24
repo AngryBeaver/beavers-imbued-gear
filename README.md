@@ -15,8 +15,8 @@
 Make loot exciting again. Every weapon, armor and ring your party finds can come with up to 6 sockets: faint, strong
 or mythic. Fill them with essences: +2d6 fire damage, +2 to hit, a fire ward, darkvision, Blur, an extra spell slot …
 529 essences over 8 levels, melded from common to legendary, and 111 trophies: 614 different powers to socket, more than
-the DMG has magic items, for over 80,000 different magic items with up to two powers. 574 of the 614 powers (93 %) are
-fully automated; the other 40, all trophies, count their uses and leave the effect to the Gamemaster. Your gear grows
+the DMG has magic items, for over 80,000 different magic items with up to two powers. 570 of the 614 powers (93 %) are
+fully automated; the other 44, all trophies, count their uses and leave the effect to the Gamemaster. Your gear grows
 with your character: the plain longsword from level 1 can become your legendary blade at level 17.
 
 ![A Fighter's gear with sockets](pictures/inventory.png)
@@ -25,7 +25,8 @@ For D&D 5e (2024 rules, dnd5e 6) on Foundry VTT 14, built on
 [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.3.2 or newer) and
 [Beaver's Looting](https://github.com/AngryBeaver/beavers-looting) (2.1.0 or newer): searched bodies drop the gear
 and the essences. Plain dnd5e effects, rarity and
-price by the DMG, with or without midi-qol. All numbers and tables: **[GAME-RULES.md](GAME-RULES.md)**.
+price by the DMG, with or without midi-qol. All rules and tables: **[GAME-RULES.md](GAME-RULES.md)**; what a body
+gives at every CR, and the chance of every trophy: **[ECONOMY.md](ECONOMY.md)**.
 For the players, on paper: **[HANDOUT.html](HANDOUT.html)** (open it in a browser and print it: four A4 pages with the
 rules, every essence's value per level and a sheet for your gear and its sockets).
 
@@ -55,32 +56,18 @@ With [Beaver's Looting](https://github.com/AngryBeaver/beavers-looting), a slain
   rolled by the creature's CR.
 - **Draw Essence** gives essences, on any dead creature: part of what a body is worth comes as essences of what the
   creature stands out for (a troll's Renewal, a red dragon's Fire Ward, a lich's Arcana), now and then a lucky find a
-  level higher. One try: a failed check loses them.
+  level higher (the setting *Magical essences*: Low, Normal, High). A creature met alone (legendary, in its lair, or the
+  only one of its kind in the fight) gives more. One try: a failed check loses them.
 - A body's loot is rolled once, by whichever of the two comes first: the essences come off its coins, and either order
   gives the same. The gear's sockets are rolled with it: the chat card of the search shows them, the item gets those.
 
 ![Search the Body on an Adult Copper Dragon: its coins and Plate Armor with three sockets](pictures/loot-search-card.png)
 
-| Kind | Chance of a drop | With weapons or armor of its own | Sockets at most |
-|---|---|---|---|
-| Weapon | 35 % | 60 % together: | 6 |
-| Armor or shield | 13 % | one of its own | 6 |
-| Ring | 14 % | 11 % | 6 |
-| Amulet | 9 % | 7 % | 2 |
-| Cloak | 7 % | 5 % | 2 |
-| Hat | 6 % | 5 % | 2 |
-| Boots | 5 % | 4 % | 2 |
-| Belt | 4 % | 3 % | 2 |
-| Gloves | 4 % | 3 % | 2 |
-| Robe | 3 % | 2 % | 2 |
-| Wand or rod (only from a spellcaster) | 11 % of a spellcaster's drops | 8 % of a spellcaster's drops | 6 |
-
-The kinds drop as often as the Dungeon Master's Guide has magic items of them; other worn items (eyes, trinkets) take
-no sockets. The plain worn items are in the compendium (folder Loot Items). Like any item that can take sockets, a
-Loot Item rolls its sockets when it first lands in an inventory, and it gets one of Foundry's pictures of its kind at
-random: a dropped one, and one dragged from the compendium alike. Both happen once; a trade keeps them, and a picture
-you set yourself stays. All rules and tables, and what each creature stands out for:
-[GAME-RULES.md](GAME-RULES.md#loot-gear-and-essences-from-a-body), also in the compendium journal **Rules**.
+The kinds drop as often as the Dungeon Master's Guide has magic items of them (weapons most, then rings, armor,
+amulets …; wands and rods only from spellcasters); the plain worn items are in the compendium (folder Loot Items). Like
+any item that can take sockets, a Loot Item rolls its sockets when it first lands in an inventory and gets one of
+Foundry's pictures of its kind, once; a trade keeps them. The chances of each kind, and what each creature stands out
+for: [GAME-RULES.md](GAME-RULES.md#loot-gear-and-essences-from-a-body), also in the compendium journal **Rules**.
 
 ![The Loot Items in the compendium](pictures/loot-items.png)
 ![Gear found on a few bodies: a Bandit Captain, a Mage, a Knight, an Adult Red Dragon, a Lich, a Balor …](pictures/loot-drops.png)
@@ -139,16 +126,32 @@ Blurred: when you are hit, you roll the d100 to make the attack miss.
 
 ## 111 trophies
 
-The trophies Beaver's Looting takes from monsters go into sockets too, each with a power of its monster: a Hell Hound
-Tongue breathes fire once a day, a Gargoyle Heartstone shrugs off one blow, a Vampire Fang drains life on a hit. One
-trophy per item; it is worth its price, which sets the socket it fits. One-use trophies
-(Angel Tear, Phoenix Feather, Jeweled Skull, Wail in a Bottle) stay in their socket when used up and can be rekindled.
-The full list: [GAME-RULES.md](GAME-RULES.md#trophies).
+Some of the trophies Beaver's Looting takes from monsters are magical, each with a power of its monster: a Hell Hound
+Tongue breathes fire once a day, a Gargoyle Heartstone shrugs off one blow, a Vampire Fang drains life on a hit. A
+trophy is rolled once when it first lands in an inventory: the mightier the monster, the likelier it is magical (the
+setting *Magical trophies*: Low, Normal, High), and a monster met alone gives more. Only a magical trophy goes into a
+socket, one per item; its power's price sets the socket it fits. One-use trophies (Angel Tear, Phoenix Feather,
+Jeweled Skull, Wail in a Bottle) stay in their socket when used up and can be rekindled. The full list:
+[GAME-RULES.md](GAME-RULES.md#trophies), every chance: [ECONOMY.md](ECONOMY.md#trophies).
+
+A magical trophy shows a wand next to its name in the inventory; its sheet says what it does, its flaws and price:
+
+![The inventory: two magical trophies with the wand](pictures/trophy-inventory.png)
+![A magical Hell Hound Tongue: Fire Breath once a day, attuned](pictures/trophy-sheet-magic.png)
+
+The Gamemaster sees the CR of the trophy's body on its sheet (a warning when none is stored, as on trophies from before
+1.6.0) and can roll it again, as often as they like:
+
+![A plain Owlbear Feather: CR field, warning, Roll again](pictures/trophy-sheet-plain.png)
+![The same Owlbear Feather rolled again from a CR 12 body: magical](pictures/trophy-sheet-rerolled.png)
 
 ## For module developers
 
 - `game.modules.get("beavers-imbued-gear").api`: `imbue(itemUuid, essenceUuid, at?)`, `unsocket(itemUuid, index)`,
-  `socketsOf(item)`, `socketOdds(level)`, `isForge(actor, token)`, `kinds`, `essenceName`, `worthOf`.
+  `socketsOf(item)`, `socketOdds(level)`, `isForge(actor, token)`, `kinds`, `essenceName`, `worthOf`,
+  `isSolo(actor, token)`, `trophyOfAny(item)`, `rerollTrophy(item, cr?)`.
+- A trophy created with `flags["beavers-imbued-gear"].cr` (its body's CR) and `.solo` (met alone) is rolled by
+  those; `.magic` (true / false) says it was rolled already.
 - An item created with `flags["beavers-imbued-gear"].lootLevel` (1–20) rolls its sockets at that level, e.g. the CR
   of the creature it was looted from.
 - The hook `beavers-imbued-gear.attackRollComplete` fires after an attack roll, before damage, with the targets it

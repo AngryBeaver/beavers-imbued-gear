@@ -66,13 +66,13 @@ function abilityOf(tool: Tool): string {
 
 const UPGRADE_DC: Record<string, number> = { faint: 15, strong: 20 };
 const UPGRADE_GP: Record<string, number> = { faint: 200, strong: 2000 };
-/** decided 2026-12-14: cheap; the forge, the check and the 1% break are what holds it back */
+/**: cheap; the forge, the check and the 1% break are what holds it back */
 const ADD_GP = 100;
 /** Add Socket: harder for each socket the item has */
 const addDc = (sockets: number) => 12 + 3 * sockets;
 const WITHOUT_TOOL = 3;
 
-/** decided 2026-12-12, built 1.0.3: the essences are handled with a tool or Arcana, the same DC; the crafter picks
+/**, built 1.0.3: the essences are handled with a tool or Arcana, the same DC; the crafter picks
  *  (one step, two options); without the tool only Arcana */
 const JEWELER: Tool = { key: "jeweler", name: "Jeweler's Tools" };
 const ALCHEMIST: Tool = { key: "alchemist", name: "Alchemist's Supplies" };
@@ -166,7 +166,7 @@ export async function prepare(ctx: Ctx, ing: Ingredient, section: string, previe
     ctx.checks = toolOrArcana(ctx, JEWELER, dc);
     return;
   }
-  // a spent one-use trophy (decided 2026-12-18): Rekindle Trophy is a check like imbuing it and costs its gold;
+  // a spent one-use trophy: Rekindle Trophy is a check like imbuing it and costs its gold;
   // Release a Soul and Catch a Wail just work
   if (op === "rekindle") {
     const item = data.item ? await g().fromUuid(data.item) : undefined;

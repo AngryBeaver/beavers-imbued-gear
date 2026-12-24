@@ -1,14 +1,14 @@
-// Beaver's Looting's 111 trophies as socket pieces (FEATURES.md 7a, decided with the user 2026-12-18). Pure data, no
+// Beaver's Looting's 111 trophies as socket pieces (FEATURES.md 7a). Pure data, no
 // Foundry: the module and the generator use the same.
 //
-// - A trophy is unique: one per item, never melded. It fits the kind of item of its row (weapon, armor and shields,
-//   worn gear), nothing else.
-// - Balance (decided 2026-12-18, TROPHY-BALANCE.md): a trophy drops on every passed Take Trophies check, so it is worth
-//   what Beaver's Looting sells it for (its price by CR, doubled for legendary monsters). That price sets its level the
-//   way an essence's price does (I up to 100 gp, II up to 300 …), and with it its worth, rarity, socket and imbue DC.
-//   Its effect is about that level, unique, never what an essence does:
-//   cantrips at will; a fixed spell once a day of at most the price level (I: 1st, II: 2nd …); uses once a day, not
-//   per short rest; defense as a reaction once a day for one hit; one thing per trophy.
+// - A trophy is unique: one per item, never melded. A weapon trophy fits a weapon, an armor trophy armor and shields,
+//   a worn-gear trophy any item with sockets (1.6.0).
+// - Magical or not (1.6.0, src/trophy-magic.ts, ECONOMY.md): a trophy drops plain at Beaver's Looting's price and is
+//   rolled once when it first lands in an inventory; only a magical one goes into a socket. Its power has a level and a
+//   price of its own (POWER), on top of the plain trophy's: the level sets its worth, rarity, socket and imbue DC. A
+//   creature of CR 1 or less has a weak power (level I, 5–20 gp). Its effect is unique, never what an essence does:
+//   cantrips at will; a fixed spell once a day; uses once a day, not per short rest; defense as a reaction once a day
+//   for one hit. The save DCs follow Looting's price of the trophy (priceLevel).
 // - What dnd5e can do by itself: effects (immunities, advantage, senses, reach), and activities with uses (spells,
 //   breaths, gazes, a heal, a damage the player adds on a hit or a crit, reactions). Socketing copies them onto the
 //   item, unsocketing takes them off. What only the GM can rule stays a sentence (gm).
@@ -138,17 +138,177 @@ export function trophyPrice(t: Pick<Trophy, "cr" | "legendary">): number {
   return t.legendary ? value * 2 : value;
 }
 
-/** the price bands of the essences (catalogue.ts priceTop): level n up to 100 gp × 3^(n − 1) */
-export function trophyLevel(t: Pick<Trophy, "cr" | "legendary">): number {
+/** the level a trophy of this Looting price has (I up to 100 gp, II up to 300 …): the save DCs of its power */
+function priceLevel(t: Pick<Trophy, "cr" | "legendary">): number {
   const gp = trophyPrice(t);
   let level = 1;
   while (level < 8 && gp > 100 * 3 ** (level - 1)) level++;
   return level;
 }
 
-/** the worth of a trophy: a plain essence of its level (I 1, II 3, III 9 …): its rarity, socket and imbue DC */
-export function trophyWorth(t: Pick<Trophy, "cr" | "legendary">): number {
+/* ---------------------------------------------------------------- */
+/*  1.6.0: the magic of a trophy (ECONOMY.md "Trophies")              */
+/* ---------------------------------------------------------------- */
+
+/**
+ * A trophy drops as a plain thing at Beaver's Looting's price; some are magical. The power of each: its level and its
+ * place in that level's price band (0–1), by what it does. The power's price comes on top of the plain trophy's.
+ * A trophy of a creature of CR 1 or less has a weak power, level I, worth 5–20 gp.
+ */
+export const POWER: Record<string, [level: number, place: number]> = {
+  "Cranium Rat Brain": [1, 0.67],
+  "Glow Gland": [1, 0.33],
+  "Shrieker Cap": [1, 0.67],
+  "Slaad Tadpole Tongue": [3, 0.55],
+  "Stirge Proboscis": [1, 0.33],
+  "Blink Dog Tuft": [1, 0.67],
+  "Cockatrice Beak": [1, 0.33],
+  "Darkness Sac": [1, 0.67],
+  "Rust Monster Antenna": [1, 0.33],
+  "Dryad Blossom": [1, 1],
+  "Faerie Dragon Scale": [1, 0.67],
+  "Giant Strider Fire Plume": [1, 0.67],
+  "Harpy Song Feather": [1, 1],
+  "Imp Stinger": [1, 1],
+  "Babbling Tongue": [2, 0.3],
+  "Captured Wisp Light": [1, 0.4],
+  "Cube Jelly": [1, 0.5],
+  "Devourer Brain": [2, 0.3],
+  "Gargoyle Heartstone": [2, 0.4],
+  "Griffon Feather": [1, 0.3],
+  "Meenlock Fear Gland": [2, 0.3],
+  "Mimic Adhesive": [1, 0.6],
+  "Nothic's Weeping Eye": [2, 0.5],
+  "Paralytic Tentacle": [2, 0.4],
+  "Pegasus Feather": [1, 0.7],
+  "Peryton Feather": [1, 0.6],
+  "Sea Hag's Eye": [2, 0.3],
+  "Shadow Mastiff Hide": [2, 0.4],
+  "Basilisk Eye": [1, 0.6],
+  "Cave Fisher Filament": [1, 0.6],
+  "Doppelganger Skin": [1, 0.8],
+  "Flail Snail Shell": [1, 0.7],
+  "Grell Beak": [2, 0.4],
+  "Hag's Gnarled Finger": [2, 0.4],
+  "Hell Hound Tongue": [2, 0.3],
+  "Horror Hook": [1, 0.5],
+  "Lycanthrope Pelt": [1, 0.8],
+  "Manticore Tail Spike": [2, 0.2],
+  "Owlbear Feather": [2, 0.2],
+  "Phase Silk": [2, 0.6],
+  "Redcap's Cap": [2, 0.6],
+  "Shimmering Hide": [2, 0.3],
+  "Winter Wolf Frost Fang": [1, 0.6],
+  "Yeti Claw": [1, 0.7],
+  "Couatl Rainbow Feather": [2, 0.55],
+  "Ever-Burning Skull": [1, 0.6],
+  "Wail in a Bottle": [3, 0.2],
+  "Bulette Back Plate": [2, 0.4],
+  "Burrower Mandible": [2, 0.6],
+  "Catoblepas Eye": [2, 0.5],
+  "Galvanic Heart": [2, 0.3],
+  "Gorgon Breath Sac": [3, 0.33],
+  "Hag's Heartstone": [2, 0.7],
+  "Kyuss Worm": [2, 0.5],
+  "Memory Gel": [2, 0.3],
+  "Salamander Fire Gland": [2, 0.5],
+  "Shadow Tar": [1, 0.8],
+  "Troll's Regrowing Hand": [2, 0.4],
+  "Xorn Gizzard": [2, 0.3],
+  "Annis Iron Claw": [2, 0.5],
+  "Bodak Eye": [2, 0.6],
+  "Cyclops Eye": [2, 0.6],
+  "Gazer Eye": [2, 0.5],
+  "Medusa's Serpent Lock": [3, 0.2],
+  "Unseen Essence": [3, 0.3],
+  "Wyvern Stinger": [2, 0.5],
+  "Graystaff Splinter": [2, 0.7],
+  "Korred Hair": [2, 0.4],
+  "Cloaker Wing Membrane": [2, 0.7],
+  "Corpse Flower Bloom": [2, 0.6],
+  "Hydra Blood": [3, 0.4],
+  "Unicorn Horn": [2, 0.4],
+  "Frost Gland": [2, 0.6],
+  "Living Clay": [3, 0.833],
+  "Mind Tentacle": [3, 0.4],
+  "Treant Heartwood": [3, 0.7],
+  "Angel Tear": [4, 0.85],
+  "Death Kiss Tentacle": [3, 0.4],
+  "Froghemoth Tongue": [4, 0.111],
+  "Golem Rune Stone": [3, 0.6],
+  "Seasonal Blossom": [2, 0.6],
+  "Behir Lightning Gland": [3, 0.7],
+  "Bottled Breeze": [3, 0.4],
+  "Brass Ember": [3, 0.5],
+  "Remorhaz Heat Plate": [3, 0.6],
+  "Roc Feather": [4, 0.2],
+  "Aboleth Mucus": [4, 0.5],
+  "Rakshasa's Reversed Hand": [4, 0.3],
+  "Shadow Scale": [4, 0.7],
+  "Sphinx Riddle Plume": [4, 0.6],
+  "Ki-rin Horn": [4, 0.3],
+  "Purple Worm Stinger": [4, 0.3],
+  "Antimagic Eye": [4, 0.8],
+  "Iron Golem Core": [5, 0.296],
+  "Vampire Fang": [4, 0.2],
+  "Elder Brain Fragment": [5, 0.3],
+  "Hellfire Ember": [4, 0.9],
+  "Embalmed Heart": [4, 0.7],
+  "Phoenix Feather": [5, 0.8],
+  "Phylactery Shard": [4, 0.7],
+  "Jeweled Skull": [5, 0.5],
+  "Balor Ember": [5, 1],
+  "Archfiend Essence": [6, 0.6],
+  "Leviathan Pearl": [5, 0.7],
+  "Pit Fiend Horn": [5, 0.5],
+  "Lich Dust": [6, 0.5],
+  "Zaratan Shell Fragment": [5, 0.6],
+  "Empyrean Ichor": [6, 0.333],
+  "Kraken Ink": [5, 1],
+  "Storm Pearl": [6, 0.4],
+  "Tarrasque Scale": [7, 0.0556],
+};
+
+/** a creature of this CR or less: its trophy's power is weak (level I, 5–20 gp) */
+export const LOW_CR = 1;
+
+/** the trophies of monsters usually met alone (legendary ones always are): the base chance of a trophy whose body is
+ *  not known (Beaver's Looting writes it on the trophy, flags solo and cr) */
+export const USUALLY_ALONE = new Set([
+  "Basilisk Eye", "Bulette Back Plate", "Burrower Mandible", "Catoblepas Eye", "Cloaker Wing Membrane", "Cube Jelly",
+  "Mimic Adhesive", "Owlbear Feather", "Manticore Tail Spike", "Medusa's Serpent Lock", "Wyvern Stinger", "Gorgon Breath Sac",
+  "Hydra Blood", "Treant Heartwood", "Living Clay", "Golem Rune Stone", "Iron Golem Core", "Froghemoth Tongue",
+  "Death Kiss Tentacle", "Behir Lightning Gland", "Bottled Breeze", "Brass Ember", "Remorhaz Heat Plate", "Roc Feather",
+  "Rakshasa's Reversed Hand", "Shadow Scale", "Purple Worm Stinger", "Unseen Essence", "Xorn Gizzard", "Couatl Rainbow Feather",
+  "Hellfire Ember", "Corpse Flower Bloom", "Mind Tentacle",
+]);
+
+/** the price band of a level: I 5–100 gp, then 100 gp × 3^(level − 2) to × 3^(level − 1) */
+const band = (level: number) => [level === 1 ? 5 : 100 * 3 ** (level - 2), 100 * 3 ** (level - 1)];
+const roundPrice = (p: number) => (p < 100 ? Math.max(5, Math.round(p / 5) * 5) : p < 1000 ? Math.round(p / 10) * 10 : Math.round(p / 100) * 100);
+/** the price of a power of this level at its place in the band */
+export const powerPriceAt = (level: number, place: number) => {
+  const [lo, hi] = band(level);
+  return roundPrice(lo + place * (hi - lo));
+};
+
+const powerOf = (t: Pick<Trophy, "name">): [number, number] => POWER[t.name] ?? [1, 0];
+
+/** the level of a trophy's power: its worth, rarity, the socket it fits and the DC of imbuing it */
+export function trophyLevel(t: Pick<Trophy, "name" | "cr">): number {
+  return t.cr <= LOW_CR ? 1 : powerOf(t)[0];
+}
+
+/** the worth of a trophy: a plain essence of its level (I 1, II 3, III 9 …) */
+export function trophyWorth(t: Pick<Trophy, "name" | "cr">): number {
   return 3 ** (trophyLevel(t) - 1);
+}
+
+/** the price of a trophy's power, gp; cut: the levels its flaws take off */
+export function powerPrice(t: Pick<Trophy, "name" | "cr">, cut = 0): number {
+  const [level, place] = powerOf(t);
+  if (t.cr <= LOW_CR) return Math.max(5, Math.round((5 + place * 15) / 5) * 5);
+  return powerPriceAt(Math.max(1, level - cut), place);
 }
 
 /** the save DC of a trophy's power: by its level (I 11, II 13, III–IV 15, V 17, VI+ 18) */
@@ -175,7 +335,7 @@ const damage = (name: string, uses: Uses, parts: [string, string][], text: strin
 const heal = (name: string, uses: Uses, formula: string, text: string, action?: Action): HealDef => ({ type: "heal", name, uses, formula, text, action });
 
 /* ---------------------------------------------------------------- */
-/*  The trophies (decided 2026-12-18)                                 */
+/*  The trophies                                 */
 /* ---------------------------------------------------------------- */
 
 type Row = [name: string, monster: string, cr: number, legendary: boolean, slot: Slot,
@@ -186,58 +346,62 @@ const none = { changes: [] as Change[] };
 const ROWS: Row[] = [
   /* ---------- price I (CR 0–4): up to a 1st-level spell once a day ---------- */
   ["Cranium Rat Brain", "cranium rat", 0, false, "gear", () => ({
-    does: "Telepathy 30 feet.", changes: telepathy(30), activities: [],
+    does: "Telepathy 10 feet, only with a creature you touch.", changes: telepathy(10), activities: [],
   })],
   ["Glow Gland", "fire beetle", 0, false, "gear", () => ({
     does: "Light at will: the gland glows, you can cover it.", ...none, activities: [cast("Light", "will")],
   })],
   ["Shrieker Cap", "shrieker", 0, false, "gear", () => ({
-    does: "Alarm once a day: the cap shrieks.", ...none, activities: [cast("Alarm", "day")],
+    does: "Alarm once a day: the cap shrieks when any creature (allies too) comes within 10 feet of you.",
+    ...none, activities: [utility("Alarm", "day", "For 8 hours the cap shrieks when any creature, allies too, comes within 10 feet of you.")],
   })],
-  ["Slaad Tadpole Tongue", "slaad", 0.125, false, "gear", () => ({
+  // the trophy of the grown slaads (Red 5, Blue 7, CR 8 and up): Looting gives it the tadpole's CR 1/8 for now
+  ["Slaad Tadpole Tongue", "slaad", 8, false, "gear", () => ({
     does: "Chaos Reroll once a day: when you roll a 1 on a d20 Test, reroll it.",
     ...none, activities: [utility("Chaos Reroll", "day", "You reroll a 1 on a d20 Test and must use the new roll.", "reaction")],
   })],
   ["Stirge Proboscis", "stirge", 0.125, false, "weapon", () => ({
-    does: "Blood Drain once a day on a hit: you regain 1d4 hit points.",
-    ...none, activities: [heal("Blood Drain", "day", "1d4", "On a hit with this weapon.", "bonus")],
+    does: "Blood Drain once a day on a hit: you regain 1 hit point.",
+    ...none, activities: [heal("Blood Drain", "day", "1", "On a hit with this weapon.", "bonus")],
   })],
   ["Blink Dog Tuft", "blink dog", 0.25, false, "gear", () => ({
-    does: "Blink once a day: as a bonus action you teleport up to 10 feet to a space you can see.",
-    ...none, activities: [utility("Blink", "day", "You teleport up to 10 feet to an unoccupied space you can see.", "bonus")],
+    does: "Blink once a day: as part of your movement you teleport 5 feet to a space you can see (through bars, past a creature, out of a grapple).",
+    ...none, activities: [utility("Blink", "day", "As part of your movement you teleport 5 feet to an unoccupied space you can see.")],
   })],
   ["Cockatrice Beak", "cockatrice", 0.5, false, "gear", (dc) => ({
-    does: `Stone Peck once a day: a creature you touch makes a Constitution save (DC ${dc}).`,
-    ...none, activities: [save("Stone Peck", "day", "con", dc, "restrained by creeping stone until the end of its next turn", { range: 5 })],
+    does: `Stiffening Peck once a day: a creature you touch makes a Constitution save (DC ${dc}) or its speed is 10 feet lower until the start of your next turn.`,
+    ...none, activities: [save("Stiffening Peck", "day", "con", dc, "its speed is 10 feet lower until the start of your next turn", { range: 5 })],
   })],
   ["Rust Monster Antenna", "rust monster", 0.5, false, "weapon", () => ({
-    does: "Corrode once a day on a hit: the target's nonmagical metal armor or shield gets −1 AC until it is mended.",
-    ...none, activities: [utility("Corrode", "day", "The target's nonmagical metal armor or shield: −1 AC until mended.")],
+    does: "Corrode once a day on a hit: the target's nonmagical metal armor or shield gets −1 AC for 1d4 + 1 rounds.",
+    ...none, activities: [utility("Corrode", "day", "The target's nonmagical metal armor or shield: −1 AC for 1d4 + 1 rounds.")],
   })],
   ["Darkness Sac", "darkmantle", 0.5, false, "gear", () => ({
-    does: "Darkness Aura once a day: magical darkness 10 feet around you until the start of your next turn.",
-    ...none, activities: [utility("Darkness Aura", "day", "Magical darkness in 10 feet around you until the start of your next turn.")],
+    does: "Darkness Puff once a day: nonmagical darkness 5 feet around you until the start of your next turn (darkvision sees through it).",
+    ...none, activities: [utility("Darkness Puff", "day", "Nonmagical darkness 5 feet around you until the start of your next turn; darkvision sees through it.")],
   })],
   ["Dryad Blossom", "dryad", 1, false, "gear", () => ({
-    does: "Druidcraft three times a day.", ...none, activities: [cast("Druidcraft", { day: 3 })],
+    does: "Druidcraft at will.", ...none, activities: [cast("Druidcraft", "will")],
   })],
   ["Giant Strider Fire Plume", "giant strider", 1, false, "armor", () => ({
-    does: "Fire Shrug once a day: as a reaction the fire damage you take is reduced by 1d10.",
-    ...none, activities: [utility("Fire Shrug", "day", "Reduce the fire damage you take by 1d10.", "reaction")],
+    does: "Fire Shrug once a day: as a reaction the fire damage you take is reduced by 1d4.",
+    ...none, activities: [utility("Fire Shrug", "day", "Reduce the fire damage you take by 1d4.", "reaction")],
   })],
   ["Imp Stinger", "imp", 1, false, "armor", () => ({
     does: "Vanish once a day: as a reaction when you are hit you turn invisible until the start of your next turn.",
     ...none, activities: [utility("Vanish", "day", "You are invisible until the start of your next turn.", "reaction")],
   })],
-  ["Harpy Song Feather", "harpy", 1, false, "gear", (dc) => ({
-    does: `Charm Person once a day (save DC ${dc}).`, ...none, activities: [cast("Charm Person", "day", { dc })],
+  ["Harpy Song Feather", "harpy", 1, false, "gear", () => ({
+    does: "Siren Song: advantage on one Performance check a day.",
+    ...none, activities: [utility("Siren Song", "day", "Advantage on this Performance check.")],
   })],
   ["Faerie Dragon Scale", "faerie dragon", 1, false, "gear", (dc) => ({
-    does: `Euphoria Breath once a day: a 5-foot cone, Wisdom save (DC ${dc}).`,
-    ...none, activities: [save("Euphoria Breath", "day", "wis", dc, "no reactions, it moves randomly for 1 round", { area: { type: "cone", size: 5 } })],
+    does: `Euphoria Breath once a day: one creature within 5 feet makes a Wisdom save (DC ${dc}).`,
+    ...none, activities: [save("Euphoria Breath", "day", "wis", dc, "no reactions, it moves randomly for 1 round", { range: 5 })],
   })],
   ["Nothic's Weeping Eye", "nothic", 2, false, "gear", () => ({
-    does: "Detect Magic once a day; advantage on Insight checks.", changes: skillAdvantage("ins"), activities: [cast("Detect Magic", "day")],
+    does: "Detect Magic once a day; advantage on one Insight check a day.",
+    ...none, activities: [cast("Detect Magic", "day"), utility("Weeping Eye", "day", "Advantage on this Insight check.")],
   })],
   ["Babbling Tongue", "gibbering mouther", 2, false, "gear", (dc) => ({
     does: `Gibbering once a day: creatures within 10 feet that hear you make a Wisdom save (DC ${dc}).`,
@@ -295,7 +459,8 @@ const ROWS: Row[] = [
     ...none, activities: [save("Petrifying Gaze", "day", "con", dc, "restrained by creeping stone; petrified on a second fail")],
   })],
   ["Owlbear Feather", "owlbear", 3, false, "gear", () => ({
-    does: "Advantage on Athletics checks (the owlbear's hug).", changes: skillAdvantage("ath"), activities: [],
+    does: "Advantage on one Athletics check a day (the owlbear's hug).",
+    ...none, activities: [utility("Owlbear Hug", "day", "Advantage on this Athletics check.")],
   })],
   ["Phase Silk", "phase spider", 3, false, "armor", () => ({
     does: "Ethereal Jaunt once a day: as a bonus action you step into the Ethereal Plane until the start of your next turn.",
@@ -352,8 +517,8 @@ const ROWS: Row[] = [
     ...none, activities: [save("Chilling Gaze", "day", "con", dc, "2d6 cold damage and speed 0 for a round", { damage: [["2d6", "cold"]], range: 30 })],
   })],
   ["Couatl Rainbow Feather", "couatl", 4, false, "gear", () => ({
-    does: "Truthful Mind once a day: as a reaction you have advantage on a save against being charmed.",
-    ...none, activities: [utility("Truthful Mind", "day", "Advantage on this save against being charmed.", "reaction")],
+    does: "Truthful Mind once a day: as a reaction you have advantage on a save against being charmed. Shield once a day.",
+    ...none, activities: [utility("Truthful Mind", "day", "Advantage on this save against being charmed.", "reaction"), cast("Shield", "day")],
   })],
   ["Ever-Burning Skull", "flameskull", 4, false, "gear", () => ({
     does: "Light at will. Flame Bolt: when you score a critical hit, a fire bolt hits a random enemy within 30 feet of the target, 1d10 fire damage.",
@@ -468,8 +633,8 @@ const ROWS: Row[] = [
     ...none, activities: [utility("Animate Tree", "day", "One tree within 60 feet animates and fights for you for 1 minute.")],
   })],
   ["Living Clay", "clay golem", 9, false, "armor", () => ({
-    does: "Clay Body once a day: as a reaction you halve the acid damage you take.",
-    ...none, activities: [utility("Clay Body", "day", "Halve the acid damage you take.", "reaction")],
+    does: "Acid Absorption once a day: as a reaction the acid damage you take heals you instead.",
+    ...none, activities: [utility("Acid Absorption", "day", "Regain hit points equal to the acid damage instead of taking it.", "reaction")],
     gm: "Damage can't reduce your hit point maximum.",
   })],
   ["Mind Tentacle", "mind flayer", 9, false, "gear", (dc) => ({
@@ -489,8 +654,8 @@ const ROWS: Row[] = [
     recharge: { recipe: "rekindle", gp: 500, essence: { kind: "radiant", level: 3 }, text: "Rekindle Trophy: a diamond worth 500 gp and a Radiant Essence III or higher." },
   })],
   ["Froghemoth Tongue", "froghemoth", 10, false, "gear", (dc) => ({
-    does: `Tongue once a day: a creature within 20 feet makes a Strength save (DC ${dc}).`,
-    ...none, activities: [save("Tongue", "day", "str", dc, `grappled (escape DC ${dc}) and pulled next to you`, { range: 20 })],
+    does: `Tongue once a day: a creature within 20 feet makes a Strength save (DC ${dc}) or is pulled next to you and restrained until the start of your next turn.`,
+    ...none, activities: [save("Tongue", "day", "str", dc, "pulled next to you and restrained until the start of your next turn", { range: 20 })],
   })],
   ["Death Kiss Tentacle", "death kiss", 10, false, "weapon", () => ({
     does: "Its reach is at least 10 feet. Blood Drain once a day on a hit: 2d6 extra lightning damage, you regain half of it.",
@@ -553,9 +718,10 @@ const ROWS: Row[] = [
     does: `Tail Sting once a day on a hit: Constitution save (DC ${dc}), 8d6 poison damage, half on a success.`,
     ...none, activities: [save("Tail Sting", "day", "con", dc, "8d6 poison damage", { damage: [["8d6", "poison"]], half: true })],
   })],
-  ["Iron Golem Core", "iron golem", 16, false, "armor", () => ({
-    does: "Fire Absorption once a day: as a reaction, fire damage that hits you heals you instead.",
-    ...none, activities: [utility("Fire Absorption", "day", "Regain hit points equal to the fire damage instead of taking it.", "reaction")],
+  ["Iron Golem Core", "iron golem", 16, false, "weapon", () => ({
+    does: "Fire Absorption once a day: as a reaction, fire damage that hits you heals you instead. Poison Blast once a day on a hit: creatures within 10 feet of you make a Constitution save (DC 17), 6d8 poison damage, half on a success.",
+    ...none, activities: [utility("Fire Absorption", "day", "Regain hit points equal to the fire damage instead of taking it.", "reaction"),
+      save("Poison Blast", "day", "con", 17, "6d8 poison damage", { damage: [["6d8", "poison"]], half: true, area: { type: "radius", size: 10 } })],
   })],
 
   /* ---------- price V (CR 17–21, legendary 14–18): up to a 5th-level spell once a day ---------- */
@@ -588,8 +754,8 @@ const ROWS: Row[] = [
 
   /* ---------- price VI (legendary CR 19–23): up to a 6th-level spell once a day ---------- */
   ["Balor Ember", "balor", 19, true, "armor", () => ({
-    does: "Fire Aura once a day for 1 minute: a creature that ends its turn within 5 feet of you takes 3d6 fire damage.",
-    ...none, activities: [damage("Fire Aura", "day", [["3d6", "fire"]], "For 1 minute: to a creature that ends its turn within 5 feet of you.")],
+    does: "Fire Aura once a day for 1 minute: resistance to fire; a creature that ends its turn within 5 feet of you takes 3d6 fire damage, and one that hits you in melee takes 3d6 fire damage.",
+    ...none, activities: [damage("Fire Aura", "day", [["3d6", "fire"]], "For 1 minute you resist fire: to a creature that ends its turn within 5 feet of you, or hits you in melee.")],
   })],
   ["Pit Fiend Horn", "pit fiend", 20, true, "weapon", () => ({
     does: "Immune to the frightened condition. Infernal Strike once a day on a hit: 6d6 extra fire damage, and the target can't regain hit points until the start of your next turn.",
@@ -623,22 +789,23 @@ const ROWS: Row[] = [
     does: "Chain Lightning once a day.", ...none, activities: [cast("Chain Lightning", "day")],
   })],
   ["Empyrean Ichor", "empyrean", 23, true, "gear", () => ({
-    does: "Bolster once a day: allies within 120 feet add 1d4 to their d20 Tests for 1 minute.",
-    ...none, activities: [utility("Bolster", "day", "Allies within 120 feet add 1d4 to their d20 Tests for 1 minute.", "bonus")],
+    does: "Bolster once a day: allies within 120 feet add 1d4 + 1 to their d20 Tests for 1 minute.",
+    ...none, activities: [utility("Bolster", "day", "Allies within 120 feet add 1d4 + 1 to their d20 Tests for 1 minute.", "bonus")],
   })],
 
   /* ---------- price VII ---------- */
   ["Tarrasque Scale", "tarrasque", 30, true, "armor", (dc) => ({
-    does: `Reflective Carapace once a day: as a reaction, a spell that targets only you is reflected at its caster on a 6 on a d6. Frightful Presence once a day: creatures within 120 feet make a Wisdom save (DC ${dc}).`,
-    ...none, activities: [utility("Reflective Carapace", "day", "On a 6 on a d6 the spell is reflected at its caster.", "reaction"),
+    does: `Reflective Carapace once a day: as a reaction, a spell that targets only you is reflected at its caster on a 5 or 6 on a d6. Frightful Presence once a day: creatures within 120 feet make a Wisdom save (DC ${dc}).`,
+    ...none, activities: [utility("Reflective Carapace", "day", "On a 5 or 6 on a d6 the spell is reflected at its caster.", "reaction"),
       save("Frightful Presence", "day", "wis", dc, "frightened of you for 1 minute", { area: { type: "radius", size: 120 } })],
+    gm: "Advantage on saves against spells.",
   })],
 ];
 
 export const slugOf = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export const TROPHIES: Trophy[] = ROWS.map(([name, monster, cr, legendary, slot, build]) => ({
-  id: slugOf(name), name, monster, cr, legendary, slot, ...build(dcOf(trophyLevel({ cr, legendary }))),
+  id: slugOf(name), name, monster, cr, legendary, slot, ...build(dcOf(priceLevel({ cr, legendary }))),
 }));
 
 const BY_ID = new Map(TROPHIES.map((t) => [t.id, t]));
@@ -656,6 +823,10 @@ export function trophyOfData(item: any): Trophy | undefined {
 export function describeTrophy(t: Trophy): string {
   return [t.does, t.gm, t.recharge?.text].filter(Boolean).join(" ");
 }
+
+/** does a trophy fit an item of this kind: a weapon trophy a weapon, an armor trophy armor or a shield, a worn-gear
+ *  trophy any item that takes sockets (1.6.0) */
+export const trophyFits = (t: Pick<Trophy, "slot">, slot: Slot | undefined) => !!slot && (t.slot === "gear" || t.slot === slot);
 
 /** the charges of an activity that never come back by themselves (one-use trophies), else undefined */
 export const chargesOf = (uses: Uses): number | undefined => (typeof uses === "object" && "charges" in uses ? uses.charges : undefined);

@@ -1,4 +1,4 @@
-// Loot from a body (decided with the user 2026-12-16, GAME-RULES.md "Loot"): a loot module (Beaver's Looting) asks
+// Loot from a body (GAME-RULES.md "Loot"): a loot module (Beaver's Looting) asks
 // this module for the gear a creature drops and for the essences part of its coins come as. The rules are here,
 // the search and the coins are the loot module's.
 //
@@ -10,12 +10,13 @@
 //   essencesFor(actor, gp)    the essence rule: a lucky find, then from the top level the coins pay for down; what is
 //                             left of the coins
 
-import { ABILITIES, DAMAGE_TYPES, FLAW_CREATURES, FLAW_SKILLS, KINDS, allowed, essencePrice, essenceWorth, flawsOf, kindOf, levelOf, narrowable } from "./catalogue.ts";
-import type { EssenceKind, Flaw } from "./catalogue.ts";
+import { ABILITIES, DAMAGE_TYPES, FLAW_CHANCE, FLAW_CREATURES, FLAW_SKILLS, FLAW_SPLIT, FLAW_SPLIT_AIMED, KINDS, allowed, essencePrice, essenceWorth, flawCut, flawsOf, kindOf, levelOf, narrowable, rollFlaws } from "./catalogue.ts";
+import type { EssenceKind, Flaw, FlawAvoid } from "./catalogue.ts";
 import { MODULE, essenceItemData } from "./dnd5e.ts";
 import { LOOT_ICONS } from "./loot-icons.ts";
 import { ring } from "./rings.ts";
 import { rollSocketsFor } from "./sockets.ts";
+import { isSolo } from "./trophy-magic.ts";
 import type { Worn } from "./worn.ts";
 
 const g = () => globalThis as any;
@@ -127,13 +128,13 @@ export function dropsGear(actor: any): boolean {
 export const GEAR_CHANCE = 0.25;
 
 /**
- * the setting "Loot from bodies" (decided 2026-12-17): only the gear; coins and essences stay. gear: the chance of a
+ * the setting "Loot from bodies": only the gear (the essences: "Magical essences"). gear: the chance of a
  * drop, legendary: of a creature with legendary actions or resistance; plus: loot levels added for its sockets; min:
  * sockets at least; tier: strong and mythic sockets that many times as often
  */
 export const LOOT_MODES = {
   low: { gear: 0.25, legendary: 0.25, plus: 0, min: 0, tier: 1 },
-  normal: { gear: 0.35, legendary: 0.7, plus: 2, min: 1, tier: 2 },
+  normal: { gear: 0.35, legendary: 0.7, plus: 2, min: 0, tier: 2 }, // 1.5.0: no socket for sure (CR + 2 is enough)
   high: { gear: 0.5, legendary: 1, plus: 5, min: 1, tier: 3 },
 } as const;
 export type LootMode = keyof typeof LOOT_MODES;
@@ -353,6 +354,8 @@ function specialtyPiece(id: string): { kind: EssenceKind; flaws: Flaw[] } | unde
   return k ? { kind: k, flaws: flawsOf(flaws) } : undefined;
 }
 
+export { FLAW_CHANCE, FLAW_SPLIT, FLAW_SPLIT_AIMED };
+
 /** the essences of a kind that count as this level (by their worth, with their flaws) */
 function dropsAt(kind: EssenceKind, level: number, flaws: Flaw[]): Drop[] {
   return kind.levels.filter((l) => allowed(kind, l, flaws) && levelOf(essenceWorth(kind, l, flaws)) === level).map((l) => ({ kind, level: l, flaws }));
@@ -365,96 +368,103 @@ const plainAt = (kind: EssenceKind, level: number) => dropsAt(kind, level, []);
  *  1.5.0: the skills (from 20 gp) too: the coins buy essences by what they are worth now */
 export const CHEAPEST: Record<number, number> = Object.fromEntries(LEVELS.map((l) => [l,
   Math.min(...KINDS.filter((k) => k.ladder === "scaling").flatMap((k) => plainAt(k, l).map((d) => essencePrice(d.kind, d.level))))]));
-export const ESSENCE_CHANCE = 0.15;
-/**
- * 1.4.0 (FEATURES.md 11): an essence found is flawed on this chance: one of a higher level that counts as the level
- * found (an attuned Fire VI where a Fire V drops). Which flaw (decided 2026-12-21): attuned most often, a vulnerability
- * (an element twice as often as a weapon type), exposed to or disadvantage against a creature type, clumsy (an
- * ability's checks, or Perception, Stealth), a save; an essence aimed at a target (the extra damage, Vicious, Might,
- * Edge, Honed) can also be narrow.
- */
-export const FLAW_CHANCE = 0.2;
-export const FLAW_SPLIT: [string, number][] = [["attuned", 0.4], ["vulnerable", 0.2], ["exposed", 0.1], ["disadvantage", 0.1], ["clumsy", 0.1], ["saves", 0.1]];
-export const FLAW_SPLIT_AIMED: [string, number][] = [["attuned", 0.35], ["vulnerable", 0.15], ["exposed", 0.1], ["disadvantage", 0.1], ["clumsy", 0.05], ["saves", 0.05], ["narrow", 0.2]];
-
-/** a vulnerability: an element twice as often as a weapon type, never the kind's own type */
-function vulnerability(kind: EssenceKind, random: Random): string {
-  const types = Object.keys(DAMAGE_TYPES).filter((t) => !kind.id.includes(t));
-  return pick(types.flatMap((t) => (PHYSICAL.includes(t) ? [t] : [t, t])), random) ?? "fire";
+/** the base chance of an essence: a creature met in a group, one met alone (1.6.0: ×1.5) */
+export const ESSENCE_BASE = { group: 0.15, solo: 0.225 };
+/** @deprecated since 1.6.0: ESSENCE_BASE.group */
+export const ESSENCE_CHANCE = ESSENCE_BASE.group;
+/** the setting "Magical essences": the lucky find's chance × this */
+export const ESSENCE_MODES = { low: 1, normal: 2, high: 3 } as const;
+export type EssenceMode = keyof typeof ESSENCE_MODES;
+export function essenceFactor(): number {
+  try {
+    return ESSENCE_MODES[g().game.settings.get(MODULE, "essenceMode") as EssenceMode] ?? ESSENCE_MODES.normal;
+  } catch {
+    return ESSENCE_MODES.normal;
+  }
 }
-
-/** the flawed essences of a kind at a level: a flaw of the split */
-function flawedAt(kind: EssenceKind, level: number, random: Random): Drop[] {
-  const r = random();
-  let at = 0;
-  const split = narrowable(kind) ? FLAW_SPLIT_AIMED : FLAW_SPLIT;
-  const which = split.find(([, p]) => r < (at += p))?.[0] ?? "attuned";
-  // never a drawback of its own power (Dexterity checks on a Dexterity essence)
-  const abilities = Object.keys(ABILITIES).filter((a) => !kind.id.includes(a));
-  const clumsy = [...abilities.flatMap((a) => [`checks-${a}`, `checks-${a}`]), ...FLAW_SKILLS.filter((sk) => !kind.id.includes(sk)).map((sk) => `skill-${sk}`)];
-  const flaw = which === "vulnerable" ? `vulnerable-${vulnerability(kind, random)}`
-    : which === "exposed" || which === "narrow" || which === "disadvantage" ? `${which}-${pick(FLAW_CREATURES, random)}`
-    : which === "clumsy" ? pick(clumsy, random) ?? "attuned"
-    : which === "saves" ? `saves-${pick(abilities, random)}` : which;
-  return dropsAt(kind, level, [flaw]).filter((d) => d.level !== plainAt(kind, level)[0]?.level);
-}
-/** what a lucky find leaves of the coins (decided 2026-12-17: it takes most, not all) */
-export const LUCKY_KEEPS = 0.2;
+/** the regular drops go no lower than this many levels below the top level the coins pay for */
+export const ESSENCE_DEPTH = 3;
 /** a stray essence: any kind of the level, something a former victim of the creature carried */
 export const STRAY_CHANCE = 0.1;
 
-/** the essence of a level: the creature's specialties (a kind not given yet first), a stray one now and then; on the
- *  flaw chance a flawed one of a higher level (1.4.0) */
+/** what an essence's flaws must never be: its own power (fire on a Fire essence, Dexterity checks on a Dexterity one) */
+function avoidOf(kind: EssenceKind): FlawAvoid {
+  return {
+    types: Object.keys(DAMAGE_TYPES).filter((t) => kind.id.includes(t)),
+    flaws: [...Object.keys(ABILITIES).filter((a) => kind.id.includes(a)).flatMap((a) => [`checks-${a}`, `saves-${a}`]),
+      ...FLAW_SKILLS.filter((sk) => kind.id.includes(sk)).map((sk) => `skill-${sk}`)],
+  };
+}
+
+/** the plain essences of every kind by level, with their prices (once: the loot asks for them many times) */
+let plainByLevel: { drop: Drop; price: number }[][] | undefined;
+const plainOfLevel = (level: number) => (plainByLevel ??= [0, ...LEVELS].map((l) => (l
+  ? KINDS.flatMap((k) => plainAt(k, l)).map((drop) => ({ drop, price: essencePrice(drop.kind, drop.level) }))
+  : [])))[level] ?? [];
+
+/** the plain essence of a level: the creature's specialties (a kind not given yet first), a stray one now and then */
 function essenceAt(level: number, specialties: string[], given: string[], gp: number | undefined, random: Random): Drop | undefined {
   type Piece = { kind: EssenceKind; flaws: Flaw[] };
   const at = (p: Piece) => dropsAt(p.kind, level, p.flaws).find((d) => gp === undefined || essencePrice(d.kind, d.level, d.flaws) <= gp);
   const fits = (p: Piece | undefined): p is Piece => !!p && !!at(p);
-  const stray = () => pick(KINDS.map((kind) => ({ kind, flaws: [] as Flaw[] })).filter(fits), random);
-  const piece = random() < STRAY_CHANCE ? stray() : (() => {
-    const own = specialties.map(specialtyPiece).filter(fits);
-    return own.find((p) => !given.includes(p.kind.id)) ?? own[0] ?? stray();
-  })();
-  if (!piece) return undefined;
-  // a specialty with its own flaws (Vicious only against its type) comes as it is
-  if (!piece.flaws.length && random() < FLAW_CHANCE) {
-    const flawed = flawedAt(piece.kind, level, random).find((d) => gp === undefined || essencePrice(d.kind, d.level, d.flaws) <= gp);
-    if (flawed) return flawed;
-  }
-  return at(piece);
+  const stray = () => pick(plainOfLevel(level).filter((p) => gp === undefined || p.price <= gp), random)?.drop;
+  if (random() < STRAY_CHANCE) return stray();
+  const own = specialties.map(specialtyPiece).filter(fits);
+  const piece = own.find((p) => !given.includes(p.kind.id)) ?? own[0];
+  return piece ? at(piece) : stray();
+}
+
+/**
+ * a found essence's flaws (1.6.0): the chain of catalogue.ts rollFlaws, only those the essence can be; a specialty with
+ * flaws of its own (Vicious only against its type) comes as it is. cut: the levels they take off, so the level whose
+ * price measures the chance
+ */
+function withFlaws(d: Drop, level: number, random: Random): { drop: Drop; cut: number } {
+  if (d.flaws.length) return { drop: d, cut: 0 };
+  const flaws = rollFlaws(level, narrowable(d.kind) ? FLAW_SPLIT_AIMED : FLAW_SPLIT, avoidOf(d.kind), (list) => allowed(d.kind, d.level, list), random);
+  return { drop: { ...d, flaws }, cut: flawCut(essenceWorth(d.kind, d.level), flaws) };
 }
 
 const topLevel = (gp: number) => [...LEVELS].reverse().find((l) => CHEAPEST[l] <= gp) ?? 0;
 
+/** how a body's essences are rolled: met alone (base ×1.5), the mode of "Magical essences" (the lucky find ×1/×2/×3) */
+export interface EssenceOptions { solo?: boolean; mode?: number }
+
 /**
- * the essences part of a body's coins come as, and the coins left (GAME-RULES.md "Loot"):
- * 1. a lucky find: the level above what the coins pay for, chance 15 % × coins / its cheapest essence; a hit takes
- *    all the coins;
- * 2. from the highest level the coins pay for: chance 15 % × how often its cheapest essence fits; a hit takes the
- *    essence's price and starts again from the top, a miss goes one level down; two misses in a row end it.
+ * the essences part of a body's coins come as, and the coins left (GAME-RULES.md "Loot", ECONOMY.md "Essences"):
+ * 1. a lucky find: an essence of the level above what the coins pay for, flaws first; chance base × mode × coins / its
+ *    own price after the flaws (so it is worth base × mode × coins on average). It replaces one essence of the top level
+ *    (takes the cheapest one's price; all the coins when they pay for none);
+ * 2. from the highest level the coins pay for: an essence, flaws first; chance base × how often the cheapest essence of
+ *    its level after the flaws fits. A hit takes the plain essence's price and starts again from the top, a miss goes
+ *    one level down; two misses in a row end it; never lower than ESSENCE_DEPTH levels below the top level at first.
  */
-export function essencesFor(actor: any, coins: number, random: Random = Math.random) {
+export function essencesFor(actor: any, coins: number, random: Random = Math.random, options: EssenceOptions = {}) {
   const specialties = specialtiesOf(actor).map((s) => s.kind);
+  const base = options.solo ? ESSENCE_BASE.solo : ESSENCE_BASE.group;
+  const mode = options.mode ?? essenceFactor();
   const got: { kind: string; level: number; flaws?: Flaw[]; price: number; lucky?: boolean }[] = [];
   let gp = Math.max(0, coins);
-  let kept = 0;
-  const lucky = topLevel(gp) + 1;
-  if (lucky <= 8 && random() < ESSENCE_CHANCE * gp / CHEAPEST[lucky]) {
-    const d = essenceAt(lucky, specialties, [], undefined, random);
-    if (d) {
-      got.push({ ...dropEntry(d), lucky: true });
-      kept = gp * LUCKY_KEEPS;
-      gp = 0;
+  const top = topLevel(gp);
+  if (top + 1 <= 8) {
+    const d = essenceAt(top + 1, specialties, [], undefined, random);
+    const f = d && withFlaws(d, top + 1, random);
+    if (f && random() < (base * mode * gp) / essencePrice(f.drop.kind, f.drop.level, f.drop.flaws)) {
+      got.push({ ...dropEntry(f.drop), lucky: true });
+      gp = top ? gp - CHEAPEST[top] : 0;
     }
   }
+  const floor = Math.max(1, top - ESSENCE_DEPTH);
   let level = topLevel(gp);
   let misses = 0;
-  while (level >= 1) {
-    const times = Math.floor(gp / CHEAPEST[level]);
-    const d = times >= 1 && random() < ESSENCE_CHANCE * times ? essenceAt(level, specialties, got.map((e) => e.kind), gp, random) : undefined;
-    if (d) {
-      const entry = dropEntry(d);
-      got.push(entry);
-      gp -= entry.price;
+  while (level >= floor) {
+    const d = essenceAt(level, specialties, got.map((e) => e.kind), gp, random);
+    const f = d && withFlaws(d, level, random);
+    const times = f ? Math.floor(gp / CHEAPEST[level - f.cut]) : 0;
+    if (f && times >= 1 && random() < base * times) {
+      got.push(dropEntry(f.drop));
+      // the plain essence's price (a flaw raises the chance only)
+      gp -= essencePrice(d.kind, d.level, d.flaws);
       misses = 0;
       level = topLevel(gp);
     } else {
@@ -462,7 +472,7 @@ export function essencesFor(actor: any, coins: number, random: Random = Math.ran
       level--;
     }
   }
-  return { essences: got, coins: Math.max(0, gp + kept) };
+  return { essences: got, coins: Math.max(0, gp) };
 }
 
 /** a drop as essencesFor lists it: kind id, level, flaws (only when flawed), price */
@@ -496,7 +506,7 @@ export function essenceItems(essences: { kind: string; level: number; flaws?: Fl
  * comes as essences (the search keeps the rest of the coins, Draw Essence gives the essences); a creature of humanoid
  * form drops gear (the search gives it).
  */
-export async function fillLoot(actor: any, loot: { worth: number; items: any[]; essences: any[] }) {
+export async function fillLoot(actor: any, loot: { worth: number; items: any[]; essences: any[] }, token?: any) {
   // items the Gamemaster dropped on the NPC sheet (Looting 2.2): without sockets of their own they roll them by its CR
   const cr = Math.max(1, Math.round(Number(actor?.system?.details?.cr) || 0));
   // (item data, or a reference { uuid, flags } of the search's results)
@@ -506,7 +516,8 @@ export async function fillLoot(actor: any, loot: { worth: number; items: any[]; 
     d.flags = { ...d.flags, [MODULE]: { ...f, lootLevel: cr } };
   }
   // the worth in gp (Looting 2.1.0); what is left of it becomes the coins of the search
-  const { essences, coins } = essencesFor(actor, Number(loot.worth) || 0);
+  // 1.6.0: a creature met alone gives more (legendary, a lair, the only one of its kind in the fight)
+  const { essences, coins } = essencesFor(actor, Number(loot.worth) || 0, Math.random, { solo: isSolo(actor, token) });
   loot.essences.push(...(await essenceRefs(essences)));
   loot.worth = coins;
   const gear = await rollGear(actor);
@@ -566,7 +577,7 @@ function registerNoStacking() {
 export function listenLooting() {
   Hooks.once("ready", registerNoStacking);
   Hooks.on("beavers-looting.loot", (body: any, loot: any, waitFor: (p: Promise<unknown>) => void) => {
-    if (body?.actor) waitFor(fillLoot(body.actor, loot));
+    if (body?.actor) waitFor(fillLoot(body.actor, loot, body.token));
   });
   // the chat card of the crafting (Crafting 5.3.2): looted gear shows its sockets in its row
   Hooks.on("beavers-crafting.chatCardResult", (result: any, row: { extra: string }) => {

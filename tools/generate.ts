@@ -31,7 +31,7 @@ const PACK = "imbuing";
 const id = (base: string): string => "bim" + createHash("sha1").update(base).digest("hex").slice(0, 13);
 const slug = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-// every melding / empowering step must end in a higher level (decided 2026-12-13): no recipe without a visible step up.
+// every melding / empowering step must end in a higher level: no recipe without a visible step up.
 // 1.4.0: checked plain, and attuned (flaws stay when melding; the steps beyond VIII exist only attuned)
 for (const kind of KINDS) {
   for (const flaws of [[], ["attuned"], ["vulnerable-fire"], ["vulnerable-slashing"], ["attuned", "vulnerable-slashing", "exposed-dragon"]]) {
@@ -42,13 +42,13 @@ for (const kind of KINDS) {
       const to = levelOf(essenceWorth(kind, next, flaws));
       // 1.4.0: a flawed essence exists only where its flaws take their full levels off, so every meld steps up
       if (to <= from) throw new Error(`${essenceName(kind, kind.levels[i])} → ${name} stays at level ${from}`);
-      // at least 3 essences for each level gained (decided 2026-12-13)
+      // at least 3 essences for each level gained
       const count = meldCount(kind, kind.levels[i])!;
       // 1.4.0: never more worth out than in
       if (essenceWorth(kind, next, flaws) > count * essenceWorth(kind, kind.levels[i], flaws) + 1e-9) throw new Error(`${name}: more worth than the ${count} melded into it`);
       if (count < 3 * (to - from)) throw new Error(`${essenceName(kind, kind.levels[i])} → ${name}: ${count} for ${to - from} levels, at least ${3 * (to - from)}`);
       // melding never loses gold: the next costs at least what goes in (where it keeps the worth exactly; a step that
-      // rounds its count up, Might +1 → +2 eight, loses a little worth and so gold: fine, decided 2026-12-21)
+      // rounds its count up, Might +1 → +2 eight, loses a little worth and so gold: fine)
       const gpIn = count * essencePrice(kind, kind.levels[i], flaws);
       const exact = Math.abs(essenceWorth(kind, next, flaws) - count * essenceWorth(kind, kind.levels[i], flaws)) < 1e-9;
       if (exact && essencePrice(kind, next, flaws) < gpIn) throw new Error(`${name}: ${essencePrice(kind, next, flaws)} gp, less than the ${gpIn} gp melded into it`);
@@ -69,7 +69,7 @@ for (const fusion of FUSIONS) {
   const first = `${fusion.from[0].kind}:${fusion.from[0].level}`;
   if (firsts.has(first)) throw new Error(`${first} starts two fusions`);
   firsts.add(first);
-  // 1.4.0 (decided 2026-12-21): a fusion never makes worth (losing some is fine: binding to the body pays the wrong slot)
+  // 1.4.0: a fusion never makes worth (losing some is fine: binding to the body pays the wrong slot)
   const worthIn = fusion.from.reduce((sum, p) => sum + p.qty * worthOf(part(p, essenceName(to, fusion.to.level)), p.level), 0);
   if (worthOf(to, fusion.to.level) > worthIn) throw new Error(`${essenceName(to, fusion.to.level)}: worth ${worthOf(to, fusion.to.level)}, more than the ${worthIn} fused into it`);
 }
@@ -106,7 +106,7 @@ for (const branch of BRANCHES) {
   if (l1 <= l0 || branch.from.qty < 3 * (l1 - l0)) throw new Error(`${essenceName(from, branch.from.level)} → ${essenceName(to, branch.to.level)}: not a melding step`);
 }
 
-// every price lies in its level's band (decided 2026-12-13): the price tells the level (the compendium's: plain, or
+// every price lies in its level's band: the price tells the level (the compendium's: plain, or
 // attuned beyond VIII)
 for (const kind of KINDS) {
   for (const level of kind.levels) {
@@ -223,7 +223,7 @@ interface RecipeDef {
   costs?: object[];
   instruction: string;
   /** only at a forge (a forge next to you is required): in the crafting window and by right-clicking the forge token
-   *  (2026-12-15, the user: also in the crafting window; before only the right-click) */
+   *  (also in the crafting window; before only the right-click) */
   forge?: boolean;
   /** another actor next to you that is required (an AnyOf), also by right-clicking its token: Catch a Wail */
   next?: object;

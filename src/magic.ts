@@ -1,4 +1,4 @@
-// A magic item rebuilt on the socketing path (asked by the user 2026-12-19): a magic item a Gamemaster drops (on the
+// A magic item rebuilt on the socketing path: a magic item a Gamemaster drops (on the
 // Loot section of Beaver's Looting) rolls no sockets; what it does is split into
 // - essences: each power of the item that an essence does, at the essence level that comes nearest (+5 to a skill:
 //   the skill essence of +5; were there only +4 and +6, the nearer, on a tie the lower: never stronger than the item)

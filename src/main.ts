@@ -13,16 +13,17 @@
 // Design and decisions: FEATURES.md.
 
 import { DEFAULT_CHANCES, KINDS, essenceName, socketOdds, worthOf } from "./catalogue.ts";
-import { ESSENCE_TYPE, MODULE, essenceItemData, trophyOf } from "./dnd5e.ts";
+import { ESSENCE_TYPE, MODULE, essenceItemData, plainTrophyOf, trophyOf } from "./dnd5e.ts";
 import { registerKinds } from "./kinds.ts";
 import { prepare } from "./recipes.ts";
 import { registerSocketsTab, renderInventory, renderSockets } from "./sheet.ts";
 import { chancesSetting, imbue, isDim, isSpent, rollFor, rollOnCreate, rollSocketsFor, socketsOf, unsocket } from "./sockets.ts";
-import { TROPHIES, trophyWorth } from "./trophies.ts";
+import { POWER, TROPHIES, powerPrice, trophyOfData, trophyWorth } from "./trophies.ts";
+import { isSolo, magicChance, rerollTrophy, trophyOnCreate } from "./trophy-magic.ts";
 import { ATTACK_HOOK, registerAttackHook } from "./attack.ts";
 import { blurDialog, listenBlur, registerBlur } from "./blur.ts";
 import { registerSpecials } from "./specials.ts";
-import { DEFAULT_GEAR_NAMES, LOOT_MODES, lootMode, dropsGear, essenceItems, listenLooting, rollIconOnCreate, essencesFor, rollGear, specialtiesOf } from "./loot.ts";
+import { DEFAULT_GEAR_NAMES, ESSENCE_MODES, LOOT_MODES, lootMode, dropsGear, essenceItems, listenLooting, rollIconOnCreate, essencesFor, rollGear, specialtiesOf } from "./loot.ts";
 import { maxSocketsOf } from "./worn.ts";
 import { flawOnCreate, registerFlawHooks, setFlaws } from "./flaws.ts";
 import { migrateWorld } from "./migrations.ts";
@@ -70,7 +71,26 @@ Hooks.once("init", () => {
   });
   g().game.settings.register(MODULE, "lootMode", {
     name: "Loot from bodies",
-    hint: "Loot: how generous the gear bodies drop is (coins and essences stay the same). Low: 25 % gear, sockets by the creature's CR, can have none. Normal: 35 % (legendary creatures 70 %), at least one socket, sockets as of 2 CR higher, strong and mythic twice as often. High: 50 % (legendary always), at least one socket, as of 5 CR higher, strong and mythic three times as often.",
+    hint: "Loot: how generous the gear bodies drop is (the essences: Magical essences). Low: 25 % gear, sockets by the creature's CR, can have none. Normal: 35 % (legendary creatures 70 %), sockets as of 2 CR higher, can have none, strong and mythic twice as often. High: 50 % (legendary always), at least one socket, as of 5 CR higher, strong and mythic three times as often.",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: { low: "Low", normal: "Normal", high: "High" },
+    default: "normal",
+  });
+  // 1.6.0: how often essences and trophies are found magical (ECONOMY.md)
+  g().game.settings.register(MODULE, "essenceMode", {
+    name: "Magical essences",
+    hint: "Loot: how often a body's coins come as a lucky find, an essence of the level above what they pay for. Low ×1, Normal ×2, High ×3 (the other essences stay the same). ECONOMY.md has the numbers for every CR.",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: { low: "Low", normal: "Normal", high: "High" },
+    default: "normal",
+  });
+  g().game.settings.register(MODULE, "trophyMode", {
+    name: "Magical trophies",
+    hint: "Loot: how often a trophy is magical when it first lands in an inventory. For the chance its power's price counts in full (Low), half (Normal), a quarter (High). ECONOMY.md has the chance of every trophy.",
     scope: "world",
     config: true,
     type: String,
@@ -116,7 +136,19 @@ Hooks.once("init", () => {
     /** Beaver's Looting's trophies as socket pieces (src/trophies.ts): the table, the trophy an item is, its worth */
     trophies: TROPHIES,
     trophyOf,
+    /** 1.6.0: the trophy an item is, magical or not (trophyOf: only a magical one, a socket piece) */
+    trophyOfAny: plainTrophyOf,
     trophyWorth,
+    /** 1.6.0: a trophy's power (level, place in its price band) and its price after flaws taking cut levels off */
+    trophyPower: POWER,
+    powerPrice,
+    /** the chance a trophy is magical: (trophy, body CR, met alone, the price factor of the mode, flaws) */
+    magicChance,
+    /** the Gamemaster rolls an unsocketed trophy item again (cr: the body's, else its flag cr, else asked) */
+    rerollTrophy: (item: any, cr?: number) => rerollTrophy(item, trophyOfData, cr),
+    /** is a creature met alone: legendary actions or resistance, a lair, or the only one of its kind in the fight.
+     *  A loot module writes it on the trophies of the body (flags.beavers-imbued-gear.solo, with .cr the body's CR) */
+    isSolo,
     /** a one-use trophy in socket index of an item: spent all its charges (dim), or any of them */
     isDim: (item: any, index: number) => isDim(item, socketsOf(item)?.[index]?.essence),
     isSpent: (item: any, index: number) => isSpent(item, socketsOf(item)?.[index]?.essence),
@@ -136,7 +168,7 @@ Hooks.once("init", () => {
      * data or undefined, 25 %), what it stands out for, and the essences part of its coins come as
      */
     // rollSockets(gear data, "low" | "normal" | "high" | undefined: the setting): the sockets of looted gear
-    loot: { dropsGear, rollGear, specialtiesOf, essencesFor, essenceItems, modes: LOOT_MODES,
+    loot: { dropsGear, rollGear, specialtiesOf, essencesFor, essenceItems, modes: LOOT_MODES, essenceModes: ESSENCE_MODES,
       rollSockets: (data: any, mode?: keyof typeof LOOT_MODES) => rollSocketsFor(data, mode ? LOOT_MODES[mode] : lootMode()) },
   };
 });
@@ -152,6 +184,7 @@ Hooks.on("preCreateItem", (item: any, data: any) => {
   rollOnCreate(item, data);
   rollIconOnCreate(item);
   flawOnCreate(item);
+  trophyOnCreate(item, trophyOfData);
 });
 
 Hooks.once("setup", () => {

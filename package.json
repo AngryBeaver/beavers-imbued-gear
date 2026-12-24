@@ -15,6 +15,7 @@
     "release": "node build.mjs zip",
     "typecheck": "tsc --noEmit",
     "generate": "node tools/generate.ts && node tools/essences.ts && node tools/handout.ts",
+    "balance": "node tools/economy.ts",
     "essences": "node tools/essences.ts",
     "icons": "node tools/icons.ts",
     "readme:foundry": "node tools/readme-foundry.mjs"

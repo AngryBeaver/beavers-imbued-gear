@@ -1,4 +1,4 @@
-// 1.5.0 (decided with the user 2026-12-23): only the highest of an essence works. Two of the same essence never add up,
+// 1.5.0: only the highest of an essence works. Two of the same essence never add up,
 // whatever their levels (Stealth III and Stealth IV: only IV); different essences do (Stealth and Dexterity checks,
 // Warding and Deflection). The PHB's rule for the same spell ("the most potent effect applies") and the DMG's limit of
 // stacking, for essences.
@@ -10,9 +10,11 @@
 // - a narrow essence (only against a creature type) competes with the narrow ones of its type; against that type the
 //   plain and the narrow one of an essence meet in the roll (specials.ts): only the higher counts
 // - trophies whose power is an essence (Blur, Spell Ward …) take part like the essences of that kind
-// - not a Spell Slot (decided 2026-12-23, for now): each one is a slot of its own, two give two slots
+// - 1.6.0: the same trophy twice (in two items): only the highest works, by its worth (an unflawed one over a flawed
+//   one); its activities stay on its item (dnd5e has no suppressed activity)
+// - not a Spell Slot (for now): each one is a slot of its own, two give two slots
 
-import { flawsOf, kindOf, narrowOf } from "./catalogue.ts";
+import { filledValue, flawsOf, kindOf, narrowOf } from "./catalogue.ts";
 import { MODULE } from "./dnd5e.ts";
 
 const g = () => globalThis as any;
@@ -23,6 +25,10 @@ const ADDS_UP = new Set(["spellslot"]);
 /** the essence an effect brings, and the group it competes in (its kind, a narrow one by kind and type) */
 function essenceOfEffect(effect: any): { level: number; group: string } | undefined {
   const f = effect?.flags?.[MODULE];
+  if (f?.trophy && !f.kind && !f.flaw) {
+    const filled = effect.parent?.flags?.[MODULE]?.sockets?.[f.socket]?.essence;
+    return { level: (filled ? filledValue(filled)?.worth : undefined) ?? 0, group: `trophy:${f.trophy}` };
+  }
   if (!f?.kind || typeof f.level !== "number" || f.flaw || !kindOf(f.kind) || ADDS_UP.has(f.kind)) return undefined;
   const narrow = narrowOf(flawsOf(f.flaws));
   return { level: f.level, group: narrow ? `${f.kind}@${narrow}` : f.kind };

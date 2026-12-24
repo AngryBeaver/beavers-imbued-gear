@@ -117,3 +117,6 @@
   background: rgba(20, 12, 8, 0.85); color: #f0b48a; border-radius: 3px; pointer-events: none;
 }
 .beavers-imbued-gear-flaws.in-list { font-size: 0.7em; }
+
+/* 1.6.0: a magical trophy in the inventory */
+.beavers-imbued-gear-magic { margin-left: 0.3em; font-size: 0.8em; color: #8a5cd0; }

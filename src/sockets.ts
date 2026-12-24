@@ -8,9 +8,10 @@ import {
 import type { EssenceKind, Filled, Flaw, Socket, SocketChances, Tier } from "./catalogue.ts";
 import {
   MODULE, attunementUpdate, baseOf, effectData, essenceItemData, essenceOf, flawEffectsData, slotOf, spellUuid, trophyActivityData, trophyEffectsData,
-  trophyFlawsOf, trophyOf, valueUpdate,
+  plainTrophyOf, trophyFlawsOf, trophyOf, valueUpdate,
 } from "./dnd5e.ts";
-import { chargesOf, trophyById, trophyWorth } from "./trophies.ts";
+import { chargesOf, trophyById, trophyFits, trophyWorth } from "./trophies.ts";
+import { magicUpdate } from "./trophy-magic.ts";
 import type { Trophy } from "./trophies.ts";
 import { maxSocketsOf } from "./worn.ts";
 import type { Base } from "./dnd5e.ts";
@@ -148,7 +149,7 @@ export async function writeSockets(item: any, sockets: Socket[]) {
 
 /**
  * dnd5e switches off the effects of an item that needs attunement and is not attuned, but never an enchantment (an
- * essence of a weapon: Fire, Honed): this module switches off its own enchantments then (option A, decided 2026-12-21:
+ * essence of a weapon: Fire, Honed): this module switches off its own enchantments then (option A:
  * an attuned piece binds the whole item)
  */
 export async function syncAttunement(item: any) {
@@ -279,6 +280,32 @@ async function addTrophy(item: any, t: Trophy, index: number, img: string, spent
   return { effects: effects.map((e: any) => e.id) as string[], activities: ids };
 }
 
+/**
+ * 1.6.0: a socketed trophy gets its power as it is now (src/migrations.ts): its effects and activities again (the uses
+ * spent kept), its flaws' effects, and its stored item magical with the price of its power. Returns whether it changed.
+ */
+export async function refreshTrophy(item: any, index: number): Promise<boolean> {
+  const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
+  const filled = sockets[index]?.essence;
+  const t = filled?.trophy ? trophyById(filled.trophy) : undefined;
+  if (!filled || !t) return false;
+  const spent = spentOf(item, filled);
+  const flaws = flawsOf(filled.flaws);
+  const img = filled.item?.img ?? "icons/commodities/bones/skull-hollow-white.webp";
+  await removeTrophy(item, filled);
+  const added = await addTrophy(item, t, index, img, spent);
+  const flawed = await item.createEmbeddedDocuments("ActiveEffect", flawEffectsData(flaws, index, t.name, img));
+  added.effects.push(...flawed.map((e: any) => e.id));
+  let data = filled.item;
+  if (data) {
+    const update = magicUpdate(data, t, true, flaws);
+    data = g().foundry.utils.mergeObject(structuredClone(data), g().foundry.utils.expandObject(update), { inplace: false });
+  }
+  sockets[index] = { ...sockets[index], essence: { ...filled, effect: added.effects[0] ?? "", effects: added.effects, activities: added.activities, ...(data ? { item: data } : {}) } };
+  await writeSockets(item, sockets);
+  return true;
+}
+
 /** takes a trophy's effects and activities off the item (dnd5e deletes the spells a cast activity cached) */
 async function removeTrophy(item: any, filled: { effects?: string[]; activities?: string[] }) {
   const effects = (filled.effects ?? []).filter((id) => item.effects.get(id));
@@ -287,7 +314,7 @@ async function removeTrophy(item: any, filled: { effects?: string[]; activities?
 }
 
 async function imbueTrophy(itemUuid: string, item: any, piece: any, t: Trophy, at?: number) {
-  if (t.slot !== slotOf(item)) throw new Error(`Beaver's Imbued Gear: ${piece.name} does not fit ${item.name}`);
+  if (!trophyFits(t, slotOf(item))) throw new Error(`Beaver's Imbued Gear: ${piece.name} does not fit ${item.name}`);
   const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
   if (trophySocket(sockets) >= 0) throw new Error(`Beaver's Imbued Gear: ${item.name} already holds a trophy (one per item)`);
   const flaws = trophyFlawsOf(piece);
@@ -324,6 +351,7 @@ export async function imbue(itemUuid: string, essenceUuid: string, at?: number) 
   const trophy = trophyOf(essenceItem);
   if (trophy) return imbueTrophy(itemUuid, item, essenceItem, trophy, at);
   const e = essenceOf(essenceItem);
+  if (!e && plainTrophyOf(essenceItem)) throw new Error(`Beaver's Imbued Gear: ${essenceItem.name} is not magical: it goes into no socket`);
   if (!e) throw new Error(`Beaver's Imbued Gear: ${essenceItem.name} is no essence`);
   if (e.kind.slot !== slotOf(item)) throw new Error(`Beaver's Imbued Gear: ${essenceItem.name} does not fit ${item.name}`);
   const sockets: Socket[] = structuredClone(socketsOf(item) ?? []);
@@ -404,6 +432,8 @@ function trophyData(filled: Filled, spent: Record<number, number>) {
   const own = { ...(data.flags?.[MODULE] ?? {}) };
   if (Object.keys(spent).length) own.spent = spent;
   else delete own.spent;
+  // it was in a socket, so it is magical (1.6.0)
+  own.magic = true;
   data.flags = { ...data.flags, [MODULE]: own };
   return data;
 }
@@ -421,7 +451,7 @@ export function breakPercent(): number {
 }
 
 /**
- * the break roll (decided 2026-12-14): a d100 in chat, the item breaks on the chance or lower. Rolled when the
+ * the break roll: a d100 in chat, the item breaks on the chance or lower. Rolled when the
  * unsocketing or the new socket is carried out (after a passed check), so it is never rolled for a failed one.
  */
 async function rollsBreak(item: any): Promise<boolean> {
@@ -480,7 +510,7 @@ export async function upgrade(itemUuid: string, index: number) {
   return { item: itemUuid, before };
 }
 
-/** a new faint socket; breaks: the item breaks instead (decided 2026-12-13, the same chance as unsocketing) */
+/** a new faint socket; breaks: the item breaks instead (the same chance as unsocketing) */
 export async function addSocket(itemUuid: string, breaks = false) {
   const item = await itemOf(itemUuid);
   if (item.parent && (breaks || (await rollsBreak(item)))) return breakItem(item);

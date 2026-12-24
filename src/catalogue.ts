@@ -3,11 +3,11 @@
 //
 // An essence does one thing in one kind of item (weapon, armor, gear). Two ladders:
 // - scaling: levels 1–8, melded 3 → 1, worth 3^(level − 1)
-// - capped: +1 / +2 / +3, melded 10 → 1, worth 2 / 20 / 200 (Focus, Warding: twice that). Edge 1 / 3 / 9 (decided
-//   2026-12-14): damage only, priced like the extra damage dice (Fire I 1, II 1d4, III 1d6), melded 3 → 1. Might 3 / 22 / 220 and Honed 5 / 42 / 420 (decided 2026-12-13): Honed is fused from one
+// - capped: +1 / +2 / +3, melded 10 → 1, worth 2 / 20 / 200 (Focus, Warding: twice that). Edge 1 / 3 / 9:
+//   damage only, priced like the extra damage dice (Fire I 1, II 1d4, III 1d6), melded 3 → 1. Might 3 / 22 / 220 and Honed 5 / 42 / 420: Honed is fused from one
 //   Might and two Edge, so it is worth what goes in; Might +2 is level IV, its first step takes 7
-// - Missile Ward: worth × 3 (2026-12-13), so +2 against ranged stays below Warding +1 (Cloak of Protection) against all
-// The numbers follow the DMG 2024 (rebalanced 2026-12-12): 100 gp per worth, two levels per rarity (common 100 gp,
+// - Missile Ward: worth × 3, so +2 against ranged stays below Warding +1 (Cloak of Protection) against all
+// The numbers follow the DMG 2024: 100 gp per worth, two levels per rarity (common 100 gp,
 // uncommon 400, rare 4000, very rare 40000, legendary 200000), each level's effect priced by DMG items doing the same.
 // A melding recipe takes as many as the worth ratio of the two steps (3 for a level, 10 for a +N).
 
@@ -62,14 +62,14 @@ export interface EssenceKind {
 }
 
 export const TIERS: Tier[] = ["faint", "strong", "mythic"];
-/** the most worth an essence may have to fit a socket of this tier (2026-12-12: faint up to II or a +1, strong up to V) */
+/** the most worth an essence may have to fit a socket of this tier (faint up to II or a +1, strong up to V) */
 export const TIER_MAX_WORTH: Record<Tier, number> = { faint: 3, strong: 81, mythic: Infinity };
 export const MAX_SOCKETS = 6;
 export const GP_PER_WORTH = 100;
 export const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
 /**
- * The price bands (decided 2026-12-13): a level's prices lie above the top of the level below and up to the worth of a
+ * The price bands: a level's prices lie above the top of the level below and up to the worth of a
  * plain essence of that level × 100 gp (I: up to 100 gp, II: 101–300, III: 301–900 …), so the price tells the level.
  * Inside its band a kind sits at its pricePosition: Vitality I 50 gp, Vitality II 200 gp. Three Vitality I (150 gp) melded
  * give a Vitality II worth 200 gp: the extra pays for the sockets saved and the luck of finding three of a kind.
@@ -91,8 +91,8 @@ function roundUp(gp: number): number {
 }
 
 /**
- * The price of an essence in gp: the worth × 100 gp, or by its place in its level's band. Two rules always hold (decided
- * 2026-12-13), checked by tools/generate.ts: the price lies in its level's band, and it is at least what the essences
+ * The price of an essence in gp: the worth × 100 gp, or by its place in its level's band. Two rules always hold,
+ * checked by tools/generate.ts: the price lies in its level's band, and it is at least what the essences
  * melded into it cost (3 × the step before, 10 × for a +N).
  */
 export function priceOf(kind: EssenceKind, level: number): number {
@@ -110,7 +110,7 @@ export function worthOf(kind: EssenceKind, level: number): number {
   return kind.worths?.[level] ?? base * (kind.worthFactor ?? 1) * 3 ** (kind.shift ?? 0);
 }
 
-/** the most worth a level holds (decided 2026-12-13): the worth of a plain essence of that level, so a plain level n is
+/** the most worth a level holds: the worth of a plain essence of that level, so a plain level n is
  *  level n and every melding step (× 3 or more) ends in a higher level; VIII holds everything above VII */
 export const LEVEL_MAX_WORTH = [0, 1, 3, 9, 27, 81, 243, 729, Infinity];
 
@@ -135,7 +135,7 @@ export function tierFor(worth: number): Tier {
 
 /**
  * how many essences of this level one melding step takes: the worth ratio to the next level (3, or 10 for a +N), rounded
- * up (1.4.0, decided 2026-12-21: no recipe makes worth; Might +1 → +2 eight, Honed +1 → +2 nine)
+ * up (1.4.0: no recipe makes worth; Might +1 → +2 eight, Honed +1 → +2 nine)
  */
 export function meldCount(kind: EssenceKind, level: number): number | undefined {
   const next = kind.levels[kind.levels.indexOf(level) + 1];
@@ -145,7 +145,7 @@ export function meldCount(kind: EssenceKind, level: number): number | undefined 
 /** rarity by worth: an essence by its own, an item by the sum of its filled sockets */
 export function rarityOf(worth: number): Rarity {
   if (worth <= 0) return "";
-  // by level (2026-12-13), two levels a rarity as the DMG's ×10 a rarity: I common, II–III uncommon, IV–V rare,
+  // by level, two levels a rarity as the DMG's ×10 a rarity: I common, II–III uncommon, IV–V rare,
   // VI–VII very rare, VIII legendary
   return (["", "common", "uncommon", "uncommon", "rare", "rare", "veryRare", "veryRare", "legendary"] as Rarity[])[levelOf(worth)];
 }
@@ -219,7 +219,7 @@ const BLUR = [0, 5, 10, 15, 20, 25, 30, 35, 40];
 const MISSILE_WARD = [0, 1, 0, 2, 0, 3];
 /** Spell Ward, I–V: saving throws against spells; Mantle of Spell Resistance rare */
 const SPELL_WARD = [0, 1, 2, 3, 4, 5];
-/** hit points per character level (2026-12-13: per level instead of %, native in dnd5e); IV = the Tough feat */
+/** hit points per character level (per level instead of %, native in dnd5e); IV = the Tough feat */
 const VITALITY = [0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5];
 /** walking speed in feet; Boots of Speed rare */
 const SWIFTNESS = [0, 5, 10, 15, 20, 30, 40, 50, 60];
@@ -229,7 +229,7 @@ const MOVE = [0, 10, 20, 30, 40, 60];
 const SWIM = [0, 20, 30, 40, 60, 80];
 /** initiative, I–V; Sentinel Shield uncommon */
 const ALERTNESS = [0, 1, 2, 3, 4, 5];
-/** a skill, I–VII (1.5.0, decided 2026-12-23): +1 / +3 / +5, then advantage, advantage +2 / +4 / +6. The DMG prices
+/** a skill, I–VII (1.5.0): +1 / +3 / +5, then advantage, advantage +2 / +4 / +6. The DMG prices
  *  one skill's +5 (Gloves of Thievery) and its advantage (Boots of Elvenkind) alike: uncommon, 400 gp, no attunement */
 const SKILL = [0, 1, 3, 5, 0, 2, 4, 6];
 /** from this level a skill essence gives advantage */
@@ -298,7 +298,7 @@ function buildKinds(): EssenceKind[] {
       (l) => `A hit with this weapon deals ${EXTRA_DAMAGE[l]} extra ${type} damage.`,
       (l) => [{ on: "item", key: "activities[attack].damage.parts", type: "add", value: damagePart(EXTRA_DAMAGE[l], type) }]));
   }
-  // 1.4.0 (decided 2026-12-21): Vicious, the extra damage of the weapon's own type (Vicious Weapon, 2d6 rare: V), replaces
+  // 1.4.0: Vicious, the extra damage of the weapon's own type (Vicious Weapon, 2d6 rare: V), replaces
   // Bane: Bane was Vicious only against a creature type, now the flaw "only against" (Dragon Slayer: 3d6 at VI − 1 = V)
   kinds.push(scaling("vicious", "Vicious", "weapon", "icons/weapons/swords/sword-runed-glowing.webp", ALL,
     (l) => `A hit with this weapon deals ${EXTRA_DAMAGE[l]} extra damage of the weapon's type.`, undefined, "vicious"));
@@ -331,7 +331,7 @@ function buildKinds(): EssenceKind[] {
   }
   kinds.push(shifted(scaling("blur", "Blur", "armor", "icons/magic/air/air-smoke-casting.webp", ALL,
     (l) => `A hit against you misses on a ${BLUR[l]} % chance.`, undefined, "blur")));
-  // worth × 3 (2026-12-13): +2 against ranged stays below Warding +1 against everything
+  // worth × 3: +2 against ranged stays below Warding +1 against everything
   kinds.push({ ...scaling("missileward", "Missile Ward", "armor", "icons/skills/ranged/arrow-flying-white-blue.webp", [1, 3, 5],
     (l) => `Your Armor Class against ranged attacks ${sign(MISSILE_WARD[l])}.`, undefined, "missileWard"), worthFactor: 3 });
   // 1.4.0: Missile Ward stays unshifted (its anchor, the Arrow-Catching Shield, needs attunement): shifted, AC against
@@ -433,7 +433,7 @@ function damagePart(formula: string, type: string) {
 }
 
 /**
- * Price positions (decided 2026-12-13), only for plain ladders (worth 3^(level − 1)): what is strong for its level keeps
+ * Price positions, only for plain ladders (worth 3^(level − 1)): what is strong for its level keeps
  * the top of the band (Blur, Spell Slot, Force, Radiant), what is narrow or often resisted is cheaper.
  */
 function pricePositionOf(kind: EssenceKind): number | undefined {
@@ -445,7 +445,7 @@ function pricePositionOf(kind: EssenceKind): number | undefined {
   if (id === "vitality") return 0.5;
   // 1.5.0: a skill +5 (III) costs about the Gloves of Thievery's 400 gp (each step at least three of the one before)
   if (id.startsWith("skill-")) return 1 / 6;
-  // decided 2026-12-15: Ward I reduces by 2 and costs 75 gp; the higher levels follow a little cheaper too
+  // Ward I reduces by 2 and costs 75 gp; the higher levels follow a little cheaper too
   if (id.startsWith("ward-")) return 0.75;
   if (id === "poison" || id.startsWith("ability-") || ["swimming", "climbing", "darkvision"].includes(id)) return 0.6;
   return 0.8;
@@ -461,7 +461,7 @@ export function kindOf(id: string): EssenceKind | undefined {
 /** the values of the special effects, for this module's hooks */
 export const SPECIAL = { blur: BLUR, renewal: RENEWAL, vicious: EXTRA_DAMAGE, missileWard: MISSILE_WARD, spellWard: SPELL_WARD };
 
-/** by its level, for every essence (decided 2026-12-13): "Fire Essence III"; Might +2 (worth 30) is "Might Essence V",
+/** by its level, for every essence: "Fire Essence III"; Might +2 (worth 30) is "Might Essence V",
  *  what it does is in its description */
 export function essenceName(kind: EssenceKind, level: number): string {
   // VIII holds everything above (Deflection +3); only the steps beyond VIII that exist attuned (1.4.0) are IX and X
@@ -474,11 +474,11 @@ export function essenceName(kind: EssenceKind, level: number): string {
 /* ---------------------------------------------------------------- */
 
 /**
- * A flaw is a condition on an essence or a trophy, never an essence of its own (decided 2026-12-21): it lives in the
+ * A flaw is a condition on an essence or a trophy, never an essence of its own: it lives in the
  * piece and stays with it when it is unsocketed, sold or socketed again. The piece keeps its name; a small icon shows
  * the flaw; it counts as fewer levels for its worth, price, rarity and the socket it fits. Flaws are found, never
  * crafted; Meld Essences takes one out of the same essences, Fuse Essences with a trophy (FEATURES.md 11).
- * A flaw is a drawback that stays (decided 2026-12-21): a curse is none, Remove Curse ends it.
+ * A flaw is a drawback that stays: a curse is none, Remove Curse ends it.
  *   attuned           −1  its item needs attunement (an attuned piece binds the whole item); the DMG prices an attuned
  *                         item like a plain one of the same rarity, with a little more power
  *   vulnerable-<t>    −1  vulnerability to a damage type while it works; bludgeoning, piercing, slashing −2 (a monster
@@ -490,7 +490,7 @@ export function essenceName(kind: EssenceKind, level: number): string {
  *   checks-<a>        −1  disadvantage on an ability's checks, so on all its skills
  *   skill-prc, -ste   −1  disadvantage on Perception (its passive −5) or Stealth; other single skills are no flaw
  *   saves-<a>         −1  disadvantage on Strength, Intelligence or Charisma saves; Dexterity, Constitution, Wisdom −2
- * (decided 2026-12-21; the checks, skills and saves are dnd5e's own roll modes, with and without midi-qol)
+ * (the checks, skills and saves are dnd5e's own roll modes, with and without midi-qol)
  */
 export type Flaw = string;
 
@@ -578,10 +578,68 @@ export function narrowOf(flaws: Flaw[]): string | undefined {
 }
 
 /** the levels flaws take off together, before the cap */
-const flawSum = (flaws: Flaw[]) => flaws.reduce((n, f) => n + (flawOf(f)?.levels ?? 0), 0);
+export const flawSum = (flaws: Flaw[]) => flaws.reduce((n, f) => n + (flawOf(f)?.levels ?? 0), 0);
 
 /**
- * how many levels the flaws take off a worth (decided 2026-12-21): the stronger the flaw, the cheaper; several add up,
+ * A found piece's flaws (1.6.0): 20 % for a flaw, and with one 20 % for another while one more fits (a flaw needs twice
+ * its levels: level II–III one level, IV–V two …, at most FLAW_CAP). Which flaw: attuned most often, a vulnerability
+ * (an element twice as often as a weapon type), exposed to or disadvantage against a creature type, clumsy (an
+ * ability's checks, or Perception, Stealth), a save; a piece aimed at a target can also be narrow (essences only).
+ */
+export const FLAW_CHANCE = 0.2;
+export const FLAW_SPLIT: [string, number][] = [["attuned", 0.4], ["vulnerable", 0.2], ["exposed", 0.1], ["disadvantage", 0.1], ["clumsy", 0.1], ["saves", 0.1]];
+export const FLAW_SPLIT_AIMED: [string, number][] = [["attuned", 0.35], ["vulnerable", 0.15], ["exposed", 0.1], ["disadvantage", 0.1], ["clumsy", 0.05], ["saves", 0.05], ["narrow", 0.2]];
+
+/** what a piece's flaws must never be: its own power turned against it */
+export interface FlawAvoid {
+  /** damage types it protects against or deals: no vulnerability to them */
+  types?: string[];
+  /** flaw ids it can't have (checks-wis on what gives advantage on Wisdom checks, exposed-* …); a trailing * a prefix */
+  flaws?: string[];
+}
+
+const avoided = (id: Flaw, avoid: FlawAvoid) => (avoid.flaws ?? []).some((a) => (a.endsWith("*") ? id.startsWith(a.slice(0, -1)) : id === a))
+  || (avoid.types ?? []).some((t) => id === `vulnerable-${t}`);
+
+/** one flaw of the split, by chance, or undefined when the one drawn can't be (avoided, or had already) */
+export function drawFlaw(split: [string, number][], avoid: FlawAvoid, had: Flaw[], random: () => number): Flaw | undefined {
+  const pick = <T>(list: T[]): T | undefined => list[Math.floor(random() * list.length)];
+  const r = random();
+  let at = 0;
+  const which = split.find(([, p]) => r < (at += p))?.[0] ?? "attuned";
+  const types = Object.keys(DAMAGE_TYPES).flatMap((t) => (PHYSICAL_TYPES.includes(t) ? [t] : [t, t]));
+  const abilities = Object.keys(ABILITIES);
+  const clumsy = [...abilities.flatMap((a) => [`checks-${a}`, `checks-${a}`]), ...FLAW_SKILLS.map((sk) => `skill-${sk}`)];
+  const ok = (id: Flaw) => !avoided(id, avoid) && !had.includes(id) && !(id.startsWith("narrow-") && narrowOf(had));
+  const flaw = which === "vulnerable" ? pick(types.map((t) => `vulnerable-${t}`).filter(ok))
+    : which === "exposed" || which === "narrow" || which === "disadvantage" ? pick(FLAW_CREATURES.map((c) => `${which}-${c}`).filter(ok))
+    : which === "clumsy" ? pick(clumsy.filter(ok))
+    : which === "saves" ? pick(abilities.map((a) => `saves-${a}`).filter(ok))
+    : ok(which) ? which : undefined;
+  return flaw;
+}
+
+/**
+ * the flaws a found piece of this level comes with: the chain of FLAW_CHANCE; fits(flaws) says whether the piece can
+ * be so flawed (its levels, its kind). A flaw drawn that doesn't fit is drawn again a few times, then the chain ends.
+ */
+export function rollFlaws(level: number, split: [string, number][], avoid: FlawAvoid, fits: (flaws: Flaw[]) => boolean, random: () => number): Flaw[] {
+  const flaws: Flaw[] = [];
+  while (2 * (flawSum(flaws) + 1) <= Math.min(level, 2 * FLAW_CAP) && random() < FLAW_CHANCE) {
+    let next: Flaw[] | undefined;
+    for (let i = 0; i < 5 && !next; i++) {
+      const f = drawFlaw(split, avoid, flaws, random);
+      const list = f ? flawsOf([...flaws, f]) : undefined;
+      if (list && 2 * flawSum(list) <= Math.min(level, 2 * FLAW_CAP) && fits(list)) next = list;
+    }
+    if (!next) break;
+    flaws.splice(0, flaws.length, ...next);
+  }
+  return flaws;
+}
+
+/**
+ * how many levels the flaws take off a worth: the stronger the flaw, the cheaper; several add up,
  * at most FLAW_CAP; never more than half its levels (a flawed essence exists only where its flaws take their full
  * levels off, see allowed; this holds a trophy's up)
  */
@@ -638,7 +696,7 @@ export function flawFits(kind: EssenceKind, flaw: Flaw): boolean {
 
 /**
  * can this level of the kind exist with these flaws: they fit it, it has those it can't be without, and they take their
- * full levels off (decided 2026-12-21: a flawed essence exists from twice its flaws' levels, attuned from II; so the
+ * full levels off (a flawed essence exists from twice its flaws' levels, attuned from II; so the
  * same flaws always meld)
  */
 export function allowed(kind: EssenceKind, level: number, flaws: Flaw[]): boolean {
@@ -655,7 +713,7 @@ export function meldable(kind: EssenceKind, level: number, flaws: Flaw[]): boole
 }
 
 /**
- * Meld Essences takes a flaw out (decided 2026-12-21, "the same essence is a meld"): this many of the same essence with
+ * Meld Essences takes a flaw out ("the same essence is a meld"): this many of the same essence with
  * the same flaws give one of the same level without that flaw, 3 per level it takes off (worth kept); undefined: it
  * can't (an attuned-only step keeps its attunement)
  */
@@ -667,7 +725,7 @@ export function meldOutCount(kind: EssenceKind, level: number, flaws: Flaw[], fl
   return 3 ** (flawCut(worth, flaws) - flawCut(worth, rest));
 }
 
-/** Fuse Essences takes a flaw out with a trophy (decided 2026-12-21: any trophy worth the gap or more): the gap */
+/** Fuse Essences takes a flaw out with a trophy (any trophy worth the gap or more): the gap */
 export function flawGap(kind: EssenceKind, level: number, flaws: Flaw[], flaw: Flaw): number {
   return essenceWorth(kind, level, flaws.filter((f) => f !== flaw)) - essenceWorth(kind, level, flaws);
 }
@@ -736,11 +794,11 @@ export function worthOfSockets(sockets: Socket[]): number {
 }
 
 /**
- * The socket roll by loot level (decided 2026-12-13): the level of what the item comes from (the slain creature's CR,
+ * The socket roll by loot level: the level of what the item comes from (the slain creature's CR,
  * the character's level, or the GM's choice), 1–20. atLeast[n − 1] is the chance that an item has n or more sockets;
  * between two anchor levels the chances are interpolated. Each socket is strong with the chance strong, mythic with the
  * chance mythic, else faint (without them, as before: strong as often as 3 or more sockets, mythic as 4 or more).
- * Rebalanced 2026-12-14: sockets are rare, a second one rarer still, so two faint sockets (2 × Fire II, 520 gp) do not
+ * Rebalanced: sockets are rare, a second one rarer still, so two faint sockets (2 × Fire II, 520 gp) do not
  * undercut one strong socket (Fire IV, 2400 gp). Levels 1–4: 1 in 1000 has two sockets, none three, 1 in 1000 a socket
  * is strong, none mythic.
  */
@@ -823,7 +881,7 @@ const sameStep = (to: string, from: [string, number][]): Fusion[] =>
   CAPPED.map((level) => ({ from: from.map(([kind, qty]) => ({ kind, level, qty })), to: { kind: to, level } }));
 
 /**
- * 1.4.0 (FEATURES.md 14, decided 2026-12-21): a fusion never makes worth (the user: losing some is fine); binding to the
+ * 1.4.0 (FEATURES.md 14): a fusion never makes worth; binding to the
  * body pays the wrong slot with Resolve: Deflection +1 Resolve +2, +2 Resolve +3, +3 six Resolve +3; a Bound Resistance
  * Resolve +2 (bludgeoning, piercing, slashing +3), a Bound Immunity Resolve +3
  */

@@ -1,4 +1,4 @@
-// The migrations of a world's essences (decided with the user 2026-12-23): one step per version, run once by the
+// The migrations of a world's essences: one step per version, run once by the
 // Gamemaster at ready; the setting migratedVersion keeps the last step done, so a step never runs again. Each step
 // brings every essence (an essence item, or one in a socket: its item, its effects) to what that version makes of it:
 // an essence keeps its level and takes that level's values; a level that is gone becomes the level below.
@@ -7,12 +7,17 @@
 // - 1.5.0: the DMG's bonuses (skills +1 / +3 / +5 then advantage; an ability's checks II / IV / VI / VIII; Missile
 //   Ward II / IV / VI): the effects and descriptions of the new values, an ability's checks III / V and Missile Ward
 //   III / V the level below
+// - 1.6.0: a trophy is rolled now when it first lands in an inventory (most are plain). One from before that is not in
+//   a socket is plain (the Gamemaster can roll it once on its sheet, by the CR of its body); one in a socket stays
+//   magical and gets its 1.6.0 power (effects and activities again, the uses spent kept; its price with its power's)
 
 import { DAMAGE_TYPES, FLAW_CREATURES, allowed, flawsOf, kindOf, minFlaws } from "./catalogue.ts";
 import type { EssenceKind, Flaw, Socket } from "./catalogue.ts";
 import { MODULE, effectData, essenceItemData, essenceOf, flawEffectsData } from "./dnd5e.ts";
 import { essenceFields } from "./flaws.ts";
-import { socketsOf, writeSockets } from "./sockets.ts";
+import { refreshTrophy, socketsOf, writeSockets } from "./sockets.ts";
+import { trophyOfData } from "./trophies.ts";
+import { anyTrophyOf, isRolled, magicUpdate } from "./trophy-magic.ts";
 
 const g = () => globalThis as any;
 
@@ -27,6 +32,8 @@ interface Step {
   flaws(kind: EssenceKind, level: number, raw: unknown): Flaw[];
   /** told the Gamemaster when n essences and items changed */
   message: string;
+  /** a step of its own for an item instead of the essence one (1.6.0: trophies) */
+  item?: (item: any) => Promise<boolean>;
 }
 
 /* ---------------------------------------------------------------- */
@@ -36,7 +43,7 @@ interface Step {
 /**
  * the kinds whose plain price went up in 1.4.0 (shifted: priced by attuned DMG items;
  * Deflection: the wrong slot; the physical resistances): their plain essences from before become attuned ones, nearer
- * the price they had (decided 2026-12-21)
+ * the price they had
  */
 const CONVERTED = (k: EssenceKind | undefined) => !!k && (!!k.shift || k.id === "deflection" || /^(bound-)?resist-(bludgeoning|piercing|slashing)$/.test(k.id));
 
@@ -103,7 +110,22 @@ const STEPS: Step[] = [
     message: "essences and imbued items have their new names and prices; those that cost more now are attuned (their price stays near the old one)." },
   { version: "1.5.0", moved: moved150, flaws: flawsKept,
     message: "essences and imbued items have the DMG's bonuses: skills +1 / +3 / +5, then advantage; an ability's checks +1 to +4 at II, IV, VI, VIII; Missile Ward +1 to +3 at II, IV, VI (a level that is gone became the one below)." },
+  { version: "1.6.0", moved: () => undefined, flaws: flawsKept, item: trophy160,
+    message: "trophies changed: those in a socket stay magical with their 1.6.0 powers; the others are plain now (the Gamemaster can roll each once on its sheet, with the CR of the body it came from). New trophies are rolled when they first land in an inventory." },
 ];
+
+/** 1.6.0: a trophy item from before is plain; a trophy in a socket gets its power as it is now */
+async function trophy160(item: any): Promise<boolean> {
+  let changed = false;
+  const t = anyTrophyOf(item, trophyOfData);
+  if (t && !isRolled(item)) {
+    await item.update(magicUpdate(item, t, false, []));
+    changed = true;
+  }
+  const sockets = socketsOf(item) ?? [];
+  for (let i = 0; i < sockets.length; i++) if (sockets[i]?.essence?.trophy && (await refreshTrophy(item, i))) changed = true;
+  return changed;
+}
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
@@ -191,7 +213,7 @@ export async function migrateWorld() {
     let n = 0;
     for (const item of allItems()) {
       try {
-        if (await migrateItem(item, step)) n++;
+        if (await (step.item ? step.item(item) : migrateItem(item, step))) n++;
       } catch (err) {
         console.error(`${MODULE} | migrating ${item?.name} to ${step.version}`, err);
       }

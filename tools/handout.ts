@@ -221,7 +221,7 @@ footer { font-size: 11px; color: var(--muted); }
   <div class="cols">
     <div>
       <h2>Sockets</h2>
-      <p>A weapon, armor, shield or piece of worn gear can have <b>0 to 6 sockets</b>. Each socket is <span class="tier t-faint">faint</span>, <span class="tier t-strong">strong</span> or <span class="tier t-mythic">mythic</span> and holds one essence (or one trophy):</p>
+      <p>A weapon, armor, shield or piece of worn gear can have <b>0 to 6 sockets</b>. Each socket is <span class="tier t-faint">faint</span>, <span class="tier t-strong">strong</span> or <span class="tier t-mythic">mythic</span> and holds one essence (or one magical trophy):</p>
       <ul>
         <li><span class="tier t-faint">faint</span> essences up to level II</li>
         <li><span class="tier t-strong">strong</span> up to level V</li>

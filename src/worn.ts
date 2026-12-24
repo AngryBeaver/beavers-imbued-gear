@@ -1,4 +1,4 @@
-// The kinds of worn gear (decided with the user 2026-12-16): only what the Dungeon Master's Guide makes magic items of
+// The kinds of worn gear: only what the Dungeon Master's Guide makes magic items of
 // takes sockets (its 442 magic items counted, GAME-RULES.md "Loot"); eyes never. A ring, a wand or a rod takes up to 6
 // sockets like a weapon or armor, every other worn kind at most 2.
 

@@ -6,6 +6,7 @@ import {
 } from "./catalogue.ts";
 import type { EssenceKind, Filled, Flaw, FlawDef, Rarity, Slot } from "./catalogue.ts";
 import { chargesOf, describeTrophy, trophyById, trophyOfData } from "./trophies.ts";
+import { anyTrophyOf } from "./trophy-magic.ts";
 import type { ActivityDef, Trophy, Uses } from "./trophies.ts";
 
 export const MODULE = "beavers-imbued-gear";
@@ -90,11 +91,15 @@ export function effectData(kind: EssenceKind, level: number, socket: number, fla
 /*  Trophies (src/trophies.ts)                                        */
 /* ---------------------------------------------------------------- */
 
-/** the trophy an item is: a loot item of Beaver's Looting whose identifier (or name) is in the table */
+/** the trophy an item is: a loot item of Beaver's Looting whose identifier (or name) is in the table, magical (1.6.0:
+ *  src/trophy-magic.ts; a plain one goes into no socket) */
 export function trophyOf(item: any): Trophy | undefined {
-  if (item?.type !== "loot" || item?.flags?.[MODULE]?.essence) return undefined;
-  return trophyOfData(item);
+  if (item?.flags?.[MODULE]?.magic !== true) return undefined;
+  return anyTrophyOf(item, trophyOfData);
 }
+
+/** a trophy item, magical or not */
+export const plainTrophyOf = (item: any): Trophy | undefined => anyTrophyOf(item, trophyOfData);
 
 /** the effects a trophy puts on its item: one for the item (an enchantment), one for its owner, one per special */
 export function trophyEffectsData(t: Trophy, socket: number, img: string): Record<string, any>[] {
@@ -256,7 +261,7 @@ function hasMagic(item: any): boolean {
 }
 
 /** an item becomes magical (dnd5e "mgc": past resistance to nonmagical attacks, and magical bonuses count) when what is
- *  imbued in it reaches level III, worth 4 (decided 2026-12-13); a magical item stays magical */
+ *  imbued in it reaches level III, worth 4; a magical item stays magical */
 export const MAGIC_FROM_WORTH = 4;
 
 function magicUpdate(item: any, worth: number, base: Base, attuned: boolean): Record<string, any> {
@@ -306,22 +311,6 @@ export function essenceItemData(kind: EssenceKind, level: number, flaws: Flaw[] 
       rarities: rarity ? [rarity] : [],
     },
     flags: { [MODULE]: { essence: { kind: kind.id, level, ...(flaws.length ? { flaws } : {}) } } },
-  };
-}
-
-/**
- * what a flawed trophy item changes (1.4.0): its price follows its flaws (the price of the plain trophy, kept in
- * flags.beavers-imbued-gear.plainPrice), its description gets a line per flaw
- */
-export function trophyFlawUpdate(item: any, t: Trophy, worth: number, flaws: Flaw[]): Record<string, any> {
-  const own = item?.flags?.[MODULE] ?? {};
-  const plain = own.plainPrice ?? Number(item?.system?.price?.value ?? 0);
-  const desc = String(item?.system?.description?.value ?? "").replace(/<p class="beavers-imbued-gear-flaw">[\s\S]*?<\/p>/g, "");
-  return {
-    [`flags.${MODULE}.plainPrice`]: plain,
-    "system.price.value": flawedPrice(plain, worth, flaws),
-    "system.description.value": desc + flaws.map((f) => flawOf(f)).filter((d): d is FlawDef => !!d)
-      .map((d) => `<p class="beavers-imbued-gear-flaw"><i class="${d.icon}"></i> <strong>${d.describe}</strong></p>`).join(""),
   };
 }
 

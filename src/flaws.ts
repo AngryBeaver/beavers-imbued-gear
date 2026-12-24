@@ -3,11 +3,12 @@
 // essences of a world from before 1.4.0 get their new names and prices (those whose plain price went up become attuned
 // ones: src/migrations.ts). Narrow and exposed work in the rolls: src/specials.ts.
 
-import { KINDS, allowed, essenceWorth, flawFits, flawsOf, minFlaws } from "./catalogue.ts";
+import { FLAW_CAP, KINDS, allowed, essenceWorth, flawFits, flawSum, flawsOf, minFlaws } from "./catalogue.ts";
 import type { EssenceKind, Flaw } from "./catalogue.ts";
-import { MODULE, essenceItemData, essenceOf, trophyFlawUpdate, trophyOf } from "./dnd5e.ts";
+import { MODULE, essenceItemData, essenceOf, plainTrophyOf } from "./dnd5e.ts";
 import { socketsOf, syncAttunement } from "./sockets.ts";
-import { trophyWorth } from "./trophies.ts";
+import { trophyLevel } from "./trophies.ts";
+import { magicUpdate } from "./trophy-magic.ts";
 
 const g = () => globalThis as any;
 
@@ -28,23 +29,19 @@ export function essenceFields(kind: EssenceKind, level: number, flaws: Flaw[]) {
 
 /**
  * preCreateItem: a flawed essence (a loot reference of the plain one with its flaws as flags, Looting's Draw Essence)
- * or a flawed trophy gets its price and description; a step beyond VIII is always attuned
+ * gets its price and description; a step beyond VIII is always attuned (a trophy: src/trophy-magic.ts trophyOnCreate)
  */
 export function flawOnCreate(item: any) {
   const e = essenceOf(item);
   if (e) {
     const flaws = flawsOf([...e.flaws, ...minFlaws(e.kind, e.level)]);
     if (flaws.length) item.updateSource(essenceFields(e.kind, e.level, flaws));
-    return;
   }
-  const t = trophyOf(item);
-  const flaws = t ? flawsOf(item.flags?.[MODULE]?.flaws) : [];
-  if (t && flaws.length && item.flags?.[MODULE]?.plainPrice === undefined) item.updateSource(trophyFlawUpdate(item, t, trophyWorth(t), flaws));
 }
 
 /**
  * the Gamemaster's flaws on an essence or a trophy item (not in a socket): sets them, its price and description follow.
- * Flaws are found, never crafted (decided 2026-12-21): this is for the Gamemaster's own loot, a macro, a shop. An
+ * Flaws are found, never crafted: this is for the Gamemaster's own loot, a macro, a shop. An
  * essence takes only flaws that fit it (narrow: one aimed at a target) at a level they take full off; a trophy no narrow.
  */
 export async function setFlaws(item: any, flaws: Flaw[]) {
@@ -58,10 +55,12 @@ export async function setFlaws(item: any, flaws: Flaw[]) {
     if (!allowed(e.kind, e.level, all)) throw new Error(`Beaver's Imbued Gear: ${item.name} is too low a level for ${all.join(", ")} (a flaw takes its full levels off: twice them at least)`);
     return item.update(essenceFields(e.kind, e.level, all));
   }
-  const t = trophyOf(item);
+  const t = plainTrophyOf(item);
   if (!t) throw new Error(`Beaver's Imbued Gear: ${item.name} is no essence or trophy`);
   if (list.some((f) => f.startsWith("narrow-"))) throw new Error(`Beaver's Imbued Gear: a trophy can't be narrow`);
-  return item.update({ [`flags.${MODULE}.flaws`]: list, ...trophyFlawUpdate(item, t, trophyWorth(t), list) });
+  if (2 * Math.min(flawSum(list), FLAW_CAP) > trophyLevel(t)) throw new Error(`Beaver's Imbued Gear: ${item.name} is too low a level for ${list.join(", ")} (a flaw takes its full levels off: twice them at least)`);
+  // 1.6.0: a trophy given flaws is a magical one
+  return item.update(magicUpdate(item, t, true, list));
 }
 
 /* ---------------------------------------------------------------- */
