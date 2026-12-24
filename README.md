@@ -9,7 +9,6 @@
 ![Automated](https://img.shields.io/badge/automated-93%25-brightgreen)
 ![Actors](https://img.shields.io/badge/actors-1%20forge-orange)
 
-
 **Sockets and essences for dnd5e: magic items that grow with you.**
 
 Make loot exciting again. Every weapon, armor and ring your party finds can come with up to 6 sockets: faint, strong
