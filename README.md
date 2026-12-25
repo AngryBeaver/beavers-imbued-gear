@@ -22,7 +22,7 @@ with your character: the plain longsword from level 1 can become your legendary 
 
 For D&D 5e (2024 rules, dnd5e 6) on Foundry VTT 14, built on
 [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.3.2 or newer) and
-[Beaver's Looting](https://github.com/AngryBeaver/beavers-looting) (2.1.0 or newer): searched bodies drop the gear
+[Beaver's Looting](https://github.com/AngryBeaver/beavers-looting) (2.4.0 or newer): searched bodies drop the gear
 and the essences. Plain dnd5e effects, rarity and
 price by the DMG, with or without midi-qol. All rules and tables: **[GAME-RULES.md](GAME-RULES.md)**; what a body
 gives at every CR, and the chance of every trophy: **[ECONOMY.md](ECONOMY.md)**.

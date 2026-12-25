@@ -3,7 +3,7 @@
 // 1. flaws first: the chain of catalogue.ts rollFlaws (a flaw needs twice its levels: a level I trophy has none), never
 //    one against its own power (a vulnerability to what it protects against or deals, disadvantage on what it gives
 //    advantage on), never narrow;
-// 2. then magic: base × Looting's trophy value of the body's CR / (the power's price after its flaws × the mode's
+// 2. then magic: base × the trophy value of the body's CR (src/trophies.ts trophyPrice) / (the power's price after its flaws × the mode's
 //    factor), at most 100 %. Base 15 % for a monster met in a group, 30 % for one met alone (solo).
 // A magical trophy is a socket piece: its price is the plain trophy's and its power's (after the flaws), its rarity by
 // its worth, its description says what it does. A plain one stays as Looting made it, it goes into no socket. The
@@ -65,7 +65,7 @@ export function trophyAvoid(t: Trophy): FlawAvoid {
 /*  The roll                                                          */
 /* ---------------------------------------------------------------- */
 
-/** Beaver's Looting's trophy value of a CR (not doubled for a legendary one): the worth the chance is measured by */
+/** the trophy value of a CR (not doubled for a legendary one): the worth the chance is measured by */
 export const trophyValue = (cr: number) => trophyPrice({ cr, legendary: false });
 
 /** the chance a trophy with these flaws is magical, from a body of this CR, met alone or in a group */
@@ -131,11 +131,11 @@ const plainDescription = (html: unknown) => String(html ?? "")
 
 /**
  * what a trophy item is with its magic (or without): price, rarity, description, flags. plainPrice: Looting's price,
- * kept to roll it again
+ * kept to roll it again (1.6.1: Looting 2.4.0 prices a trophy by its body, flags.beavers-looting.from.price)
  */
 export function magicUpdate(item: any, t: Trophy, magic: boolean, flaws: Flaw[], cr?: number): Record<string, any> {
   const own = item?.flags?.[MODULE] ?? {};
-  const plain = Number(own.plainPrice ?? item?.system?.price?.value ?? 0) || 0;
+  const plain = Number(own.plainPrice ?? item?.flags?.["beavers-looting"]?.from?.price ?? item?.system?.price?.value ?? 0) || 0;
   const desc = plainDescription(item?.system?.description?.value);
   const plainRarities = own.plainRarities ?? [...(item?.system?.rarities ?? [])];
   const base = { [`flags.${MODULE}.plainPrice`]: plain, [`flags.${MODULE}.plainRarities`]: plainRarities, [`flags.${MODULE}.magic`]: magic, [`flags.${MODULE}.flaws`]: magic ? flaws : [],

@@ -542,7 +542,7 @@ Soul** (a gem is free again), the Wail in a Bottle with **Catch a Wail** next to
 | Hydra Blood | hydra (8) | III | uncommon | strong | Regrow once a day: as a reaction you drop to 1 hit point instead of 0 (a new head grows). |  |
 | Medusa's Serpent Lock | medusa (6) | III | uncommon | strong | Immune to the petrified condition. |  |
 | Mind Tentacle | mind flayer (9) | III | uncommon | strong | Mind Blast once a day: a 30-foot cone, Intelligence save (DC 15), 3d8 psychic damage. |  |
-| Slaad Tadpole Tongue | slaad (8) | III | uncommon | strong | Chaos Reroll once a day: when you roll a 1 on a d20 Test, reroll it. |  |
+| Slaad Tongue | slaad (8) | III | uncommon | strong | Chaos Reroll once a day: when you roll a 1 on a d20 Test, reroll it. |  |
 | Unseen Essence | invisible stalker (6) | III | uncommon | strong | Invisibility once a day. |  |
 | Wail in a Bottle | banshee (4) | III | uncommon | strong | Wail once: creatures within 30 feet that hear it make a Constitution save (DC 11); then the wail is spent. <em>Catch a Wail: next to a dead banshee the trophy catches its last wail (right-click it).</em> |  |
 | Aboleth Mucus | aboleth (10, legendary) | IV | rare | strong | Charm Monster once a day. | You can breathe water. |

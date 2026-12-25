@@ -23,10 +23,6 @@ const MODES = Object.entries(TROPHY_MODES).map(([m, f]) => [m[0].toUpperCase() +
 
 /** monsters not in the SRD whose CR we know otherwise */
 const KNOWN: Record<string, [string, number][]> = { slaad: [["Red Slaad", 5], ["Blue Slaad", 7], ["a slaad of CR 8", 8]] };
-/** a trophy that belongs to another monster than Beaver's Looting gives it now: its new name and CR (for Looting) */
-const MOVED: Record<string, { name: string; cr: number; why: string }> = {
-  "Slaad Tadpole Tongue": { name: "Slaad Tongue", cr: 8, why: "the trophy of the grown slaads (Red 5, Blue 7, CR 8 and up), no longer of the tadpole (CR 1/8): a tadpole's tongue is practically never magical" },
-};
 
 const gp = (n: number) => `${n.toLocaleString("en-US")} gp`;
 const pct = (x: number) => (x >= 0.995 ? "100 %" : x >= 0.1 ? `${Math.round(x * 100)} %` : x >= 0.001 ? `${(x * 100).toFixed(1)} %` : "<0.1 %");
@@ -58,7 +54,7 @@ function monstersOf(name: string): { name: string; cr?: number; from?: string }[
   const out: { name: string; cr?: number; from?: string }[] = [];
   const seen = new Set<string>();
   (m.match?.names ?? []).forEach((w: string, i: number) => {
-    const hits = SRD.filter(([n]) => norm(n).includes(` ${w} `) && !(m.match?.not ?? []).some((x: string) => norm(n).includes(` ${x} `)));
+    const hits = SRD.filter(([n, cr]) => norm(n).includes(` ${w} `) && !(m.match?.not ?? []).some((x: string) => norm(n).includes(` ${x} `)) && cr >= (m.match?.minCr ?? 0));
     for (const [n, cr] of hits) if (!seen.has(n)) { seen.add(n); out.push({ name: n, cr }); }
     if (KNOWN[w]) { for (const [n, cr] of KNOWN[w]) if (!seen.has(n)) { seen.add(n); out.push({ name: n, cr, from: "your game" }); } return; }
     if (hits.length) return;
@@ -83,7 +79,7 @@ lines.push("- **Flaws first:** 20 % for a flaw; with one, 20 % for another while
 lines.push("  level I trophy has none, II–III one level, IV–V two …). Never one against its own power (no vulnerability to what");
 lines.push("  it protects against or deals, no disadvantage on what it gives advantage on), never narrow. Each flaw level takes a");
 lines.push("  level off the power's price.");
-lines.push(`- **Then magic:** base × the trophy value of the body's CR (Beaver's Looting's price of a trophy of that CR, not`);
+lines.push(`- **Then magic:** base × the trophy value of the body's CR (Beaver's Looting's trophy price before its 2.4.0, not`);
 lines.push(`  doubled for legendary) / the power's price after its flaws, at most 100 %. Base: ${TROPHY_BASE.group * 100} % for a monster met`);
 lines.push(`  in a group, ${TROPHY_BASE.solo * 100} % for one met alone (*solo*: legendary actions or resistance, a lair, or the only one of its`);
 lines.push("  kind in the fight; *Met* is how the monster is usually met, used when the trophy doesn't say).");
@@ -94,22 +90,19 @@ lines.push("- **Where it goes:** a weapon trophy into a weapon, an armor trophy 
 lines.push("  any item with sockets.");
 lines.push("- **Monsters:** the SRD's by Beaver's Looting's names. *Looting* marks the CR Looting gives the trophy's own monster");
 lines.push("  (not in the SRD); *?* a monster outside the SRD whose CR isn't known here.", "");
-lines.push("*Plain trophy:* Looting's price of the plain trophy from that monster (doubled for a legendary one). *Power:* its");
+lines.push("*Plain trophy:* Looting's price of the plain trophy from that monster (2 gp a CR, doubled for a legendary one). *Power:* its");
 lines.push("level and price, then its price with one flaw level. Each chance cell: magical in all, then *unflawed + flawed*.", "");
 lines.push("| Trophy | What it does | Met | Power | Price of the power (one flaw level) | Monster | CR | Plain trophy | Low | Normal | High |");
 lines.push("|---|---|---|---|---|---|---|---|---|---|---|");
 
-const forLooting: string[] = [];
 /** nothing may be magical for sure at Normal */
 const certain: string[] = [];
 for (const t of TROPHIES) {
-  const moved = MOVED[t.name];
-  if (moved) forLooting.push(`- **${t.name}** → **${moved.name}**, CR ${crText(moved.cr)}: ${moved.why}.`);
   const level = trophyLevel(t);
   const solo = soloOf(t, undefined);
   const flawedPrice = level >= 2 ? gp(powerPrice(t, 1)) : "no flaw";
   const does = [t.does, t.gm].filter(Boolean).join(" ").replaceAll("|", "/");
-  const head = `**${moved?.name ?? t.name}** (${t.slot}) | ${does} | ${solo ? "solo" : "group"} | ${ROMAN[level]} | ${gp(powerPrice(t))} (${flawedPrice})`;
+  const head = `**${t.name}** (${t.slot}) | ${does} | ${solo ? "solo" : "group"} | ${ROMAN[level]} | ${gp(powerPrice(t))} (${flawedPrice})`;
   const samples = flawSamples(t);
   const mons = monstersOf(t.name);
   if (!mons.length) mons.push({ name: t.monster, cr: t.cr, from: "Looting" });
@@ -126,6 +119,6 @@ for (const t of TROPHIES) {
   });
 }
 if (certain.length) throw new Error(`magical for sure at Normal: ${certain.join(", ")}`);
-lines.push("", "### For Beaver's Looting", "", "Its next version: the name and CR of these trophies, and on every trophy it drops the body's CR and whether it was met alone (flags.beavers-imbued-gear.cr and .solo; Imbued Gear's API isSolo).", "", ...forLooting, "");
+lines.push("", "Beaver's Looting (2.4.0 or newer) writes on every trophy it drops the body's CR and whether it was met alone (flags.beavers-imbued-gear.cr and .solo; Imbued Gear's API isSolo).", "");
 fs.writeFileSync(path.join(ROOT, "ECONOMY.md"), lines.join("\n"));
 console.log(`economy: ECONOMY.md (${TROPHIES.length} trophies)`);

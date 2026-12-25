@@ -140,7 +140,7 @@
         "type": "module",
         "manifest": "https://github.com/AngryBeaver/beavers-looting/releases/latest/download/module.json",
         "compatibility": {
-          "minimum": "2.1.0"
+          "minimum": "2.4.0"
         }
       }
     ]

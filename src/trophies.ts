@@ -8,7 +8,7 @@
 //   price of its own (POWER), on top of the plain trophy's: the level sets its worth, rarity, socket and imbue DC. A
 //   creature of CR 1 or less has a weak power (level I, 5–20 gp). Its effect is unique, never what an essence does:
 //   cantrips at will; a fixed spell once a day; uses once a day, not per short rest; defense as a reaction once a day
-//   for one hit. The save DCs follow Looting's price of the trophy (priceLevel).
+//   for one hit. The save DCs follow the trophy value of its CR (priceLevel).
 // - What dnd5e can do by itself: effects (immunities, advantage, senses, reach), and activities with uses (spells,
 //   breaths, gazes, a heal, a damage the player adds on a hit or a crit, reactions). Socketing copies them onto the
 //   item, unsocketing takes them off. What only the GM can rule stays a sentence (gm).
@@ -125,10 +125,11 @@ export interface Trophy {
 }
 
 /* ---------------------------------------------------------------- */
-/*  Price, level and worth: by Beaver's Looting's price               */
+/*  Price, level and worth: by the trophy value of a CR               */
 /* ---------------------------------------------------------------- */
 
-/** Beaver's Looting's trophy value by CR (its src/data.ts trophyValue), doubled for legendary monsters */
+/** the trophy value of a CR (Beaver's Looting's price before its 2.4.0; it prices plain trophies far lower now), doubled
+ *  for legendary monsters: what the magic chance and the save DCs are measured by */
 const CR_VALUE: [number, number][] = [[0, 5], [0.125, 5], [0.25, 10], [0.5, 15], [1, 25], [2, 50], [3, 75], [4, 100], [5, 150],
   [6, 200], [7, 250], [8, 300], [9, 400], [10, 500], [11, 750], [12, 1000], [13, 1250], [14, 1500], [15, 2000], [16, 2500],
   [17, 3000], [18, 4000], [19, 5000], [20, 6000], [21, 7500], [22, 9000], [23, 10000], [24, 12500], [30, 25000]];
@@ -159,7 +160,7 @@ export const POWER: Record<string, [level: number, place: number]> = {
   "Cranium Rat Brain": [1, 0.67],
   "Glow Gland": [1, 0.33],
   "Shrieker Cap": [1, 0.67],
-  "Slaad Tadpole Tongue": [3, 0.55],
+  "Slaad Tongue": [3, 0.55],
   "Stirge Proboscis": [1, 0.33],
   "Blink Dog Tuft": [1, 0.67],
   "Cockatrice Beak": [1, 0.33],
@@ -355,8 +356,8 @@ const ROWS: Row[] = [
     does: "Alarm once a day: the cap shrieks when any creature (allies too) comes within 10 feet of you.",
     ...none, activities: [utility("Alarm", "day", "For 8 hours the cap shrieks when any creature, allies too, comes within 10 feet of you.")],
   })],
-  // the trophy of the grown slaads (Red 5, Blue 7, CR 8 and up): Looting gives it the tadpole's CR 1/8 for now
-  ["Slaad Tadpole Tongue", "slaad", 8, false, "gear", () => ({
+  // the trophy of the grown slaads (Red 5, Blue 7, CR 8 and up); Beaver's Looting before 2.4.0: Slaad Tadpole Tongue
+  ["Slaad Tongue", "slaad", 8, false, "gear", () => ({
     does: "Chaos Reroll once a day: when you roll a 1 on a d20 Test, reroll it.",
     ...none, activities: [utility("Chaos Reroll", "day", "You reroll a 1 on a d20 Test and must use the new roll.", "reaction")],
   })],
@@ -809,9 +810,11 @@ export const TROPHIES: Trophy[] = ROWS.map(([name, monster, cr, legendary, slot,
 }));
 
 const BY_ID = new Map(TROPHIES.map((t) => [t.id, t]));
+/** 1.6.1: the old identifiers of renamed trophies (items and sockets of a world keep them) */
+const OLD_IDS: Record<string, string> = { "slaad-tadpole-tongue": "slaad-tongue" };
 
 export function trophyById(id: string | undefined): Trophy | undefined {
-  return id ? BY_ID.get(id) : undefined;
+  return id ? BY_ID.get(id) ?? BY_ID.get(OLD_IDS[id]) : undefined;
 }
 
 /** the trophy an item is (Beaver's Looting's identifier, or the name) */

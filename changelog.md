@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.1
+- Needs Beaver's Looting 2.4.0 or newer.
+- **Slaad Tongue:** Beaver's Looting 2.4.0 renames the Slaad Tadpole Tongue (the grown slaads' trophy, CR 8). Both
+  names are known: trophies and sockets of your world keep working.
+- A trophy's plain price is the one Beaver's Looting 2.4.0 gives it by the body it came from (far lower now: 2 gp a CR);
+  a magical one costs its power on top. How likely it is magical stays the same.
+- A second trophy of the same kind taken from a body no longer lands on the stack of the first one (Looting 2.4.0):
+  each is rolled on its own.
+
 ## 1.6.0
 ⚠️ **trophies are magical only now and then.** A trophy Beaver's Looting drops is rolled once when it first lands in an
 inventory: most are plain and go into no socket. Your trophies are converted once when the Gamemaster opens the world:
